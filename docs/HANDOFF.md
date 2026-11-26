@@ -19795,3 +19795,18 @@ The Archive token set is now available locally alongside the Evo tokens: eight e
 - DATA: EXPLOREXTRAORDINAIRE (player-1779939852517-xkem5) hostTier changed admin -> instructor in `pflx_mc_players` and `pflx_player_player-1779939852517-xkem5`. Instructors with no managedScope/managedCohorts are NOT emailed (resolveReviewers skips them). Until a cohort/scope is assigned, only PFLX HOST and THETOMORROWTEACHER get submission alerts. (The Console still lets an unscoped instructor see everything; only email is strict.)
 - Verified: syntax gate 29/29; helper unit tests 7/7; host email with/without real name (escaping, text version) pass; live site serves PATCH 286.
 - OPEN / BACKLOG: audit remaining real-name display in rarely used host-adjacent screens; consider restricting the Console for unscoped instructors to match email behaviour; player-facing chat already used brand names.
+
+## PATCH PLATFORM v1.300 — GIMKIT + BLOOKET RESULTS IMPORT; GAME RESULTS BECOME PENDING XC AWARDS ON THE APPROVALS CARD (November 27, Ennis)
+- REQUEST: after a Gimkit or Blooket game, send the report's results (students, correct/incorrect, accuracy, per-question findings) into PFLX in one click.
+- PIECES: (1) Chrome extension "Game Results → PFLX" at `~/New Repos/pflx-game-results-export` (MV3, unpacked; README inside). It reads the open report with the teacher's own sign-in: Gimkit `/api/game-report/fetch/<id>`, and Blooket `/history/game/<id>` RSC payload `historySummary`. It hands a summary to the signed-in Console tab via its content script on prototypeflx.com. (2) Console import screen, the `PATCH PLATFORM v300` block at the end of `preview.html`.
+- FIX/FEATURE: the Console listens for `PFLX_GAME_IMPORT` postMessage (same window + same origin only). For hosts only (`pflxIsHost` / `pflxIsHostRole`), it opens a modal that:
+  - auto-matches in-game names to `PLAYERS[].name` (first name or nickname + last initial; brand also matches);
+  - shows match / check / pick for each row;
+  - sets XC per correct (default 10), participation (0) and a cap (500), each editable per student;
+  - lists the hardest questions.
+  Send writes pending X-Tracker reward requests (`type:'xc'`, `source:'gimkit'|'blooket'`, id `gk-|bk-<reportId>-<playerId>`) to `app_data.pflx_mc_reward_requests`, using read-merge-write and never trimming pending items. Re-sends skip existing ids. Approval uses the existing `pflxApproveSubmission` → `PflxDataBus.award` path (XC-only, so no email). No real names or in-game names are stored in the cloud row.
+- WHY reward requests: they are the only existing approval kind shaped `{playerId, amount, reason}` that pays XC on approve and syncs to the cloud. `mcApprovals` is localStorage-only.
+- Verified: syntax gate 35/35 (built on v299); 13 unit tests (parsers + name matching); 25/25 offline Playwright e2e checks, with the real extension + real preview.html against fake Gimkit/Blooket/Supabase. Checks covered: match, 0 XC paid at import, award on approve, re-send no dupes, approved item survives merge, forged iframe message ignored, player session sees nothing. Both parsers were checked against live reports (Gimkit 285/67/81%, Blooket 301/139/68%, matching the sites).
+- HOST ACTIONS: load the extension (chrome://extensions → Developer mode → Load unpacked → the folder). Blooket names are free text, so expect to pick most players by hand.
+- SECURITY FOUND (pre-existing, not changed here; a separate session is working on it): the `pflx_award_proposed` message listener pays XC with no origin/host check; the X-Coin bridge `xc_update` has no auth. See `docs/security-review.md` in the extension folder.
+- BACKLOG: Quizlet Live reader (results exist only on the end-of-game screen, so it needs a live game to build against).
