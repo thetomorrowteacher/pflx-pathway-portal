@@ -19871,3 +19871,12 @@ The Archive token set is now available locally alongside the Evo tokens: eight e
 - FIX (trellis c028935 PR #15, trellis-beta 501618c PR #1): pages now load pflx-os.js; Trellis _headers X-Frame-Options SAMEORIGIN -> CSP frame-ancestors prototypeflx.com. Nexus Studio's build adds the script (gh-pages 586a658).
 - Verified: syntax gate 45/45; test_v307 22/22; test_v306 19/19; Vercel production READY dpl_FETuEPmfSfuunUB97xiw7nTbSjnh; tttps-hub and trellis-beta Pages runs success.
 - BACKLOG: phase 3 MORPHEUS hosting + "Cloudbase" URL move (what Cloudbase is still unanswered); phase 4 player embeds (Helm in checkpoints/X-Live, Nexus + ProtoDev in Core Pathways modules).
+
+## PATCH PLATFORM v1.308 — SUITE SINGLE SIGN-ON, opening PFLX from the TTT hub or Chrome tray signs you in (December 15, Ennis)
+- ASK: "Once you sign into the single sign on then the other prototypes should be populated with sign in information" and "Once you login to single sign on…PFLX should also be populated".
+- ROOT CAUSE: PFLX only knew its own brand + PIN sign-in (pflxAuth, localStorage pflx_auth_v1); the suite session (Trellis school email + PIN, trellis-api) lives on another origin, so nothing carried over.
+- FIX (pflx-platform 0a57a1d, merged as 61cfa2c, PR #6): new pflxSuiteHandoff() runs before tryAutoLogin. When the address has #ttt=<32 hex>, it strips the code, POSTs {code, as:"pflx"} to Supabase edge function ttt-sso /v1/redeem, and on success calls the new pflxAuth.adopt({token, player}) then loginUser(brand). Any failure (no code, player not linked, offline) falls back to the normal auto-login. PFLX_PATCH 307 -> 308.
+- SERVER (Supabase hyxiagexyptzvetqjmnj): edge function ttt-sso (status, link, unlink, pflx, handoff, redeem) + private schema ttt_sso (links: Trellis person -> PFLX player; one-use 2-minute handoff codes, only sha256 stored). PFLX tokens it mints use the same HMAC key as pflx-auth, 12 h, with via:"ttt-sso".
+- Verified: syntax gate 45/45; extracted pflxSuiteHandoff unit test 5/5 (no code, linked, other hash kept, not linked, offline); Vercel preview READY.
+- HOST ACTIONS: a suite user must link their PFLX player once (Nexus Studio shows the "Link your PFLX player" form); Ennis's Trellis email matches no PFLX player email, so he links once.
+- BACKLOG: MORPHEUS joins once hosted; Trellis private source must add the sso.js line (published trellis-beta already has it).
