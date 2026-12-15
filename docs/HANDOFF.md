@@ -19880,3 +19880,10 @@ The Archive token set is now available locally alongside the Evo tokens: eight e
 - Verified: syntax gate 45/45; extracted pflxSuiteHandoff unit test 5/5 (no code, linked, other hash kept, not linked, offline); Vercel preview READY.
 - HOST ACTIONS: a suite user must link their PFLX player once (Nexus Studio shows the "Link your PFLX player" form); Ennis's Trellis email matches no PFLX player email, so he links once.
 - BACKLOG: MORPHEUS joins once hosted; Trellis private source must add the sso.js line (published trellis-beta already has it).
+
+## PATCH PLATFORM v1.309–v1.310 — X-BOT WEARS THE SKIN; UNIVERSAL COMMAND MOVES INTO X-BOT (December 15, Ennis)
+- SYMPTOM: Ennis (screenshot, 17:46Z): "These windows aren't using the design mentioned" and "you created a new x-bot when you should have integrated the new features into the previous x-bot". The v306 Universal Remote was a second floating X-Bot window with its own orb, in plain dark cards.
+- ROOT CAUSE: v303 skinned windows skip the X-Bot dock by design (SKIP regex) and never matched the v306 #pflx-xr / #pflx-uc; v306 built the remote as its own window instead of inside the existing X-Bot.
+- FIX v309 (pflx-v309-skinned-remote): #pflx-dock and #pflx-uc tagged .pflx-win (+ head/title) so each Reality Warp skin's base, texture, frame, glyph and title bar paint them; remote chips/tiles/headings use --win-t-*/--win-title-*. Default skin unchanged.
+- FIX v310 (inside the v306 block): floating #pflx-xr window and #pflx-xr-orb removed. The remote renders in X-Bot as a Master-Host-only "⌘ Command" mode tab (#xbot-tab-command, section #xbot-command-section, switchXBotMode wrapped for mode 'command'). PFLX_OS.openRemote() opens the dock on that tab. The Command panel still pops out (Document PiP / popup) and returns to X-Bot when that window closes. #pflx-uc z-index lowered to 99990 so the X-Bot dock (100000) sits over the dashboard.
+- Verified: syntax gate 46/46; test_v306 19/19, test_v307 22/22 (now with a mock X-Bot); pflx-platform main 1269ce6 (PR #7).
