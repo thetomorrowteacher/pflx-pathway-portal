@@ -19863,3 +19863,11 @@ The Archive token set is now available locally alongside the Evo tokens: eight e
 - Verified: syntax gate 45/45; test_v306_universal_command.js 19/19 (Playwright, real block + real pflx-os.js: connect, controls, remote drives Helm, forged messages ignored, non-PFLX parent ignored, pop-out drives Helm and docks back, non-master sees nothing).
 - KNOWN: embedded github.io apps get partitioned storage under prototypeflx.com, so each asks for suite sign-in once inside PFLX.
 - BACKLOG: phase 2 Helm declares its remote (Next/Back/etc.) over the bridge, Trellis + Nexus Studio declare controls, sign-in handoff; phase 3 host MORPHEUS outside Claude and connect it, move every prototype to Cloudbase URLs (PFLX_OS.APPS + tttps-hub/apps.js).
+
+## PATCH PLATFORM v1.307 — UNIVERSAL REMOTE PHASE 2, real per-app controls + branding, full screen, Refresh all (December 15, Ennis)
+- ASK: "Go to phase 2" (07:52Z), then "Make sure each prototypes branding is shown within PFLX ... full screen toggles and a general refresh button" (08:05Z).
+- FIX (pflx-platform 119ae6a, PR #5): X-Bot remote groups each app's controls; Helm gets the Master Host's pflxAuth pass over pflx_os_signin (once per app, only if Helm reports signedIn:false). Wordmarks for Trellis/Nexus Studio/Helm/MORPHEUS and icons for PFLX apps on tabs, remote headers and app chips (falls back to name). Full screen for the dashboard or one app; Refresh per app and "Refresh all" (top bar + remote).
+- FIX (tttps-hub f4867ad, PR #3): pflx-os.js adapters press each app's own buttons: Helm class screen/scenes/timer/room, Trellis nav() views, Nexus play/save/undo/redo/export. Adapter controls never remove an app's own registered controls.
+- FIX (trellis c028935 PR #15, trellis-beta 501618c PR #1): pages now load pflx-os.js; Trellis _headers X-Frame-Options SAMEORIGIN -> CSP frame-ancestors prototypeflx.com. Nexus Studio's build adds the script (gh-pages 586a658).
+- Verified: syntax gate 45/45; test_v307 22/22; test_v306 19/19; Vercel production READY dpl_FETuEPmfSfuunUB97xiw7nTbSjnh; tttps-hub and trellis-beta Pages runs success.
+- BACKLOG: phase 3 MORPHEUS hosting + "Cloudbase" URL move (what Cloudbase is still unanswered); phase 4 player embeds (Helm in checkpoints/X-Live, Nexus + ProtoDev in Core Pathways modules).
