@@ -19920,3 +19920,9 @@ The Archive token set is now available locally alongside the Evo tokens: eight e
 - FIX suite apps (v306 block): PFLX_OS.open / Universal Command tabs call suiteLoading(id): fresh frame -> showUntilReady until its load (max 6 s), already-open -> show(id, 900); not when already on screen; Master Host only. PFLX_LOADING labels/logos gained helm, trellis, nexus-studio.
 - FIX update pop-up: every 3 min + on tab focus, reads window.PFLX_PATCH from the first KB of the live /preview.html (stream cancelled after the match). Newer -> skinned #pflx-update-pop "Update ready: Patch N" with Refresh now (location.replace, ?pflx_r marker tidied after) / Later (15 min). REQUIRES PFLX_PATCH to be bumped every patch.
 - Verified: syntax gate 50/50; test_v315_ls_ends 20/20 (8 families start+end, cancel, suite loading x5, non-master, pop-up x3, reduced motion); test_v314_warp_motion 10/10. pflx-platform main 6e8d954 (PR #13; #11 superseded and closed).
+
+## PATCH PLATFORM v1.316 — SUITE APPS PLAY THEIR OWN OPENING SCENE AFTER THE PFLX LOADING SCREEN (December 16, Ennis)
+- ASK: Ennis (12:58Z): "those apps may have an opening animation scene. I still want to see that when loading is done."
+- FIX PFLX (v306 suiteLoading): the suite-app loading screen ends as soon as the frame loads; ~0.8 s later (after the v315 closing cover + reveal) PFLX posts {type:'pflx_os_reveal', v:1, appId} to that frame's exact origin. Loads without a PFLX loading screen (restored tabs, Refresh) get it 50 ms after load.
+- FIX apps: Helm intro.js (tttps-hub main 830930b) holds HelmIntro.play until pflx_os_reveal from window.parent on a PFLX origin, 9 s fallback; standalone unchanged. Nexus Studio (Nexus thread, gh-pages 6fc99a2): boot splash + Orbit power-on hold the same way. Trellis has no opening scene.
+- Verified: syntax gate 50/50; test_v316_app_intro 6/6; test_v315_ls_ends 20/20. pflx-platform main a9d1430 (PR #14), tttps-hub PR #6.
