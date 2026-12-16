@@ -2650,6 +2650,44 @@
     }
 
   </style>
+<style id="cp-design-v2">
+/* Core Pathways design upgrade (Ennis, 16 Dec: "Homebase, Battle Arena, X-Live, Core Pathways and Darkcampus also need design improvements").
+   Same HUD language as PFLX Home Base, Battle Arena and X-Live: glass panels with an LED top line,
+   pill controls, and a right-hand control column that no longer overlaps itself. */
+:root { --cp-led: var(--accent, #00d4ff); }
+
+/* right column: ship toggle sat on top of the minimap; stack it above instead */
+.ship-mode-toggle { bottom: 178px; }
+.ship-mode-btn, #cargoBtn, .cam-btn, .zoom-controls button, .back-btn { border-radius: 9px; }
+.ship-mode-btn { padding: 7px 11px; }
+#cargoBtn { border-radius: 10px; }
+
+/* the decorative signal bars hid behind the briefing panel; only show them when it is closed */
+body:has(#welcomePanel:not(.hidden):not([style*="display: none"])) .hud-bars-container { display: none; }
+
+/* return: a pill, not an underlined link */
+.back-btn { text-decoration: none !important; border-radius: 999px; padding: 8px 16px 8px 12px; background: rgba(6,10,18,.75); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.top-bar { position: relative; }
+.top-bar::after { content: ''; position: absolute; left: 0; right: 0; bottom: -8px; height: 1px; background: linear-gradient(90deg, transparent, var(--cp-led) 15%, transparent 70%); opacity: .45; }
+
+/* panels: one glass language with a lit top edge */
+.welcome-panel, .player-card, .minimap, .detail-panel, #cargoPanel {
+  border-radius: 14px !important; border-color: color-mix(in srgb, var(--cp-led) 26%, transparent) !important;
+  background: linear-gradient(180deg, rgba(10,16,32,.9), rgba(6,10,20,.86)) !important; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--cp-led) 30%, transparent), 0 18px 40px -18px rgba(0,0,0,.85), 0 0 30px -14px color-mix(in srgb, var(--cp-led) 40%, transparent) !important; }
+.welcome-panel { overflow: hidden; }
+.minimap { overflow: hidden; }
+
+/* stations: brighter locked stations so the route reads at bird's-eye zoom */
+.skill-node[data-status="locked"] .node-icon { opacity: .5; }
+.skill-node[data-status="locked"] .node-label { color: rgba(220,232,255,.55); }
+.skill-node[data-status="locked"] .station-orbit { opacity: .3; }
+.node-label { text-shadow: 0 1px 6px rgba(0,0,0,.95); }
+.skill-node[data-status="unlocked"] .node-ring, .skill-node[data-status="in_progress"] .node-ring { filter: drop-shadow(0 0 10px color-mix(in srgb, var(--cp-led) 60%, transparent)); }
+
+/* pathway progress: LED bar */
+.progress-bar-container .progress-label { letter-spacing: .2em; }
+</style>
 </head>
 <body>
 
