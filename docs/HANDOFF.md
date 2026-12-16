@@ -19906,3 +19906,9 @@ The Archive token set is now available locally alongside the Evo tokens: eight e
 - FIX apps: shared receiver tttps-hub/pflx-skin.js (main 17122e5), loaded with data-app (xcoin 4dcbc51 app/layout.tsx; darkcampus 6d14831 src/app/layout.tsx; arena 37f8516 public/preview.html; pathways cabff73 login/pathway/preview.html; x-live a5dae74 index.html). Accepts only from window.parent + prototypeflx.com origins, plain colour values only. Sets each app's CSS vars and remaps its hard-coded brand colours in stylesheets + inline styles (alpha kept; MutationObserver repaints React re-renders); skin null restores every original. DarkCampus keeps its own skins.css for its 24 skins and takes token vars for the other 37.
 - Verified: syntax gate 48/48; test_v313_app_skins 14/14; screenshots Battle Arena / Core Pathways / X-Live under Cyberpunk + Afrofuturistic. All five Vercel prod READY, Pages runs success; pflx-platform main 90625fa (dpl_KrWj4R6ujQztm6yt2o5NEiqDu5Ee).
 - NOTE: canvas-drawn colours and background photos (X-Live hub image) are not recoloured.
+
+## PATCH PLATFORM v1.314 — SOFT HUD HOVER ON EVERY SKIN (December 16, Ennis)
+- SYMPTOM: Ennis (04:54Z): "the hover is a bit annoying and aggressive for most skins. This should be a soft hud sound."
+- ROOT CAUSE: v302 applySounds swapped the hover clip per skin (PFLX_SKIN_FX[skin][1]) with its own gain, so most skins hovered with a loud, sharp clip.
+- FIX: applySounds no longer touches hover; every skin keeps Ennis's locked soft HUD hover pflx-library/02_UI_Blips/blip_039.mp3 at default gain. Skins still vary click, tab and warp sounds.
+- Verified: syntax gate 48/48; all 61 skins checked to keep blip_039 hover with no hover gain. pflx-platform main 39a2e8b (PR #12).
