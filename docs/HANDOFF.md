@@ -19894,3 +19894,8 @@ The Archive token set is now available locally alongside the Evo tokens: eight e
 - Nexus Studio receiver already live (nexus-studio-beta gh-pages 42e5793): accepts prototypeflx.com origins + parent only, value whitelist, 400-char cap.
 - Verified: syntax gate 46/46; test_v311_suite_skin 5/5. pflx-platform main 22c6c00 (PR #8).
 - BACKLOG: same skin hand-off for X-Coin, DarkCampus (24/61 skins today), X-Live, Battle Arena, Core Pathways; animations + skin SFX; design upgrades for Homebase, Battle Arena, X-Live, Core Pathways, DarkCampus.
+
+## PATCH PLATFORM v1.312 — HELM, TRELLIS, NEXUS STUDIO BESIDE THE PFLX APPS (December 16, Ennis)
+- ASK: Ennis (04:01Z): "Helm, Trellis, and Nexus Studio should be options along side the PFLX apps in the master host dashboard only."
+- FIX (pflx-v312-suite-nav): Master Host only (PFLX_OS._isMaster; hidden in mimic mode and for every other role). Top app bar gets a divider + three suite buttons after DarkCampus (.nav-btn.pflx-suite-nav[data-suite], capture-phase click so the generic nav handler never runs). Home Base app hub (#home-app-hub-grid) gets three SUITE tiles after the PFLX tiles, re-added when the hub re-renders. Both open the app in Universal Command via PFLX_OS.open(id). Icons public/suite-{helm,trellis,nexus-studio}-icon.png cropped from the tttps-hub wordmarks. sync() every 2 s + MutationObserver on the hub grid.
+- Verified: syntax gate 47/47; test_v312_suite_nav 8/8. pflx-platform main 0d25dae (PR #9).
