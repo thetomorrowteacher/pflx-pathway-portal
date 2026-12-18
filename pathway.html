@@ -2688,6 +2688,49 @@ body:has(#welcomePanel:not(.hidden):not([style*="display: none"])) .hud-bars-con
 /* pathway progress: LED bar */
 .progress-bar-container .progress-label { letter-spacing: .2em; }
 </style>
+<style id="cp-layout-v3">
+/* Core Pathways layout v3 (Ennis, 18 Dec: "some aspects are overlapping and the UI could use some layout improvements").
+   Every HUD piece now anchors to the map frame (body is position:relative and stops above the PFLX ticker),
+   so nothing drifts under the ticker or slides over another control at laptop sizes or inside PFLX.
+   Zones: top-left briefing, top-right player card, bottom-left camera + progress, bottom-right map controls stacked
+   minimap > ship mode > zoom > cargo/overview. The briefing and the player card scroll instead of covering controls. */
+
+/* top-right: player card sits under the top bar and stops above the map-control stack */
+.player-card { position: absolute !important; top: 72px !important; right: 20px !important;
+  max-height: calc(100% - 72px - 300px); overflow-y: auto !important; overscroll-behavior: contain; scrollbar-width: thin; }
+@media (min-height: 1000px) { .player-card { top: 220px !important; max-height: calc(100% - 220px - 300px); } }
+/* world map + radar are decoration; they only fit beside the player card on tall screens */
+@media (max-height: 999px) { .world-map, .radar { display: none !important; } }
+
+/* bottom-right stack, bottom up */
+.minimap { bottom: 20px !important; right: 20px !important; }
+.ship-mode-toggle { position: absolute !important; bottom: 130px !important; right: 20px !important; z-index: 100; }
+.zoom-controls { bottom: 166px !important; right: 20px !important; }
+#cargoBtn { bottom: 208px !important; right: 20px !important; }
+#overviewBtn { bottom: 208px !important; right: 132px !important; left: auto !important; }
+#pflxTourBtn { bottom: 20px !important; right: 172px !important; }
+
+/* top-left briefing: scrolls inside its own frame and stops above the camera controls */
+.welcome-panel { position: absolute !important; top: 72px !important; left: 20px !important;
+  max-height: calc(100% - 72px - 200px); overflow-y: auto !important; overscroll-behavior: contain; scrollbar-width: thin; }
+
+/* bottom-left: camera controls right above the progress bar */
+.camera-toggle { position: absolute !important; bottom: 66px !important; left: 20px !important; z-index: 100; }
+
+/* centre hint: just above the "powered by" line instead of floating mid-map */
+.arrow-key-hint { position: absolute !important; bottom: 44px !important; }
+
+/* short screens (PFLX frame on a laptop): tighter stack, smaller minimap */
+@media (max-height: 700px) {
+  .minimap { width: 120px !important; height: 80px !important; }
+  .ship-mode-toggle { bottom: 108px !important; }
+  .zoom-controls { bottom: 142px !important; }
+  #cargoBtn, #overviewBtn { bottom: 182px !important; }
+  #pflxTourBtn { right: 150px !important; }
+  .player-card { max-height: calc(100% - 72px - 270px); }
+  .welcome-panel { max-height: calc(100% - 72px - 180px); }
+}
+</style>
 </head>
 <body>
 
