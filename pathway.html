@@ -2730,6 +2730,40 @@ body:has(#welcomePanel:not(.hidden):not([style*="display: none"])) .hud-bars-con
   .player-card { max-height: calc(100% - 72px - 270px); }
   .welcome-panel { max-height: calc(100% - 72px - 180px); }
 }
+/* header: one row; a long pathway title shortens with an ellipsis instead of running under Portal View */
+.top-bar { right: 300px !important; min-width: 0; }
+.pathway-header, .pathway-title-area { min-width: 0; }
+.pathway-title-area { flex: 1 1 0; overflow: hidden; }
+.pathway-header { overflow: hidden; }
+.pathway-title, .pathway-subtitle { display: block; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* host Edit Mode sat on top of the title: drop it just under the top bar, centred on the map */
+.edit-toggle { top: 76px !important; }
+.edit-indicator { top: 116px !important; }
+/* discovery counter hid under the briefing: sit beside it, or in its place once it is closed */
+.discovery-hud { position: absolute !important; top: 76px !important; left: 356px !important; }
+body:has(#welcomePanel[style*="display: none"]) .discovery-hud { left: 20px !important; }
+/* pathway progress showed twice: keep the bottom-left bar, drop the copy in the player card */
+.player-card .pc-pathway-section { display: none !important; }
+
+/* phones: briefing full width, player card waits until the briefing is closed, one control per row */
+@media (max-width: 640px) {
+  .top-bar { right: 20px !important; gap: 10px; }
+  .pathway-icon-img { width: 34px; height: 34px; }
+  .pathway-title { font-size: 14px; letter-spacing: 1.5px; }
+  .pathway-subtitle, .logo-top-right, #cpxViewBtn, .world-map, .radar, .minimap, .arrow-key-hint, .powered-by, .frame-bottom-bar { display: none !important; }
+  .welcome-panel { width: calc(100% - 40px) !important; max-height: calc(100% - 72px - 240px); }
+  body:has(#welcomePanel:not([style*="display: none"])) .player-card { display: none !important; }
+  .player-card { left: 20px !important; right: 20px !important; width: auto !important; max-height: calc(100% - 72px - 240px); }
+  .discovery-hud { left: 20px !important; top: auto !important; bottom: 220px !important; }
+  .camera-toggle { flex-direction: row !important; bottom: 70px !important; }
+  .ship-mode-toggle { bottom: 108px !important; } .zoom-controls { bottom: 146px !important; } #cargoBtn, #overviewBtn { bottom: 186px !important; }
+  .camera-toggle .cam-label { display: none; }
+  .ship-mode-toggle { bottom: 100px !important; right: auto !important; left: 20px !important; flex-wrap: wrap; }
+  .zoom-controls { bottom: 140px !important; }
+  #cargoBtn, #overviewBtn { bottom: 180px !important; }
+  #pflxTourBtn { right: 20px !important; bottom: 20px !important; }
+  .progress-bar-container { width: calc(100% - 92px) !important; }
+}
 </style>
 </head>
 <body>
@@ -14479,7 +14513,7 @@ if (new URLSearchParams(location.search).has('openspace')) (function () {
   }
 </style>
 
-<script src="pflx-ai-chat.js"></script>
+<!-- pflx-ai-chat.js retired 18 Dec: X-Bot in PFLX now carries the pathway helper (Ennis: "There shouldn't be separate AI helpers. X-Bot should have all features.") -->
 
 <!-- ═══ PFLX Ticker Relay — Core Pathways → Console ═══ -->
 <script>
