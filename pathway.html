@@ -6965,6 +6965,16 @@ function getNextRank(totalXcoin) {
   wpNodeCount.textContent = nodes.length;
   wpUnlocked.textContent = nodes.filter(n => n.status === 'unlocked' || n.status === 'in_progress').length;
   wpCompleted.textContent = nodes.filter(n => n.status === 'completed').length;
+  // v318: tell X-Bot (PFLX) what's on screen -- titles and counts only, no player data
+  try {
+    if (window.parent && window.parent !== window) window.parent.postMessage({ type: 'pflx_xbot_context', app: 'pathways', context: {
+      pathway: pathway.title || pathwaySlug,
+      stations: nodes.length,
+      completed: nodes.filter(n => n.status === 'completed').length,
+      ready: nodes.filter(n => n.status === 'unlocked' || n.status === 'in_progress').map(n => n.title || n.name).filter(Boolean).slice(0, 8),
+      locked: nodes.filter(n => n.status === 'locked').length
+    } }, '*');
+  } catch (e) {}
 
   // Hide/show with sessionStorage persistence
   function hideWelcome() {
