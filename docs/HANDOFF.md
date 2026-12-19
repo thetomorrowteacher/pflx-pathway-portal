@@ -19946,3 +19946,13 @@ The Archive token set is now available locally alongside the Evo tokens: eight e
 - RULE: never add an app-level AI helper again; add chips to xbotAppChips.
 - Verified: syntax gate 51/51; overlap audit clean at 1280x720, 1366x768, 1366x640, 1440x780, 1920x1080, 390x844 (player + host); X-Bot chips switch home/pathways/xcoin/arena in a Playwright PFLX run; all four Vercel previews READY.
 - OPEN: Creator Showdown bay uses the Circuit Brawl cover (needs own art). Nexus Studio Copilot hand-off to X-Bot = Ennis's call. Ennis to revoke the plain-text GitHub token in iCloud pflx-arena-check/.git/config.
+
+## PATCH PLATFORM v1.319 — UX QUICK WINS, readable text, accessibility layer, calmer X-Bot (Dec 19, Ennis)
+- SYMPTOM: UX audit (19 Dec) found about half the visible labels under 12px (some 8-10px), zoom locked on phones, barely visible keyboard focus, icon buttons with no names, no reduced-motion support in Core Pathways/Battle Arena, and X-Bot opening over Home Base on every login with a wrapped "Notes" tab and 8-11 chips. Ennis picked "Quick wins first".
+- FIX (pflx-platform PR #17 eb37725, pathway-portal PR #5 18585bf, battle-arena PR #4 2ac1d50):
+  - Text floor in all three: font-size under 10px -> 11px, 10-11.5px -> 12px (same for rem). Families unchanged.
+  - Shared a11y layer (style#pflx-a11y-v319 + script#pflx-a11y-v319-js at the end of body): :focus-visible ring, prefers-reduced-motion stops animations, 16px inputs on phones, aria-label from title for icon-only buttons, role=button + tabindex + Enter/Space for div/span[onclick]. It runs in idle time on new DOM only (an eager first version delayed Battle Arena's fonts/art).
+  - PFLX: viewport no longer locks zoom (both meta and the phone-remote reset). X-Bot auto-open (v171/v182) now only on the first login of the day (localStorage pflx_xbot_autoopen_day) and never under 900px wide. Slimmer X-Bot header in the dock, mode tabs never wrap, chips capped at 5 + "More (n)", 44px touch targets on coarse pointers. PFLX_PATCH 319.
+  - Core Pathways: overview/cargo, camera stack and phone map controls re-spaced; player card secondary stats in Rajdhani 11px.
+- Verified: syntax gate 52 blocks, 0 failed; headless Chrome at 1280x800 and 375x812 inside PFLX: no horizontal overflow, no new overlaps (overlap audit), a11y layer labels 94 elements on Home Base. Before/after: /mnt/project-files/pflx-design/ux-quick-wins/.
+- BACKLOG (from the audit, not built): replace about 270 browser alert/prompt/confirm with in-HUD dialogs that name the item; slimmer/pausable ticker; visible labels for top-bar app icons; compact phone chrome; login field labels.
