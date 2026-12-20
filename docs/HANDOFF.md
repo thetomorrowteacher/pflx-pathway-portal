@@ -19964,3 +19964,9 @@ The Archive token set is now available locally alongside the Evo tokens: eight e
 - NOT IN THIS PATCH: ticker. Ennis picked "same size, bright text, add pause + slower under reduced motion" → v321.
 - Verified: syntax gate 54/54; no horizontal overflow at 390/800/1024/1280; dialog confirm/prompt/cancel/replay on Home, Core Pathways, Battle Arena; no native dialogs fired.
 - SHIPPED: pflx-platform 3d420c6, pathway-portal 4804bda, battle-arena f9c33c4 (PRs #18, #6, #5). Shots: /mnt/project-files/pflx-design/ux-round2/.
+
+## PATCH PLATFORM v1.321 — TICKER PAUSE: tap to pause the bottom news ticker, half speed under reduced motion (Dec 20, Ennis)
+- SYMPTOM: UX audit: the scrolling ticker can't be stopped and keeps pulling attention. Ennis compared four mock-ups and picked "same size, bright text, add pause" (no slimming or dimming).
+- FIX: #pftk-pause button at the start of .pftk-right (❚❚ / ▶, aria-pressed + label), window.pflxTickerTogglePause() toggles #persistentTicker.pftk-paused (animation-play-state paused), choice saved in localStorage pflx_ticker_paused. Ticker render doubles animationDuration when prefers-reduced-motion: reduce. PFLX_PATCH 321.
+- Verified: syntax gate 54/54; pause stops scroll and survives reload; 30s → 60s under reduced motion; no overflow at 390/1280.
+- SHIPPED: pflx-platform 8a05108 (PR #19).
