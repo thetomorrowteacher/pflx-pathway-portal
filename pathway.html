@@ -13454,7 +13454,7 @@ const pflxTour = {
     const dim = document.createElement('div');
     dim.id = 'pflxTourRing';
     dim.style.cssText = 'position:fixed;z-index:99990;border:2px solid rgba(0,212,255,0.9);border-radius:14px;' +
-      'box-shadow:0 0 0 9999px rgba(2,6,12,0.82), 0 0 24px rgba(0,212,255,0.5);pointer-events:none;transition:all 0.35s cubic-bezier(0.22,1,0.36,1);';
+      'box-shadow:0 0 0 9999px rgba(2,6,12,0.5), 0 0 24px rgba(0,212,255,0.5);pointer-events:none;transition:all 0.35s cubic-bezier(0.22,1,0.36,1);';
     const tip = document.createElement('div');
     tip.id = 'pflxTourTip';
     tip.style.cssText = 'position:fixed;z-index:99991;width:min(340px,90vw);padding:16px 18px;border-radius:12px;' +
@@ -13491,6 +13491,8 @@ const pflxTour = {
     let tt = t.bottom + pad + 14;
     if (tt + th > window.innerHeight - 12) tt = t.top - th - pad - 8;
     if (tt < 12) tt = Math.max(12, window.innerHeight / 2 - th / 2);
+    // v322: on phones the card docks at the top (or the bottom when the target sits in the top half), never over the bottom controls
+    if (window.innerWidth <= 640) { tt = (t.top + t.height / 2 > window.innerHeight * 0.45) ? 12 : Math.max(12, window.innerHeight - th - 12); if (tt > 12 && t.bottom + pad > tt) tt = 12; }
     tl = Math.max(12, Math.min(window.innerWidth - tw - 12, tl));
     tip.style.left = tl + 'px';
     tip.style.top = tt + 'px';
@@ -15177,5 +15179,15 @@ if (new URLSearchParams(location.search).has('openspace')) (function () {
   window.pflxNativeDialogs = { alert: nAlert, confirm: nConfirm, prompt: nPrompt };
 })();
 </script>
+<!-- v322 UX round 3: 40px tap areas on close buttons, 12px label floor, numbers lead each stat -->
+<style id="pflx-cp-v322">
+.pc-toggle, .welcome-toggle, .detail-close, .ne-close, .cargo-close, #courseContentClose, .launch-overlay-close { overflow: visible; }
+.detail-close, .ne-close, .cargo-close, #courseContentClose { position: relative; }
+.pc-toggle::after, .welcome-toggle::after, .detail-close::after, .ne-close::after, .cargo-close::after, #courseContentClose::after { content: ''; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); border-radius: 8px; }
+.powered-by-text, .pc-role-badge, .pc-rank-label, .pc-stat-label, #pcShipTier, .pc-logout, .welcome-header-tag, .wp-label, .hud-item, .hud-count, .node-badge, .progress-label, .cargo-tab, .cargo-shop, .cam-label, .arrow-key-hint { font-size: 12px !important; }
+.pc-stat-label { font-size: 12px !important; letter-spacing: 1px; color: rgba(255,255,255,0.5); }
+.pc-stats-grid:not(.secondary) .pc-stat-value { font-size: 20px; }
+@media (min-width: 641px) { .ship-mode-btn, .cam-btn, #cargoBtn, #overviewBtn { font-size: 12px !important; } }
+</style>
 </body>
 </html>
