@@ -19970,3 +19970,12 @@ The Archive token set is now available locally alongside the Evo tokens: eight e
 - FIX: #pftk-pause button at the start of .pftk-right (❚❚ / ▶, aria-pressed + label), window.pflxTickerTogglePause() toggles #persistentTicker.pftk-paused (animation-play-state paused), choice saved in localStorage pflx_ticker_paused. Ticker render doubles animationDuration when prefers-reduced-motion: reduce. PFLX_PATCH 321.
 - Verified: syntax gate 54/54; pause stops scroll and survives reload; 30s → 60s under reduced motion; no overflow at 390/1280.
 - SHIPPED: pflx-platform 8a05108 (PR #19).
+
+## PATCH PLATFORM v1.322 — UX ROUND 3: login fits phones, Core Pathways tap targets + tour, Battle Arena cards (Dec 25, Ennis)
+- SYMPTOM (Mac mini UX audit after v320): login logo 384px wide on a 375px phone; "The Future Learning eXperience" shown twice; "Keep me signed in" checkbox 13px; Core Pathways ✕ buttons 22px, tour dimmed the page to near black and covered phone controls, ~60 labels under 12px; Battle Arena cards had a blank strip (Enter → was opacity 0 until hover); ☰ had no accessible name.
+- FIX PFLX (`style#pflx-login-v322`): logo width min(380px, 100vw-48px), shrinks on laptops under 860px tall so Claim Player Account is above the fold; tagline text visually hidden (kept for screen readers); remember row 44px, 20px checkbox. PFLX_PATCH 322.
+- FIX Core Pathways (`style#pflx-cp-v322` + pflxTour): 44px ::after hit areas on .pc-toggle/.welcome-toggle/.detail-close/.ne-close/.cargo-close/#courseContentClose (visual size unchanged); tour dim 0.82 → 0.5; ≤640px the tour card docks top (or bottom when the target is in the top half); flat 12px floor on labels (NOT max(12px,1em), which inflated text); main player-card numbers 20px.
+- FIX Battle Arena (`style#pflx-arena-v322`): .cat-arrow visible at rest (0.85, 1 on hover/focus); #menuBtn type=button, aria-label "Menu", aria-expanded.
+- Verified: syntax gates clean; no horizontal overflow at 375/1280; ✕ buttons hit 18px from centre; screenshots in /mnt/project-files/pflx-design/ux-round3/.
+- SHIPPED: pflx-platform 58d5300 (PR #20), pathway-portal faf2ca3 (PR #7), battle-arena 753fe84 (PR #6).
+- BACKLOG: Creator Showdown own cover (draft made 25 Dec, awaiting OK); one shared type/spacing scale across apps.
