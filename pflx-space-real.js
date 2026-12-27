@@ -969,7 +969,7 @@
     '#rxG button{font:600 12px Orbitron,sans-serif;min-height:32px;padding:0 12px;color:#d9f4ff;background:rgba(6,12,22,.82);border:1px solid rgba(0,212,255,.35);border-radius:8px;cursor:pointer;white-space:nowrap}' +
     '#rxG button:hover{background:rgba(0,212,255,.18);color:#fff}' +
     '#rxM{position:absolute;top:38px;left:0;display:none;flex-direction:column;gap:4px;padding:6px;background:rgba(6,12,22,.95);border:1px solid rgba(0,212,255,.35);border-radius:10px;min-width:190px}#rxM.on{display:flex}#rxM button{text-align:left;border-color:transparent}#rxM button[aria-checked=true]{border-color:var(--pflx-cyan,#00d4ff)}' +
-    '@media (min-width:641px) and (max-width:1280px){body.real-flight #rx{left:58%}}@media (max-width:640px){#rx{top:112px}#rxG button{min-height:44px}#rxM{top:50px}#rx .rx-seg i{width:9px}}';
+    '@media (min-width:641px) and (max-width:1280px){body.real-flight #rx{left:58%}}@media (min-width:641px) and (max-width:1010px){body:not(.real-flight) #rx{top:auto;bottom:150px}body:not(.real-flight) #rxM{top:auto;bottom:38px}}@media (max-width:640px){#rx{top:112px}#rxG button{min-height:44px}#rxM{top:50px}#rx .rx-seg i{width:9px}}';
   document.head.appendChild(css);
   var P = new V3(), flightDom = false, touched = new Set();
   function untouch(el) { el.style.translate = el.style.scale = el.style.zIndex = el.style.visibility = ''; if (el.classList.contains('skill-node')) el.style.opacity = ''; }
