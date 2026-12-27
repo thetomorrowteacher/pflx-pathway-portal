@@ -4698,6 +4698,7 @@ window.pflxSpace = (function () {
   function tick() {
     if (!running) return;
     requestAnimationFrame(tick);
+    if (window.pflxRealActive) { updateComets(Math.min(clock.getDelta(), 0.1)); return; } // Real Space preview is drawing instead (pflx-space-real.js)
     if (window.pflxGLPaused) { clock.getDelta(); return; } // Portal view is up: idle the open-space renderer
     const dt = Math.min(clock.getDelta(), 0.1);
     const t = clock.elapsedTime;
@@ -13800,10 +13801,13 @@ function pflxKeyLoop() {
   }
   thrust = Math.max(-1, Math.min(1.6, thrust));
 
-  const maxSpd = pflxKeys.shift ? SHIP_BOOST_MAX : SHIP_MAX_SPEED;
+  // Real Space preview (?real=1): slower cruise with inertia, plus the gate boost
+  const _real = !!window.pflxRealActive;
+  const maxSpd = _real ? (pflxKeys.shift ? 6.2 : 3.6) + (window._pflxRealBoost || 0) * 2.6 : (pflxKeys.shift ? SHIP_BOOST_MAX : SHIP_MAX_SPEED);
+  const accel = _real ? 0.14 + (window._pflxRealBoost || 0) * 0.3 : SHIP_ACCEL;
   const tierMult = pflxShip.upgrades._speedMult || 1;
-  let ax = Math.cos(window.pflxShipHeading) * SHIP_ACCEL * thrust * tierMult;
-  let ay = Math.sin(window.pflxShipHeading) * SHIP_ACCEL * thrust * tierMult;
+  let ax = Math.cos(window.pflxShipHeading) * accel * thrust * tierMult;
+  let ay = Math.sin(window.pflxShipHeading) * accel * thrust * tierMult;
 
   pflxShipVx += ax;
   pflxShipVy += ay;
@@ -13819,8 +13823,8 @@ function pflxKeyLoop() {
   // vector). Left/Right only turn the heading now — they don't add
   // velocity — so friction is gated on Up/Down thrust only.
   if (!pflxKeys.up && !pflxKeys.down && !(_auto && _auto.thrust !== 0)) {
-    pflxShipVx *= SHIP_FRICTION;
-    pflxShipVy *= SHIP_FRICTION;
+    pflxShipVx *= _real ? 0.972 : SHIP_FRICTION;
+    pflxShipVy *= _real ? 0.972 : SHIP_FRICTION;
   }
 
   // Stop if very slow
@@ -14976,6 +14980,8 @@ if (new URLSearchParams(location.search).has('openspace')) (function () {
 })();
 </script>
 
+<!-- Real Space preview: does nothing unless the address has ?real=1 -->
+<script src="pflx-space-real.js?v=1"></script>
 <!-- v1: Portal view (course dashboard) toggle -->
 <link rel="stylesheet" href="cp-portal.css?v=1">
 <script src="cp-portal.js?v=1"></script>
