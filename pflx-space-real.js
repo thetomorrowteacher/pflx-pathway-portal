@@ -1,7 +1,8 @@
 /* ════════════════════════════════════════════════════════════════════
-   PFLX REAL SPACE — realism engine for Core Pathways (PREVIEW)
-   Runs only with ?real=1 (or window.PFLX_REAL_FORCE). Without the flag
-   this file does nothing and the page is exactly the classic one.
+   PFLX REAL SPACE — realism engine for Core Pathways
+   The default look of the map. ?real=0 turns it off for one visit, and
+   the "Classic look" button turns it off for this browser. Then this
+   file only adds a button to come back and the page is the classic one.
 
    It draws its own canvas over #spaceGL and reads the existing game
    state (pflxShip, pan/zoom, nodeElements, pflxSpaceObjects). It never
@@ -17,8 +18,21 @@
 (function () {
   'use strict';
   var qs = new URLSearchParams(location.search);
-  if (!(window.PFLX_REAL_FORCE || qs.get('real') === '1')) return;
   if (typeof THREE === 'undefined' || typeof pflxShip === 'undefined') return;
+  var LOOK = 'pflx_space_look', BOOT = 'pflx_real_boot';
+  function saved(store, k, v) { try { if (v === undefined) return store().getItem(k); if (v === null) store().removeItem(k); else store().setItem(k, v); } catch (e) {} return null; }
+  var LS = function () { return localStorage; }, SS = function () { return sessionStorage; };
+  var ask = qs.get('real');
+  // BOOT is still set only if the last visit died while starting this renderer
+  var crashed = saved(SS, BOOT) === '1'; if (crashed) { saved(SS, BOOT, null); saved(LS, LOOK, 'classic'); }
+  if (ask === '0' || (ask !== '1' && !window.PFLX_REAL_FORCE && saved(LS, LOOK) === 'classic')) {
+    var back = document.createElement('button'); back.type = 'button'; back.id = 'rxBack'; back.textContent = 'Realistic look';
+    back.style.cssText = 'position:fixed;left:50%;top:78px;transform:translateX(-50%);z-index:150;font:600 12px Orbitron,sans-serif;min-height:' + (innerWidth <= 640 ? 44 : 32) + 'px;padding:0 12px;color:#d9f4ff;background:rgba(6,12,22,.82);border:1px solid rgba(0,212,255,.35);border-radius:8px;cursor:pointer';
+    if (innerWidth <= 640) back.style.top = '112px';
+    else if (innerWidth <= 1010) { back.style.top = 'auto'; back.style.bottom = '150px'; } // clear of the side panels
+    back.onclick = function () { saved(LS, LOOK, null); var u = new URL(location.href); u.searchParams.delete('real'); location.replace(u); };
+    document.body.appendChild(back); return;
+  }
 
   var S = 4;                        // world units per map pixel
   var TAU = Math.PI * 2;
@@ -39,6 +53,7 @@
   try { R = new THREE.WebGLRenderer({ canvas: cv, antialias: false, alpha: false, powerPreference: 'high-performance' }); }
   catch (e) { return; }
   if (!R.capabilities.isWebGL2) { R.dispose(); return; }   // old devices keep the classic map
+  saved(SS, BOOT, '1'); addEventListener('pagehide', function () { saved(SS, BOOT, null); });
   R.getContext().getExtension('EXT_color_buffer_float');
   R.getContext().getExtension('EXT_color_buffer_half_float');
   R.autoClear = false;
@@ -1013,7 +1028,7 @@
   // ── HUD: speed, gate call-out, graphics picker ───────────────────────
   var hud = document.createElement('div'); hud.id = 'rx';
   hud.innerHTML = '<div class="rx-spd" aria-hidden="true"><div class="rx-seg">' + new Array(13).join('<i></i>') + '</div><span class="rx-n">0</span><span class="rx-u">km/h</span></div><div class="rx-gate" role="status"></div>' +
-    '<div id="rxG"><button type="button" id="rxB" aria-haspopup="menu" aria-expanded="false"></button><button type="button" id="rxC">Compare classic</button><div id="rxM" role="menu"></div></div>';
+    '<div id="rxG"><button type="button" id="rxB" aria-haspopup="menu" aria-expanded="false"></button><button type="button" id="rxC">Classic look</button><div id="rxM" role="menu"></div></div>';
   document.body.appendChild(hud);
   var segs = hud.querySelectorAll('.rx-seg i'), spdEl = hud.querySelector('.rx-n'), gateEl = hud.querySelector('.rx-gate'), menu = hud.querySelector('#rxM'), btn = hud.querySelector('#rxB');
   for (var gi = 0; gi < segs.length; gi++) segs[gi].className = gi > 9 ? 'r' : gi > 6 ? 'h' : '';
@@ -1029,9 +1044,9 @@
     btn.textContent = 'Graphics: ' + (gfx.pick === 'auto' ? 'Auto (' + TIERS[gfx.tier].label + ')' : TIERS[gfx.tier].label);
     menu.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-checked', b.dataset.k === gfx.pick ? 'true' : 'false'); });
   }
-  var classic = false;
+  var classic = false, lost = false; // lost = the graphics context went away: show classic now, but don't remember it as a choice
   hud.querySelector('#rxC').onclick = function () {
-    classic = !classic; this.textContent = classic ? 'Back to realistic' : 'Compare classic'; btn.style.display = classic ? 'none' : '';
+    classic = !classic; this.textContent = classic ? 'Realistic look' : 'Classic look'; if (!lost) saved(LS, LOOK, classic ? 'classic' : null); lost = false; btn.style.display = classic ? 'none' : '';
     window.pflxRealActive = !classic; cv.style.display = classic ? 'none' : 'block'; old.style.display = classic ? '' : 'none';
     document.body.classList.toggle('real-space', !classic);
     if (classic) { touched.forEach(untouch); touched.clear(); document.body.classList.remove('real-flight'); flightDom = false; }
@@ -1126,14 +1141,14 @@
   }
   addEventListener('resize', resize);
   setTier(gfx.tier);
-  var last = 0, manual = false;
+  var last = 0, manual = false, frames = 0;
   function loop(now) {
     requestAnimationFrame(loop); if (manual) return;
     var raw = (now - last) / 1000; last = now;
     if (document.hidden || classic || window.pflxGLPaused || raw <= 0) { lastPV = null; return; }
-    var dt = Math.min(raw, .066); update(dt); draw(dt); watch(raw);
+    var dt = Math.min(raw, .066); update(dt); draw(dt); watch(raw); if (++frames === 30) saved(SS, BOOT, null);
   }
   requestAnimationFrame(loop);
-  cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); if (!classic) hud.querySelector('#rxC').click(); });
+  cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); if (!classic) { lost = true; hud.querySelector('#rxC').click(); } });
   window.pflxReal = { step: function (dt, show) { manual = true; update(dt); if (show !== false) draw(dt); }, resume: function () { manual = false; }, setTier: setTier, gfx: gfx, gates: function () { return gates; }, cam: cam, canvas: cv, info: R.info };
 })();
