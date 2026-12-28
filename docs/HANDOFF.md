@@ -19988,3 +19988,12 @@ The Archive token set is now available locally alongside the Evo tokens: eight e
 - Verified: node --check; Playwright solo + two-device battles (mocked app_data); art, sound, video and 3D packs end to end with mocked nexus-api, no page errors. Shots /mnt/project-files/pflx-design/creator-showdown/.
 - SHIPPED: battle-arena 87c866c (PR #8, includes cover PR #7), nexus-studio claude/hosted-build bc09496 (PR #2), nexus-studio-beta gh-pages ab8dae2, pflx-platform PFLX_PATCH 323.
 - BACKLOG: Nexus Art opens its own "choose a page" picker on first open during a battle; more pack sets beyond Neon Harbor.
+
+## PATCH PLATFORM v1.324 — REAL SPACE: realistic 3D look for the Core Pathways map (Dec 28, Ennis)
+- ASK: Ennis sent a reel of a space racer upgraded by named graphics techniques: "How can we use this to improve Core Pathways". Preview approved, then OK to go live for every pathway.
+- NEW `pflx-space-real.js` (own canvas `#spaceReal` over `#spaceGL`): panelled ship + plasma, lit gates along the module links (speed boost on pass), instanced asteroids, planets with atmosphere, nebula image-based light, bloom, motion blur, film grade, speed readout. Plasma/lamps/grade read `--pflx-cyan`, so Reality Warp can repaint them. Reads game state only; Connector, Detail Overlay, saves, tiers and cohort gates untouched.
+- `pathway.html` hooks, all behind `window.pflxRealActive`: classic renderer idles, slower cruise with inertia + gate boost.
+- SWITCHES: "Classic look" / "Realistic look" button (localStorage `pflx_space_look`); `?real=0` = classic for one visit; `?gfx=high|medium|light` forces a level; Graphics picker (localStorage `pflx_real_gfx`), Auto steps down when frames average over 27 ms. No WebGL2, or a crash during startup (sessionStorage `pflx_real_boot`), falls back to classic.
+- Verified: node --check; headless Chrome with a stubbed database on all 8 pathways, overview/chase/cockpit, phone size, module click, host node drag, classic toggle + reload, context loss, no WebGL. Console syntax gate 54/54. NOT measured: speed on a real graphics card; live Reality Warp repaint not tested.
+- SHIPPED: pathway-portal 9f45c69 (PR #8), pflx-platform 5027a88 (PFLX_PATCH 324). Shots: /mnt/project-files/pflx-design/core-pathways-realism/.
+- BACKLOG: no touch controls for flying on phones (awaiting Ennis); realism that grows per checkpoint; student module on the 12 techniques.
