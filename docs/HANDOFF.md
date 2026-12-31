@@ -20015,3 +20015,11 @@ The Archive token set is now available locally alongside the Evo tokens: eight e
   - PFLX preview.html: tokens only (no screen resized yet; dashboard screens not checked signed in). PFLX_PATCH 328.
 - Verified: built + checked live on the Mac mini at 1280 and 375 wide (no text <12px on Arena Home/Leaderboard/Lobby, no sideways scroll); syntax gate clean in all three; Vercel previews READY (PRs platform #24, portal #11, arena #10).
 - BACKLOG: Arena in-game map labels (~6px) untouched (not seen in play); move PFLX shell screens onto the tokens after a signed-in check.
+
+## PATCH PLATFORM v1.329 — SIGN IN WITH BRAND NAME OR EMAIL (Dec 31, Ennis)
+- ASK: Ennis: "Allow single sign in to be email or brand name." + "Make sure you can save your login to stay".
+- SERVER (live first, migration pflx_auth_check_email_v329): public.pflx_auth_check(p_who, p_pin) — when who contains '@' (no brand does), it matches the roster email (pflx_mc_players items[].email) or pflx_accounts.claim_email, then tries the PIN against each match (14 claim emails are shared). Brand/id paths unchanged. pflx-auth {who,pin} shape unchanged, so PFLX, nexus-api /v1/login and every app get it.
+- PFLX preview.html: login label/placeholder "Brand name or email", autocapitalize none, autocomplete username; pflxResolveBrandKey maps an email to the roster brand on the device; after a server login the brand comes from r.player.brand. PFLX_PATCH 329.
+- tttps-hub sso.js: the Nexus link box reads "PFLX brand name or email".
+- STAY SIGNED IN: already there — PFLX "Keep me signed in" keeps the 30-day pflx-auth pass; Nexus added "Keep me signed in on this device" (Nexus thread, gh-pages 00820f7).
+- Verified: 12-case stub test of the SQL function in local Postgres (brand, shared brand, email roster, email claim, shared email, wrong PIN, deleted, id, secrets-only) all PASS; live miss checks return nothing; resolver unit test 6/6; syntax gate clean. Not tested with a real sign-in.
