@@ -30,7 +30,7 @@
         clear: function () { try { localStorage.removeItem(TK); } catch (e) {} }
       };
     })();
-    window.pflxIsPflxOrigin = function (o) { return /^https:\/\/(www\.)?prototypeflx\.com$/.test(o) || /^https:\/\/pflx-[a-z0-9-]+\.vercel\.app$/.test(o) || /^https:\/\/x-live[a-z0-9-]*\.vercel\.app$/.test(o) || /^https:\/\/thetomorrowteacher\.github\.io$/.test(o) || /^http:\/\/localhost(:\d+)?$/.test(o) || o === window.location.origin; };
+    window.pflxIsPflxOrigin = function (o) { return /^https:\/\/([a-z0-9-]+\.)?prototypeflx\.com$/.test(o) || /^https:\/\/pflx-[a-z0-9-]+\.vercel\.app$/.test(o) || /^https:\/\/x-live[a-z0-9-]*\.vercel\.app$/.test(o) || /^https:\/\/thetomorrowteacher\.github\.io$/.test(o) || /^http:\/\/localhost(:\d+)?$/.test(o) || o === window.location.origin; };
 
     (function () {
       try {

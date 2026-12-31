@@ -107,6 +107,7 @@ const ORIGINS = new Set([
   ...String(process.env.PFLX_ALLOWED_ORIGINS || '').split(',').map(o => o.trim().replace(/\/+$/, '')).filter(Boolean),
 ]);
 const ORIGIN_PATTERNS = [
+  /^https:\/\/([a-z0-9-]+\.)?prototypeflx\.com$/,                         // PFLX apps on Cloudflare (pathways., arena., xcoin., darkcampus.)
   /^https:\/\/pflx-[a-z0-9-]+-thetomorrowteachers-projects\.vercel\.app$/,   // team preview deploys
   /^http:\/\/(localhost|127\.0\.0\.1)(:\d{1,5})?$/,                          // local testing
 ];

@@ -1702,7 +1702,7 @@
     window.addEventListener('message', function (ev) {
       // v295: only PFLX pages may push an identity into this frame.
       var __o = ev.origin || '';
-      if (!(/^https:\/\/(www\.)?prototypeflx\.com$/.test(__o) || /^https:\/\/pflx-[a-z0-9-]+\.vercel\.app$/.test(__o) || /^https:\/\/thetomorrowteacher\.github\.io$/.test(__o) || __o === window.location.origin)) return;
+      if (!(/^https:\/\/([a-z0-9-]+\.)?prototypeflx\.com$/.test(__o) || /^https:\/\/pflx-[a-z0-9-]+\.vercel\.app$/.test(__o) || /^https:\/\/thetomorrowteacher\.github\.io$/.test(__o) || __o === window.location.origin)) return;
       var msg;
       try { msg = typeof ev.data === 'string' ? JSON.parse(ev.data) : ev.data; } catch (e) { return; }
       if (!msg || typeof msg !== 'object') return;
