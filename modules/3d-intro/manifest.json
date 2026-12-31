@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 3,
+  "moduleId": "3d-intro",
+  "moduleType": "course",
+  "name": "Intro to 3D Modeling",
+  "subtitle": "Learn what 3D models are made of. Build one that helps a client.",
+  "version": "1.0.0",
+  "protocolVersion": 1,
+  "saveVersion": 1,
+  "framework": "FLX",
+  "description": "You build a 3D model with 5/10/20 or more parts.",
+  "estimatedMinutes": 90,
+  "capabilities": {
+    "progress": true,
+    "stats": true,
+    "checkpoints": true,
+    "coop": false,
+    "submission": true,
+    "hostDashboard": true
+  },
+  "mcLink": null,
+  "suggestedReward": {
+    "xc": 200,
+    "badgeIds": [
+      "Digital Tool Master"
+    ]
+  },
+  "taskCriteria": [
+    {
+      "id": "tc1",
+      "label": "My model is built from clean, grouped parts.",
+      "scale": "1-5",
+      "required": true
+    },
+    {
+      "id": "tc2",
+      "label": "It looks right from every side and has a clear use.",
+      "scale": "1-5",
+      "required": true
+    },
+    {
+      "id": "tc3",
+      "label": "In my video, I explain my work with my voice.",
+      "scale": "1-5",
+      "required": true
+    },
+    {
+      "id": "tc4",
+      "label": "My work is clear and finished.",
+      "scale": "1-5",
+      "required": true
+    }
+  ],
+  "structure": {
+    "tiers": {
+      "starter": {
+        "name": "Starter",
+        "estimatedMinutes": 120,
+        "suggestedReward": {
+          "xc": 200,
+          "badgeIds": [
+            "Digital Tool Master"
+          ]
+        }
+      },
+      "novice": {
+        "name": "Novice",
+        "estimatedMinutes": 90,
+        "suggestedReward": {
+          "xc": 200,
+          "badgeIds": [
+            "Digital Tool Master"
+          ]
+        }
+      },
+      "pro": {
+        "name": "Pro",
+        "estimatedMinutes": 60,
+        "suggestedReward": {
+          "xc": 200,
+          "badgeIds": [
+            "Digital Tool Master"
+          ]
+        }
+      }
+    },
+    "phases": [
+      {
+        "id": "phase-1",
+        "title": "Empathy, Define, Ideate",
+        "checkpoint": "alpha"
+      },
+      {
+        "id": "phase-2",
+        "title": "Prototype and Test",
+        "checkpoints": [
+          "beta",
+          "gamma"
+        ]
+      },
+      {
+        "id": "phase-3",
+        "title": "Exhibition",
+        "checkpoint": "delta"
+      }
+    ]
+  }
+}

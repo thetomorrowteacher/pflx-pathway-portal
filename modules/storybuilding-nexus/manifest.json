@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 3,
+  "moduleId": "storybuilding-nexus",
+  "moduleType": "course",
+  "name": "Storybuilding & Storyboarding",
+  "subtitle": "Build a story, then plan it with pictures in Nexus Studio.",
+  "version": "1.0.0",
+  "protocolVersion": 1,
+  "saveVersion": 1,
+  "framework": "FLX",
+  "description": "Three phases built around Nexus Studio, with SparkLab, the Helm Daily Growth Log and a final submission for host approval.",
+  "estimatedMinutes": 90,
+  "capabilities": {
+    "progress": true,
+    "stats": true,
+    "checkpoints": true,
+    "coop": false,
+    "submission": true,
+    "hostDashboard": true
+  },
+  "mcLink": null,
+  "suggestedReward": {
+    "xc": 200,
+    "badgeIds": [
+      "visual-storyteller"
+    ]
+  },
+  "taskCriteria": [
+    {
+      "id": "tc1",
+      "label": "Story uses all 7 elements intentionally — theme, characters, setting, plot, conflict, point of view, style",
+      "scale": "1-5",
+      "required": true
+    },
+    {
+      "id": "tc2",
+      "label": "Storyboard plans every scene with a sketch and a description",
+      "scale": "1-5",
+      "required": true
+    },
+    {
+      "id": "tc3",
+      "label": "Screencast clearly walks through the storyboard with a voiceover",
+      "scale": "1-5",
+      "required": true
+    },
+    {
+      "id": "tc4",
+      "label": "Visuals and descriptions are clear, quality, and communicate the idea",
+      "scale": "1-5",
+      "required": true
+    }
+  ],
+  "structure": {
+    "tiers": {
+      "starter": {
+        "name": "Starter",
+        "estimatedMinutes": 120,
+        "suggestedReward": {
+          "xc": 100,
+          "badgeIds": [
+            "visual-storyteller"
+          ]
+        }
+      },
+      "novice": {
+        "name": "Novice",
+        "estimatedMinutes": 90,
+        "suggestedReward": {
+          "xc": 200,
+          "badgeIds": [
+            "visual-storyteller"
+          ]
+        }
+      },
+      "pro": {
+        "name": "Pro",
+        "estimatedMinutes": 60,
+        "suggestedReward": {
+          "xc": 350,
+          "badgeIds": [
+            "visual-storyteller-pro"
+          ]
+        }
+      }
+    },
+    "phases": [
+      {
+        "id": "phase-1",
+        "title": "Empathy, Define, Ideate",
+        "checkpoint": "alpha"
+      },
+      {
+        "id": "phase-2",
+        "title": "Prototype and Test",
+        "checkpoints": [
+          "beta",
+          "gamma"
+        ]
+      },
+      {
+        "id": "phase-3",
+        "title": "Exhibition",
+        "checkpoint": "delta"
+      }
+    ]
+  }
+}
