@@ -19997,3 +19997,12 @@ The Archive token set is now available locally alongside the Evo tokens: eight e
 - Verified: node --check; headless Chrome with a stubbed database on all 8 pathways, overview/chase/cockpit, phone size, module click, host node drag, classic toggle + reload, context loss, no WebGL. Console syntax gate 54/54. NOT measured: speed on a real graphics card; live Reality Warp repaint not tested.
 - SHIPPED: pathway-portal 9f45c69 (PR #8), pflx-platform 5027a88 (PFLX_PATCH 324). Shots: /mnt/project-files/pflx-design/core-pathways-realism/.
 - BACKLOG: no touch controls for flying on phones (awaiting Ennis); realism that grows per checkpoint; student module on the 12 techniques.
+
+## PATCH PLATFORM v1.327 — CLOUDFLARE MOVE, STEPS 1-2: Cloudflare config in the static apps, allow-lists accept *.prototypeflx.com (Dec 31, Ennis)
+- ASK: Ennis "All should have moved to Cloudflare", then "Do it all" on the 5-step plan (repos → Cloudflare, allow-lists, embeds, DNS, retire Vercel).
+- FOUND: all 5 apps still served by Vercel; prototypeflx.com DNS on Wix nameservers (A → Vercel); Cloudflare Workers pflx-* are hand uploads from 20 Nov/5 Dec, ~20 patches stale, not git-linked.
+- FIX: pflx-platform, pflx-battle-arena, pflx-pathway-portal get wrangler.jsonc + _worker/index.js + _headers + .assetsignore (Workers static assets; same rewrites/headers as vercel.json; Pathways /api/* proxied to the Vercel functions for now). Tested with wrangler dev. Files over 25 MiB (Mia portfolio zip/mp4, PFLX Motion Graphic.mp4, unreferenced) are left out.
+- FIX allow-lists: `(www\.)?prototypeflx\.com` → `([a-z0-9-]+\.)?prototypeflx\.com` in Arena + Pathways pflxIsPflxOrigin, X-Coin/DarkCampus pflxAuth.ts, X-Live; PFLX xbot-context listener; pflx-ai.js ORIGIN_PATTERNS; X-Coin pflx-bridge CORS + DarkCampus link-safety list get the four new hosts. Vercel addresses kept. PFLX_PATCH 327.
+- Planned hosts: www.prototypeflx.com (PFLX), pathways., arena., xcoin., darkcampus.prototypeflx.com.
+- HOST ACTIONS: connect each repo to its Cloudflare Worker (Workers Builds, deploy command `npx wrangler deploy`); add prototypeflx.com to Cloudflare and switch nameservers at Wix.
+- BACKLOG: X-Coin + DarkCampus are Next.js server apps (18 + 28 API routes, Vercel crons, many secrets, LinkedIn/Discord OAuth callbacks, Resend webhook) and Pathways uses Vercel Blob + ~20 secrets: they need OpenNext/Worker ports, secrets copied, cron triggers and callback URLs updated before Vercel can be retired.
