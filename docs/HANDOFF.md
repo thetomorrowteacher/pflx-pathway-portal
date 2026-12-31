@@ -20006,3 +20006,12 @@ The Archive token set is now available locally alongside the Evo tokens: eight e
 - Planned hosts: www.prototypeflx.com (PFLX), pathways., arena., xcoin., darkcampus.prototypeflx.com.
 - HOST ACTIONS: connect each repo to its Cloudflare Worker (Workers Builds, deploy command `npx wrangler deploy`); add prototypeflx.com to Cloudflare and switch nameservers at Wix.
 - BACKLOG: X-Coin + DarkCampus are Next.js server apps (18 + 28 API routes, Vercel crons, many secrets, LinkedIn/Discord OAuth callbacks, Resend webhook) and Pathways uses Vercel Blob + ~20 secrets: they need OpenNext/Worker ports, secrets copied, cron triggers and callback URLs updated before Vercel can be retired.
+
+## PATCH PLATFORM v1.328 — SHARED TYPE + SPACING SCALE across PFLX, Core Pathways, Battle Arena (Dec 31, Ennis)
+- ASK: fix 10 of the UX audit ("Do it all"): one shared type/spacing scale. Ennis picked "Preview first", checked the previews, then "Ship it live".
+- FIX: same `<style id="pflx-scale-v328">` block in all three apps: --pflx-fs-label 12 / meta 13 / body 14 / card 18 / stat 20 / title 24 / hero 28 (phones ≤520px: title 21, hero 24, stat 18, card 17), --pflx-sp-1..6 (4-32px), --pflx-track-label 0.08em.
+  - Core Pathways pathway.html: labels/stats/titles mapped onto the tokens; phone fixes: title no longer under map labels, mode + camera rows scroll sideways with edge fade, zoom buttons no longer cover the ship row.
+  - Battle Arena public/preview.html: 344 places using 11px / 0.6875rem → var(--pflx-fs-label,12px); card titles/text, page titles, home hero on the scale.
+  - PFLX preview.html: tokens only (no screen resized yet; dashboard screens not checked signed in). PFLX_PATCH 328.
+- Verified: built + checked live on the Mac mini at 1280 and 375 wide (no text <12px on Arena Home/Leaderboard/Lobby, no sideways scroll); syntax gate clean in all three; Vercel previews READY (PRs platform #24, portal #11, arena #10).
+- BACKLOG: Arena in-game map labels (~6px) untouched (not seen in play); move PFLX shell screens onto the tokens after a signed-in check.
