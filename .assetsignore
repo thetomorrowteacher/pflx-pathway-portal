@@ -1,0 +1,27 @@
+# Not served by Cloudflare (repo-only files; api/ is proxied to Vercel for now)
+.git
+.github
+_worker
+wrangler.jsonc
+.assetsignore
+node_modules
+.next
+api
+app
+src
+scripts
+docs
+debug
+package.json
+package-lock.json
+next.config.mjs
+postcss.config.js
+tailwind.config.js
+tsconfig.json
+.npmrc
+.vercelignore
+vercel.json
+.env*
+screenshot*.png
+pathway 2.html
+preview 2.html
