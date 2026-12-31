@@ -6555,6 +6555,111 @@ function showDetail(n) {
 // The Node persists the latest pflx_mod_progress percent per
 // (player, node) so the Detail Panel can show saved progress before
 // launch. Returns 0–100 or null if this player has never started.
+// ── Module submissions (v1.331) ──
+// A finished module goes into the shared cloud `submissions` row, so a host on
+// any device can approve it, and the answer comes back to the player.
+// The row is one shared list with no locking, so each write is read back and
+// put in again if another write landed on top of it.
+var pflxModuleSubs = (function () {
+  var timer = null, seen = '';
+  function who(p) {
+    var u = {};
+    try { u = JSON.parse(localStorage.getItem('pflxUser') || '{}') || {}; } catch (e) {}
+    p = p || {};
+    return { id: String(p.id || u.id || ''), brand: String((p.brand && p.brand !== 'Explorer' ? p.brand : '') || u.brand || u.brandName || '') };
+  }
+  function me() {
+    var s = null;
+    try { s = window.PFLX_SESSION; } catch (e) {}
+    var q = new URLSearchParams(window.location.search);
+    return who({ id: q.get('pid') || (s && (s.playerId || s.id)), brand: q.get('brand') || (s && (s.brand || s.displayName)) });
+  }
+  function mine(r, nodeId, w) {
+    return !!(r && r.module && r.nodeId === nodeId && (w.id ? r.playerId === w.id : (w.brand && r.brand === w.brand)));
+  }
+  function read() {
+    return window._supabase.from('app_data').select('data').eq('key', 'submissions').maybeSingle().then(function (res) {
+      if (!res || res.error) throw (res && res.error) || new Error('no answer');
+      if (res.data && !Array.isArray(res.data.data)) throw new Error('unexpected submissions row');
+      return res.data ? res.data.data : [];
+    });
+  }
+  function last(list, nodeId, w) {
+    var m = list.filter(function (r) { return mine(r, nodeId, w); });
+    return m.length ? m[m.length - 1] : null;
+  }
+  function key(nodeId) { return 'pflx_modsub_' + nodeId; }
+  function write(rec, tries) {
+    return read().then(function (list) {
+      var prev = last(list, rec.nodeId, { id: rec.playerId, brand: rec.brand });
+      if (prev && prev.status === 'approved') return prev;            // already paid: never queue it twice
+      if (prev && prev.status === 'pending') {
+        if (prev.submittedAt === rec.submittedAt) return prev;        // it is there
+        rec.id = prev.id;                                             // sent again before a host looked: replace it
+      }
+      var next = list.filter(function (r) { return !r || r.id !== rec.id; }).concat([rec]);
+      return window._supabase.from('app_data').upsert(
+        { key: 'submissions', data: next, updated_at: new Date().toISOString() }, { onConflict: 'key' }
+      ).then(function (res) {
+        if (res && res.error) throw res.error;
+        return new Promise(function (ok) { setTimeout(ok, 1500 + Math.random() * 1500); });
+      }).then(function () { if (tries > 0) return write(rec, tries - 1); throw new Error('other writes kept landing on top'); });
+    });
+  }
+  function push(rec) {
+    try { localStorage.setItem(key(rec.nodeId), JSON.stringify(rec)); } catch (e) {}
+    if (!window._supabase) return;
+    write(rec, 3).then(function (r) {
+      try { localStorage.removeItem(key(rec.nodeId)); } catch (e) {}
+      if (r.status === 'approved') seen = '';                         // show the player the approval they already have
+      else if (window.parent !== window) {
+        window.parent.postMessage(JSON.stringify({ type: 'pflx_node_submission', submission: rec }), '*');
+      }
+    }).catch(function (e) { console.warn('[Pathways] module submission not saved yet, will try again', e); });
+  }
+  function result(r) {
+    var note = String(r.feedback || '');
+    if (!note || /^(Approved|Rejected) by Host/.test(note)) note = 'Your host wants one more change. Ask what to fix.';
+    var rw = r.reward || {};
+    return { approved: r.status === 'approved', xcAwarded: r.status === 'approved' ? (rw.xc || 0) : 0, badges: rw.badgeIds || [], note: r.status === 'approved' ? '' : note };
+  }
+  return {
+    send: function (c) {
+      var w = who(c.player), sub = c.submission || {};
+      push({
+        id: 'sub-mod-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        module: true, playerId: w.id, brand: w.brand,
+        coinType: 'Module: ' + c.nodeTitle, amount: 1,
+        reason: 'Core Pathways module: ' + c.nodeTitle + (sub.description ? ' — ' + sub.description : ''),
+        evidenceUrl: sub.link || '', status: 'pending', submittedAt: new Date().toISOString(), source: 'player',
+        nodeId: c.nodeId, nodeTitle: c.nodeTitle, moduleId: c.moduleId, pathwayId: c.pathwaySlug, pathwaySlug: c.pathwaySlug,
+        score: c.score, reward: c.reward, submission: { link: sub.link || '', description: sub.description || '' }
+      });
+    },
+    // Tell the open module when a host has answered. Checks on open, then every minute.
+    watch: function (nodeId, tell) {
+      if (timer) clearInterval(timer);
+      timer = null;
+      if (!window._supabase) return;
+      var held = null;
+      seen = '';
+      try { held = JSON.parse(localStorage.getItem(key(nodeId)) || 'null'); } catch (e) {}
+      if (held) push(held);
+      function check() {
+        if (document.hidden || localStorage.getItem(key(nodeId))) return;   // a new submission is still on its way
+        read().then(function (list) {
+          var r = last(list, nodeId, me());
+          if (!r || (r.status !== 'approved' && r.status !== 'rejected') || seen === r.id + r.status) return;
+          seen = r.id + r.status;
+          tell(result(r));
+        }).catch(function () {});
+      }
+      check();
+      timer = setInterval(check, 60000);
+    },
+    stop: function () { if (timer) clearInterval(timer); timer = null; }
+  };
+})();
 function pflxNodePlayerProgressKey(nodeId) {
   var pid = 'local';
   try {
@@ -9661,6 +9766,11 @@ function showLaunchOverlay(node) {
                   }
                 }, '*');
                 _cloudInitDelivered = true;
+                pflxModuleSubs.watch(node.id, function (r) {
+                  if (window._pflxCourseProgressHandler === null) return;
+                  courseFrame.contentWindow.postMessage({ v: 1, type: 'pflx_mod_approval_result', payload: r }, '*');
+                  if (r.approved) document.getElementById('courseContentTitle').textContent = node.title + ' — APPROVED';
+                });
                 _modLog('pflx_mod_init delivered (from local) — cloud load may still patch later');
               } catch(e3) {}
             }
@@ -9776,10 +9886,11 @@ function showLaunchOverlay(node) {
                 status: 'pending'
               };
               node._completionRecord = completionRecord;
-              try {
-                window.parent.postMessage(
-                  { v: 1, type: 'pflx_module_completion', payload: completionRecord }, '*');
-              } catch(e3) {}
+              // v1.331: this used to post pflx_module_completion, which only ever
+              // reached the player's OWN browser (Console approvals are not a cloud
+              // collection), so a host never saw it. It now uses the shared cloud
+              // `submissions` queue, the same one node submissions already use.
+              pflxModuleSubs.send(completionRecord);
             }
             // The Console approved/rejected this completion → relay the result to the Module.
             if (d.type === 'pflx_mc_module_approval' && d.data) {
@@ -9832,6 +9943,7 @@ function showLaunchOverlay(node) {
       window.removeEventListener('message', window._pflxCourseProgressHandler);
       window._pflxCourseProgressHandler = null;
     }
+    pflxModuleSubs.stop();
     // Restore warp elements for next launch
     warpCanvas.style.display = '';
     document.querySelector('.launch-message').style.display = '';

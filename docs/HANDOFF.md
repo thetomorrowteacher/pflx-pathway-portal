@@ -20040,6 +20040,8 @@ The Archive token set is now available locally alongside the Evo tokens: eight e
 - SIDEBAR: Nexus Studio opens beside the steps (https://nexusstudio.thetomorrowteacher.org/); tabs on phones.
 - pathway.html: courseContentFrame sandbox gains allow-downloads, allow-popups-to-escape-sandbox and allow-modals, plus an allow list (Nexus downloads were blocked before). Default Storybuilding nodes point at the new module.
 - LIVE NODES (app_data `pathway_*`): coursePackage set on 60 nodes; XC and a real badge set where empty; existing rewards kept. Backup rows: `backup_v331_pathway_*`.
-- REWARDS: unchanged path. pflx_mod_complete → pflx_module_completion → Approvals Queue. Nothing pays until a host approves.
+- SUBMISSIONS FIXED: a finished module used to post pflx_module_completion, which was saved only in the player's own browser (Console approvals are not a cloud collection), so hosts never saw it. pathway.html `pflxModuleSubs` now writes to the shared cloud `submissions` row (module:true), reads each write back, retries when offline, and tells the open module when a host answers. An approved module is never queued or paid twice.
+- pflx-platform preview.html: node submissions show in Approvals as soon as they arrive (realtime too), update when sent again, and close on other hosts' devices once answered. The answer is stamped on a fresh copy of the row.
+- REWARDS: nothing pays until a host approves (type node_submission in the Approvals Queue).
 - Verified: 58 modules x 3 levels start to finish in a browser with a mock video player, Storybuilding, all host guides at 1280 and 390, sidebar with a real Nexus build. NOT tested: real YouTube playback, a real signed-in submission.
 - BACKLOG: Growth Log is copied into Helm by the student (Helm's log runs on a school Sheet); Digital Animation and Animated Adventure require each other.
