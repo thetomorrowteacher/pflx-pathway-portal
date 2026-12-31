@@ -20023,3 +20023,12 @@ The Archive token set is now available locally alongside the Evo tokens: eight e
 - tttps-hub sso.js: the Nexus link box reads "PFLX brand name or email".
 - STAY SIGNED IN: already there — PFLX "Keep me signed in" keeps the 30-day pflx-auth pass; Nexus added "Keep me signed in on this device" (Nexus thread, gh-pages 00820f7).
 - Verified: 12-case stub test of the SQL function in local Postgres (brand, shared brand, email roster, email claim, shared email, wrong PIN, deleted, id, secrets-only) all PASS; live miss checks return nothing; resolver unit test 6/6; syntax gate clean. Not tested with a real sign-in.
+
+## PATCH PLATFORM v1.330 — PEOPLE: who uses which app, and site visits (Dec 31, Ennis)
+- ASK: Ennis: "Keep track of all users of all apps as well as the TTT site." Shipped after the "Turn it on" card.
+- SERVER (Supabase, live): schema `app_use` (table `seen`, function `mark`; no anon access) + edge function `app-seen` (POST /v1/seen {app, token} → 204; POST /v1/people {token} → admin accounts only). Keeps person, app, first/last seen and days used. No pages, devices, locations or third parties.
+- tttps-hub: new `seen.js`, loaded by `pflx-skin.js` (X-Coin, Battle Arena, Core Pathways, DarkCampus, X-Live) and `pflx-os.js` (Trellis, Nexus Studio, Helm, hub). Sends at most every 4 min while the app is open; an app framed out of sight (PFLX preloads X-Coin) is not counted; signed out = nothing sent.
+- PFLX preview.html: loads seen.js; new "People" tab in Universal Command (Master Host only): totals, search, filter by app, last seen + days used per app, Tomorrow Teacher site visit counts (existing `traffic` schema). PFLX_PATCH 330.
+- NEW APP CHECKLIST: add its id to seen.js, app-seen APPS, the `app_use.seen` app check, and PEOPLE_APPS in preview.html.
+- Verified: test_v330_people.js 38/38, test_v307 22/22, app-seen run locally on made-up data. Not tested with a real sign-in.
+- BACKLOG: Helm's student Growth Log sign-in page does not report yet.
