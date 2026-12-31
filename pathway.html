@@ -15195,5 +15195,51 @@ if (new URLSearchParams(location.search).has('openspace')) (function () {
 .pc-stats-grid:not(.secondary) .pc-stat-value { font-size: 20px; }
 @media (min-width: 641px) { .ship-mode-btn, .cam-btn, #cargoBtn, #overviewBtn { font-size: 12px !important; } }
 </style>
+<!-- v328 shared type + spacing scale (same tokens as PFLX and Battle Arena) -->
+<style id="pflx-scale-v328">
+/* PFLX shared type + spacing scale (v328). The same block ships in PFLX, Core Pathways and Battle Arena,
+   so labels, stats, card titles and page titles are the same size in every app. */
+:root {
+  --pflx-fs-label: 12px;   /* uppercase labels and tags (letter-spaced) - the floor */
+  --pflx-fs-meta: 13px;    /* secondary text: captions, progress, names in lists */
+  --pflx-fs-body: 14px;    /* sentences: descriptions, subtitles */
+  --pflx-fs-card: 18px;    /* card and panel titles */
+  --pflx-fs-stat: 20px;    /* numbers that matter: XC, badges, level, counts */
+  --pflx-fs-title: 24px;   /* page titles */
+  --pflx-fs-hero: 28px;    /* the one hero line on a landing screen */
+  --pflx-track-label: 0.08em;
+  --pflx-sp-1: 4px; --pflx-sp-2: 8px; --pflx-sp-3: 12px; --pflx-sp-4: 16px; --pflx-sp-5: 24px; --pflx-sp-6: 32px;
+}
+@media (max-width: 520px) {
+  :root { --pflx-fs-title: 21px; --pflx-fs-hero: 24px; --pflx-fs-stat: 18px; --pflx-fs-card: 17px; }
+}
+/* Core Pathways on the shared scale */
+.pc-stat-label, .welcome-stat-label, .pc-rank-label, .progress-label, .welcome-header-tag, .sector-label,
+.node-badge, .cargo-tab, .pc-role-badge, .powered-by-text, .powered-by-xcoin, .powered-by span, .cam-label,
+.ship-mode-btn, .cam-btn, .pc-logout {
+  font-size: var(--pflx-fs-label) !important; letter-spacing: var(--pflx-track-label) !important;
+}
+.node-label, .pc-designer-type, .pc-rank-name, .pc-rank-progress-text, .progress-text, .pathway-subtitle,
+.cargo-empty, .hud-item, .hud-count, .wp-label, .arrow-key-hint {
+  font-size: var(--pflx-fs-meta) !important;
+}
+.welcome-desc, .pc-brand { font-size: var(--pflx-fs-body) !important; }
+.welcome-title { font-size: var(--pflx-fs-card) !important; }
+.welcome-stat-val { font-size: var(--pflx-fs-stat) !important; }
+.pathway-title { font-size: var(--pflx-fs-title) !important; }
+/* Phones: keep the top title and the bottom control rows on screen */
+@media (max-width: 520px) {
+  .pathway-title-area { min-width: 0; max-width: calc(100vw - 200px); }
+  .pathway-title { font-size: var(--pflx-fs-card) !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ship-mode-toggle, #cameraToggle { right: auto !important; max-width: calc(100vw - 40px); overflow-x: auto; scrollbar-width: none; gap: var(--pflx-sp-1) !important; }
+  .ship-mode-toggle::-webkit-scrollbar, #cameraToggle::-webkit-scrollbar { display: none; }
+  .ship-mode-toggle > *, #cameraToggle > * { flex-shrink: 0; }
+  .ship-mode-toggle .ship-mode-btn, #cameraToggle .cam-btn { padding-left: var(--pflx-sp-2) !important; padding-right: var(--pflx-sp-2) !important; letter-spacing: 0.04em !important; }
+  .ship-mode-toggle { bottom: 110px !important; padding-right: 28px; -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); mask-image: linear-gradient(90deg, #000 82%, transparent); }
+  #cameraToggle .cam-icon { display: none !important; }
+  .zoom-controls { bottom: 156px !important; }
+  body:has(#welcomePanel:not([style*='display: none'])) #rx { display: none !important; }
+}
+</style>
 </body>
 </html>
