@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PFLX module</title>
+<!-- Runs any module beside an embedded Nexus Studio.
+     Use: modules/nexus-sidebar/index.html?m=<module folder>  (tier and review pass through to the module)
+     The module is full width until it asks for the studio, then it becomes the sidebar.
+     Core Pathways talks to this page exactly as it talks to a module: every pflx_mod_* message is handed on unchanged.
+     Module to this page: {v:1,type:'studio_open'}. This page to module: {v:1,type:'studio_state',payload:{open,wide}}.
+     Neither frame is ever reloaded or moved, so no writing or drawing is lost when the view changes. -->
+<style>
+:root{--bg:#050b19;--frame:#3ff0ff;--ink:#eaf6ff;--soft:#17305c;--line:#2b4a7d;--yel:#ffe14d;--side:380px}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:600 15px/1.3 "Exo 2",system-ui,sans-serif;overflow:hidden}
+iframe{border:0;display:block;width:100%;height:100%;background:var(--bg)}
+button,a.b{font:inherit;color:inherit;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--soft);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap}
+button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+[hidden]{display:none!important}
+#side,#studio{position:absolute;top:0;bottom:0}
+#side{left:0;right:0}#studio{left:var(--side);right:0;visibility:hidden}
+#ctl{display:none;gap:8px;height:60px;align-items:center;padding:0 10px;border-bottom:2px solid var(--frame);background:var(--bg)}
+#modw{position:absolute;inset:0}
+.open #ctl{display:flex}.open #modw{top:60px}
+.open #studio{visibility:visible}
+#show{display:none;position:absolute;left:0;top:0;bottom:0;width:48px;min-height:0;padding:0;border:0;border-right:2px solid var(--frame);border-radius:0;background:var(--bg)}
+#show span{writing-mode:vertical-rl;letter-spacing:.04em}
+#wait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;pointer-events:none}
+#nxw{position:absolute;inset:0;overflow:hidden}#nxw iframe{transform-origin:0 0;background:transparent}
+.tab{display:none;flex:1}.tab[aria-pressed=true]{background:var(--frame);color:#03202a;border-color:var(--frame)}
+/* wide: the module is the sidebar */
+@media(min-width:900px){
+ .open #side{right:auto;width:var(--side);border-right:2px solid var(--frame)}
+ .open.hid #side{visibility:hidden}.open.hid #show{display:flex}.open.hid #studio{left:48px}
+ #ctl .grow{flex:1}
+}
+@media(min-width:900px) and (max-width:1199px){:root{--side:340px}}
+/* narrow: one at a time, with two tabs */
+@media(max-width:899px){
+ .open #ctl{position:absolute;top:0;left:0;right:0;z-index:2}.open .tab{display:inline-flex}#hide{display:none}
+ .open #studio{left:0;top:60px}
+ .open.st #modw{visibility:hidden}.open:not(.st) #studio{visibility:hidden}
+ .open.st #side{pointer-events:none}.open.st #ctl{pointer-events:auto}#side{z-index:1}
+}
+</style>
+</head>
+<body>
+<div id="studio" aria-label="Nexus Studio">
+  <div id="wait" role="status">Opening Nexus Studio…</div>
+  <div id="nxw"></div>
+</div>
+<div id="side">
+  <div id="ctl">
+    <button class="tab" id="tSteps">Steps</button>
+    <button class="tab" id="tStudio">Nexus Studio</button>
+    <button class="grow" id="hide">Hide steps</button>
+    <a class="b" id="own" target="_blank" rel="noopener" aria-label="Open Nexus Studio in a new tab">New tab</a>
+    <button id="close" aria-label="Close Nexus Studio">Close</button>
+  </div>
+  <div id="modw"></div>
+</div>
+<button id="show" aria-label="Show steps"><span>Show steps</span></button>
+<script>
+(function(){
+'use strict';
+var NEXUS='https://nexusstudio.thetomorrowteacher.org/',MIN=1100; /* Nexus Studio is laid out for 1100px and up */
+var q=new URLSearchParams(location.search),slug=(q.get('m')||'').replace(/[^a-z0-9-]/g,''),framed=window.parent!==window;
+var $=function(i){return document.getElementById(i)},B=document.body,wide=matchMedia('(min-width:900px)');
+if(!slug){$('modw').textContent='No module picked.';return}
+q.delete('m');q.set('shell','1');if(!framed)q.set('solo','1');
+var mod=document.createElement('iframe');mod.title='Module steps';mod.allow='autoplay; fullscreen; clipboard-write';mod.src='../'+slug+'/viewer.html?'+q;
+var nx=null,ready=false,queue=[];
+function frame(){return mod.contentWindow}
+function tell(){if(ready)frame().postMessage({v:1,type:'studio_state',payload:{open:B.classList.contains('open'),wide:wide.matches}},location.origin)}
+function fit(){if(!nx)return;var w=$('nxw').clientWidth,h=$('nxw').clientHeight,k=wide.matches&&w?Math.max(.75,Math.min(1,w/MIN)):1; /* never under 75%, so words stay readable */
+ nx.style.width=w/k+'px';nx.style.height=h/k+'px';nx.style.transform=k<1?'scale('+k+')':'none'}
+function tabs(){var s=B.classList.contains('st');$('tSteps').setAttribute('aria-pressed',!s);$('tStudio').setAttribute('aria-pressed',s)}
+function studio(on){B.classList.toggle('st',on);tabs()}
+function open(){
+ if(!nx){nx=document.createElement('iframe');nx.title='Nexus Studio';nx.allow='autoplay; fullscreen; clipboard-write; microphone; camera; gamepad';
+  nx.onload=function(){$('wait').hidden=true};nx.src=NEXUS;$('nxw').appendChild(nx)}
+ B.classList.add('open');B.classList.remove('hid');studio(true);fit();tell()}
+function close(){B.classList.remove('open','hid','st');tell()}
+$('own').href=NEXUS;$('close').onclick=close;
+$('hide').onclick=function(){B.classList.add('hid');fit();$('show').focus()};
+$('show').onclick=function(){B.classList.remove('hid');fit();$('hide').focus()};
+$('tSteps').onclick=function(){studio(false)};$('tStudio').onclick=function(){studio(true);fit()};
+addEventListener('resize',fit);wide.addEventListener('change',function(){B.classList.remove('hid');fit();tell()});
+addEventListener('message',function(e){var m=e.data;if(!m||m.v!==1||typeof m.type!=='string')return;
+ if(e.source===frame()&&e.origin===location.origin){
+  if(m.type==='pflx_mod_ready'&&!ready){ready=true;tell();queue.splice(0).forEach(function(x){frame().postMessage(x,location.origin)})}
+  if(m.type==='studio_open')open();
+  else if(framed&&m.type.indexOf('pflx_mod_')===0)parent.postMessage(m,'*')
+ }else if(framed&&e.source===parent&&m.type.indexOf('pflx_mod_')===0){if(ready)frame().postMessage(m,location.origin);else queue.push(m)}
+});
+$('modw').appendChild(mod);tabs();
+})();
+</script>
+</body>
+</html>
