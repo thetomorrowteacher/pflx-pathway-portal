@@ -20032,3 +20032,14 @@ The Archive token set is now available locally alongside the Evo tokens: eight e
 - NEW APP CHECKLIST: add its id to seen.js, app-seen APPS, the `app_use.seen` app check, and PEOPLE_APPS in preview.html.
 - Verified: test_v330_people.js 38/38, test_v307 22/22, app-seen run locally on made-up data. Not tested with a real sign-in.
 - BACKLOG: Helm's student Growth Log sign-in page does not report yet.
+
+## PATCH PLATFORM v1.331 — CORE PATHWAYS: 59 modules built around Nexus Studio (Dec 31, Ennis)
+- ASK: Ennis: "What about Core pathways? Finish all of the modules and deploy."
+- FORMAT (BrandBuilder): Phase 1 Empathy, Define, Ideate (SparkLab idea race, 7 techniques). Phase 2 Prototype and Test in Nexus Studio with Helm Daily Growth Logs. Phase 3 Exhibition with quiz (7/10), self-check and final submission. Starter, Novice and Pro in every module; Novice and Pro can pick their own client or themselves.
+- CODE: `modules/core` (engine.js, boot.js sidebar shell, host.js, lib.js, icons.js, course.css). Content is in `scripts/modules/courses/*.js`; run `node scripts/modules/build.mjs` after editing, never edit a generated `course.js`. `modules/storybuilding-nexus` has its own lesson.html.
+- SIDEBAR: Nexus Studio opens beside the steps (https://nexusstudio.thetomorrowteacher.org/); tabs on phones.
+- pathway.html: courseContentFrame sandbox gains allow-downloads, allow-popups-to-escape-sandbox and allow-modals, plus an allow list (Nexus downloads were blocked before). Default Storybuilding nodes point at the new module.
+- LIVE NODES (app_data `pathway_*`): coursePackage set on 60 nodes; XC and a real badge set where empty; existing rewards kept. Backup rows: `backup_v331_pathway_*`.
+- REWARDS: unchanged path. pflx_mod_complete → pflx_module_completion → Approvals Queue. Nothing pays until a host approves.
+- Verified: 58 modules x 3 levels start to finish in a browser with a mock video player, Storybuilding, all host guides at 1280 and 390, sidebar with a real Nexus build. NOT tested: real YouTube playback, a real signed-in submission.
+- BACKLOG: Growth Log is copied into Helm by the student (Helm's log runs on a school Sheet); Digital Animation and Animated Adventure require each other.
