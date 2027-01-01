@@ -100,7 +100,62 @@ cuts:V('Wv3Hmf2Dxlo','9 cuts to know','9 cuts to know','Shutterstock Tutorials',
  [149,178,'Cross-cut',['Cross-cutting shows…',['Two stories at the same time','One long shot','The credits'],'Back and forth.']],
  [178,208,'Cutaway',['A cutaway shows…',['Where you are','Your logo','The end'],'Look around.']],
  [208,252,'Montage',['A montage shows…',['Change over time','One quick moment','Silence'],'Think of sports training.']],
- [252,308,'Match cut',['A match cut joins two scenes with…',['The same shape or action','A black screen','A loud noise'],'Something matches.']]])
+ [252,308,'Match cut',['A match cut joins two scenes with…',['The same shape or action','A black screen','A loud noise'],'Something matches.']]]),
+/* AI courses */
+vision:V('2hXG8v8p0KM','how computers see','How computer vision works','Code.org','5 min of parts',[
+ [48,91,'Pixels',['What does a computer see in a photo?',['Lots of numbers','Your feelings','Nothing at all'],'Each tiny square of color is a number.']],
+ [91,144,'Why rules fail',['Why are fixed rules not enough to find an X?',['The X can change size or place','X is a hard letter','Computers hate X'],'Things in real life never look the same twice.']],
+ [156,196,'Training',['How does it learn?',['It guesses, then it sees the right answer','It reads the rules one time','A person types each answer forever'],'Think of flash cards.','It needs thousands of examples, or even millions.']],
+ [196,254,'Patterns',['The machine looks for…',['Patterns, like edges','The name of the photo','The price'],'Lines and edges come first.']],
+ [273,351,'Who is missing?',['A face system learned mostly from white faces. Then it…',['Has trouble with other faces','Works the same for all','Stops working'],'It only knows what it saw.','It is only as good as its data.']]]),
+fairdata:V('x2mRoFNm22g','data and bias','Training data and bias','Code.org','2 min',[
+ [7,52,'From people',['Where does training data come from?',['People, like you','The moon','Only from robots'],'Think of what you watch online.','When you pick the street signs in a picture, you help to train a machine.']],
+ [70,91,'A blind spot',['An AI learned only from X-rays of men. It may…',['Not work well for women','Work best for women','Work for pets'],'What did it never see?','This is called bias.']],
+ [114,131,'Two questions',['Ask: is there enough data? And…',['Does it stand for everyone?','Is it free?','Is it pretty?'],'Who is not in it?']],
+ [131,154,'The data is the code',['Good training data comes from…',['Many places and many people','One person','The first page you find'],'More kinds are better.']]]),
+weights:V('JrXazCEACVo','how a neuron decides','How neural networks work','Code.org','4 min of parts',[
+ [19,58,'A neuron',['What does one neuron do?',['Takes inputs, gives one output','Stores a photo','Plays a sound'],'Many things go in. One comes out.']],
+ [100,153,'The critics',['At the start, how much does each critic count?',['The same','Only the first one counts','Nobody counts'],'We do not know you yet.']],
+ [164,199,'Change the weights',['You loved the movie. Who gets more weight?',['The critics who loved it too','The critic who hated it','The oldest critic'],'Who has your taste?']],
+ [199,239,'Again and again',['When does it know your taste?',['After many tries','After 1 try','Never'],'It repeats the same steps.']],
+ [239,277,'Real ones',['Real neural networks have…',['Millions of neurons in layers','3 neurons','One big neuron'],'Much bigger than our example.']]]),
+chatbots:V('X-AWdfSFCHQ','how a chatbot picks words','How chatbots and language models work','Code.org','3 min of parts',[
+ [83,110,'Chance',['A chatbot writes by…',['Using chance to guess what comes next','Copying one book','Calling a person'],'Think of a dice.']],
+ [110,182,'Learn from Shakespeare',['Does it always pick the most likely letter?',['No, it picks by chance','Yes, always','It asks Shakespeare'],'It is a random pick, but some are more likely.']],
+ [190,216,'Context',['Why is one letter not enough?',['It needs more of what came before','Letters are too small to read','It is too slow'],'What came before helps the guess.']],
+ [298,353,'Three big changes',['Modern chatbots learn from…',['A huge amount of internet text, and help from people','One play','Your phone number'],'Much, much more text.','They use tokens: words, or parts of words.']],
+ [353,373,'Not magic',['Can it be wrong?',['Yes, often','No, never','Only on Mondays'],'It is not magic.']]]),
+anyonecodes:V('nv9WwHpOKEg','words become code','Anyone can be a coder now','Thomas Dohmke, TED','4 min of parts',[
+ [4,54,'Like LEGO',['Why does he talk about LEGO?',['You can make things with almost nothing in your way','It is heavy','He sells toys'],'Anyone can start to build.']],
+ [276,344,'Ghost text',['The tool suggests some code. What does he do?',['Takes it only if he likes it','Takes all of it','Closes the computer'],'He decides.']],
+ [467,558,'A plan first',['Before the code, the tool shows…',['A plan that you can read and change','A bill','A movie'],'First words, then steps, then code.']],
+ [558,591,'Try it',['After a change, you can…',['See it live and test it','Never see it','Only print it'],'Look before you share.']]]),
+gametree:V('nw7zmdBLQ6U','how AI plays games','AI playing games','Crash Course AI','3 min of parts',[
+ [62,102,'Why games?',['Why do games help us train AI?',['It is easy to see who wins','They are short','They have music'],'Think of the score.','An AI can even play against itself.']],
+ [268,342,'The tree of moves',['What does the bot do with each end of the game?',['Gives it a number, like 1 for a win','Gives it a name','Deletes it'],'Computers think with numbers.','It also thinks: what is the best move for the other player?']],
+ [469,506,'What if?',['There are too many moves to check. So the AI…',['Plays many “what if” games and guesses the best move','Gives up','Asks the other player'],'It uses chance and math.']],
+ [554,587,'Learn by trying',['How does the Mario AI start?',['It presses buttons at random','It reads the manual','It copies a champion'],'Then it remembers what worked.']]]),
+weirdai:V('OhCzX0iLnOc','why robots cheat','The danger of AI is weirder than you think','Janelle Shane, TED','5 min of parts',[
+ [5,70,'Ice cream',['The AI made strange ice cream names. Why?',['It does what we ask, but it does not know what tastes good','It was hungry','It was a joke'],'It only saw a list of names.']],
+ [70,128,'What we ask',['The problem is often that AI does…',['Exactly what we ask','Nothing','Too little math'],'But is it what we want?']],
+ [128,198,'The tower',['The robot parts must get from A to B. What does the AI do?',['Builds a tower and falls over','Walks like a person','Drives a car'],'Silly, but it reaches point B.','You give the goal. It finds a way by trying.']],
+ [240,276,'Move fast',['It was told to move fast. What did it do?',['Flips and silly walks','It ran nicely','It slept'],'Nobody told it how.']],
+ [565,613,'Our job',['So what must people learn?',['How to talk with AI clearly','How to stop all AI','How to run fast'],'Say what you really want.']]]),
+diffusion:V('X994dDnmRmY','how AI makes pictures','Does AI have imagination?','Code.org','3 min of parts',[
+ [76,128,'Two AIs',['One AI makes pictures. What does the other one do?',['Tries to find the fake ones','Sells them','Draws the frame'],'They play against each other. Both get better.']],
+ [128,179,'Add noise',['How does a diffusion model train?',['We add noise, and it learns to take it away','It paints with a brush','It watches TV'],'Dots on top, again and again.']],
+ [179,223,'From words',['How does it know what “dog” looks like?',['From millions of pictures with words','It has a dog','It guesses with no data'],'The pictures have labels.']],
+ [229,274,'Whose art?',['AI art can be a problem because…',['It learned from art that people made','It is too fast','It has no frame'],'Did anyone ask the artists?','Some artists want a say.']]]),
+whales:V('00Ar2_irvJk','how whales talk','How does whale communication work?','TED-Ed','4 min of parts',[
+ [7,67,'Life in the deep',['Why do whales need to work together?',['To stay alive in the sea','To win races','To build houses'],'They may share ways to live.']],
+ [104,184,'Seeing with sound',['It is dark in the deep. How do sperm whales find their way?',['They click and listen to the echo','With a light','With a map'],'The sound comes back.']],
+ [211,291,'Codas',['What is a coda?',['A pattern of clicks','A kind of fish','A big wave'],'A little like Morse code.','Each group has its own way. Young whales practice, like babies.']],
+ [291,318,'What does it mean?',['Do we know what the codas mean?',['Not yet. AI experts help to find out','Yes, every word','There is nothing to know'],'People still work on it.']]]),
+agents:V('Kx6txsLiUT4','what AI agents do','What are AI agents?','Swami Sivasubramanian, TED','6 min of parts',[
+ [221,298,'What it is',['An AI agent can…',['Think, plan and finish a job','Only say hello','Only count'],'It does more than talk.']],
+ [298,370,'Talk or do',['A chatbot gives ideas. An agent…',['Does the steps, and you guide it','Gives no ideas','Is a person'],'You look at the work and change it.']],
+ [664,747,'The checker',['The first try made mistakes, like a new helper. What did they add?',['A checker that sends bad work back','More colors','A louder voice'],'One looks at the work of the other.']],
+ [887,956,'People matter',['In the end, who do we still need?',['People we can trust','Nobody','Only robots'],'Agents look, think and act. People guide them.']]])
 };
 /* ---------- help videos, played in the same player ---------- */
 const T=(id,title,mins)=>({id,title,ch:[[title+(mins?' · '+mins:''),0,99999]]});
@@ -145,7 +200,9 @@ codeorg:['Code.org','Free coding lessons.',[],'https://code.org/'],
 sites:['Google Sites','Make a free website for your work.',['sites'],'https://sites.google.com/'],
 museum:['Museum design','See how pros plan a visit.',['museum','journey']],
 sheets:['Google Sheets','Plan, count and sort.',[],'https://sheets.google.com/'],
-slides:['Google Slides','Make slides with a team.',[],'https://slides.google.com/']};
+slides:['Google Slides','Make slides with a team.',[],'https://slides.google.com/'],
+teachable:['Teachable Machine','Train a small AI with your camera or sounds. No account.',[],'https://teachablemachine.withgoogle.com/train'],
+patternradio:['Pattern Radio','Explore real whale songs. AI helps you find patterns.',[],'https://patternradio.withgoogle.com/']};
 /* ---------- clients from the Nexus Narratives ---------- */
 const CL={
 aisha:['Aisha Malik','Dubai','transit','The fast trains stopped. Nobody knew the way home.',['“No system should be the only way.”','A slower path can be a better path.','Stands on a bench and tells people the facts.','Proud when a lost mother finds her way.']],
