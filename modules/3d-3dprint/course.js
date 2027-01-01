@@ -228,7 +228,23 @@ window.COURSE={
   "It passes all {n} print rules.",
   "It solves a real problem for your client.",
   "It has a hole, a clip or a part that fits another part.",
-  "You write the real size in millimeters."
+  "You write the real size in millimeters.",
+  "One part with exact sizes from Part Forge."
+ ],
+ "up": [
+  "forge",
+  "soft",
+  "array"
+ ],
+ "upq": [
+  [
+   "2 gears fit together when they have…",
+   [
+    "The same tooth size",
+    "The same color",
+    "The same name"
+   ]
+  ]
  ],
  "vid": "model",
  "apps": [

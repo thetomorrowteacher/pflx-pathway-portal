@@ -225,7 +225,23 @@ window.COURSE={
   "The sizes match the real school.",
   "A route for wheels, with no stairs.",
   "A tour: 3 saved views or a guide who moves.",
-  "No private or safety information."
+  "No private or safety information.",
+  "A flat plan that matches the 3D map."
+ ],
+ "up": [
+  "plan2d",
+  "array",
+  "prefab"
+ ],
+ "upq": [
+  [
+   "A plan from above helps people see…",
+   [
+    "How rooms connect",
+    "What music plays",
+    "Who is absent"
+   ]
+  ]
  ],
  "vid": "model",
  "apps": [
