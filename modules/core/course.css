@@ -185,3 +185,7 @@ h2+.task{margin-top:18px}
 .wt{font-size:clamp(34px,7vw,66px)}
 .shot figcaption b{color:var(--ink)}
 .mem button{overflow-wrap:anywhere}
+
+.dpv{display:grid;gap:10px;margin:12px 0}.dpv figure{margin:0;position:relative}.dpv canvas{display:block;width:100%;height:clamp(140px,20vh,270px);border:2px solid var(--line);border-radius:14px;background:#0b1330}.dpv figcaption{position:absolute;left:10px;top:10px;padding:2px 10px;border-radius:8px;background:rgba(5,10,28,.82);font-size:14px;color:var(--ink)}
+#dpW{gap:8px}.dpc{margin:12px 0}.dpc p{margin:4px 0}.dpx{display:grid;gap:4px 18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:10px 0;align-items:center}.dpr{display:flex;align-items:center;gap:12px;min-height:44px}.dpr span{flex:0 0 130px}.dpr input{flex:1;min-width:0;height:44px;accent-color:#3ff0ff}.dpx [aria-pressed=true]{border-color:var(--yel);box-shadow:0 0 0 2px var(--yel)}.chip.now{border-color:var(--yel);box-shadow:0 0 0 2px var(--yel)}
+.dpv #dpB{height:clamp(185px,26vh,290px)}
