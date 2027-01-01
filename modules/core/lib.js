@@ -113,7 +113,7 @@ fairdata:V('x2mRoFNm22g','data and bias','Training data and bias','Code.org','2 
  [70,91,'A blind spot',['An AI learned only from X-rays of men. It may…',['Not work well for women','Work best for women','Work for pets'],'What did it never see?','This is called bias.']],
  [114,131,'Two questions',['Ask: is there enough data? And…',['Does it stand for everyone?','Is it free?','Is it pretty?'],'Who is not in it?']],
  [131,154,'The data is the code',['Good training data comes from…',['Many places and many people','One person','The first page you find'],'More kinds are better.']]]),
-weights:V('JrXazCEACVo','how a neuron decides','How neural networks work','Code.org','4 min of parts',[
+weights:V('JrXazCEACVo','how a neuron decides','How neural networks work','Code.org','3 min of parts',[
  [19,58,'A neuron',['What does one neuron do?',['Takes inputs, gives one output','Stores a photo','Plays a sound'],'Many things go in. One comes out.']],
  [100,153,'The critics',['At the start, how much does each critic count?',['The same','Only the first one counts','Nobody counts'],'We do not know you yet.']],
  [164,199,'Change the weights',['You loved the movie. Who gets more weight?',['The critics who loved it too','The critic who hated it','The oldest critic'],'Who has your taste?']],
@@ -151,7 +151,7 @@ whales:V('00Ar2_irvJk','how whales talk','How does whale communication work?','T
  [104,184,'Seeing with sound',['It is dark in the deep. How do sperm whales find their way?',['They click and listen to the echo','With a light','With a map'],'The sound comes back.']],
  [211,291,'Codas',['What is a coda?',['A pattern of clicks','A kind of fish','A big wave'],'A little like Morse code.','Each group has its own way. Young whales practice, like babies.']],
  [291,318,'What does it mean?',['Do we know what the codas mean?',['Not yet. AI experts help to find out','Yes, every word','There is nothing to know'],'People still work on it.']]]),
-agents:V('Kx6txsLiUT4','what AI agents do','What are AI agents?','Swami Sivasubramanian, TED','6 min of parts',[
+agents:V('Kx6txsLiUT4','what AI agents do','What are AI agents?','Swami Sivasubramanian, TED','5 min of parts',[
  [221,298,'What it is',['An AI agent can…',['Think, plan and finish a job','Only say hello','Only count'],'It does more than talk.']],
  [298,370,'Talk or do',['A chatbot gives ideas. An agent…',['Does the steps, and you guide it','Gives no ideas','Is a person'],'You look at the work and change it.']],
  [664,747,'The checker',['The first try made mistakes, like a new helper. What did they add?',['A checker that sends bad work back','More colors','A louder voice'],'One looks at the work of the other.']],
