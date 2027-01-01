@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 3,
+  "moduleId": "pe-brandbuilder",
+  "moduleType": "course",
+  "name": "BrandBuilder",
+  "subtitle": "Help a client. Build your idea. Show it to people.",
+  "version": "1.0.0",
+  "protocolVersion": 1,
+  "saveVersion": 1,
+  "framework": "FLX",
+  "description": "You make a real project for a client. You test it, and you plan an exhibit for it.",
+  "estimatedMinutes": 1140,
+  "capabilities": {
+    "progress": true,
+    "stats": true,
+    "checkpoints": true,
+    "coop": false,
+    "submission": true,
+    "hostDashboard": true
+  },
+  "mcLink": {
+    "type": "project",
+    "id": "proj-1787740348737"
+  },
+  "suggestedReward": {
+    "xc": 0,
+    "badgeIds": [
+      "Innovative Creator"
+    ]
+  },
+  "taskCriteria": [
+    {
+      "id": "tc1",
+      "label": "My project helps my client. I can say how.",
+      "scale": "1-5",
+      "required": true
+    },
+    {
+      "id": "tc2",
+      "label": "I tested it, and I can show what I changed.",
+      "scale": "1-5",
+      "required": true
+    },
+    {
+      "id": "tc3",
+      "label": "In my video, I explain my work with my voice.",
+      "scale": "1-5",
+      "required": true
+    },
+    {
+      "id": "tc4",
+      "label": "My work is clear and finished.",
+      "scale": "1-5",
+      "required": true
+    }
+  ],
+  "structure": {
+    "tiers": {
+      "starter": {
+        "name": "Starter",
+        "estimatedMinutes": 1140,
+        "suggestedReward": {
+          "xc": 0,
+          "badgeIds": [
+            "Innovative Creator"
+          ]
+        }
+      },
+      "novice": {
+        "name": "Novice",
+        "estimatedMinutes": 1140,
+        "suggestedReward": {
+          "xc": 0,
+          "badgeIds": [
+            "Innovative Creator"
+          ]
+        }
+      },
+      "pro": {
+        "name": "Pro",
+        "estimatedMinutes": 1140,
+        "suggestedReward": {
+          "xc": 0,
+          "badgeIds": [
+            "Innovative Creator"
+          ]
+        }
+      }
+    },
+    "phases": [
+      {
+        "id": "CP3",
+        "title": "Client Profile and Empathy Map",
+        "checkpoint": "CP3",
+        "letter": "Beta",
+        "project": "BrandBuilder",
+        "seasonCheckpointId": "cp-2027-gamma",
+        "turnInTaskId": "task-1787850000004",
+        "growthLogSessions": 0
+      },
+      {
+        "id": "CP4",
+        "title": "SparkLab ideas",
+        "checkpoint": "CP4",
+        "letter": "Beta",
+        "project": "SparkLab",
+        "seasonCheckpointId": "cp-2027-gamma",
+        "turnInTaskId": "task-1787850000014",
+        "growthLogSessions": 0
+      },
+      {
+        "id": "CP5",
+        "title": "Start building",
+        "checkpoint": "CP5",
+        "letter": "Gamma",
+        "project": "Developer’s Workshop",
+        "seasonCheckpointId": "cp-2027-delta",
+        "turnInTaskId": "task-guide-cp5",
+        "growthLogSessions": 3
+      },
+      {
+        "id": "CP6",
+        "title": "Keep building",
+        "checkpoint": "CP6",
+        "letter": "Gamma",
+        "project": "Developer’s Workshop",
+        "seasonCheckpointId": "cp-2027-delta",
+        "turnInTaskId": "task-guide-cp6",
+        "growthLogSessions": 3
+      },
+      {
+        "id": "CP7",
+        "title": "Build more",
+        "checkpoint": "CP7",
+        "letter": "Gamma",
+        "project": "Developer’s Workshop",
+        "seasonCheckpointId": "cp-2027-delta",
+        "turnInTaskId": "task-guide-cp7",
+        "growthLogSessions": 3
+      },
+      {
+        "id": "CP8",
+        "title": "Get ready to test",
+        "checkpoint": "CP8",
+        "letter": "Gamma",
+        "project": "Developer’s Workshop",
+        "seasonCheckpointId": "cp-2027-delta",
+        "turnInTaskId": "task-guide-cp8",
+        "growthLogSessions": 1
+      },
+      {
+        "id": "CP9",
+        "title": "FeedForward test 1",
+        "checkpoint": "CP9",
+        "letter": "Delta",
+        "project": "FeedForward",
+        "seasonCheckpointId": "cp-2027-zeta",
+        "turnInTaskId": "task-guide-cp9",
+        "growthLogSessions": 3
+      },
+      {
+        "id": "CP10",
+        "title": "FeedForward test 2",
+        "checkpoint": "CP10",
+        "letter": "Delta",
+        "project": "FeedForward",
+        "seasonCheckpointId": "cp-2027-zeta",
+        "turnInTaskId": "task-guide-cp10",
+        "growthLogSessions": 3
+      },
+      {
+        "id": "CP11",
+        "title": "FeedForward test 3",
+        "checkpoint": "CP11",
+        "letter": "Delta",
+        "project": "FeedForward",
+        "seasonCheckpointId": "cp-2027-zeta",
+        "turnInTaskId": "task-guide-cp11",
+        "growthLogSessions": 3
+      },
+      {
+        "id": "CP12",
+        "title": "FeedForward test 4",
+        "checkpoint": "CP12",
+        "letter": "Delta",
+        "project": "FeedForward",
+        "seasonCheckpointId": "cp-2027-zeta",
+        "turnInTaskId": "task-guide-cp12",
+        "growthLogSessions": 3
+      },
+      {
+        "id": "CP13",
+        "title": "Last build test",
+        "checkpoint": "CP13",
+        "letter": "Delta",
+        "project": "FeedForward",
+        "seasonCheckpointId": "cp-2027-zeta",
+        "turnInTaskId": "task-guide-cp13",
+        "growthLogSessions": 2
+      },
+      {
+        "id": "CP14",
+        "title": "Exhibit Design",
+        "checkpoint": "CP14",
+        "letter": "Epsilon",
+        "project": "BrandBuilder",
+        "seasonCheckpointId": "cp-2027-omega",
+        "turnInTaskId": "task-1787850000008",
+        "growthLogSessions": 4
+      }
+    ]
+  }
+}

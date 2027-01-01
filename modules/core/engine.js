@@ -12,6 +12,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const plain=s=>String(s).replace(/<[^>]+>/g,'').replace(/&amp;/g,'and').replace(/☰ /g,'');
 const I=n=>{if(!ICONS[n])console.warn('missing icon',n);return `<svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||''}</svg>`};
 const fresh=()=>({mod:MOD,cur:0,pid:'welcome',done:{},d:{},tier:'',locked:false});
+let F=null; /* a course with its own flow, like BrandBuilder */
 let S=fresh(),linked=false,review=QP.get('review')==='1';
 const shell=window.parent!==window&&QP.get('shell')==='1'; /* running inside the sidebar, next to Nexus Studio */
 const framed=window.parent!==window&&!(shell&&QP.get('solo')==='1');
@@ -306,15 +307,16 @@ function mountSpark(el){const need=L().sp,draw=()=>{clearInterval(slT);const sp=
 const ent=i=>(D('log')||[])[i]||{};
 const setEnt=(i,k,val)=>{const l=D('log')||[];l[i]=Object.assign({at:new Date().toISOString()},l[i]);l[i][k]=val;D('log',l)};
 const lf=(i,k,l,ph,rows)=>`<label class="l" for="lg${i}${k}">${l}</label>${rows?`<textarea id="lg${i}${k}" data-l="${k}" rows="${rows}" maxlength="500" placeholder="${ph}">${esc(ent(i)[k]||'')}</textarea>`:`<input type="text" id="lg${i}${k}" data-l="${k}" maxlength="300" placeholder="${ph}" value="${esc(ent(i)[k]||'')}" autocomplete="off">`}`;
-const logStart=i=>`<div data-ls><b class="big">Start of entry ${i+1}</b>${lf(i,'now','What do you have now?','A sketch on paper',2)}${lf(i,'goal','My goal for today','Build the first part')}${lf(i,'pic','Link to a photo <span class="mut">optional</span>','https://')}</div>`;
-const logEnd=i=>`<div data-le><b class="big">End of entry ${i+1}</b>${lf(i,'end','What do you have now?','The first part is built',2)}<label class="l" for="lg${i}m">How many minutes did you build?</label><input type="number" id="lg${i}m" data-l="mins" min="1" max="300" inputmode="numeric" value="${esc(ent(i).mins||'')}" placeholder="30">${lf(i,'next','My next goal','Add color')}${lf(i,'pic2','Link to a photo <span class="mut">optional</span>','https://')}</div>`;
+const eno=i=>F?F.no(i):i+1;
+const logStart=i=>`<div data-ls><b class="big">Start of entry ${eno(i)}</b>${lf(i,'now','What do you have now?','A sketch on paper',2)}${lf(i,'goal','My goal for today','Build the first part')}${lf(i,'pic','Link to a photo <span class="mut">optional</span>','https://')}</div>`;
+const logEnd=i=>`<div data-le><b class="big">End of entry ${eno(i)}</b>${lf(i,'end','What do you have now?','The first part is built',2)}<label class="l" for="lg${i}m">How many minutes did you build?</label><input type="number" id="lg${i}m" data-l="mins" min="1" max="300" inputmode="numeric" value="${esc(ent(i).mins||'')}" placeholder="30">${lf(i,'next','My next goal','Add color')}${lf(i,'pic2','Link to a photo <span class="mut">optional</span>','https://')}</div>`;
 const okS=i=>['now','goal'].every(k=>(ent(i)[k]||'').trim().length>2),okE=i=>['end','next'].every(k=>(ent(i)[k]||'').trim().length>2)&&+ent(i).mins>=30,logOk=i=>okS(i)&&okE(i);
 const mountL=(el,sel,i,ok,cb)=>{const f=()=>{if(ok(i))cb()};el.querySelectorAll(sel+' [data-l]').forEach(x=>x.oninput=()=>{setEnt(i,x.dataset.l,x.value);f()});f()};
 const mountLogStart=(el,i,cb)=>mountL(el,'[data-ls]',i,okS,cb),mountLogEnd=(el,i,cb)=>mountL(el,'[data-le]',i,okE,cb);
 
 
 /* the student can paste the same entry into Helm */
-const logText=i=>{const e=ent(i);return `${plain(C.t)}: Growth Log ${i+1}\nStart: ${e.now||''}\nGoal: ${e.goal||''}\nEnd: ${e.end||''}\nMinutes: ${e.mins||''}\nNext goal: ${e.next||''}`+(e.pic?`\nPhoto: ${e.pic}`:'')+(e.pic2?`\nPhoto: ${e.pic2}`:'')};
+const logText=i=>{const e=ent(i);return `${plain(C.t)}: Growth Log ${eno(i)}\nStart: ${e.now||''}\nGoal: ${e.goal||''}\nEnd: ${e.end||''}\nMinutes: ${e.mins||''}\nNext goal: ${e.next||''}`+(e.pic?`\nPhoto: ${e.pic}`:'')+(e.pic2?`\nPhoto: ${e.pic2}`:'')};
 const helmBox=i=>`<div class="card" style="margin-top:16px"><b class="big">Do you use Helm?</b><p style="margin:4px 0 12px">Copy this entry. Paste it into your Helm Growth Log.</p><div class="chips"><button class="btn" data-hc="${i}">${I('copy')}Copy my entry</button><a class="btn" href="${HELM}" target="_blank" rel="noopener" style="text-decoration:none">${I('external-link')}Open Helm</a></div><span data-hok role="status" style="color:var(--good);font-weight:700"></span></div>`;
 function bindHelm(el){el.querySelectorAll('[data-hc]').forEach(b=>b.onclick=async()=>{const ok=el.querySelector('[data-hok]');try{await navigator.clipboard.writeText(logText(+b.dataset.hc));ok.textContent='Copied!'}catch(e){ok.textContent='Copy did not work here. Type it into Helm.'}})}
 
@@ -429,7 +431,7 @@ function runQuiz(box){let qi=0,score=0;const order=shuffle(QZ.map((_,i)=>i));
 function reviewModule(){const less=P.filter(p=>['v1','match','order','spot'].includes(p.id));less.forEach(p=>{delete S.done[p.id];delete S.d[p.id];delete S.d['vp_'+p.id];delete S.d['miss_'+p.id]});S.cur=P.findIndex(p=>less.includes(p));save();render();window.scrollTo(0,0)}
 
 /* ---------- submission ---------- */
-function report(){const s=D('self')||{},lg=D('log')||[],q=D('quizLog')||[];return [`Level: ${L().n}`,`Client: ${isMe()?'Myself':cname()+(D('client')==='own'?' (own client)':'')}`,`Work: ${D('line')||''}`,`Reflection: ${D('refl')||''}`,`Self-check (1-5): ${CRIT.map(c=>s[c[0]]||'-').join(' / ')}`,`Quiz: ${q.length?Math.max(...q.map(x=>x.s)):0}/10`,`Growth Log: ${lg.length} entries, ${lg.reduce((a,e)=>a+(+(e&&e.mins)||0),0)} minutes`,`Changed after testing: ${D('chg')||''}`].join('\n')}
+function report(){const s=D('self')||{},lg=D('log')||[],q=D('quizLog')||[];return [`Level: ${L().n}`,`Client: ${isMe()?'Myself':cname()+(D('client')==='own'?' (own client)':'')}`,`Work: ${D('line')||''}`,`Reflection: ${D('refl')||''}`,`Self-check (1-5): ${CRIT.map(c=>s[c[0]]||'-').join(' / ')}`,`Quiz: ${q.length?Math.max(...q.map(x=>x.s)):0}/10`,`Growth Log: ${lg.filter(Boolean).length} entries, ${lg.reduce((a,e)=>a+(+(e&&e.mins)||0),0)} minutes`,`Changed after testing: ${D('chg')||''}`,...(F?F.report():[])].join('\n')}
 function mountSubmit(el){const g=i=>el.querySelector(i),nm=g('#snm'),lk=g('#slink'),sh=g('#sshare'),rf=g('#sref'),msg=g('#smsg');
  nm.value=D('name')||'';nm.oninput=()=>D('name',nm.value);rf.value=D('refl')||'';rf.oninput=()=>D('refl',rf.value);lk.value=D('slink')||'';lk.oninput=()=>D('slink',lk.value);
  const drawSh=()=>{const on=!!D('sshare');sh.classList.toggle('on',on);sh.setAttribute('aria-pressed',on);sh.querySelector('.box').innerHTML=on?I('check'):''};drawSh();sh.onclick=()=>{D('sshare',!D('sshare'));drawSh()};
@@ -447,18 +449,18 @@ const done=id=>!!S.done[id];
 const firstOpen=()=>{const i=P.findIndex(p=>!S.done[p.id]&&!p.opt);return i<0?P.length-1:i};
 const reach=i=>review||i<=Math.max(firstOpen(),S.cur);
 function mark(id){if(S.done[id])return;S.done[id]=true;const p=P.find(x=>x.id===id);if(p&&p.cp&&!(D('cps')||[]).includes(p.cp[0])){D('cps',(D('cps')||[]).concat(p.cp[0]));D('lastCp',p.cp[1]);post('pflx_mod_checkpoint',{checkpointId:p.cp[0],label:p.cp[1]})}
- const q=D('quizLog')||[];post('pflx_mod_progress',{percent:pct()});post('pflx_mod_stat',{stats:[{key:'quiz',label:'Quiz',value:q.length?Math.max(...q.map(x=>x.s)):0,max:10},{key:'growthLog',label:'Growth Log',value:(D('log')||[]).filter((_,i)=>logOk(i)).length,max:L().logs}]});save()}
+ const q=D('quizLog')||[];post('pflx_mod_progress',{percent:pct()});post('pflx_mod_stat',{stats:[{key:'quiz',label:'Quiz',value:q.length?Math.max(...q.map(x=>x.s)):0,max:10},{key:'growthLog',label:'Growth Log',value:(D('log')||[]).filter((_,i)=>logOk(i)).length,max:F?F.logs:L().logs}]});save()}
 function finish(id,quiet){mark(id);if(!quiet)render(true);else bar()}
 /* done without redrawing the page, so typing is never interrupted */
 function finishLive(id){if(S.done[id])return;mark(id);const t=document.getElementById('task');if(t){t.outerHTML=task('',true);document.getElementById('task').classList.add('pop')}bar()}
 function go(i){if(i<0||i>=P.length||!reach(i))return;clearInterval(qTimer);clearInterval(slT);S.cur=i;save();stopSay();render();window.scrollTo(0,0);document.getElementById('stage').focus({preventScroll:true})}
 function bar(){const cp=P[S.cur];S.pid=cp.id;if((cp.opt||cp.auto)&&!S.done[cp.id])mark(cp.id);
- document.getElementById('uname').innerHTML=cp.u?'Phase '+cp.u+'<span class="lvn"> · '+L().n+'</span>':plain(C.t);
+ document.getElementById('uname').innerHTML=cp.u?(cp.g?F.cpName(cp.g):'Phase '+cp.u)+'<span class="lvn"> · '+L().n+'</span>':plain(C.t);
  const pc=pct();document.getElementById('pct').textContent=pc+'%';
  document.getElementById('track').innerHTML=P.map((p,i)=>`<div class="seg ${S.done[p.id]?'done':''} ${i===S.cur?'cur':''} ${i&&p.u!==P[i-1].u?'ustart':''}"></div>`).join('')+`<div class="head" style="left:calc(${(S.cur+.5)/P.length*100}% - 1.5px)"></div>`;
  const nx=document.getElementById('next'),last=S.cur===P.length-1,ok=S.done[cp.id]||review;nx.disabled=!ok||last;nx.innerHTML=ok?'Next'+I('chevron-right'):I('lock')+'Next';nx.style.visibility=last?'hidden':'visible';
  document.getElementById('back').style.visibility=S.cur?'visible':'hidden';
- document.getElementById('tocList').innerHTML=P.map((p,i)=>`${!i||p.u!==P[i-1].u?`<p class="toch">${p.u?'Phase '+p.u+' · ':''}${UNITS[p.u].name}</p>`:''}<button class="toc ${i===S.cur?'cur':''} ${S.done[p.id]?'d':''}" data-g="${i}" ${reach(i)?'':'disabled'}><span class="st">${I(S.done[p.id]?'circle-check':reach(i)?'circle':'lock')}</span><span>${i+1}. ${p.t}${p.opt?' <span class="mut">optional</span>':''}</span></button>`).join('');
+ document.getElementById('tocList').innerHTML=P.map((p,i)=>`${!i||p.u!==P[i-1].u?`<p class="toch">${p.u?'Phase '+p.u+' · ':''}${UNITS[p.u].name}</p>`:''}${p.g&&p.g!==(P[i-1]||{}).g?`<p class="tocg">${F.ref(p.g)}</p>`:''}<button class="toc ${i===S.cur?'cur':''} ${S.done[p.id]?'d':''}" data-g="${i}" ${reach(i)?'':'disabled'}><span class="st">${I(S.done[p.id]?'circle-check':reach(i)?'circle':'lock')}</span><span>${i+1}. ${p.t}${p.opt?' <span class="mut">optional</span>':''}</span></button>`).join('');
  document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{closeD();go(+b.dataset.g)})}
 function render(pulse){const p=P[S.cur],el=document.getElementById('stage');document.body.style.setProperty('--pagebg','url('+A+BG[p.u]+'.jpg)');document.getElementById('rv').hidden=!review;el.innerHTML=p.html();p.mount&&p.mount(el);bar();if(pulse){const t=document.getElementById('task');t&&t.classList.add('pop')}}
 function stopSay(){try{speechSynthesis.cancel()}catch(e){}}
@@ -478,6 +480,8 @@ document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target
 /* ---------- Nexus Studio beside the module ---------- */
 if(shell){document.addEventListener('click',e=>{if(e.target.closest('[data-nxo]'))openStudio()});
  window.addEventListener('message',e=>{if(e.source!==window.parent||e.origin!==location.origin)return;const m=e.data;if(m&&m.v===1&&m.type==='studio_state'){studio=m.payload;document.querySelectorAll('[data-nxs]').forEach(x=>x.innerHTML=nexIn())}})}
+
+if(C.flow)F=window.PFLX_FLOW({C,LIB,ALL,UNITS,LV,D,I,S:()=>S,isS,isMe,cname,needs,who,kick,task,done,v,esc,plain,fill,ticks,mountTicks,fieldsPage,mountFields,nexBtn,zoomFig,bindZoom,bindHelm,finishLive,finish,render,save,reveal,tapCard,logOk,logStart,logEnd,mountLogStart,mountLogEnd,helmBox});
 
 /* ---------- Core Pathways connection ---------- */
 function start(){buildPages();if(!reach(S.cur))S.cur=firstOpen();render()}
