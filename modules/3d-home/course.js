@@ -237,5 +237,11 @@ window.COURSE={
  "crit": [
   "My home fits the person who lives there.",
   "People can walk through every room with ease."
- ]
+ ],
+ "deck": {
+  "title": "dk-3d-home",
+  "dept": "dk-3d-dept",
+  "deptName": "The Third Dimension",
+  "bg": "dk-3d-grid"
+ }
 };

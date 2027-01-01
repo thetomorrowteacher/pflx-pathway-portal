@@ -239,5 +239,11 @@ window.COURSE={
  "crit": [
   "My model has a flat base, thick walls and no loose parts.",
   "I exported a file that a 3D printer can use."
- ]
+ ],
+ "deck": {
+  "title": "dk-3d-3dprint",
+  "dept": "dk-3d-dept",
+  "deptName": "The Third Dimension",
+  "bg": "dk-3d-grid"
+ }
 };
