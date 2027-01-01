@@ -20,6 +20,9 @@ const bindCopy=(el,txt)=>{const b=el.querySelector('[data-cb]');if(b)b.onclick=a
 /* a page is done when every test passes; it is checked again after each change */
 const watch=(el,id,all)=>{const f=()=>{if(all())finishLive(id)};el.addEventListener('input',f);el.addEventListener('click',()=>setTimeout(f,0));f()};
 const ticked=(k,n)=>(D(k)||[]).length>=n;
+/* the Activity Guide's AI helpers (course.guide.ai). gem: the same helper is also an X-Gem inside X-Bot */
+const aiCard=(k,more)=>{const a=G.ai[k];return `<div class="card" style="margin-top:18px"><b class="big">${I(a.ic)} ${a.n}</b><p style="margin:6px 0 12px">${a.d}</p>${more||''}<div class="chips">${link(LK[a.u],a.b||'Open '+a.n)}</div>${a.gem?`<p class="mut" style="margin:10px 0 0">You can also open X-Bot in PFLX. Tap X-Gems.</p>`:''}</div>`};
+const withAi=(p,k,when)=>{const h=p.html;p.html=function(){return h.call(this)+(when&&!when()?'':aiCard(k))};return p};
 /* ticks that save, but do not finish the page on their own */
 const mountSoft=(el,k)=>{const b=el.querySelector('[data-t="'+k+'"]');mountTicks(b,k,1e9)};
 const soft=(k,a)=>`<div data-t="${k}">${ticks(k,a)}</div>`;
@@ -51,7 +54,7 @@ const buildPage=(id,h,lead)=>{const c=CP[id],pid='cp'+NUM(id);
  return Object.assign(Object.defineProperties({},Object.getOwnPropertyDescriptors(cpOf(id))),{id:pid,g:id,u:2,t:h,
  say:`Checkpoint ${LT(id)}. ${h}. ${lead} Build for ${c.s} session${c.s>1?'s':''}. Each session is thirty minutes or more. Fill in your Growth Log. Then turn it in.`});};
 const addBuild=(id,h,lead)=>{const c=CP[id],T=TESTER[id],p=buildPage(id,h,lead),pid=p.id;
- p.html=()=>`${head(T?'users':'wrench',REF(id),h,lead)}${shut(id)?shutNote(id):`${task(`${T?'1 Tester Card, ':''}${c.s} session${c.s>1?'s':''} and turn in`,done(pid))}${T?testCard(id):''}<p style="margin:0 0 4px" class="chips">${nexBtn()}${link(LK.protodev,'Open ProtoDev')}</p>${sessHtml(c)}<div style="margin-top:18px">${turnIn(id,'Your Growth Log is attached.')}</div>${done(pid)?'':shutBox(id)}`}`;
+ p.html=()=>`${head(T?'users':'wrench',REF(id),h,lead)}${shut(id)?shutNote(id):`${task(`${T?'1 Tester Card, ':''}${c.s} session${c.s>1?'s':''} and turn in`,done(pid))}${T?testCard(id):''}<p style="margin:0 0 4px" class="chips">${nexBtn()}</p>${sessHtml(c)}${aiCard('protodev')}${T?aiCard('feedforward'):''}<div style="margin-top:18px">${turnIn(id,'Your Growth Log is attached.')}</div>${done(pid)?'':shutBox(id)}`}`;
  p.mount=el=>{bindShut(el,id,pid);if(shut(id))return;sessMount(el);mountSoft(el,'ti'+id);if(T)fieldsSoft(el,tk(id));
   watch(el,pid,()=>sessOk(c)&&ticked('ti'+id,1)&&(!T||tk(id).every(ok)))};
  return p};
@@ -114,14 +117,14 @@ tickPage('next3','',2,'Go do 3 projects','Now do three projects in Core Pathways
 /* CP3 */
 fieldPage('cprof','CP3',1,'Client Profile','Make your Client Profile. Talk to your client. Write what you learn.','user','Empathy',()=>isMe()?'Ask yourself. Write short answers.':`Talk to ${esc(cname())}. Write what you learn.`,
  ()=>[{k:'cp_prob',l:'What is the problem?',pick:isS()&&LIB.CL[D('client')]?[plain(LIB.CL[D('client')][3])]:null},{k:'cp_want',l:isMe()?'What do you want?':'What do they want?'},{k:'cp_stop',l:isMe()?'What stops you?':'What stops them?'}],
- ()=>`<div class="chips" style="margin-top:18px">${isMe()||D('client')==='own'?'':link(LK.briefing,'Client Briefing')+link(LK.clientcall,'Talk to my client in ClientCall')}${link(LK.profile,'Client Profile slide')}</div>`),
+ ()=>`<div class="chips" style="margin-top:18px">${isMe()||D('client')==='own'?'':link(LK.briefing,'Client Briefing')}${link(LK.profile,'Client Profile slide')}</div>`),
 turnPage('CP3',['Copy your Client Profile to your portfolio. It is slide 6.','Copy your Empathy Map to your portfolio. It is slide 7.','Tap <b>Turn in</b> on Checkpoint 3 in Google Classroom.'],'Copy my answers for Canva',()=>`CLIENT PROFILE\nClient: ${cname()}\nProblem: ${D('cp_prob')||''}\nWants: ${D('cp_want')||''}\nWhat stops them: ${D('cp_stop')||''}\n\nEMPATHY MAP\n${em()}\nProblem statement: ${problem()}`),
 
 /* CP4 */
 fieldPage('worst','CP4',1,'3 worst ideas','SparkLab, round one. Write three terrible ideas for the problem. Bad ideas help you find good ones.','zap','SparkLab · Round 1',()=>`Write 3 terrible ideas. Be silly. <br><span class="mut">${esc(problem())}</span>`,
  ()=>[0,1,2].map(i=>({k:'w'+i,l:'Worst idea '+(i+1),ph:['Make it louder','Hide the problem','Ask nobody'][i]})),()=>`<div class="chips" style="margin-top:18px">${link(LK.sparklab,'Open SparkLab')}${link(LK.form,'Ideation Form')}</div>`),
 fieldPage('flip','CP4',1,'Flip them','SparkLab, round two. Turn each bad idea into a good one.','refresh-cw','SparkLab · Round 2','Turn each bad idea into a good one.',
- ()=>[0,1,2].map(i=>({k:'fl'+i,l:`<span class="mut">Bad:</span> ${v('w'+i)}`,ph:'The good idea is…'})),()=>`<div class="chips" style="margin-top:18px">${link(LK.thinktable,'Get help from ThinkTable')}</div>`),
+ ()=>[0,1,2].map(i=>({k:'fl'+i,l:`<span class="mut">Bad:</span> ${v('w'+i)}`,ph:'The good idea is…'}))),
 {id:'merge',g:'CP4',u:1,t:'Make 1 big idea',say:'Put your three ideas together. Make one big idea. Then make four pictures of it from different sides.',
  html(){return `${head('puzzle','Ideate','Make 1 big idea','Put your 3 good ideas together.')}${task('Write 1 sentence. Make 4 pictures.',done('merge'))}
  <ul>${[0,1,2].map(i=>`<li>${v('fl'+i)}</li>`).join('')}</ul>${fieldsPage('merge',[{k:'line',l:'My big idea in one sentence',ph:C.eg,rows:2}])}
@@ -143,7 +146,7 @@ addBuild('CP8','Get ready to test','Finish 1 part that people can try.'),
  html(){return `${head('message-circle','FeedForward','Start FeedForward','It helps you ask testers good questions.')}${task('Get 4 files. Start the chat.',done('ff'))}
  <p class="big" style="margin:0 0 10px">Your 4 files</p>${soft('ffiles',['Your Brand Board','Your Project Development slide','Your Build Map','A photo of your build now'])}
  <p class="big" style="margin:20px 0 10px">Start it</p>${soft('ffgo',['Get the FeedForward file. Put it in your AI chat.','Paste the start words. Answer its questions.'])}
- <div class="chips">${link(LK.feedforward,'Get the FeedForward file')}</div>${copyBox('Copy the start words')}
+ ${aiCard('feedforward')}${copyBox('Copy the start words')}
  <div class="card" style="margin-top:18px"><b class="big">Your 4 testers</b><p style="margin:6px 0 0">2 classmates, 1 adult, 1 pro. You do 1 tester in each checkpoint.</p></div>`},
  mount(el){mountSoft(el,'ffiles');mountSoft(el,'ffgo');bindCopy(el,()=>'You are now FeedForward. Read the attached file and follow it exactly for the rest of this chat. Start now.');watch(el,'ff',()=>ticked('ffiles',4)&&ticked('ffgo',2))}},
 addBuild('CP9','Test 1: a classmate','Test it. Change it. Keep building.'),
@@ -172,13 +175,17 @@ fieldPage('pitch','CP14',3,'Pitch Card','Make your Pitch Card. Key words only. T
 ];
 
 /* ---------- The Alter Ego, guide 1 and 2: added to the Personal Branding module, steps 1 to 6 of the guide ---------- */
-const step6=['<b>Name:</b> easy to say and spell','<b>Logo:</b> in color, in white, in black','<b>Slogan:</b> short and strong','<b>Vision:</b> 1 sentence','<b>Colors:</b> 3 to 5, with their codes','<b>Fonts:</b> 1 for titles, 1 for text'];
+const step6=['<b>Name:</b> easy to say and spell','<b>Logo:</b> all 3 versions','<b>Slogan:</b> short and strong','<b>Vision:</b> 1 sentence','<b>Colors:</b> 3 to 5, with their codes','<b>Fonts:</b> 1 for titles, 1 for text'];
 if(AE){const A1=[
  tickPage('port','CP1',1,'Open your portfolio','Open your Canva portfolio. Add your name. Name the file.','folder-open',REF('CP1'),'All your projects go in here.',['Open the portfolio template. Make your own copy.','Add your name to the first slide.','Name it: <b>[Your name] Digital Portfolio</b>.'],()=>`<div class="chips" style="margin-top:16px">${link(LK.portfolio,'Portfolio template')}</div>`),
- tickPage('trait','CP1',1,'Who is your character?','Do the Personality Trait Inventory. Then get a prompt for your character.','theater',REF('CP1'),'Your answers make your character.',['Do the Personality Trait Inventory in your portfolio.','Take a picture of it. Add it to Character Forge.','Ask: “Use the attachment to give me a Prompt for my Character.”','Copy the prompt into your portfolio.'],()=>`<div class="chips" style="margin-top:16px">${link(LK.forge,'Open Character Forge')}</div>`),
+ tickPage('trait','CP1',1,'Who is your character?','Do the Personality Trait Inventory. Then get a prompt for your character.','theater',REF('CP1'),'Your answers make your character.',['Do the Personality Trait Inventory in your portfolio.','Take a picture of it. Add it to Character Forge.','Ask: “Use the attachment to give me a Prompt for my Character.”','Copy the prompt into your portfolio.'],()=>aiCard('forge')),
  turnPage('CP1',['Check your Trait Inventory slide.','Check your Character Prompt slide.','Tap <b>Turn in</b> on Checkpoint 1 in Google Classroom.'])],
 A2=[
- tickPage('cslide','CP2',2,'Character Profile','Make your Character Profile slide. Use the same Character Forge chat.','id-card',REF('CP2'),'Use the same Character Forge chat.',['Ask: “Create an image of my character.”','Ask for a background from its world. Make it your own idea, not a show you know.','Add the picture to your Character Profile slide.','Copy the details: name, powers, gear.','Make the name stand out. Make the words easy to read.'],()=>`<div class="chips" style="margin-top:16px">${link(LK.forge,'Open Character Forge')}</div>`),
+ tickPage('cslide','CP2',2,'Character Profile','Make your Character Profile slide. Use the same Character Forge chat.','id-card',REF('CP2'),'Use the same Character Forge chat.',['Ask: “Create an image of my character.”','Ask for a background from its world. Make it your own idea, not a show you know.','Add the picture to your Character Profile slide.','Copy the details: name, powers, gear.','Make the name stand out. Make the words easy to read.'],()=>aiCard('forge')),
+ tickPage('logo1','CP2',2,'Logo: 3 ideas','Draw three logo ideas on paper. One with your name. One symbol. One mascot. Then circle the best one.','pencil',REF('CP2'),'A logo is a small picture that means you. Draw on paper first.',['<b>Name:</b> draw your brand name, or its first letter.','<b>Symbol:</b> draw 1 thing from your character. A power, a mark or gear.','<b>Mascot:</b> draw your character’s face. Use only big shapes.','Circle the one that is easy to remember.'],()=>aiCard('forge','<p style="margin:0 0 12px">Stuck? Ask for ideas in the same chat. You draw the logo.</p>')+copyBox('Copy the logo question'),el=>bindCopy(el,()=>'Help me design my logo. Use my character. Give me 3 simple ideas: 1 with my name, 1 symbol, and 1 mascot.')),
+ {id:'logo2',g:'CP2',u:2,t:'Logo: 3 versions',say:'Make your logo in Nexus Studio. Use simple shapes. Make one in color, one in white and one in black.',
+  html(){return `${head('pen-tool',REF('CP2'),'Logo: 3 versions','Build your best idea in Nexus Studio.')}${task('Do all 5 steps',done('logo2'))}<div class="nxg"><div>${ticks('logo2',['Tap <b>Art</b>. Tap <b>New drawing</b>. Tap <b>Vector</b>.','Build it with 3 to 5 simple shapes. Do not copy a famous logo.','Make it very small. Can you still see what it is?','Make 3 versions: color, all black, and all white on a dark page.','Open <b>Send or save…</b> Tap <b>Save PNG</b> for each one.'])}<div class="chips" style="margin-top:16px">${nexBtn()}${link(LK.logovideo,'Watch: logos')}</div></div>${zoomFig('artv','Nexus Studio, Art, Vector')}<figcaption>Tap the picture to make it bigger.</figcaption></figure></div>`},
+  mount(el){mountTicks(el,'logo2',5);bindZoom(el)}},
  tickPage('bboard','CP2',2,'Brand Board','Make your Brand Board slide. Use the brand you made in Nexus Studio.','palette',REF('CP2'),'Use the brand you made in Nexus Studio.',step6,()=>`<div class="chips" style="margin-top:16px">${link(LK.bbvideo,'Watch: how to make a Brand Board')}${link(LK.bbdone,'See a finished one')}</div>`),
  turnPage('CP2',['Check your Character Profile slide.','Check your Brand Board slide.','Tap <b>Turn in</b> on Checkpoint 2 in Google Classroom.'])];
  ALL.forEach(p=>{p.cp=null;p.g=''});
@@ -194,6 +201,9 @@ const ORDER=ORDERS[PART]||{0:['welcome','goals','cpmap'],
 2:['next3','bring','order','spot'],
 3:['CP14','v1','vision','ccard','brandit','explan','last','folio','pitch','record','quiz','self','submit','finish']};
 const pool={};ALL.concat(MINE).forEach(p=>pool[p.id]=p); /* ours replace the engine's pages with the same id */
+if(BB)['cprof','emap'].forEach(k=>withAi(pool[k],'clientcall',()=>!isMe()));
+if(PART==='sparklab')withAi(pool.flip,'thinktable');
+if(PART==='workshop')withAi(pool.plan,'protodev');
 const next=[];Object.keys(ORDER).forEach(u=>{let g='';ORDER[u].forEach(id=>{if(CP[id]||!id){g=id;return}const p=pool[id];if(!p)throw new Error('Guide module: no page '+id);p.u=+u;p.g=g;
  if(!MINE.includes(p))p.cp=null;next.push(p)})});
 ALL.splice(0,ALL.length,...next);

@@ -29,12 +29,66 @@ window.COURSE={
    "bbdone": "https://drive.google.com/file/d/1b8A7aFW5lC73jjIxM3Hx3lUo1LLo-Unp/view",
    "briefing": "https://docs.google.com/presentation/d/e/2PACX-1vQ72bPxm9Kn5lMdnE4g_Tf1evJn3ZcV7yW7zj4U9HdlRwOwahnOZZ0fa0Wl9tEgl40GlRA8JNQwL23S/pub",
    "clientcall": "https://gemini.google.com/gem/1lHxVbRQKPZKU7iJrimTMvNiOCmCgVeYp",
+   "logovideo": "https://www.youtube.com/watch?v=RBTiTcHm_ac&t=17s",
    "profile": "https://canva.link/g3swbn7quo6ywr4",
    "sparklab": "https://pflxsparklab.my.canva.site/",
    "form": "https://canva.link/6vwh7opmw3fzubf",
    "thinktable": "https://gemini.google.com/gem/008e61cf5816",
    "protodev": "https://gemini.google.com/gem/13hACoHOicvsImpHROFAjDKWCJTNYTqs-",
    "feedforward": "https://drive.google.com/file/d/1LHRX_Doaf0BB-k6u7mJ8RGsnfvOw0Vjb/view"
+  },
+  "ai": {
+   "forge": {
+    "n": "Character Forge",
+    "ic": "theater",
+    "d": "It turns your traits into a character.",
+    "u": "forge",
+    "gem": 1,
+    "in": [
+     "alterego"
+    ]
+   },
+   "clientcall": {
+    "n": "ClientCall",
+    "ic": "message-circle",
+    "d": "Talk to your client. Ask what they need.",
+    "u": "clientcall",
+    "gem": 1,
+    "in": [
+     "brandbuilder"
+    ]
+   },
+   "thinktable": {
+    "n": "ThinkTable",
+    "ic": "lightbulb",
+    "d": "It helps your team make bad ideas good.",
+    "u": "thinktable",
+    "gem": 1,
+    "in": [
+     "sparklab"
+    ]
+   },
+   "protodev": {
+    "n": "ProtoDev",
+    "ic": "wrench",
+    "d": "Your build coach. It makes your Build Map.",
+    "u": "protodev",
+    "gem": 1,
+    "in": [
+     "workshop",
+     "feedforward"
+    ]
+   },
+   "feedforward": {
+    "n": "FeedForward",
+    "ic": "users",
+    "d": "It helps you ask testers good questions. Put the file in your AI chat.",
+    "u": "feedforward",
+    "b": "Get the FeedForward file",
+    "in": [
+     "feedforward"
+    ]
+   }
   },
   "letters": {
    "Alpha": [
