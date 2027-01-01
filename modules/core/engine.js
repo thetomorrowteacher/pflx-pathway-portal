@@ -61,9 +61,6 @@ const best=()=>D('best')||D('line')||'My best idea';
 /* ---------- Nexus Studio steps for this module: open, build, save ---------- */
 const TAB={'3d':['world','3D &amp; Games'],design:['design','Design'],art:['art','Art'],sound:['sound','Sound'],video:['video','Video'],pre:['plan','Pre-Production'],post:['post','Post-Production']};
 const NX=[[TAB[C.tab][0],'Open Nexus Studio','Your studio for this module.',['Tap <b>Open Nexus Studio</b>.','Sign in with your brand name or email, and your PIN.',`Tap <b>${TAB[C.tab][1]}</b> at the top.`]]].concat(C.nx.map(x=>typeof x==='string'?LIB.R[x]:x),[LIB.SAVE[C.save]]);
-const outBtn=o=>`<a class="btn pri" href="${o[1]}" target="_blank" rel="noopener" style="text-decoration:none">${I('external-link')}${o[0]}</a>`;
-const sample=x=>x[5]?`<pre tabindex="0" aria-label="Words to copy" style="margin:6px 0 10px;padding:14px;overflow-x:auto;max-width:100%;border:1.5px solid var(--line,rgba(63,240,255,.38));border-radius:8px;background:rgba(4,12,30,.7);font:16px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#eef6ff"><code>${esc(x[5])}</code></pre><button class="btn" data-copy>${I('copy')}Copy</button>`:'';
-function bindCopy(el){const b=el.querySelector('[data-copy]');if(b)b.onclick=()=>{const c=el.querySelector('pre code'),ok=()=>{b.lastChild.textContent='Copied'},pick=()=>{const r=document.createRange();r.selectNodeContents(c);const s=getSelection();s.removeAllRanges();s.addRange(r);b.lastChild.textContent='Now press copy'};navigator.clipboard?navigator.clipboard.writeText(c.textContent).then(ok,pick):pick()}}
 const zoomFig=(shot,al)=>`<figure class="shot"><button class="zoom" data-z="${shot}" aria-label="Make the picture bigger: ${esc(al)}"><img src="${A}n_${shot}.jpg" alt="Nexus Studio: ${esc(al)}" loading="lazy">${I('zoom-in')}</button>`;
 
 /* ---------- quiz: 4 from the module, up to 4 made from its key words, then shared ones ---------- */
@@ -173,18 +170,17 @@ const ALL=[
  html(){return `${kick('sprout','Helm · Daily Growth Log')}<h2>Before you build</h2><p class="lead">Growth Log, entry 1. Where are you now?</p>${task('Fill in both boxes',done('log1'))}${logStart(0)}`},
  mount(el){mountLogStart(el,0,()=>finishLive('log1'))}},
 
-/* a step can also have x[4]=[label,url] for another tool, and x[5]=a sample to copy */
-...NX.map((x,i)=>({id:'nx'+i,u:2,on:i?'starter novice':'starter novice pro',cp:i===NX.length-1?['beta','Beta: first build done']:null,t:(x[4]?'':'Nexus: ')+plain(x[1]),
+...NX.map((x,i)=>({id:'nx'+i,u:2,on:i?'starter novice':'starter novice pro',cp:i===NX.length-1?['beta','Beta: first build done']:null,t:'Nexus: '+plain(x[1]),
  get say(){return plain(fill(x[1]))+'. '+plain(fill(x[2]))+' '+x[3].map((s,j)=>'Step '+(j+1)+'. '+plain(fill(s))).join(' ')},
- html(){return `${x[4]?kick('external-link','Another tool'):kick('box','Nexus Studio')}<h2>${fill(x[1])}</h2><p class="lead">${fill(x[2])}</p>${task('Do each step. Then tick it.',done('nx'+i))}
- <div class="${x[0]?'nxg':''}"><div>${ticks('nx'+i,x[3].map(fill))}${sample(x)}<p style="margin:16px 0 0">${x[4]?outBtn(x[4]):nexBtn()}</p></div>
- ${x[0]?`${zoomFig(x[0],plain(x[1]))}<figcaption>Tap the picture to make it bigger.</figcaption></figure>`:''}</div>`},
- mount(el){mountTicks(el,'nx'+i,x[3].length);bindZoom(el);bindCopy(el)}})),
+ html(){return `${kick('box','Nexus Studio')}<h2>${fill(x[1])}</h2><p class="lead">${fill(x[2])}</p>${task('Do each step. Then tick it.',done('nx'+i))}
+ <div class="nxg"><div>${ticks('nx'+i,x[3].map(fill))}<p style="margin:16px 0 0">${nexBtn()}</p></div>
+ ${zoomFig(x[0],plain(x[1]))}<figcaption>Tap the picture to make it bigger.</figcaption></figure></div>`},
+ mount(el){mountTicks(el,'nx'+i,x[3].length);bindZoom(el)}})),
 
 {id:'nxbrief',u:2,on:'pro',t:'Pro brief',cp:['beta','Beta: first build done'],say:'Your pro brief. Build it your way in Nexus Studio. Tick each part when it is done.',
  html(){return `${kick('crown','Pro brief')}<h2>Build it your way</h2><p class="lead">No steps this time. Just the target.</p>${task(`Tick all ${C.pro.length} parts`,done('nxbrief'))}
  ${ticks('nxbrief',C.pro.map(fill))}<p style="margin:16px 0 0">${nexBtn()}</p>
- <details class="more"><summary>${I('image')}Need a reminder? See the steps</summary><div class="grid" style="padding:8px 0 14px">${NX.slice(1).map(x=>x[0]?`${zoomFig(x[0],plain(x[1]))}<figcaption><b>${fill(x[1])}</b><br>${x[3].map(fill).join(' ')}</figcaption></figure>`:`<div class="card"><b>${fill(x[1])}</b><br>${x[3].map(fill).join(' ')}<p style="margin:10px 0 0">${outBtn(x[4])}</p></div>`).join('')}</div></details>`},
+ <details class="more"><summary>${I('image')}Need a reminder? See the steps</summary><div class="grid" style="padding:8px 0 14px">${NX.slice(1).map(x=>`${zoomFig(x[0],plain(x[1]))}<figcaption><b>${fill(x[1])}</b><br>${x[3].map(fill).join(' ')}</figcaption></figure>`).join('')}</div></details>`},
  mount(el){mountTicks(el,'nxbrief',C.pro.length);bindZoom(el)}},
 
 {id:'log2',u:2,t:'Growth Log: end',say:'Finish your Growth Log. Write what you have now, your minutes, and your next goal.',
@@ -265,6 +261,16 @@ const ALL=[
 ];
 /* mix the video answers, so the right one is not always first */
 Object.values(VIDS).forEach(V=>V.segs.forEach(g=>g.qs.forEach(q=>{const r=q.o[q.a];q.o=shuffle(q.o);q.a=q.o.indexOf(r)})));
+
+/* ---------- build steps with more: x[4]=[label,url] opens another tool, x[5]=words or code to copy ---------- */
+const outBtn=o=>`<a class="btn pri" href="${o[1]}" target="_blank" rel="noopener" style="text-decoration:none">${I('external-link')}${o[0]}</a>`;
+const sampleBox=t=>`<pre tabindex="0" aria-label="Words to copy" style="margin:6px 0 10px;padding:14px;overflow-x:auto;max-width:100%;border:1.5px solid var(--line);border-radius:8px;background:var(--soft);font:16px/1.5 ui-monospace,Menlo,Consolas,monospace"><code>${esc(t)}</code></pre><button class="btn" data-copy>${I('copy')}<span>Copy</span></button>`;
+NX.forEach((x,i)=>{const p=(x[4]||x[5])&&ALL.find(p=>p.id==='nx'+i);if(!p)return;const html=p.html,mount=p.mount,id='nx'+i;
+ if(x[4]){p.t=plain(x[1]);p.html=()=>`${kick('external-link','Another tool')}<h2>${fill(x[1])}</h2><p class="lead">${fill(x[2])}</p>${task('Do each step. Then tick it.',done(id))}${ticks(id,x[3].map(fill))}<p style="margin:16px 0 0">${outBtn(x[4])}</p>`}
+ else p.html=()=>html().replace('<p style="margin:16px 0 0">',()=>sampleBox(x[5])+'<p style="margin:16px 0 0">');
+ p.mount=el=>{mount(el);const b=el.querySelector('[data-copy]');if(b)b.onclick=()=>{const say=t=>b.lastChild.textContent=t,c=el.querySelector('pre code'),pick=()=>{const r=document.createRange(),s=getSelection();r.selectNodeContents(c);s.removeAllRanges();s.addRange(r);say('Now press copy')};navigator.clipboard?navigator.clipboard.writeText(c.textContent).then(()=>say('Copied'),pick):pick()}}});
+/* the Pro reminder list: a step in another tool has no picture, so it gets a button */
+if(C.nx.some(x=>x[4]&&typeof x!=='string')){const p=ALL.find(p=>p.id==='nxbrief'),html=p.html,o=NX.filter(x=>x[4]);let k;p.html=()=>{k=0;return html().replace(/<button class="zoom" data-z=""[\s\S]*?<\/button>/g,()=>outBtn(o[k++][4]))}}
 
 /* ---------- phases ---------- */
 const UNITS=[{name:'Start'},{name:'Empathy, Define, Ideate',ic:'lightbulb',blurb:(self?'Know yourself':'Know your client')+'. Find your idea.'},{name:'Prototype and Test',ic:'pen-tool',blurb:'Build it in Nexus Studio. Then test it.'},{name:'Exhibition',ic:'gallery-horizontal-end',blurb:'Share it. Submit it.'}];

@@ -217,7 +217,7 @@ window.COURSE={
    "A dragon can start as a robo dog.",
    [
     "Tap <b>3D &amp; Games</b>. Add a <b>Robo Dog</b>. Add wings and a tail from shapes.",
-    "Pick all the parts. Tap <b>Group</b>. Change its name to <b>Dragon</b>.",
+    "Pick all the parts. Tap <b>Group</b> (or look in <b>More tools</b>). Name it <b>Dragon</b> in <b>Inspector</b>.",
     "Build its cave. Add a <b>Treasure Chest</b> and a <b>Cloud</b>."
    ]
   ],
