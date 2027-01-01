@@ -262,6 +262,16 @@ const ALL=[
 /* mix the video answers, so the right one is not always first */
 Object.values(VIDS).forEach(V=>V.segs.forEach(g=>g.qs.forEach(q=>{const r=q.o[q.a];q.o=shuffle(q.o);q.a=q.o.indexOf(r)})));
 
+/* ---------- build steps with more: x[4]=[label,url] opens another tool, x[5]=words or code to copy ---------- */
+const outBtn=o=>`<a class="btn pri" href="${o[1]}" target="_blank" rel="noopener" style="text-decoration:none">${I('external-link')}${o[0]}</a>`;
+const sampleBox=t=>`<pre tabindex="0" aria-label="Words to copy" style="margin:6px 0 10px;padding:14px;overflow-x:auto;max-width:100%;border:1.5px solid var(--line);border-radius:8px;background:var(--soft);font:16px/1.5 ui-monospace,Menlo,Consolas,monospace"><code>${esc(t)}</code></pre><button class="btn" data-copy>${I('copy')}<span>Copy</span></button>`;
+NX.forEach((x,i)=>{const p=(x[4]||x[5])&&ALL.find(p=>p.id==='nx'+i);if(!p)return;const html=p.html,mount=p.mount,id='nx'+i;
+ if(x[4]){p.t=plain(x[1]);p.html=()=>`${kick('external-link','Another tool')}<h2>${fill(x[1])}</h2><p class="lead">${fill(x[2])}</p>${task('Do each step. Then tick it.',done(id))}${ticks(id,x[3].map(fill))}<p style="margin:16px 0 0">${outBtn(x[4])}</p>`}
+ else p.html=()=>html().replace('<p style="margin:16px 0 0">',()=>sampleBox(x[5])+'<p style="margin:16px 0 0">');
+ p.mount=el=>{mount(el);const b=el.querySelector('[data-copy]');if(b)b.onclick=()=>{const say=t=>b.lastChild.textContent=t,c=el.querySelector('pre code'),pick=()=>{const r=document.createRange(),s=getSelection();r.selectNodeContents(c);s.removeAllRanges();s.addRange(r);say('Now press copy')};navigator.clipboard?navigator.clipboard.writeText(c.textContent).then(()=>say('Copied'),pick):pick()}}});
+/* the Pro reminder list: a step in another tool has no picture, so it gets a button */
+if(C.nx.some(x=>x[4]&&typeof x!=='string')){const p=ALL.find(p=>p.id==='nxbrief'),html=p.html,o=NX.filter(x=>x[4]);let k;p.html=()=>{k=0;return html().replace(/<button class="zoom" data-z=""[\s\S]*?<\/button>/g,()=>outBtn(o[k++][4]))}}
+
 /* ---------- phases ---------- */
 const UNITS=[{name:'Start'},{name:'Empathy, Define, Ideate',ic:'lightbulb',blurb:(self?'Know yourself':'Know your client')+'. Find your idea.'},{name:'Prototype and Test',ic:'pen-tool',blurb:'Build it in Nexus Studio. Then test it.'},{name:'Exhibition',ic:'gallery-horizontal-end',blurb:'Share it. Submit it.'}];
 const BG=['studio-greenscreen','studio-greenscreen','bg-'+C.tab,'studio-room'];

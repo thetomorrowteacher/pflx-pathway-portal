@@ -22,3 +22,11 @@ document.body.innerHTML='<main><h1>'+C.t+'</h1><p>Host guide · '+C.pw+'. '+C.le
 '<h2>What you receive</h2><p>A link to the student’s video, their reflection, their self-check, their best quiz score, their Growth Log minutes, and what they changed after testing. Rewards wait until you approve. If you send it back, your note shows on the student’s submit page.</p>'+
 (pro.length?'<h2>Pro apps they can try</h2><p>'+pro.map(function(a){return a.n||a.name||a[0]}).filter(function(n){return n!=='Sound help'}).join(', ')+'</p>':'')+(C.credit?'<p>'+C.credit+'</p>':'')+'</main>';
 })();
+
+/* what a host needs before class: signature badges, tools and ages, a way in for everyone */
+(function(){
+'use strict';
+var C=window.COURSE,m=document.querySelector('main'),li=function(a){return '<ul>'+a.map(function(x){return '<li><b>'+x[0]+':</b> '+x[1]+'</li>'}).join('')+'</ul>'};
+if(C.notes)m.insertAdjacentHTML('beforeend','<h2>Before you start</h2>'+li(C.notes));
+if(C.sig)m.insertAdjacentHTML('beforeend','<h2>Signature badges</h2><p>Each one has Level 1, 2 and 3, to match Starter, Novice and Pro.</p>'+li(C.sig));
+})();
