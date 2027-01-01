@@ -9,7 +9,7 @@
   "saveVersion": 1,
   "framework": "FLX",
   "description": "You make a real project for a client. You test it, and you plan an exhibit for it.",
-  "estimatedMinutes": 1140,
+  "estimatedMinutes": 400,
   "capabilities": {
     "progress": true,
     "stats": true,
@@ -58,7 +58,7 @@
     "tiers": {
       "starter": {
         "name": "Starter",
-        "estimatedMinutes": 1140,
+        "estimatedMinutes": 400,
         "suggestedReward": {
           "xc": 0,
           "badgeIds": [
@@ -68,7 +68,7 @@
       },
       "novice": {
         "name": "Novice",
-        "estimatedMinutes": 1140,
+        "estimatedMinutes": 400,
         "suggestedReward": {
           "xc": 0,
           "badgeIds": [
@@ -78,7 +78,7 @@
       },
       "pro": {
         "name": "Pro",
-        "estimatedMinutes": 1140,
+        "estimatedMinutes": 400,
         "suggestedReward": {
           "xc": 0,
           "badgeIds": [
@@ -97,106 +97,6 @@
         "seasonCheckpointId": "cp-2027-gamma",
         "turnInTaskId": "task-1787850000004",
         "growthLogSessions": 0
-      },
-      {
-        "id": "CP4",
-        "title": "SparkLab ideas",
-        "checkpoint": "CP4",
-        "letter": "Beta",
-        "project": "SparkLab",
-        "seasonCheckpointId": "cp-2027-gamma",
-        "turnInTaskId": "task-1787850000014",
-        "growthLogSessions": 0
-      },
-      {
-        "id": "CP5",
-        "title": "Start building",
-        "checkpoint": "CP5",
-        "letter": "Gamma",
-        "project": "Developer’s Workshop",
-        "seasonCheckpointId": "cp-2027-delta",
-        "turnInTaskId": "task-guide-cp5",
-        "growthLogSessions": 3
-      },
-      {
-        "id": "CP6",
-        "title": "Keep building",
-        "checkpoint": "CP6",
-        "letter": "Gamma",
-        "project": "Developer’s Workshop",
-        "seasonCheckpointId": "cp-2027-delta",
-        "turnInTaskId": "task-guide-cp6",
-        "growthLogSessions": 3
-      },
-      {
-        "id": "CP7",
-        "title": "Build more",
-        "checkpoint": "CP7",
-        "letter": "Gamma",
-        "project": "Developer’s Workshop",
-        "seasonCheckpointId": "cp-2027-delta",
-        "turnInTaskId": "task-guide-cp7",
-        "growthLogSessions": 3
-      },
-      {
-        "id": "CP8",
-        "title": "Get ready to test",
-        "checkpoint": "CP8",
-        "letter": "Gamma",
-        "project": "Developer’s Workshop",
-        "seasonCheckpointId": "cp-2027-delta",
-        "turnInTaskId": "task-guide-cp8",
-        "growthLogSessions": 1
-      },
-      {
-        "id": "CP9",
-        "title": "FeedForward test 1",
-        "checkpoint": "CP9",
-        "letter": "Delta",
-        "project": "FeedForward",
-        "seasonCheckpointId": "cp-2027-zeta",
-        "turnInTaskId": "task-guide-cp9",
-        "growthLogSessions": 3
-      },
-      {
-        "id": "CP10",
-        "title": "FeedForward test 2",
-        "checkpoint": "CP10",
-        "letter": "Delta",
-        "project": "FeedForward",
-        "seasonCheckpointId": "cp-2027-zeta",
-        "turnInTaskId": "task-guide-cp10",
-        "growthLogSessions": 3
-      },
-      {
-        "id": "CP11",
-        "title": "FeedForward test 3",
-        "checkpoint": "CP11",
-        "letter": "Delta",
-        "project": "FeedForward",
-        "seasonCheckpointId": "cp-2027-zeta",
-        "turnInTaskId": "task-guide-cp11",
-        "growthLogSessions": 3
-      },
-      {
-        "id": "CP12",
-        "title": "FeedForward test 4",
-        "checkpoint": "CP12",
-        "letter": "Delta",
-        "project": "FeedForward",
-        "seasonCheckpointId": "cp-2027-zeta",
-        "turnInTaskId": "task-guide-cp12",
-        "growthLogSessions": 3
-      },
-      {
-        "id": "CP13",
-        "title": "Last build test",
-        "checkpoint": "CP13",
-        "letter": "Delta",
-        "project": "FeedForward",
-        "seasonCheckpointId": "cp-2027-zeta",
-        "turnInTaskId": "task-guide-cp13",
-        "growthLogSessions": 2
       },
       {
         "id": "CP14",

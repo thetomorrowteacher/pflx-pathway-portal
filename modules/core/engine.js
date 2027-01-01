@@ -12,7 +12,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const plain=s=>String(s).replace(/<[^>]+>/g,'').replace(/&amp;/g,'and').replace(/☰ /g,'');
 const I=n=>{if(!ICONS[n])console.warn('missing icon',n);return `<svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||''}</svg>`};
 const fresh=()=>({mod:MOD,cur:0,pid:'welcome',done:{},d:{},tier:'',locked:false});
-let F=null; /* a course with its own flow, like BrandBuilder */
+let F=null,PID=''; /* F: a course with its own flow, like the Activity Guide projects */
 let S=fresh(),linked=false,review=QP.get('review')==='1';
 const shell=window.parent!==window&&QP.get('shell')==='1'; /* running inside the sidebar, next to Nexus Studio */
 const framed=window.parent!==window&&!(shell&&QP.get('solo')==='1');
@@ -69,7 +69,8 @@ const PT=C.parts.i,MT=PT.slice(0,C.match||PT.length);
 const QZ=(()=>{const q=C.quiz.map(x=>[x[0],x[1],0]);
  seeded(PT,'q').slice(0,4).forEach(p=>q.push([`Which word means: “${p[2]}”?`,[p[1]].concat(seeded(PT.filter(x=>x!==p),p[1]).slice(0,2).map(x=>x[1])),0]));
  seeded(LIB.QSHARED,'s').forEach(x=>{if(q.length<10)q.push([x[0],x[1],0])});return q.slice(0,10)})();
-const CRIT=[['tc1',C.crit[0]],['tc2',C.crit[1]],['tc3',`In my video, I explain my work with my voice.`],['tc4','My work is clear and finished.']];
+const CRIT=C.crit.concat(C.crit.length<4?['In my video, I explain my work with my voice.','My work is clear and finished.']:[]).map((t,i)=>['tc'+(i+1),t]);
+const hasQ=()=>P.some(p=>p.id==='quiz'); /* a short project module has no quiz and no video */
 
 /* ---------- pages: on = levels that see it, opt = levels where it can be skipped ---------- */
 const ALL=[
@@ -239,22 +240,22 @@ const ALL=[
  ${CRIT.map(c=>`<div class="q"><p>${c[1]}</p><div class="chips">${[1,2,3,4,5].map(n=>`<button class="chip num ${r[c[0]]===n?'right':''}" data-c="${c[0]}" data-n="${n}" aria-pressed="${r[c[0]]===n}" aria-label="${n} out of 5">${n}</button>`).join('')}</div></div>`).join('')}`},
  mount(el){el.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const r=D('self')||{};r[b.dataset.c]=+b.dataset.n;D('self',r);el.querySelectorAll('[data-c="'+b.dataset.c+'"]').forEach(x=>{x.classList.toggle('right',x===b);x.setAttribute('aria-pressed',x===b)});if(CRIT.every(c=>r[c[0]]))finishLive('self')})}},
 
-{id:'submit',u:3,t:'Submit for approval',cp:['delta','Delta: work submitted'],say:'Submit your work. Paste the link to your video. Turn on sharing. Then write your reflection. A host will check it.',
+{id:'submit',u:3,t:'Submit for approval',cp:['delta','Delta: work submitted'],get say(){return hasQ()?'Submit your work. Paste the link to your video. Turn on sharing. Then write your reflection. A host will check it.':'Submit your work. Paste the link to your portfolio. Turn on sharing. Then write your reflection. A host will check it.'},
  html(){const s=D('submitted'),ap=D('approval');return `${kick('send','Final submission')}<h2>Submit for approval</h2>${task('Send your link and reflection',done('submit'))}
  ${ap&&!ap.approved?`<div class="warn" style="max-width:none;margin:0 0 18px">${I('message-circle')}<div><b>Your host sent it back.</b><br>${esc(ap.note||'Fix it and send it again.')}</div></div>`:''}
  ${s?`<div class="card" style="border-color:var(--good);margin-bottom:16px"><b style="color:var(--good)">${s.live?'Sent for approval':'Saved on this device'} · ${esc(new Date(s.at).toLocaleString())}</b><br>${esc(s.link)}<br><span class="mut">You can send it again.</span></div>`:''}
  <label class="l" for="snm">Your name or brand name</label><input type="text" id="snm" maxlength="60" autocomplete="off">
- <label class="l" for="slink">1. Link to your video <span class="mut">Google Drive, Canva or YouTube</span></label><input type="text" id="slink" placeholder="https://" inputmode="url" autocomplete="off">
+ <label class="l" for="slink">1. ${hasQ()?'Link to your video <span class="mut">Google Drive, Canva or YouTube</span>':'Link to your Canva portfolio'}</label><input type="text" id="slink" placeholder="https://" inputmode="url" autocomplete="off">
  <button class="check" id="sshare" style="margin-top:8px"><span class="box"></span><span class="ct">Sharing is on: “Anyone with the link can view”</span></button>
  <label class="l" for="sref">2. What did you make? What will you do better next time?</label><textarea id="sref" rows="4" maxlength="1500"></textarea>
  <p style="margin:18px 0 0"><button class="btn pri" id="ssend">${I('send')}Submit</button> <span id="smsg" role="status" style="font-weight:600"></span></p>`},
  mount(el){mountSubmit(el)}},
 
 {id:'finish',u:3,t:'Finish',say:'You did it. Now a host checks your work.',
- html(){const n=(D('name')||'').trim(),s=D('submitted'),ap=D('approval');const st=ap?(ap.approved?['circle-check','Approved!',`${ap.xcAwarded?ap.xcAwarded+' XC. ':''}Great work.`,'var(--good)']:['rotate-ccw','Try again',esc(ap.note||'Your host left a note.'),'var(--yel)']):s&&s.live?['hourglass','Waiting for your host','You get your XC and badge after a host says yes.','var(--yel)']:['info','Not sent to PFLX','Open this course inside Core Pathways to send your work.','var(--yel)'];
+ html(){const n=(D('name')||'').trim(),s=D('submitted'),ap=D('approval');const st=ap?(ap.approved?['circle-check','Approved!',`${ap.xcAwarded?ap.xcAwarded+' XC. ':''}Great work.`,'var(--good)']:['rotate-ccw','Try again',esc(ap.note||'Your host left a note.'),'var(--yel)']):s&&s.live?['hourglass','Waiting for your host',C.guide?'You get your badge after a host says yes.':'You get your XC and badge after a host says yes.','var(--yel)']:['info','Not sent to PFLX','Open this course inside Core Pathways to send your work.','var(--yel)'];
  return `<div class="hero pop"><div>${kick('award',done('submit')?'Course complete':'Finish')}<h1>${n?esc(n)+', you':'You'} did it!</h1>
  <div class="card" style="margin:20px 0 16px;border-color:${st[3]}"><b class="big" style="color:${st[3]}">${I(st[0])} ${st[1]}</b><br>${st[2]}${ap&&!ap.approved?'<p style="margin:12px 0 0"><button class="btn pri" id="fix">Fix and send again</button></p>':''}</div>
- <div class="card" style="margin-bottom:16px"><b>For your portfolio</b><p style="margin:6px 0 0">Save your video, your file and this sentence:<br><i>${v('line')||'My work in one sentence'}</i></p></div>
+ <div class="card" style="margin-bottom:16px"><b>For your portfolio</b><p style="margin:6px 0 0">Save ${hasQ()?'your video, your file':'your work'} and this sentence:<br><i>${v('line')||'My work in one sentence'}</i></p></div>
  <details class="more"><summary>${I('copy')}Completion code for Google Classroom</summary><pre id="sum" style="white-space:pre-wrap;font:15px/1.5 ui-monospace,monospace"></pre><p><button class="btn" id="cp">${I('copy')}Copy</button> <span id="cpok" style="color:var(--good);font-weight:700"></span></p></details></div>
  <div style="text-align:center"><img src="${A}pflx-emblem.png" alt="PFLX badge" style="width:min(260px,70%);height:auto;filter:drop-shadow(0 0 18px rgba(63,240,255,.6))"><p class="kick" style="display:block;margin-top:10px">${C.badge} · ${L().n}</p></div></div>`},
  mount(el){finish('finish',true);el.querySelector('#sum').textContent=summary();const f=el.querySelector('#fix');f&&(f.onclick=()=>go(P.findIndex(p=>p.id==='submit')));
@@ -272,8 +273,8 @@ const phasePage=n=>({id:'u'+n,u:n,auto:1,t:'Phase '+n,say:'Phase '+n+'. '+UNITS[
  <h1 style="font-size:clamp(34px,6vw,60px)">${U.name}</h1><p class="lead" style="margin:14px auto 22px">${U.blurb}</p>
  <p class="mut" style="margin:0 0 20px">${pg.length} pages</p>${task('',true)}</div>`}});
 let P=[];
-function buildPages(){const t=S.tier||'novice';if(t==='starter'&&!self&&['own','me'].includes(S.d.client)){delete S.d.client;delete S.done.client;delete S.done.emap;S.d.emap={}}
- P=[];[0,1,2,3].forEach(u=>{if(u)P.push(phasePage(u));ALL.filter(p=>p.u===u&&(!p.on||p.on.includes(t))).forEach(p=>{const q=Object.create(p);q.opt=!!(p.opt&&p.opt.includes(t));P.push(q)})});
+function buildPages(){const t=S.tier||'novice';if(t==='starter'&&!self&&!(F&&C.part!=='brandbuilder')&&['own','me'].includes(S.d.client)){delete S.d.client;delete S.done.client;delete S.done.emap;S.d.emap={}}
+ P=[];[0,1,2,3].forEach(u=>{if(u&&ALL.some(p=>p.u===u))P.push(phasePage(u));ALL.filter(p=>p.u===u&&(!p.on||p.on.includes(t))).forEach(p=>{const q=Object.create(p);q.opt=!!(p.opt&&p.opt.includes(t));P.push(q)})});
  const i=P.findIndex(p=>p.id===S.pid);S.cur=i<0?0:i}
 function setTier(t){if(!LV[t])return;S.tier=t;buildPages();save()}
 
@@ -281,7 +282,7 @@ function setTier(t){if(!LV[t])return;S.tier=t;buildPages();save()}
 let saveT=null;
 const pct=()=>{const r=P.filter(p=>!p.opt);return Math.round(r.filter(p=>S.done[p.id]).length/r.length*100)};
 function snapshot(){const p=P[S.cur]||{};return Object.assign({},S,{progressPct:pct(),percent:pct(),currentSlide:S.cur+1,checkpoint:S.d.lastCp||'',lastStep:p.t||'',moduleVersion:VER})}
-function flush(){clearTimeout(saveT);if(linked)post('pflx_mod_save',{state:snapshot()});else try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function flush(){clearTimeout(saveT);if(F&&F.keep)F.keep();if(linked)post('pflx_mod_save',{state:snapshot()});else try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function save(){clearTimeout(saveT);if(linked)saveT=setTimeout(flush,700);else flush()}
 function load(o){S=fresh();if(o&&o.done){if(o.mod&&o.mod!==MOD)return;['pid','tier'].forEach(k=>{if(typeof o[k]==='string')S[k]=o[k]});S.done=Object.assign({},o.done);S.d=Object.assign({},o.d)}}
 
@@ -431,7 +432,7 @@ function runQuiz(box){let qi=0,score=0;const order=shuffle(QZ.map((_,i)=>i));
 function reviewModule(){const less=P.filter(p=>['v1','match','order','spot'].includes(p.id));less.forEach(p=>{delete S.done[p.id];delete S.d[p.id];delete S.d['vp_'+p.id];delete S.d['miss_'+p.id]});S.cur=P.findIndex(p=>less.includes(p));save();render();window.scrollTo(0,0)}
 
 /* ---------- submission ---------- */
-function report(){const s=D('self')||{},lg=D('log')||[],q=D('quizLog')||[];return [`Level: ${L().n}`,`Client: ${isMe()?'Myself':cname()+(D('client')==='own'?' (own client)':'')}`,`Work: ${D('line')||''}`,`Reflection: ${D('refl')||''}`,`Self-check (1-5): ${CRIT.map(c=>s[c[0]]||'-').join(' / ')}`,`Quiz: ${q.length?Math.max(...q.map(x=>x.s)):0}/10`,`Growth Log: ${lg.filter(Boolean).length} entries, ${lg.reduce((a,e)=>a+(+(e&&e.mins)||0),0)} minutes`,`Changed after testing: ${D('chg')||''}`,...(F?F.report():[])].join('\n')}
+function report(){const s=D('self')||{},lg=D('log')||[],q=D('quizLog')||[];return [`Level: ${L().n}`,`Client: ${isMe()?'Myself':cname()+(D('client')==='own'?' (own client)':'')}`,`Work: ${D('line')||''}`,`Reflection: ${D('refl')||''}`,`Self-check (1-5): ${CRIT.map(c=>s[c[0]]||'-').join(' / ')}`,...(hasQ()?[`Quiz: ${q.length?Math.max(...q.map(x=>x.s)):0}/10`]:[]),...(F&&!F.logs&&C.part!=='alterego'?[]:[`Growth Log: ${lg.filter(Boolean).length} entries, ${lg.reduce((a,e)=>a+(+(e&&e.mins)||0),0)} minutes`]),...(D('chg')||hasQ()?[`Changed after testing: ${D('chg')||''}`]:[]),...(F?F.report():[])].join('\n')}
 function mountSubmit(el){const g=i=>el.querySelector(i),nm=g('#snm'),lk=g('#slink'),sh=g('#sshare'),rf=g('#sref'),msg=g('#smsg');
  nm.value=D('name')||'';nm.oninput=()=>D('name',nm.value);rf.value=D('refl')||'';rf.oninput=()=>D('refl',rf.value);lk.value=D('slink')||'';lk.oninput=()=>D('slink',lk.value);
  const drawSh=()=>{const on=!!D('sshare');sh.classList.toggle('on',on);sh.setAttribute('aria-pressed',on);sh.querySelector('.box').innerHTML=on?I('check'):''};drawSh();sh.onclick=()=>{D('sshare',!D('sshare'));drawSh()};
@@ -440,7 +441,7 @@ function mountSubmit(el){const g=i=>el.querySelector(i),nm=g('#snm'),lk=g('#slin
   if(!D('sshare'))return bad('Turn on sharing. Then tick the box.',sh);if(rf.value.trim().length<15)return bad('Write a little more.',rf);
   const live=linked&&!review;D('submitted',{at:Date.now(),link,live});delete S.d.approval;finish('submit',true);
   if(live)sendComplete();flush();render(true);window.scrollTo(0,0)}}
-function sendComplete(){const q=D('quizLog')||[],s=D('submitted')||{};post('pflx_mod_complete',{score:q.length?Math.max(...q.map(x=>x.s))*10:0,finalState:snapshot(),submission:{link:s.link||'',screenshot:'',description:report()}})}
+function sendComplete(){const q=D('quizLog')||[],s=D('submitted')||{};post('pflx_mod_complete',{score:!hasQ()?100:q.length?Math.max(...q.map(x=>x.s))*10:0,finalState:snapshot(),submission:{link:s.link||'',screenshot:'',description:report()}})}
 function summary(){const n=(D('name')||'').trim()||'(no name)',raw=n.toLowerCase()+'|'+S.tier+'|'+pct()+'|'+MOD;let h=5381;for(const c of raw)h=((h<<5)+h+c.charCodeAt(0))>>>0;
  return `${plain(C.t)}\nName: ${n}\nDone: ${pct()}%\n${report()}\nLink: ${(D('submitted')||{}).link||'not submitted'}\nCode: CP-${h.toString(36).toUpperCase().slice(0,6)}`}
 
@@ -449,7 +450,7 @@ const done=id=>!!S.done[id];
 const firstOpen=()=>{const i=P.findIndex(p=>!S.done[p.id]&&!p.opt);return i<0?P.length-1:i};
 const reach=i=>review||i<=Math.max(firstOpen(),S.cur);
 function mark(id){if(S.done[id])return;S.done[id]=true;const p=P.find(x=>x.id===id);if(p&&p.cp&&!(D('cps')||[]).includes(p.cp[0])){D('cps',(D('cps')||[]).concat(p.cp[0]));D('lastCp',p.cp[1]);post('pflx_mod_checkpoint',{checkpointId:p.cp[0],label:p.cp[1]})}
- const q=D('quizLog')||[];post('pflx_mod_progress',{percent:pct()});post('pflx_mod_stat',{stats:[{key:'quiz',label:'Quiz',value:q.length?Math.max(...q.map(x=>x.s)):0,max:10},{key:'growthLog',label:'Growth Log',value:(D('log')||[]).filter((_,i)=>logOk(i)).length,max:F?F.logs:L().logs}]});save()}
+ const q=D('quizLog')||[];post('pflx_mod_progress',{percent:pct()});post('pflx_mod_stat',{stats:[...(hasQ()?[{key:'quiz',label:'Quiz',value:q.length?Math.max(...q.map(x=>x.s)):0,max:10}]:[]),{key:'growthLog',label:'Growth Log',value:(D('log')||[]).filter((_,i)=>logOk(i)).length,max:F&&F.logs||L().logs}]});save()}
 function finish(id,quiet){mark(id);if(!quiet)render(true);else bar()}
 /* done without redrawing the page, so typing is never interrupted */
 function finishLive(id){if(S.done[id])return;mark(id);const t=document.getElementById('task');if(t){t.outerHTML=task('',true);document.getElementById('task').classList.add('pop')}bar()}
@@ -460,7 +461,7 @@ function bar(){const cp=P[S.cur];S.pid=cp.id;if((cp.opt||cp.auto)&&!S.done[cp.id
  document.getElementById('track').innerHTML=P.map((p,i)=>`<div class="seg ${S.done[p.id]?'done':''} ${i===S.cur?'cur':''} ${i&&p.u!==P[i-1].u?'ustart':''}"></div>`).join('')+`<div class="head" style="left:calc(${(S.cur+.5)/P.length*100}% - 1.5px)"></div>`;
  const nx=document.getElementById('next'),last=S.cur===P.length-1,ok=S.done[cp.id]||review;nx.disabled=!ok||last;nx.innerHTML=ok?'Next'+I('chevron-right'):I('lock')+'Next';nx.style.visibility=last?'hidden':'visible';
  document.getElementById('back').style.visibility=S.cur?'visible':'hidden';
- document.getElementById('tocList').innerHTML=P.map((p,i)=>`${!i||p.u!==P[i-1].u?`<p class="toch">${p.u?'Phase '+p.u+' · ':''}${UNITS[p.u].name}</p>`:''}${p.g&&p.g!==(P[i-1]||{}).g?`<p class="tocg">${F.ref(p.g)}</p>`:''}<button class="toc ${i===S.cur?'cur':''} ${S.done[p.id]?'d':''}" data-g="${i}" ${reach(i)?'':'disabled'}><span class="st">${I(S.done[p.id]?'circle-check':reach(i)?'circle':'lock')}</span><span>${i+1}. ${p.t}${p.opt?' <span class="mut">optional</span>':''}</span></button>`).join('');
+ document.getElementById('tocList').innerHTML=P.map((p,i)=>`${!i||p.u!==P[i-1].u?`<p class="toch">${p.u?'Phase '+p.u+' · ':''}${UNITS[p.u].name}</p>`:''}${p.g&&F&&p.g!==(P[i-1]||{}).g?`<p class="tocg">${F.ref(p.g)}</p>`:''}<button class="toc ${i===S.cur?'cur':''} ${S.done[p.id]?'d':''}" data-g="${i}" ${reach(i)?'':'disabled'}><span class="st">${I(S.done[p.id]?'circle-check':reach(i)?'circle':'lock')}</span><span>${i+1}. ${p.t}${p.opt?' <span class="mut">optional</span>':''}</span></button>`).join('');
  document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{closeD();go(+b.dataset.g)})}
 function render(pulse){const p=P[S.cur],el=document.getElementById('stage');document.body.style.setProperty('--pagebg','url('+A+BG[p.u]+'.jpg)');document.getElementById('rv').hidden=!review;el.innerHTML=p.html();p.mount&&p.mount(el);bar();if(pulse){const t=document.getElementById('task');t&&t.classList.add('pop')}}
 function stopSay(){try{speechSynthesis.cancel()}catch(e){}}
@@ -481,7 +482,7 @@ document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target
 if(shell){document.addEventListener('click',e=>{if(e.target.closest('[data-nxo]'))openStudio()});
  window.addEventListener('message',e=>{if(e.source!==window.parent||e.origin!==location.origin)return;const m=e.data;if(m&&m.v===1&&m.type==='studio_state'){studio=m.payload;document.querySelectorAll('[data-nxs]').forEach(x=>x.innerHTML=nexIn())}})}
 
-if(C.flow)F=window.PFLX_FLOW({C,LIB,ALL,UNITS,LV,D,I,S:()=>S,isS,isMe,cname,needs,who,kick,task,done,v,esc,plain,fill,ticks,mountTicks,fieldsPage,mountFields,nexBtn,zoomFig,bindZoom,bindHelm,finishLive,finish,render,save,reveal,tapCard,logOk,logStart,logEnd,mountLogStart,mountLogEnd,helmBox});
+if(C.flow)F=window.PFLX_FLOW({pid:()=>PID,review:()=>review,C,LIB,ALL,UNITS,LV,D,I,S:()=>S,isS,isMe,cname,needs,who,kick,task,done,v,esc,plain,fill,ticks,mountTicks,fieldsPage,mountFields,nexBtn,zoomFig,bindZoom,bindHelm,finishLive,finish,render,save,reveal,tapCard,logOk,logStart,logEnd,mountLogStart,mountLogEnd,helmBox});
 
 /* ---------- Core Pathways connection ---------- */
 function start(){buildPages();if(!reach(S.cur))S.cur=firstOpen();render()}
@@ -490,7 +491,7 @@ if(framed)window.addEventListener('message',e=>{if(e.source!==window.parent)retu
   /* a second init can bring a newer cloud save; take it only when it is further along */
   if(linked&&!(o&&o.done&&Object.keys(o.done).length>Object.keys(S.done).length))return;
   load(o);linked=true;const c=p.context||{};if(LV[c.tier]){S.tier=c.tier;S.locked=true}
-  if(p.player){if(p.player.isHost)review=true;if(!S.d.name&&p.player.brand)S.d.name=p.player.brand}
+  if(p.player){PID=String(p.player.id||p.player.brand||'');if(p.player.isHost)review=true;if(!S.d.name&&p.player.brand)S.d.name=p.player.brand}
   start();post('pflx_mod_progress',{percent:pct()})}
  else if(m.type==='pflx_mod_approval_result'){D('approval',{approved:!!p.approved,xcAwarded:+p.xcAwarded||0,note:String(p.note||''),at:Date.now()});if(['submit','finish'].includes(P[S.cur].id))render()}
  else if(m.type==='pflx_mod_command'){if(p.command==='reset'||p.action==='reset')reset();else if((p.command||p.action)==='force_complete')sendComplete()}

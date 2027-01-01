@@ -2,6 +2,165 @@
 window.COURSE={
  "pw": "Professional Entrepreneur",
  "id": "pe-branding",
+ "flow": "guide",
+ "part": "alterego",
+ "guide": {
+  "project": "proj-1786963491771",
+  "own": [
+   "CP1",
+   "CP2"
+  ],
+  "links": {
+   "portfolio": "https://www.canva.com/design/DAHRff57HDw/11Zx6zoAvCgOhC8q4VpAiA/view?mode=preview",
+   "forge": "https://gemini.google.com/gem/b3f8b96ef0e5",
+   "bbvideo": "https://youtu.be/aKzcVQe1Avs?t=104",
+   "bbdone": "https://drive.google.com/file/d/1b8A7aFW5lC73jjIxM3Hx3lUo1LLo-Unp/view",
+   "briefing": "https://docs.google.com/presentation/d/e/2PACX-1vQ72bPxm9Kn5lMdnE4g_Tf1evJn3ZcV7yW7zj4U9HdlRwOwahnOZZ0fa0Wl9tEgl40GlRA8JNQwL23S/pub",
+   "clientcall": "https://gemini.google.com/gem/1lHxVbRQKPZKU7iJrimTMvNiOCmCgVeYp",
+   "profile": "https://canva.link/g3swbn7quo6ywr4",
+   "sparklab": "https://pflxsparklab.my.canva.site/",
+   "form": "https://canva.link/6vwh7opmw3fzubf",
+   "thinktable": "https://gemini.google.com/gem/008e61cf5816",
+   "protodev": "https://gemini.google.com/gem/13hACoHOicvsImpHROFAjDKWCJTNYTqs-",
+   "feedforward": "https://drive.google.com/file/d/1LHRX_Doaf0BB-k6u7mJ8RGsnfvOw0Vjb/view"
+  },
+  "letters": {
+   "Alpha": [
+    "CP1",
+    "CP2"
+   ],
+   "Beta": [
+    "CP3",
+    "CP4"
+   ],
+   "Gamma": [
+    "CP5",
+    "CP6",
+    "CP7",
+    "CP8"
+   ],
+   "Delta": [
+    "CP9",
+    "CP10",
+    "CP11",
+    "CP12",
+    "CP13"
+   ],
+   "Epsilon": [
+    "CP14"
+   ]
+  },
+  "cps": [
+   {
+    "id": "CP1",
+    "p": "The Alter Ego",
+    "n": "Personality Trait Inventory and Character Prompt slide",
+    "season": "cp-2027-alpha",
+    "task": "task-1787022460367"
+   },
+   {
+    "id": "CP2",
+    "p": "The Alter Ego",
+    "n": "Final Branding and Identity Assessment",
+    "season": "cp-2027-alpha",
+    "task": "task-guide-cp2"
+   },
+   {
+    "id": "CP3",
+    "p": "BrandBuilder",
+    "n": "Client Profile and Empathy Map",
+    "season": "cp-2027-gamma",
+    "task": "task-1787850000004"
+   },
+   {
+    "id": "CP4",
+    "p": "SparkLab",
+    "n": "SparkLab ideas",
+    "season": "cp-2027-gamma",
+    "task": "task-1787850000014"
+   },
+   {
+    "id": "CP5",
+    "p": "Developer’s Workshop",
+    "n": "Start building",
+    "season": "cp-2027-delta",
+    "task": "task-guide-cp5",
+    "s": 3
+   },
+   {
+    "id": "CP6",
+    "p": "Developer’s Workshop",
+    "n": "Keep building",
+    "season": "cp-2027-delta",
+    "task": "task-guide-cp6",
+    "s": 3
+   },
+   {
+    "id": "CP7",
+    "p": "Developer’s Workshop",
+    "n": "Build more",
+    "season": "cp-2027-delta",
+    "task": "task-guide-cp7",
+    "s": 3
+   },
+   {
+    "id": "CP8",
+    "p": "Developer’s Workshop",
+    "n": "Get ready to test",
+    "season": "cp-2027-delta",
+    "task": "task-guide-cp8",
+    "s": 1
+   },
+   {
+    "id": "CP9",
+    "p": "FeedForward",
+    "n": "FeedForward test 1",
+    "season": "cp-2027-zeta",
+    "task": "task-guide-cp9",
+    "s": 3
+   },
+   {
+    "id": "CP10",
+    "p": "FeedForward",
+    "n": "FeedForward test 2",
+    "season": "cp-2027-zeta",
+    "task": "task-guide-cp10",
+    "s": 3
+   },
+   {
+    "id": "CP11",
+    "p": "FeedForward",
+    "n": "FeedForward test 3",
+    "season": "cp-2027-zeta",
+    "task": "task-guide-cp11",
+    "s": 3
+   },
+   {
+    "id": "CP12",
+    "p": "FeedForward",
+    "n": "FeedForward test 4",
+    "season": "cp-2027-zeta",
+    "task": "task-guide-cp12",
+    "s": 3
+   },
+   {
+    "id": "CP13",
+    "p": "FeedForward",
+    "n": "Last build test",
+    "season": "cp-2027-zeta",
+    "task": "task-guide-cp13",
+    "s": 2
+   },
+   {
+    "id": "CP14",
+    "p": "BrandBuilder",
+    "n": "Exhibit Design",
+    "season": "cp-2027-omega",
+    "task": "task-1787850000008",
+    "s": 4
+   }
+  ]
+ },
  "t": "Personal Branding: The Alter Ego Project",
  "lead": "Find out who you are. Turn it into a brand.",
  "ic": "fingerprint",

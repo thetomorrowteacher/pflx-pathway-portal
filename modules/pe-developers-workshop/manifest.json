@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 3,
+  "moduleId": "pe-developers-workshop",
+  "moduleType": "course",
+  "name": "Developer’s Workshop",
+  "subtitle": "Build your idea, one part at a time.",
+  "version": "1.0.0",
+  "protocolVersion": 1,
+  "saveVersion": 1,
+  "framework": "FLX",
+  "description": "You make a first version that people can try.",
+  "estimatedMinutes": 390,
+  "capabilities": {
+    "progress": true,
+    "stats": true,
+    "checkpoints": true,
+    "coop": false,
+    "submission": true,
+    "hostDashboard": true
+  },
+  "mcLink": {
+    "type": "project",
+    "id": "proj-guide-developers-workshop"
+  },
+  "suggestedReward": {
+    "xc": 0,
+    "badgeIds": [
+      "Digital Tool Master"
+    ]
+  },
+  "taskCriteria": [
+    {
+      "id": "tc1",
+      "label": "My build follows my Build Map.",
+      "scale": "1-5",
+      "required": true
+    },
+    {
+      "id": "tc2",
+      "label": "1 part works and people can try it.",
+      "scale": "1-5",
+      "required": true
+    },
+    {
+      "id": "tc3",
+      "label": "My Growth Log shows what changed each time.",
+      "scale": "1-5",
+      "required": true
+    },
+    {
+      "id": "tc4",
+      "label": "My work is clear and finished.",
+      "scale": "1-5",
+      "required": true
+    }
+  ],
+  "structure": {
+    "tiers": {
+      "starter": {
+        "name": "Starter",
+        "estimatedMinutes": 390,
+        "suggestedReward": {
+          "xc": 0,
+          "badgeIds": [
+            "Digital Tool Master"
+          ]
+        }
+      },
+      "novice": {
+        "name": "Novice",
+        "estimatedMinutes": 390,
+        "suggestedReward": {
+          "xc": 0,
+          "badgeIds": [
+            "Digital Tool Master"
+          ]
+        }
+      },
+      "pro": {
+        "name": "Pro",
+        "estimatedMinutes": 390,
+        "suggestedReward": {
+          "xc": 0,
+          "badgeIds": [
+            "Digital Tool Master"
+          ]
+        }
+      }
+    },
+    "phases": [
+      {
+        "id": "CP5",
+        "title": "Start building",
+        "checkpoint": "CP5",
+        "letter": "Gamma",
+        "project": "Developer’s Workshop",
+        "seasonCheckpointId": "cp-2027-delta",
+        "turnInTaskId": "task-guide-cp5",
+        "growthLogSessions": 3
+      },
+      {
+        "id": "CP6",
+        "title": "Keep building",
+        "checkpoint": "CP6",
+        "letter": "Gamma",
+        "project": "Developer’s Workshop",
+        "seasonCheckpointId": "cp-2027-delta",
+        "turnInTaskId": "task-guide-cp6",
+        "growthLogSessions": 3
+      },
+      {
+        "id": "CP7",
+        "title": "Build more",
+        "checkpoint": "CP7",
+        "letter": "Gamma",
+        "project": "Developer’s Workshop",
+        "seasonCheckpointId": "cp-2027-delta",
+        "turnInTaskId": "task-guide-cp7",
+        "growthLogSessions": 3
+      },
+      {
+        "id": "CP8",
+        "title": "Get ready to test",
+        "checkpoint": "CP8",
+        "letter": "Gamma",
+        "project": "Developer’s Workshop",
+        "seasonCheckpointId": "cp-2027-delta",
+        "turnInTaskId": "task-guide-cp8",
+        "growthLogSessions": 1
+      }
+    ]
+  }
+}

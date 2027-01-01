@@ -1,14 +1,16 @@
-/* BrandBuilder: the Class Activity Guide, Checkpoints 3 to 14, as one season-long module.
-   boot.js loads this before engine.js when a course has flow:'brandbuilder'. engine.js calls PFLX_FLOW once, before the first page.
+/* The Class Activity Guide as modules: one module for each project, and each guide checkpoint in only one module.
+   course.part: alterego (1, 2), brandbuilder (3, 14), sparklab (4), workshop (5 to 8), feedforward (9 to 13). course.guide.own lists the ids.
+   A few answers (client, problem, idea, last entry number) go from one module to the next through this browser. Students can also type them on the "Bring your work" page.
+   boot.js loads this before engine.js when a course has flow:'guide'. engine.js calls PFLX_FLOW once, before the first page.
    Checkpoint ids, names, session counts and links: course.guide. They match Helm (helm/guide/data.json) and Google Classroom. Never renumber them.
    Students see PFLX letters. A letter is a two-week window and can hold more than one project: course.guide.letters, letter: guide ids. Change letters only there. p in cps is the project. */
 window.PFLX_FLOW=function(E){
 'use strict';
 const {C,LIB,ALL,UNITS,LV,D,I,isS,isMe,cname,needs,who,kick,task,done,v,esc,plain,fill,ticks,mountTicks,fieldsPage,mountFields,nexBtn,zoomFig,bindZoom,bindHelm,finishLive}=E;
-const G=C.guide,LK=G.links,NUM=id=>id.slice(2),CP={},LT=id=>CP[id].l,REF=id=>`${LT(id)} · guide ${NUM(id)}`;let at=0;
-G.cps.forEach(c=>{c.l=Object.keys(G.letters).find(l=>G.letters[l].includes(c.id));c.base=at;at+=c.s||0;CP[c.id]=c});
+const PART=C.part,AE=PART==='alterego',BB=PART==='brandbuilder',G=C.guide,OWN=G.cps.filter(c=>G.own.includes(c.id)),LK=G.links,NUM=id=>id.slice(2),CP={},LT=id=>CP[id].l,REF=id=>`${LT(id)} · guide ${NUM(id)}`;let at=0;
+G.cps.forEach(c=>{c.l=Object.keys(G.letters).find(l=>G.letters[l].includes(c.id));if(OWN.includes(c)){c.base=at;at+=c.s||0}CP[c.id]=c});
 const LOGS=at;
-Object.values(LV).forEach(x=>{x.t=G.cps[0].l+' to '+G.cps[G.cps.length-1].l;x.sp=1});
+if(!AE)Object.values(LV).forEach(x=>{const a=OWN[0].l,b=OWN[OWN.length-1].l;x.t='Checkpoint '+a+(a===b?'':' and '+b);x.sp=1});
 
 const ok=k=>(D(k)||'').trim().length>2;
 const link=(u,t)=>`<a class="btn" href="${u}" target="_blank" rel="noopener" style="text-decoration:none">${I('external-link')}${t}</a>`;
@@ -77,19 +79,38 @@ const live=(el,fn)=>{const o=el.querySelector('#pvw'),w=()=>o.textContent=fn();e
 const sentence=l=>`<div class="card" style="margin-top:18px;border-color:var(--yel)"><span class="mut">${l}</span><p class="big" id="pvw" style="margin:4px 0 0"></p></div>`;
 const fieldPage=(id,g,u,t,say,ic,tag,lead,defs,extra,after)=>({id,g,u,t,say,html(){return `${head(ic,tag,t,typeof lead==='function'?lead():lead)}${task(`Fill in all ${defs().length} boxes`,done(id))}${fieldsPage(id,defs())}${extra?extra():''}`},mount(el){mountFields(el,id,defs().map(d=>d.k));after&&after(el)}});
 const tickPage=(id,g,u,t,say,ic,tag,lead,arr,extra,after,more)=>Object.assign({id,g,u,t,say,html(){return `${head(ic,tag,t,lead)}${task(`Do all ${arr.length} steps`,done(id))}${ticks(id,arr)}${extra?extra():''}`},mount(el){mountTicks(el,id,arr.length);after&&after(el)}},more||{});
-const turnPage=(g,arr,label,txt)=>{const id='t'+NUM(g),p=tickPage(id,g,1,`Turn in your ${g==='CP3'?'client work':'idea'}`,`Turn in guide ${NUM(g)}. `+arr.map(plain).join(' '),'send',REF(g),'Add your work to Canva. Then turn it in.',arr,()=>copyBox(label),el=>bindCopy(el,txt));return Object.defineProperties(p,Object.getOwnPropertyDescriptors(cpOf(g)))};
+const turnPage=(g,arr,label,txt)=>{const id='t'+NUM(g),p=tickPage(id,g,g==='CP2'?2:1,`Turn in your ${{CP1:'character',CP2:'brand',CP3:'client work'}[g]||'idea'}`,`Turn in guide ${NUM(g)}. `+arr.map(plain).join(' '),'send',REF(g),label?'Add your work to Canva. Then turn it in.':'Check your slides. Then turn them in.',arr,label?()=>copyBox(label):null,label?el=>bindCopy(el,txt):null);return Object.defineProperties(p,Object.getOwnPropertyDescriptors(cpOf(g)))};
 const PH=[[1,'heart-handshake','Know and think'],[2,'wrench','Build and test'],[3,'gallery-horizontal-end','Show it']];
 const phase=id=>({CP3:1,CP4:1,CP14:3})[id]||2;
 const lets=n=>[...new Set(G.cps.filter(c=>phase(c.id)===n).map(c=>c.l))];
 const projs=l=>[...new Set(G.cps.filter(c=>c.l===l).map(c=>c.p))];
 const span=n=>{const a=lets(n);return a.length>2?a[0]+' to '+a[a.length-1]:a.join(' and ')};
 
-const MINE=[
+
+/* ---------- answers that go from module to module ---------- */
+const PK=()=>'pflx-guide-pack-'+(E.pid()||'solo'),KEEP=['client','ownname','need','why','line','chg'];
+const pack=()=>{try{return JSON.parse(localStorage.getItem(PK()))||{}}catch(e){return {}}};
+const entries=()=>(+D('lastno')||0)+(D('log')||[]).filter((_,i)=>E.logOk(i)).length;
+const keepPack=()=>{if(E.review())return;const p=pack();let n=0;KEEP.forEach(k=>{const x=D(k);if(x&&x!==p[k]){p[k]=x;n=1}});const c=entries();if(c>(p.lastno||0)){p.lastno=c;n=1}if(n)try{localStorage.setItem(PK(),JSON.stringify(p))}catch(e){}};
+const BRING={sparklab:['ownname','need','why'],workshop:['ownname','need','line'],feedforward:['ownname','need','line','lastno'],brandbuilder:['line','chg','lastno']};
+const BL={ownname:['Who is your client?','Aisha Malik'],need:['What do they need?','a safe way home'],why:['Why?','the trains stopped'],line:['Your big idea in one sentence',C.eg],chg:['One thing you changed after a test','The buttons are bigger'],lastno:['Your last Growth Log entry number','12']};
+const bring={id:'bring',g:'',t:'Bring your work',say:'Bring your work. Use your answers from the last project. Check them, or type them.',
+ html(){const p=pack();(BRING[PART]||[]).forEach(k=>{if(D(k)===undefined){const x=k==='ownname'&&p.client&&p.client!=='own'?(p.client==='me'?'Me':(LIB.CL[p.client]||[''])[0]):p[k];if(x!==undefined&&x!=='')D(k,String(x))}});
+  if(!BB&&!D('client'))D('client',p.client==='me'?'me':'own');
+  return `${head('folder-open','From your last project','Bring your work','Use your own answers. Check them, or type them.')}${task(`Fill in all ${BRING[PART].length} boxes`,done('bring'))}${fieldsPage('bring',BRING[PART].map(k=>({k,l:BL[k][0],ph:BL[k][1]})))}`},
+ mount(el){const ks=BRING[PART],n=el.querySelector('[data-f="lastno"]');if(n)n.inputMode='numeric';
+  const chk=()=>{if(ks.every(k=>k==='lastno'?/^\d+$/.test((D(k)||'').trim()):ok(k)))finishLive('bring')};
+  el.querySelectorAll('[data-f]').forEach(i=>i.oninput=()=>{D(i.dataset.f,i.value);if(i.dataset.f==='ownname')D('client',/^me$/i.test(i.value.trim())?'me':'own');chk()});chk()}};
+const goals={id:'goals',u:0,t:'Your goals',say:'Your goals. Tap each card.',
+ html(){const g=D('goals')||[];return `${head('target','Mission goals','What will you do?','Tap each card.')}${task('Open all 3 cards',done('goals'))}<div class="grid">${E.tapCard('a','book-open','Learn',C.learn,g.includes('a'))}${E.tapCard('b',C.ic,'Make',plain(C.make),g.includes('b'))}${E.tapCard('c','award','Share','Turn it in. A host checks it in PFLX.',g.includes('c'))}</div>`},
+ mount(el){E.reveal('goals',['a','b','c'],el)}};
+const MINE=AE?[]:[bring,...(BB?[]:[goals]),
 {id:'cpmap',g:'',u:0,t:'Your checkpoints',say:'Your checkpoints. Each one has a letter. '+Object.keys(G.letters).map(l=>l+'. '+projs(l).join(' and ')+'.').join(' '),
  html(){const g=D('cpmap')||[];return `${head('map','Activity Guide','Your checkpoints','PFLX uses letters. The Activity Guide uses numbers.')}${task('Open all 3 cards',done('cpmap'))}
  <div class="grid">${PH.map(p=>E.tapCard('p'+p[0],p[1],p[2],`<ul class="cpl">${lets(p[0]).map(l=>{const a=G.cps.filter(c=>c.l===l).map(c=>NUM(c.id));return `<li><b>${l}</b> ${projs(l).join(', ')}<br><span class="mut">Guide ${a.length>1?a[0]+' to '+a[a.length-1]:a[0]}</span></li>`}).join('')}</ul>`,g.includes('p'+p[0]))).join('')}</div>`},
  mount(el){E.reveal('cpmap',['p1','p2','p3'],el)}},
 
+tickPage('next3','',2,'Go do 3 projects','Now do three projects in Core Pathways. SparkLab. Developer’s Workshop. FeedForward. Then come back here for your exhibit.','map','Core Pathways','Find them on your map. Then come back here for your exhibit.',['<b>SparkLab:</b> I have 1 big idea.','<b>Developer’s Workshop:</b> I have a build.','<b>FeedForward:</b> 4 people tested it.']),
 /* CP3 */
 fieldPage('cprof','CP3',1,'Client Profile','Make your Client Profile. Talk to your client. Write what you learn.','user','Empathy',()=>isMe()?'Ask yourself. Write short answers.':`Talk to ${esc(cname())}. Write what you learn.`,
  ()=>[{k:'cp_prob',l:'What is the problem?',pick:isS()&&LIB.CL[D('client')]?[plain(LIB.CL[D('client')][3])]:null},{k:'cp_want',l:isMe()?'What do you want?':'What do they want?'},{k:'cp_stop',l:isMe()?'What stops you?':'What stops them?'}],
@@ -150,19 +171,37 @@ fieldPage('pitch','CP14',3,'Pitch Card','Make your Pitch Card. Key words only. T
  ()=>[{k:'p_hook',l:'Hook <span class="mut">0:00 to 0:20</span>'},{k:'p_me',l:'My brand <span class="mut">0:20 to 0:50</span>'},{k:'p_cl',l:(isMe()?'Why me':'My client')+' <span class="mut">0:50 to 1:20</span>'},{k:'p_sol',l:'My solution <span class="mut">1:20 to 2:20</span>'},{k:'p_ex',l:'My exhibit <span class="mut">2:20 to 2:50</span>'},{k:'p_next',l:'Next <span class="mut">2:50 to 3:00</span>'}])
 ];
 
-/* ---------- the order of the season ---------- */
-const ORDER={0:['welcome','goals','cpmap'],
-1:['CP3','client','cprof','emap','define','t3','CP4','spark','worst','flip','sketch','merge','t4'],
-2:['CP5','match','plan','order','spot','studio','st0','st1','st2','st3','st4','cp5','dev','CP6','cp6','CP7','cp7','CP8','cp8','CP9','ff','cp9','CP10','cp10','CP11','cp11','CP12','cp12','revise','CP13','nxbrief','cp13','checkin'],
+/* ---------- The Alter Ego, guide 1 and 2: added to the Personal Branding module, steps 1 to 6 of the guide ---------- */
+const step6=['<b>Name:</b> easy to say and spell','<b>Logo:</b> in color, in white, in black','<b>Slogan:</b> short and strong','<b>Vision:</b> 1 sentence','<b>Colors:</b> 3 to 5, with their codes','<b>Fonts:</b> 1 for titles, 1 for text'];
+if(AE){const A1=[
+ tickPage('port','CP1',1,'Open your portfolio','Open your Canva portfolio. Add your name. Name the file.','folder-open',REF('CP1'),'All your projects go in here.',['Open the portfolio template. Make your own copy.','Add your name to the first slide.','Name it: <b>[Your name] Digital Portfolio</b>.'],()=>`<div class="chips" style="margin-top:16px">${link(LK.portfolio,'Portfolio template')}</div>`),
+ tickPage('trait','CP1',1,'Who is your character?','Do the Personality Trait Inventory. Then get a prompt for your character.','theater',REF('CP1'),'Your answers make your character.',['Do the Personality Trait Inventory in your portfolio.','Take a picture of it. Add it to Character Forge.','Ask: “Use the attachment to give me a Prompt for my Character.”','Copy the prompt into your portfolio.'],()=>`<div class="chips" style="margin-top:16px">${link(LK.forge,'Open Character Forge')}</div>`),
+ turnPage('CP1',['Check your Trait Inventory slide.','Check your Character Prompt slide.','Tap <b>Turn in</b> on Checkpoint 1 in Google Classroom.'])],
+A2=[
+ tickPage('cslide','CP2',2,'Character Profile','Make your Character Profile slide. Use the same Character Forge chat.','id-card',REF('CP2'),'Use the same Character Forge chat.',['Ask: “Create an image of my character.”','Ask for a background from its world. Make it your own idea, not a show you know.','Add the picture to your Character Profile slide.','Copy the details: name, powers, gear.','Make the name stand out. Make the words easy to read.'],()=>`<div class="chips" style="margin-top:16px">${link(LK.forge,'Open Character Forge')}</div>`),
+ tickPage('bboard','CP2',2,'Brand Board','Make your Brand Board slide. Use the brand you made in Nexus Studio.','palette',REF('CP2'),'Use the brand you made in Nexus Studio.',step6,()=>`<div class="chips" style="margin-top:16px">${link(LK.bbvideo,'Watch: how to make a Brand Board')}${link(LK.bbdone,'See a finished one')}</div>`),
+ turnPage('CP2',['Check your Character Profile slide.','Check your Brand Board slide.','Tap <b>Turn in</b> on Checkpoint 2 in Google Classroom.'])];
+ ALL.forEach(p=>{p.cp=null;p.g=''});
+ const i=ALL.findIndex(p=>p.id==='spark');ALL.splice(i,0,...A1);ALL.splice(ALL.findIndex(p=>p.u===3),0,...A2);
+ return {part:PART,cpName:g=>'<span class="lvn">Checkpoint </span>'+LT(g),ref:g=>g?REF(g):'',no:i=>i+1,report:()=>['Checkpoints done: '+((D('cps')||[]).map(REF).join(', ')||'none')]}}
+
+/* ---------- the order of each module ---------- */
+const ORDERS={sparklab:{0:['welcome','goals'],1:['bring','CP4','spark','worst','flip','sketch','merge','t4','','self','submit','finish']},
+workshop:{0:['welcome','goals'],2:['bring','CP5','match','plan','studio','st0','st1','st2','st3','st4','cp5','dev','CP6','cp6','CP7','cp7','CP8','cp8','','self','submit','finish']},
+feedforward:{0:['welcome','goals'],2:['bring','CP9','ff','cp9','CP10','cp10','CP11','cp11','CP12','cp12','revise','CP13','nxbrief','cp13','checkin','','self','submit','finish']}};
+const ORDER=ORDERS[PART]||{0:['welcome','goals','cpmap'],
+1:['CP3','client','cprof','emap','define','t3'],
+2:['next3','bring','order','spot'],
 3:['CP14','v1','vision','ccard','brandit','explan','last','folio','pitch','record','quiz','self','submit','finish']};
 const pool={};ALL.concat(MINE).forEach(p=>pool[p.id]=p); /* ours replace the engine's pages with the same id */
-const next=[];Object.keys(ORDER).forEach(u=>{let g='';ORDER[u].forEach(id=>{if(CP[id]){g=id;return}const p=pool[id];if(!p)throw new Error('BrandBuilder: no page '+id);p.u=+u;p.g=g;
+const next=[];Object.keys(ORDER).forEach(u=>{let g='';ORDER[u].forEach(id=>{if(CP[id]||!id){g=id;return}const p=pool[id];if(!p)throw new Error('Guide module: no page '+id);p.u=+u;p.g=g;
  if(!MINE.includes(p))p.cp=null;next.push(p)})});
 ALL.splice(0,ALL.length,...next);
-pool.submit.cp=cpOf('CP14').cp;
-pool.plan.t='Your Build Map';pool.spark.opt='starter';pool.spark.t='SparkLab: warm-up race';
-UNITS[1].blurb=span(1)+'. Know your client. Find your idea.';UNITS[2].blurb=span(2)+'. Build it in Nexus Studio. Then test it.';UNITS[3].blurb=span(3)+'. Share it. Submit it.';
-return {logs:LOGS,cpName:g=>'<span class="lvn">Checkpoint </span>'+LT(g),ref:REF,
- no:i=>{const l=D('log')||[];let n=1;for(let k=0;k<i;k++)if(l[k]&&(l[k].now||'').trim())n++;return n},
- report:()=>{const d=D('cps')||[],x=D('closed')||[];return ['Checkpoints done: '+(d.map(REF).join(', ')||'none'),...(x.length?['Checkpoints skipped (closed): '+x.map(REF).join(', ')]:[]),'Vision: '+vision()]}};
+if(BB)pool.submit.cp=cpOf('CP14').cp;
+pool.plan.t='Your Build Map';pool.dev.t='Try a pro app';pool.spark.opt='starter';pool.spark.t='SparkLab: warm-up race';
+const nm={brandbuilder:[['Empathy and Define','Know your client.'],['Prototype and Test','Three projects help you build and test.'],['Exhibition','Share it. Submit it.']],sparklab:[['Ideate','Turn bad ideas into one good idea.']],workshop:[0,['Prototype','Build it in Nexus Studio.']],feedforward:[0,['Test','Let people try it. Make it better.']]}[PART];
+nm.forEach((x,i)=>{if(!x)return;UNITS[i+1].name=x[0];UNITS[i+1].blurb=(BB?[OWN[0].l,'',OWN[1].l][i]:OWN[0].l);UNITS[i+1].blurb+=(UNITS[i+1].blurb?'. ':'')+x[1]});
+return {part:PART,logs:LOGS,keep:keepPack,cpName:g=>'<span class="lvn">Checkpoint </span>'+LT(g),ref:g=>g?REF(g):'',
+ no:i=>{const l=D('log')||[];let n=1+(+D('lastno')||0);for(let k=0;k<i;k++)if(l[k]&&(l[k].now||'').trim())n++;return n},
+ report:()=>{const d=D('cps')||[],x=D('closed')||[];return ['Checkpoints done: '+(d.map(REF).join(', ')||'none'),...(x.length?['Checkpoints skipped (closed): '+x.map(REF).join(', ')]:[]),...(BB?['Vision: '+vision()]:[])]}};
 };

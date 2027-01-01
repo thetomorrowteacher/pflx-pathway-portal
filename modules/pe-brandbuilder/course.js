@@ -2,7 +2,8 @@
 window.COURSE={
  "pw": "Professional Entrepreneur",
  "id": "pe-brandbuilder",
- "flow": "brandbuilder",
+ "flow": "guide",
+ "part": "brandbuilder",
  "t": "BrandBuilder",
  "lead": "Help a client. Build your idea. Show it to people.",
  "ic": "rocket",
@@ -10,11 +11,19 @@ window.COURSE={
  "tab": "design",
  "save": "design",
  "noun": "project",
- "mins": 1140,
+ "mins": 400,
  "match": 6,
  "guide": {
   "project": "proj-1787740348737",
+  "own": [
+   "CP3",
+   "CP14"
+  ],
   "links": {
+   "portfolio": "https://www.canva.com/design/DAHRff57HDw/11Zx6zoAvCgOhC8q4VpAiA/view?mode=preview",
+   "forge": "https://gemini.google.com/gem/b3f8b96ef0e5",
+   "bbvideo": "https://youtu.be/aKzcVQe1Avs?t=104",
+   "bbdone": "https://drive.google.com/file/d/1b8A7aFW5lC73jjIxM3Hx3lUo1LLo-Unp/view",
    "briefing": "https://docs.google.com/presentation/d/e/2PACX-1vQ72bPxm9Kn5lMdnE4g_Tf1evJn3ZcV7yW7zj4U9HdlRwOwahnOZZ0fa0Wl9tEgl40GlRA8JNQwL23S/pub",
    "clientcall": "https://gemini.google.com/gem/1lHxVbRQKPZKU7iJrimTMvNiOCmCgVeYp",
    "profile": "https://canva.link/g3swbn7quo6ywr4",
@@ -25,6 +34,10 @@ window.COURSE={
    "feedforward": "https://drive.google.com/file/d/1LHRX_Doaf0BB-k6u7mJ8RGsnfvOw0Vjb/view"
   },
   "letters": {
+   "Alpha": [
+    "CP1",
+    "CP2"
+   ],
    "Beta": [
     "CP3",
     "CP4"
@@ -47,6 +60,20 @@ window.COURSE={
    ]
   },
   "cps": [
+   {
+    "id": "CP1",
+    "p": "The Alter Ego",
+    "n": "Personality Trait Inventory and Character Prompt slide",
+    "season": "cp-2027-alpha",
+    "task": "task-1787022460367"
+   },
+   {
+    "id": "CP2",
+    "p": "The Alter Ego",
+    "n": "Final Branding and Identity Assessment",
+    "season": "cp-2027-alpha",
+    "task": "task-guide-cp2"
+   },
    {
     "id": "CP3",
     "p": "BrandBuilder",

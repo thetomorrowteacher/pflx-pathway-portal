@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 3,
+  "moduleId": "pe-feedforward",
+  "moduleType": "course",
+  "name": "FeedForward",
+  "subtitle": "Let 4 people try your build. Make it better each time.",
+  "version": "1.0.0",
+  "protocolVersion": 1,
+  "saveVersion": 1,
+  "framework": "FLX",
+  "description": "You make your build better with help from 4 testers.",
+  "estimatedMinutes": 510,
+  "capabilities": {
+    "progress": true,
+    "stats": true,
+    "checkpoints": true,
+    "coop": false,
+    "submission": true,
+    "hostDashboard": true
+  },
+  "mcLink": {
+    "type": "project",
+    "id": "proj-guide-feedforward"
+  },
+  "suggestedReward": {
+    "xc": 0,
+    "badgeIds": [
+      "Resilient Learner"
+    ]
+  },
+  "taskCriteria": [
+    {
+      "id": "tc1",
+      "label": "4 people tested my build.",
+      "scale": "1-5",
+      "required": true
+    },
+    {
+      "id": "tc2",
+      "label": "I can show what I changed after a test.",
+      "scale": "1-5",
+      "required": true
+    },
+    {
+      "id": "tc3",
+      "label": "My Growth Log shows what changed each time.",
+      "scale": "1-5",
+      "required": true
+    },
+    {
+      "id": "tc4",
+      "label": "My work is clear and finished.",
+      "scale": "1-5",
+      "required": true
+    }
+  ],
+  "structure": {
+    "tiers": {
+      "starter": {
+        "name": "Starter",
+        "estimatedMinutes": 510,
+        "suggestedReward": {
+          "xc": 0,
+          "badgeIds": [
+            "Resilient Learner"
+          ]
+        }
+      },
+      "novice": {
+        "name": "Novice",
+        "estimatedMinutes": 510,
+        "suggestedReward": {
+          "xc": 0,
+          "badgeIds": [
+            "Resilient Learner"
+          ]
+        }
+      },
+      "pro": {
+        "name": "Pro",
+        "estimatedMinutes": 510,
+        "suggestedReward": {
+          "xc": 0,
+          "badgeIds": [
+            "Resilient Learner"
+          ]
+        }
+      }
+    },
+    "phases": [
+      {
+        "id": "CP9",
+        "title": "FeedForward test 1",
+        "checkpoint": "CP9",
+        "letter": "Delta",
+        "project": "FeedForward",
+        "seasonCheckpointId": "cp-2027-zeta",
+        "turnInTaskId": "task-guide-cp9",
+        "growthLogSessions": 3
+      },
+      {
+        "id": "CP10",
+        "title": "FeedForward test 2",
+        "checkpoint": "CP10",
+        "letter": "Delta",
+        "project": "FeedForward",
+        "seasonCheckpointId": "cp-2027-zeta",
+        "turnInTaskId": "task-guide-cp10",
+        "growthLogSessions": 3
+      },
+      {
+        "id": "CP11",
+        "title": "FeedForward test 3",
+        "checkpoint": "CP11",
+        "letter": "Delta",
+        "project": "FeedForward",
+        "seasonCheckpointId": "cp-2027-zeta",
+        "turnInTaskId": "task-guide-cp11",
+        "growthLogSessions": 3
+      },
+      {
+        "id": "CP12",
+        "title": "FeedForward test 4",
+        "checkpoint": "CP12",
+        "letter": "Delta",
+        "project": "FeedForward",
+        "seasonCheckpointId": "cp-2027-zeta",
+        "turnInTaskId": "task-guide-cp12",
+        "growthLogSessions": 3
+      },
+      {
+        "id": "CP13",
+        "title": "Last build test",
+        "checkpoint": "CP13",
+        "letter": "Delta",
+        "project": "FeedForward",
+        "seasonCheckpointId": "cp-2027-zeta",
+        "turnInTaskId": "task-guide-cp13",
+        "growthLogSessions": 2
+      }
+    ]
+  }
+}
