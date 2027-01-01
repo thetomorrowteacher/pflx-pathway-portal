@@ -181,6 +181,7 @@ window.COURSE={
   ]
  ],
  "nx": [
+  "rgame",
   "g2new",
   "g2ground",
   [
@@ -224,7 +225,72 @@ window.COURSE={
   "{n} or more levels. Each one teaches something new.",
   "2 kinds of enemies.",
   "A key, a door and checkpoints.",
+  "A moving background and a Game Map.",
   "You also open Godot and finish the first tutorial."
+ ],
+ "up": [
+  "par",
+  "gmap",
+  "gcut"
+ ],
+ "bridge": [
+  "Godot",
+  [
+   [
+    "layers",
+    "Level",
+    "Scene",
+    "Godot builds a game from many scenes."
+   ],
+   [
+    "box",
+    "Object",
+    "Node",
+    "A small part that has one job."
+   ],
+   [
+    "layout-grid",
+    "Tiles",
+    "TileMapLayer",
+    "You paint the level with squares."
+   ],
+   [
+    "sliders-horizontal",
+    "Inspector",
+    "Inspector",
+    "You change the settings here. Same name!"
+   ],
+   [
+    "mountain",
+    "Parallax layers",
+    "Parallax2D",
+    "The background moves at a different speed."
+   ],
+   [
+    "code",
+    "JavaScript",
+    "GDScript",
+    "The code language in Godot."
+   ]
+  ]
+ ],
+ "upq": [
+  [
+   "In Godot, one small part with one job is a…",
+   [
+    "Node",
+    "Note",
+    "Coin"
+   ]
+  ],
+  [
+   "GDScript is…",
+   [
+    "The code language in Godot",
+    "A drawing tool",
+    "A level"
+   ]
+  ]
  ],
  "vid": "game",
  "apps": [

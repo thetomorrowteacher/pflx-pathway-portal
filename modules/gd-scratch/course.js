@@ -225,7 +225,72 @@ window.COURSE={
   "{n} or more scripts.",
   "A loop, an if and a variable.",
   "A start, a way to win and a way to lose.",
-  "The score goes back to 0 when you play again."
+  "The score goes back to 0 when you play again.",
+  "One object has its own blocks."
+ ],
+ "up": [
+  "objb",
+  "spawn",
+  "gmap"
+ ],
+ "bridge": [
+  "Scratch",
+  [
+   [
+    "box",
+    "Object",
+    "Sprite",
+    "A thing in your game that can have code."
+   ],
+   [
+    "play",
+    "Run",
+    "Green flag",
+    "It starts the game."
+   ],
+   [
+    "mountain",
+    "Scene",
+    "Backdrop",
+    "The picture behind the game."
+   ],
+   [
+    "copy",
+    "Spawner",
+    "Clone",
+    "A copy made while you play."
+   ],
+   [
+    "radio",
+    "Message",
+    "Broadcast",
+    "One part tells another part to act."
+   ],
+   [
+    "hash",
+    "Variable",
+    "Variable",
+    "It keeps the score or the time. Same name!"
+   ]
+  ]
+ ],
+ "upq": [
+  [
+   "In Scratch, a sprite is…",
+   [
+    "A thing that can have code",
+    "A cold drink",
+    "The green flag"
+   ]
+  ],
+  [
+   "A spawner…",
+   [
+    "Makes copies",
+    "Ends the game",
+    "Draws the sky"
+   ]
+  ]
  ],
  "vid": "game",
  "apps": [

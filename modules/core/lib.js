@@ -173,9 +173,9 @@ const R={
 /* 3D & Games */
 new3d:['world','Start a new world','A clean place to build.',['Tap <b>3D &amp; Games</b>. Tap the menu button with 3 lines.','Tap <b>File</b>. Then tap <b>New project</b>.','Name your project.']],
 shapes:['world','Build with shapes','Big things start with small shapes.',['Tap <b>Cube</b>, <b>Sphere</b> or <b>Cylinder</b>.','Tap <b>Move</b>. Drag it to its place.','Change it with <b>Scale</b> and <b>Rotate</b>.']],
-copy3d:['world','Copy and line up','Save time. Make copies.',['Tap a part. Tap <b>Duplicate</b>.','Move the copy.','Pick 2 parts. Tap <b>Align</b> to line them up.']],
-hole:['world','Cut a hole','A hole can be a door, a window or a mouth.',['Put a small shape inside a big shape.','Tap the small shape. Tap <b>Hole</b>.','Pick both. Tap <b>Group</b>.']],
-group:['world','Join your parts','Now it moves as one thing.',['Hold <b>Shift</b>. Tap each part.','Tap <b>Group</b>.','Move it. Does it stay together?']],
+copy3d:['world','Copy and line up','Save time. Make copies.',['Tap a part. Tap <b>Duplicate</b>.','Move the copy.','Pick 2 parts. Tap <b>More tools</b> (3 dots). Tap <b>Align</b>.']],
+hole:['world','Cut a hole','A hole can be a door, a window or a mouth.',['Put a small shape inside a big shape.','Tap the small shape. Tap <b>More tools</b> (3 dots). Tap <b>Hole</b>.','Pick both. Tap <b>Group</b>.']],
+group:['world','Join your parts','Now it moves as one thing.',['Hold <b>Shift</b>. Tap each part.','Tap <b>More tools</b> (3 dots). Tap <b>Group</b>.','Move it. Does it stay together?']],
 mat:['world','Add color','Color tells people what it is made of.',['Tap a part.','Open <b>Materials</b> on the side.','Pick one that fits. Do this for every part.']],
 parts3d:['world','Add ready parts','You do not have to build it all.',['Open <b>Assets</b>.','Pick a group, like <b>Nature</b> or <b>Furniture</b>.','Tap a part. Move it to its place.']],
 mood3d:['worldtab','Set the mood','Light changes how a place feels.',['Open <b>World</b> on the side.','Pick lab, space, day, sunset or neon.','Move <b>Sun</b> and <b>Fog</b>. Stop when it feels right.']],
@@ -254,5 +254,22 @@ const QSHARED=[
 ['In SparkLab, first you want…',['Many ideas','One perfect idea','No ideas']],
 ['You use a photo from the internet. First you…',['Check that you may use it','Say you made it','Cut off the name']],
 ['What goes in your Growth Log?',['What you did and your next goal','Your password','Your lunch']]];
+/* Level up lessons: the newer Nexus Studio tools (checked in the student copy, 1 January 2027) */
+Object.assign(R,{
+rgame:['rgames','Play a ready game first','See how a good game works.',['Tap the menu button with 3 lines. Tap <b>View</b>. Tap <b>Change scene…</b>','Tap <b>Games</b>. Pick one. Tap <b>Run</b>.','Play it for 3 minutes. What is fun? What is hard?']],
+gmap:['gmap','Make a Game Map','Real games have a title screen and an ending.',['Tap <b>More tools</b> (3 dots). Tap <b>Game Map</b>.','Tap <b>Make from my levels</b>.','Tap the <b>Title screen</b> card. Write the name of your game.']],
+gtest:['gscreen','Test every screen','Start. Lose. Win.',['Open <b>Game Map</b>. Tap <b>Check the map</b>. Fix what it finds.','Close it. Tap <b>Run</b>. Tap your Start button.','Lose one time. Then win one time. Do you see the right screens?']],
+gcut:['gmap','Add a story scene','Tell players why it matters.',['Open <b>Game Map</b>. Tap <b>Add card</b>. Tap <b>Cutscene</b>.','Write 2 or 3 short slides. Put each one on a new line.','Drag from a dot to the next card. Tap <b>Run</b>.']],
+par:['par','Make the background move','Far things move slowly. Near things move fast.',['Tap <b>Parallax layers</b>. Tap <b>Try the example</b>.','Tap <b>Run</b>. Walk. Watch the layers.','Tap 1 layer. Change its <b>Scroll factor</b>. Run it again.']],
+hero2d:['artc','Play as your drawing','Your art becomes the hero.',['Tap <b>Art</b>. Draw your hero.','Tap <b>Make playable</b> at the top.','Now you are in your game. Paint your hero into the level. Tap <b>Run</b>.']],
+prefab:['prefab','Make a prefab','Build it once. Use it many times.',['Tap your part. Open <b>Inspector</b>. Tap <b>Save as prefab</b>.','Tap <b>Place a copy</b> 3 times. Move each copy.','Change 1 copy. Tap <b>Apply to all copies</b>.']],
+phys:['phys','Turn on physics','Things can fall, roll and bounce.',['Add a <b>Sphere</b>. Put it up high.','Open <b>Inspector</b>. Turn on <b>Physics</b>. For Shape, pick <b>Ball (rolls)</b>.','Tap <b>Run</b>. Change <b>Bounce</b>. Run it again.']],
+chase:['beh','Make an enemy that follows you','Now the game plays back.',['Tap a character. Open <b>Animate</b>.','Find <b>Game behaviours</b>. Tap <b>Follow player</b>.','Open <b>Inspector</b>. Change <b>Speed</b>. Tap <b>Run</b>. Can you get away?']],
+door:['beh','Make a door with a switch','Touch the switch. The door opens.',['Add a <b>Cube</b>. Open <b>Inspector</b>. Name it <b>Switch</b>.','Tap your door. Open <b>Animate</b>. Tap <b>Door / switch</b>.','Tap <b>Run</b>. Touch the switch.']],
+spawn:['beh','Make many copies','One thing can make many more.',['Make the thing you want to copy. Open <b>Inspector</b>. Give it a name.','Add a <b>Cube</b>. Open <b>Animate</b>. Tap <b>Spawner</b>.','In <b>Inspector</b>, find <b>Copies the object named</b>. Write the name. Tap <b>Run</b>.']],
+objb:['objb','Code one object','Each object can have its own blocks.',['Tap an object. Slide the small bar at the top. Tap <b>Object blocks</b>.','Open <b>Events</b>. Then open <b>Game</b>. Snap 2 blocks together.','Tap <b>Done</b>. Tap <b>Run</b>. Does it work?']],
+scene3d:['scenes','Pick a scene','Get a new sky, ground and places.',['Tap the menu button with 3 lines. Tap <b>View</b>. Tap <b>Change scene…</b>','Tap <b>Scenes</b>. Pick one that fits your story.','The things you built stay. Move what is in the way.']],
+mlab:['mlab','Make your own material','Lava, bricks, marble or wood.',['Tap a part. Open <b>Inspector</b>. Tap <b>Material Lab…</b>','Open <b>Start from a recipe…</b> Pick one.','Move 2 sliders. Tap <b>Done</b>.']],
+together:['share','Play together','Up to 6 people in one world.',['Tap <b>Multiplayer</b>. Tap <b>Save to cloud and get a join code</b>.','Your friends tap <b>Multiplayer</b> too. They use <b>Join with a code</b>.','Tap <b>Play together</b>. Who gets the best score?']]});
 window.PFLX_LIB={VIDS,TUTS,APPS,CL,EM,TECH,NEX,HELM,R,SAVE,QSHARED};
 })();

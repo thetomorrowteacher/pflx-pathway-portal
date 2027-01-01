@@ -181,6 +181,7 @@ window.COURSE={
   ]
  ],
  "nx": [
+  "rgame",
   "new3d",
   [
    "world",
@@ -226,7 +227,74 @@ window.COURSE={
   "A trigger that opens or starts something.",
   "Danger, checkpoints and a way to win.",
   "You read the JavaScript and change one number.",
+  "A prefab with 5 or more copies.",
+  "Something falls or rolls with physics.",
   "You also open Unity and finish the first tutorial."
+ ],
+ "up": [
+  "prefab",
+  "phys",
+  "chase",
+  "door"
+ ],
+ "bridge": [
+  "Unity",
+  [
+   [
+    "box",
+    "Object",
+    "GameObject",
+    "Everything in the game is one."
+   ],
+   [
+    "list-tree",
+    "Scene list",
+    "Hierarchy",
+    "A list of all the objects."
+   ],
+   [
+    "sliders-horizontal",
+    "Inspector",
+    "Inspector",
+    "You change the settings here. Same name!"
+   ],
+   [
+    "copy",
+    "Prefab",
+    "Prefab",
+    "Build it once. Use it many times. Same name!"
+   ],
+   [
+    "circle",
+    "Physics",
+    "Rigidbody",
+    "It lets a thing fall and roll."
+   ],
+   [
+    "code",
+    "JavaScript",
+    "C#",
+    "The code language in Unity. Say: C sharp."
+   ]
+  ]
+ ],
+ "upq": [
+  [
+   "You change one coin. Now all coins must change. Use a…",
+   [
+    "Prefab",
+    "Title screen",
+    "Sky"
+   ]
+  ],
+  [
+   "In Unity, a Rigidbody lets a thing…",
+   [
+    "Fall and roll",
+    "Talk",
+    "Change its name"
+   ]
+  ]
  ],
  "vid": "game",
  "apps": [

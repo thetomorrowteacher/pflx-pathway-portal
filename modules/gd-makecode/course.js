@@ -182,16 +182,7 @@ window.COURSE={
  ],
  "nx": [
   "g2new",
-  [
-   "game2d",
-   "Draw your hero",
-   "A few pixels are enough.",
-   [
-    "Find the hero in your game. Open its drawing.",
-    "Use 3 or 4 colors.",
-    "Tap <b>Run</b>. Look at it move."
-   ]
-  ],
+  "hero2d",
   "g2ground",
   "g2goal",
   [
@@ -215,7 +206,58 @@ window.COURSE={
   "Your own pixel hero.",
   "{n} or more enemies or traps.",
   "Lives, points and a goal.",
-  "Players want to try again right away."
+  "Players want to try again right away.",
+  "A title screen and a game over screen."
+ ],
+ "up": [
+  "par",
+  "gmap",
+  "gtest"
+ ],
+ "bridge": [
+  "MakeCode Arcade",
+  [
+   [
+    "user",
+    "Hero",
+    "Sprite",
+    "A small picture that moves."
+   ],
+   [
+    "layout-grid",
+    "Tiles",
+    "Tilemap",
+    "A level made of small squares."
+   ],
+   [
+    "bot",
+    "Walker",
+    "Enemy sprite",
+    "A sprite that you must not touch."
+   ],
+   [
+    "play",
+    "Run",
+    "Simulator",
+    "The small screen that plays your game."
+   ],
+   [
+    "code",
+    "JavaScript",
+    "JavaScript",
+    "Blocks turn into code there too. Same name!"
+   ]
+  ]
+ ],
+ "upq": [
+  [
+   "A hero made of pixels is called a…",
+   [
+    "Sprite",
+    "Score",
+    "Simulator"
+   ]
+  ]
  ],
  "vid": "game",
  "apps": [

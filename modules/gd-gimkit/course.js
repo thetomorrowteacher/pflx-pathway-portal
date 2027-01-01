@@ -213,7 +213,57 @@ window.COURSE={
   "{n} or more clear questions about one goal.",
   "Wrong answers teach something.",
   "A map that fits the topic.",
+  "A title screen that tells the goal.",
   "Players know more after they play. Show it with a before and after quiz."
+ ],
+ "up": [
+  "gmap",
+  "together"
+ ],
+ "bridge": [
+  "Gimkit Creative",
+  [
+   [
+    "circle-help",
+    "Question Gate",
+    "Questioner",
+    "It asks the player a question."
+   ],
+   [
+    "coins",
+    "Energy Coin",
+    "Item",
+    "A thing that players can hold."
+   ],
+   [
+    "door-open",
+    "Door / switch",
+    "Barrier and Button",
+    "Press it to open the way."
+   ],
+   [
+    "git-branch",
+    "Wires on the Game Map",
+    "Wires",
+    "They connect one part to another part."
+   ],
+   [
+    "map-pin",
+    "Player start",
+    "Spawn Pad",
+    "The place where players start."
+   ]
+  ]
+ ],
+ "upq": [
+  [
+   "You test a game with friends. You want to see…",
+   [
+    "What they learn and where they stop",
+    "Only who wins",
+    "The time of day"
+   ]
+  ]
  ],
  "vid": "game",
  "apps": [

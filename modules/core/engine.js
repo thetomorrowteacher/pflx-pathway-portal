@@ -61,11 +61,14 @@ const best=()=>D('best')||D('line')||'My best idea';
 /* ---------- Nexus Studio steps for this module: open, build, save ---------- */
 const TAB={'3d':['world','3D &amp; Games'],design:['design','Design'],art:['art','Art'],sound:['sound','Sound'],video:['video','Video'],pre:['plan','Pre-Production'],post:['post','Post-Production']};
 const NX=[[TAB[C.tab][0],'Open Nexus Studio','Your studio for this module.',['Tap <b>Open Nexus Studio</b>.','Sign in with your brand name or email, and your PIN.',`Tap <b>${TAB[C.tab][1]}</b> at the top.`]]].concat(C.nx.map(x=>typeof x==='string'?LIB.R[x]:x),[LIB.SAVE[C.save]]);
+const UP=(C.up||[]).map(x=>typeof x==='string'?LIB.R[x]:x); /* Level up lessons: newer tools. Novice does them. Starter and Pro may skip them. */
+const SIG=C.sig||[]; /* Signature badges: [name, how to get it]. Nothing shows until a course has one. */
+const sigBox=()=>SIG.length?`<div class="card" style="margin-top:16px"><b>${I('award')} Signature ${SIG.length>1?'badges':'badge'}</b>${SIG.map(b=>`<p style="margin:8px 0 0"><b>${b[0]}</b><br>${b[1]}</p>`).join('')}</div>`:'';
 const zoomFig=(shot,al)=>`<figure class="shot"><button class="zoom" data-z="${shot}" aria-label="Make the picture bigger: ${esc(al)}"><img src="${A}n_${shot}.jpg" alt="Nexus Studio: ${esc(al)}" loading="lazy">${I('zoom-in')}</button>`;
 
 /* ---------- quiz: 4 from the module, up to 4 made from its key words, then shared ones ---------- */
 const PT=C.parts.i,MT=PT.slice(0,C.match||PT.length);
-const QZ=(()=>{const q=C.quiz.map(x=>[x[0],x[1],0]);
+const QZ0=(()=>{const q=C.quiz.map(x=>[x[0],x[1],0]);
  seeded(PT,'q').slice(0,4).forEach(p=>q.push([`Which word means: “${p[2]}”?`,[p[1]].concat(seeded(PT.filter(x=>x!==p),p[1]).slice(0,2).map(x=>x[1])),0]));
  seeded(LIB.QSHARED,'s').forEach(x=>{if(q.length<10)q.push([x[0],x[1],0])});return q.slice(0,10)})();
 const CRIT=[['tc1',C.crit[0]],['tc2',C.crit[1]],['tc3',`In my video, I explain my work with my voice.`],['tc4','My work is clear and finished.']];
@@ -87,7 +90,7 @@ const ALL=[
 {id:'goals',u:0,t:'Your goals',say:'Your three goals. Tap each card. Heads up: there is a final quiz. Ten questions, thirty seconds each. You need seven right. If not, you do the lessons again. Your own work stays saved.',
  html(){const g=D('goals')||[];return `${kick('target','Mission goals')}<h2>What will you make?</h2><p class="lead">Tap each card.</p>${task('Open all 3 cards',done('goals'))}
  <div class="warn" style="max-width:none;margin:0 0 20px">${I('triangle-alert')}<div><b>Heads up! There is a final quiz.</b><br>10 questions · 30 seconds each · you need <b>7 / 10</b>.<br>Under 7? You do the lessons again. Your own work stays saved.</div></div>
- <div class="grid">${tapCard('a','book-open','Learn',`You learn the ${C.parts.n}.`,g.includes('a'))}${tapCard('b',C.ic,'Make',fill(C.make),g.includes('b'))}${tapCard('c','award','Share','Your work sample goes in your portfolio. A host checks it in PFLX.',g.includes('c'))}</div>`},
+ <div class="grid">${tapCard('a','book-open','Learn',`You learn the ${C.parts.n}.`,g.includes('a'))}${tapCard('b',C.ic,'Make',fill(C.make),g.includes('b'))}${tapCard('c','award','Share','Your work sample goes in your portfolio. A host checks it in PFLX.',g.includes('c'))}</div>${sigBox()}`},
  mount(el){reveal('goals',['a','b','c'],el)}},
 
 /* PHASE 1 */
@@ -170,17 +173,20 @@ const ALL=[
  html(){return `${kick('sprout','Helm · Daily Growth Log')}<h2>Before you build</h2><p class="lead">Growth Log, entry 1. Where are you now?</p>${task('Fill in both boxes',done('log1'))}${logStart(0)}`},
  mount(el){mountLogStart(el,0,()=>finishLive('log1'))}},
 
-...NX.map((x,i)=>({id:'nx'+i,u:2,on:i?'starter novice':'starter novice pro',cp:i===NX.length-1?['beta','Beta: first build done']:null,t:'Nexus: '+plain(x[1]),
+...(()=>{const pg=(x,id,k,o)=>({...o,id,u:2,t:k+': '+plain(x[1]),
  get say(){return plain(fill(x[1]))+'. '+plain(fill(x[2]))+' '+x[3].map((s,j)=>'Step '+(j+1)+'. '+plain(fill(s))).join(' ')},
- html(){return `${kick('box','Nexus Studio')}<h2>${fill(x[1])}</h2><p class="lead">${fill(x[2])}</p>${task('Do each step. Then tick it.',done('nx'+i))}
- <div class="nxg"><div>${ticks('nx'+i,x[3].map(fill))}<p style="margin:16px 0 0">${nexBtn()}</p></div>
+ html(){return `${kick(k==='Nexus'?'box':'trending-up',k==='Nexus'?'Nexus Studio':'Nexus Studio · Level up')}<h2>${fill(x[1])}</h2><p class="lead">${fill(x[2])}</p>${task('Do each step. Then tick it.',done(id))}
+ <div class="nxg"><div>${ticks(id,x[3].map(fill))}<p style="margin:16px 0 0">${nexBtn()}</p></div>
  ${zoomFig(x[0],plain(x[1]))}<figcaption>Tap the picture to make it bigger.</figcaption></figure></div>`},
- mount(el){mountTicks(el,'nx'+i,x[3].length);bindZoom(el)}})),
+ mount(el){mountTicks(el,id,x[3].length);bindZoom(el)}});
+ const nx=NX.map((x,i)=>pg(x,'nx'+i,'Nexus',{on:i?'starter novice':'starter novice pro',cp:i===NX.length-1?['beta','Beta: first build done']:null}));
+ const at=C.nx[C.nx.length-1]==='arcade'?-2:-1; /* the Arcade and the save come after the new lessons */
+ return [...nx.slice(0,at),...UP.map((x,i)=>pg(x,'up'+i,'Level up',{on:'starter novice pro',opt:'starter pro'})),...nx.slice(at)]})(),
 
 {id:'nxbrief',u:2,on:'pro',t:'Pro brief',cp:['beta','Beta: first build done'],say:'Your pro brief. Build it your way in Nexus Studio. Tick each part when it is done.',
  html(){return `${kick('crown','Pro brief')}<h2>Build it your way</h2><p class="lead">No steps this time. Just the target.</p>${task(`Tick all ${C.pro.length} parts`,done('nxbrief'))}
  ${ticks('nxbrief',C.pro.map(fill))}<p style="margin:16px 0 0">${nexBtn()}</p>
- <details class="more"><summary>${I('image')}Need a reminder? See the steps</summary><div class="grid" style="padding:8px 0 14px">${NX.slice(1).map(x=>`${zoomFig(x[0],plain(x[1]))}<figcaption><b>${fill(x[1])}</b><br>${x[3].map(fill).join(' ')}</figcaption></figure>`).join('')}</div></details>`},
+ <details class="more"><summary>${I('image')}Need a reminder? See the steps</summary><div class="grid" style="padding:8px 0 14px">${NX.slice(1,-1).concat(UP,NX.slice(-1)).map(x=>`${zoomFig(x[0],plain(x[1]))}<figcaption><b>${fill(x[1])}</b><br>${x[3].map(fill).join(' ')}</figcaption></figure>`).join('')}</div></details>`},
  mount(el){mountTicks(el,'nxbrief',C.pro.length);bindZoom(el)}},
 
 {id:'log2',u:2,t:'Growth Log: end',say:'Finish your Growth Log. Write what you have now, your minutes, and your next goal.',
@@ -191,6 +197,11 @@ const ALL=[
  html(){return `${kick('sprout','Helm · Daily Growth Log')}<h2>Build one more time</h2><p class="lead">Start. Build for 30 minutes. End.</p>${task('Finish entry 2',done('logmore'))}
  <div class="card">${logStart(1)}</div><p style="margin:16px 0">${nexBtn()}</p><div class="card">${logEnd(1)}</div>${helmBox(1)}`},
  mount(el){const f=()=>{if(logOk(1))finishLive('logmore')};mountLogStart(el,1,f);mountLogEnd(el,1,f);bindHelm(el)}},
+
+...(C.bridge?[{id:'bridge',u:2,opt:'starter',t:'Same idea in '+C.bridge[0],say:`You know these ideas in Nexus Studio. See their names in ${C.bridge[0]}. Tap each card.`,
+ html(){const g=D('bridge')||[];return `${kick('git-branch','Developer’s Workshop')}<h2>Same idea in ${C.bridge[0]}</h2><p class="lead">You know it in Nexus Studio. What is its name in ${C.bridge[0]}?</p>${task(`Open all ${C.bridge[1].length} cards`,done('bridge'))}
+ <div class="grid">${C.bridge[1].map((x,i)=>tapCard(String(i),x[0],x[1],`In ${C.bridge[0]}: <b>${x[2]}</b><br>${x[3]}`,g.includes(String(i)))).join('')}</div>`},
+ mount(el){reveal('bridge',C.bridge[1].map((_,i)=>String(i)),el)}}]:[]),
 
 {id:'dev',u:2,opt:'starter novice pro',t:'Developer’s Workshop',say:'The Developer’s Workshop. This page is optional. Try a pro app. Watch only the part you need.',
  html(){return `${kick('wrench','Developer’s Workshop · optional')}<h2>Try a pro app</h2><p class="lead">You know Nexus Studio. Now see what the pros use.</p>${task('',true)}
@@ -255,7 +266,7 @@ const ALL=[
  <div class="card" style="margin:20px 0 16px;border-color:${st[3]}"><b class="big" style="color:${st[3]}">${I(st[0])} ${st[1]}</b><br>${st[2]}${ap&&!ap.approved?'<p style="margin:12px 0 0"><button class="btn pri" id="fix">Fix and send again</button></p>':''}</div>
  <div class="card" style="margin-bottom:16px"><b>For your portfolio</b><p style="margin:6px 0 0">Save your video, your file and this sentence:<br><i>${v('line')||'My work in one sentence'}</i></p></div>
  <details class="more"><summary>${I('copy')}Completion code for Google Classroom</summary><pre id="sum" style="white-space:pre-wrap;font:15px/1.5 ui-monospace,monospace"></pre><p><button class="btn" id="cp">${I('copy')}Copy</button> <span id="cpok" style="color:var(--good);font-weight:700"></span></p></details></div>
- <div style="text-align:center"><img src="${A}pflx-emblem.png" alt="PFLX badge" style="width:min(260px,70%);height:auto;filter:drop-shadow(0 0 18px rgba(63,240,255,.6))"><p class="kick" style="display:block;margin-top:10px">${C.badge} · ${L().n}</p></div></div>`},
+ <div style="text-align:center"><img src="${A}pflx-emblem.png" alt="PFLX badge" style="width:min(260px,70%);height:auto;filter:drop-shadow(0 0 18px rgba(63,240,255,.6))"><p class="kick" style="display:block;margin-top:10px">${C.badge} · ${L().n}</p>${sigBox()}</div></div>`},
  mount(el){finish('finish',true);el.querySelector('#sum').textContent=summary();const f=el.querySelector('#fix');f&&(f.onclick=()=>go(P.findIndex(p=>p.id==='submit')));
   el.querySelector('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(summary());el.querySelector('#cpok').textContent='Copied!'}catch(e){const r=document.createRange();r.selectNodeContents(el.querySelector('#sum'));const q=getSelection();q.removeAllRanges();q.addRange(r);el.querySelector('#cpok').textContent='Selected. Press Ctrl + C'}}}}
 ];
@@ -404,7 +415,7 @@ function openTut(t,ci,onEnd){const T=TUTS[t];let c=ci;
 
 
 const QSEC=30,PASS=7;let qTimer=null;
-function runQuiz(box){let qi=0,score=0;const order=shuffle(QZ.map((_,i)=>i));
+function runQuiz(box){const QZ=S.tier==='novice'&&C.upq?C.upq.map(x=>[x[0],x[1],0]).concat(QZ0).slice(0,10):QZ0;let qi=0,score=0;const order=shuffle(QZ.map((_,i)=>i));
  const next=()=>{clearInterval(qTimer);if(qi>=QZ.length)return end();const Q=QZ[order[qi]],opts=shuffle(Q[1].map((t,i)=>({t,ok:i===Q[2]})));let left=QSEC,locked=false;
   box.innerHTML=`<div class="card pop"><div class="qtop"><span>Question ${qi+1} of ${QZ.length}</span><span class="qsec" id="qs">${QSEC}</span></div><div class="tbar" id="tb"><i style="width:100%"></i></div>
   <p class="big" style="margin:4px 0 16px">${Q[0]}</p><div class="qopts">${opts.map((o,i)=>`<button class="chip" data-q="${i}">${o.t}</button>`).join('')}</div><div id="qf" style="margin-top:12px;font-weight:700;min-height:26px"></div></div>`;

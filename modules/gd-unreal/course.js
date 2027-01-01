@@ -182,6 +182,7 @@ window.COURSE={
  ],
  "nx": [
   "new3d",
+  "scene3d",
   [
    "world",
    "Shape the land",
@@ -218,7 +219,72 @@ window.COURSE={
   "One focal point you can see from the start.",
   "Light and fog that fit the mood.",
   "2 things that react when you come close.",
+  "2 materials you made in the Material Lab.",
   "You also watch the Unreal tutorial and write 3 new words."
+ ],
+ "up": [
+  "mlab",
+  "door",
+  "objb"
+ ],
+ "bridge": [
+  "Unreal Engine",
+  [
+   [
+    "box",
+    "Object",
+    "Actor",
+    "Everything in the world is one."
+   ],
+   [
+    "list-tree",
+    "Scene list",
+    "Outliner",
+    "A list of everything in the world."
+   ],
+   [
+    "sliders-horizontal",
+    "Inspector",
+    "Details",
+    "You change the settings here."
+   ],
+   [
+    "blocks",
+    "Blocks",
+    "Blueprint",
+    "You connect boxes to make code."
+   ],
+   [
+    "palette",
+    "Material Lab",
+    "Material Editor",
+    "You connect boxes to make a surface."
+   ],
+   [
+    "sun",
+    "Sun",
+    "Directional Light",
+    "Light from far away, like the sun."
+   ]
+  ]
+ ],
+ "upq": [
+  [
+   "In Unreal, Blueprints are like…",
+   [
+    "Blocks",
+    "Trees",
+    "Photos"
+   ]
+  ],
+  [
+   "A material makes a surface look like…",
+   [
+    "Stone, metal or wood",
+    "A sound",
+    "A score"
+   ]
+  ]
  ],
  "vid": "model",
  "apps": [
