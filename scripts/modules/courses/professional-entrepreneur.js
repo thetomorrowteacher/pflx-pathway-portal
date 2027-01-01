@@ -150,7 +150,7 @@ module.exports={pw:'Professional Entrepreneur',m:[
  quiz:[['A second brain is…',['A place for ideas outside your head','A robot','A school test']],['Capture means…',['Write it down fast','Take it from a friend','Print it']],['Distill means…',['Keep the best part','Add water','Copy all']],['How often do you review?',['Every week','Every 10 years','Never']]],
  nx:[['notes','Empty your head','Do not sort yet.',['Tap <b>Pre-Production</b>. Tap <b>Notes</b>.','Set a clock for 5 minutes.','Write everything: ideas, tasks, questions.']],['brain','Make your groups','4 groups or fewer.',['Tap <b>Brainstorm</b>.','Make a note for each thing. Move them into groups.','Give each group a clear name.']],['notes','Make 1-sentence notes','Short notes get used.',['Take your best ideas. Write each in 1 sentence.','Make {n} or more.','Write why it matters to you.']],'sched',['pitch','Show your system','Teach it to a friend.',['Tap <b>Pitch deck</b>. Tap <b>Add a slide</b>.','Show how one idea goes from capture to use.','Tap <b>Present</b>.']]],n:[8,15,30],
  pro:['{n} or more notes in clear groups.','You used it for 7 days. Show it.','A weekly review with a date.','2 ideas from different groups became 1 new thing.','5 links between notes, each with a reason.'],
- up:['blink','costs'],
+ up:['blink','track'],
  upq:[['A link between 2 notes should say…',['Why they fit','The date only','Nothing']]],
  vid:'think',apps:['slides','sheets'],test:'Ask them to name one of your ideas. How fast can you find it?',crit:['My system is easy to use and I find things fast.','I used it for real and made something from it.']},
 
@@ -170,7 +170,7 @@ module.exports={pw:'Professional Entrepreneur',m:[
  quiz:[['Signal is…',['What helps your goal','Every message','Loud music']],['Noise is…',['What takes time and gives nothing','Always sound','Your teacher']],['Good information has…',['A source and proof','Many likes','Big letters']],['A filter is…',['A rule that keeps noise out','A photo app','A coffee cup']]],
  nx:[['sheets','Track your attention','Be honest. This is for you.',['Tap <b>Design</b>. Tap <b>Sheets</b>.','Make columns: what, minutes, signal or noise.','Fill in {n} or more rows.']],['sheets','See it in a chart','Numbers tell the truth.',['Pick your rows.','Tap <b>Make chart</b>.','What is the biggest piece?']],['notes','Write your 3 rules','Small rules work.',['Tap <b>Pre-Production</b>. Tap <b>Notes</b>.','Write 3 rules that keep noise out.','Use them for 2 days or more.']],['sheets','Track it again','Did it change?',['Add a new column: after.','Write your new minutes.','Write 1 sentence: what changed?']]],n:[6,10,15],
  pro:['{n} or more rows, before and after.','A chart that shows the change.','3 rules you used for 5 days.','One claim you checked with 2 sources.','A before and after chart.'],
- up:['chart','teamt'],
+ up:['track','chart'],
  upq:[['A fair chart has…',['A title and a source','Only red bars','No numbers']]],
  vid:'think',apps:['sheets','canva'],test:'Show your chart. Ask: what would you turn off?',crit:['I show what is signal and what is noise, with numbers.','My rules worked. I can show what changed.']}
 ]};

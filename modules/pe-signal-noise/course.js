@@ -240,8 +240,8 @@ window.COURSE={
   "A before and after chart."
  ],
  "up": [
-  "chart",
-  "teamt"
+  "track",
+  "chart"
  ],
  "upq": [
   [

@@ -242,7 +242,7 @@ window.COURSE={
  ],
  "up": [
   "blink",
-  "costs"
+  "track"
  ],
  "upq": [
   [

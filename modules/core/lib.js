@@ -333,6 +333,7 @@ tour:['worldtab','Make a guided path','Show visitors the way.',['Put a light or 
 websec:['web2','Build your page with sections','A real website is made of parts.',['Tap <b>Design</b>. Open <b>Size</b>. Pick <b>Web page (desktop)</b>.','Tap <b>Hero</b>. Then add <b>Gallery</b> and <b>Footer</b>.','Change every word and picture. Make them yours.']],
 phone:['web2','Make it fit a phone','Most people will see it on a phone.',['Open <b>Size</b>. Pick <b>Phone screen</b>.','Put 1 thing under the other. Make the words bigger.','Look at it on a real phone. Can you tap every button?']],
 blink:['wb','Join ideas on your board','New ideas start between 2 old ones.',['Tap <b>Pre-Production</b>. Tap <b>Brainstorm</b>.','Draw an arrow from 1 note to another.','Write on the arrow: why do they fit?']],
+track:['sheet2','Make a tracker','Count it for 5 days. Then you will know.',['Tap <b>Design</b>. Tap <b>Sheets</b>. Make columns: day, what, minutes.','Fill in 1 row every day.','Write <b>=SUM(C2:C6)</b> under the minutes. What do you see?']],
 /* CS and AI Specialist */
 pdes:['prompt','Use the Prompt Designer','Build a prompt 1 block at a time.',['Tap the menu button with 3 lines. Tap <b>View</b>. Tap <b>Prompt Designer…</b>','Fill in Role, Goal, Context and Output format.','Look at <b>Quality</b>. Fix what it says. Tap <b>Save version</b>.']],
 pver:['prompt','Make version 2','Good prompts are not made in 1 try.',['Test your prompt in an AI tool your teacher allows.','Change 1 block only. Tap <b>Save version</b>.','Write what got better and what did not.']],
