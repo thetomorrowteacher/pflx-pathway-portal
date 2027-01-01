@@ -142,6 +142,14 @@ window.COURSE={
    ]
   ],
   [
+   "Two people build the same area. Nobody writes the story.",
+   [
+    "Give each person a role",
+    "Build it two times",
+    "Skip the story"
+   ]
+  ],
+  [
    "You want to give 10,000 X-Coin.",
    [
     "Suggest a fair reward. A host decides",
@@ -196,6 +204,16 @@ window.COURSE={
    ]
   ],
   [
+   "plroles",
+   "Pick team roles",
+   "Everyone has a job.",
+   [
+    "Tap <b>Schedule</b>. Tap <b>Add a step</b> for each job.",
+    "In <b>Who</b>, write a role: Designer, Builder, Story Writer or Tester.",
+    "Working alone? Do every role, one at a time."
+   ]
+  ],
+  [
    "world",
    "Build the world",
    "This is where they play.",
@@ -237,7 +255,8 @@ window.COURSE={
   "A story that needs the skill.",
   "A playable world with a final test.",
   "3 testers finished it. You fixed what they found.",
-  "A suggested reward with a reason."
+  "A suggested reward with a reason.",
+  "Every job on the Schedule has a role."
  ],
  "vid": "game",
  "apps": [
