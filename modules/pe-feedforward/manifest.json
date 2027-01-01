@@ -9,7 +9,7 @@
   "saveVersion": 1,
   "framework": "FLX",
   "description": "You make your build better with help from 4 testers.",
-  "estimatedMinutes": 510,
+  "estimatedMinutes": 150,
   "capabilities": {
     "progress": true,
     "stats": true,
@@ -18,10 +18,8 @@
     "submission": true,
     "hostDashboard": true
   },
-  "mcLink": {
-    "type": "project",
-    "id": "proj-guide-feedforward"
-  },
+  "mcLink": null,
+  "templateProject": "feedforward",
   "suggestedReward": {
     "xc": 0,
     "badgeIds": [
@@ -58,7 +56,7 @@
     "tiers": {
       "starter": {
         "name": "Starter",
-        "estimatedMinutes": 510,
+        "estimatedMinutes": 150,
         "suggestedReward": {
           "xc": 0,
           "badgeIds": [
@@ -68,7 +66,7 @@
       },
       "novice": {
         "name": "Novice",
-        "estimatedMinutes": 510,
+        "estimatedMinutes": 150,
         "suggestedReward": {
           "xc": 0,
           "badgeIds": [
@@ -78,7 +76,7 @@
       },
       "pro": {
         "name": "Pro",
-        "estimatedMinutes": 510,
+        "estimatedMinutes": 150,
         "suggestedReward": {
           "xc": 0,
           "badgeIds": [
@@ -89,54 +87,11 @@
     },
     "phases": [
       {
-        "id": "CP9",
-        "title": "FeedForward test 1",
-        "checkpoint": "CP9",
-        "letter": "Delta",
+        "id": "feedforward.t1",
+        "title": "One full round with 4 testers",
+        "checkpoint": "feedforward.t1",
         "project": "FeedForward",
-        "seasonCheckpointId": "cp-2027-zeta",
-        "turnInTaskId": "task-guide-cp9",
-        "growthLogSessions": 3
-      },
-      {
-        "id": "CP10",
-        "title": "FeedForward test 2",
-        "checkpoint": "CP10",
-        "letter": "Delta",
-        "project": "FeedForward",
-        "seasonCheckpointId": "cp-2027-zeta",
-        "turnInTaskId": "task-guide-cp10",
-        "growthLogSessions": 3
-      },
-      {
-        "id": "CP11",
-        "title": "FeedForward test 3",
-        "checkpoint": "CP11",
-        "letter": "Delta",
-        "project": "FeedForward",
-        "seasonCheckpointId": "cp-2027-zeta",
-        "turnInTaskId": "task-guide-cp11",
-        "growthLogSessions": 3
-      },
-      {
-        "id": "CP12",
-        "title": "FeedForward test 4",
-        "checkpoint": "CP12",
-        "letter": "Delta",
-        "project": "FeedForward",
-        "seasonCheckpointId": "cp-2027-zeta",
-        "turnInTaskId": "task-guide-cp12",
-        "growthLogSessions": 3
-      },
-      {
-        "id": "CP13",
-        "title": "Last build test",
-        "checkpoint": "CP13",
-        "letter": "Delta",
-        "project": "FeedForward",
-        "seasonCheckpointId": "cp-2027-zeta",
-        "turnInTaskId": "task-guide-cp13",
-        "growthLogSessions": 2
+        "growthLogSessions": 1
       }
     ]
   }

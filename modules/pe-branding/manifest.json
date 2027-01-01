@@ -18,10 +18,8 @@
     "submission": true,
     "hostDashboard": true
   },
-  "mcLink": {
-    "type": "project",
-    "id": "proj-1786963491771"
-  },
+  "mcLink": null,
+  "templateProject": "alter-ego",
   "suggestedReward": {
     "xc": 0,
     "badgeIds": [
@@ -89,23 +87,17 @@
     },
     "phases": [
       {
-        "id": "CP1",
-        "title": "Personality Trait Inventory and Character Prompt slide",
-        "checkpoint": "CP1",
-        "letter": "Alpha",
+        "id": "alter-ego.t1",
+        "title": "Character",
+        "checkpoint": "alter-ego.t1",
         "project": "The Alter Ego",
-        "seasonCheckpointId": "cp-2027-alpha",
-        "turnInTaskId": "task-1787022460367",
         "growthLogSessions": 0
       },
       {
-        "id": "CP2",
-        "title": "Final Branding and Identity Assessment",
-        "checkpoint": "CP2",
-        "letter": "Alpha",
+        "id": "alter-ego.t2",
+        "title": "Brand Board",
+        "checkpoint": "alter-ego.t2",
         "project": "The Alter Ego",
-        "seasonCheckpointId": "cp-2027-alpha",
-        "turnInTaskId": "task-guide-cp2",
         "growthLogSessions": 0
       }
     ]

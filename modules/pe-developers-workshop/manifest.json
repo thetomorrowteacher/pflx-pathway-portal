@@ -2,14 +2,14 @@
   "schemaVersion": 3,
   "moduleId": "pe-developers-workshop",
   "moduleType": "course",
-  "name": "Developer’s Workshop",
+  "name": "Developer’s Workshop 1",
   "subtitle": "Build your idea, one part at a time.",
   "version": "1.0.0",
   "protocolVersion": 1,
   "saveVersion": 1,
   "framework": "FLX",
   "description": "You make a first version that people can try.",
-  "estimatedMinutes": 390,
+  "estimatedMinutes": 360,
   "capabilities": {
     "progress": true,
     "stats": true,
@@ -18,10 +18,8 @@
     "submission": true,
     "hostDashboard": true
   },
-  "mcLink": {
-    "type": "project",
-    "id": "proj-guide-developers-workshop"
-  },
+  "mcLink": null,
+  "templateProject": "developers-workshop-1",
   "suggestedReward": {
     "xc": 0,
     "badgeIds": [
@@ -58,7 +56,7 @@
     "tiers": {
       "starter": {
         "name": "Starter",
-        "estimatedMinutes": 390,
+        "estimatedMinutes": 360,
         "suggestedReward": {
           "xc": 0,
           "badgeIds": [
@@ -68,7 +66,7 @@
       },
       "novice": {
         "name": "Novice",
-        "estimatedMinutes": 390,
+        "estimatedMinutes": 360,
         "suggestedReward": {
           "xc": 0,
           "badgeIds": [
@@ -78,7 +76,7 @@
       },
       "pro": {
         "name": "Pro",
-        "estimatedMinutes": 390,
+        "estimatedMinutes": 360,
         "suggestedReward": {
           "xc": 0,
           "badgeIds": [
@@ -89,44 +87,25 @@
     },
     "phases": [
       {
-        "id": "CP5",
+        "id": "developers-workshop-1.t1",
         "title": "Start building",
-        "checkpoint": "CP5",
-        "letter": "Gamma",
-        "project": "Developer’s Workshop",
-        "seasonCheckpointId": "cp-2027-delta",
-        "turnInTaskId": "task-guide-cp5",
+        "checkpoint": "developers-workshop-1.t1",
+        "project": "Developer’s Workshop 1",
         "growthLogSessions": 3
       },
       {
-        "id": "CP6",
+        "id": "developers-workshop-1.t2",
         "title": "Keep building",
-        "checkpoint": "CP6",
-        "letter": "Gamma",
-        "project": "Developer’s Workshop",
-        "seasonCheckpointId": "cp-2027-delta",
-        "turnInTaskId": "task-guide-cp6",
+        "checkpoint": "developers-workshop-1.t2",
+        "project": "Developer’s Workshop 1",
         "growthLogSessions": 3
       },
       {
-        "id": "CP7",
-        "title": "Build more",
-        "checkpoint": "CP7",
-        "letter": "Gamma",
-        "project": "Developer’s Workshop",
-        "seasonCheckpointId": "cp-2027-delta",
-        "turnInTaskId": "task-guide-cp7",
+        "id": "developers-workshop-1.t3",
+        "title": "First version",
+        "checkpoint": "developers-workshop-1.t3",
+        "project": "Developer’s Workshop 1",
         "growthLogSessions": 3
-      },
-      {
-        "id": "CP8",
-        "title": "Get ready to test",
-        "checkpoint": "CP8",
-        "letter": "Gamma",
-        "project": "Developer’s Workshop",
-        "seasonCheckpointId": "cp-2027-delta",
-        "turnInTaskId": "task-guide-cp8",
-        "growthLogSessions": 1
       }
     ]
   }

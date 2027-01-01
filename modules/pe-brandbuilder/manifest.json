@@ -3,13 +3,13 @@
   "moduleId": "pe-brandbuilder",
   "moduleType": "course",
   "name": "BrandBuilder",
-  "subtitle": "Help a client. Build your idea. Show it to people.",
+  "subtitle": "Meet a client. Find out what they need.",
   "version": "1.0.0",
   "protocolVersion": 1,
   "saveVersion": 1,
   "framework": "FLX",
-  "description": "You make a real project for a client. You test it, and you plan an exhibit for it.",
-  "estimatedMinutes": 400,
+  "description": "You make a Client Profile and an Empathy Map.",
+  "estimatedMinutes": 120,
   "capabilities": {
     "progress": true,
     "stats": true,
@@ -18,32 +18,30 @@
     "submission": true,
     "hostDashboard": true
   },
-  "mcLink": {
-    "type": "project",
-    "id": "proj-1787740348737"
-  },
+  "mcLink": null,
+  "templateProject": "brandbuilder-1",
   "suggestedReward": {
     "xc": 0,
     "badgeIds": [
-      "Innovative Creator"
+      "Critical Thinker"
     ]
   },
   "taskCriteria": [
     {
       "id": "tc1",
-      "label": "My project helps my client. I can say how.",
+      "label": "My Client Profile shows a real problem.",
       "scale": "1-5",
       "required": true
     },
     {
       "id": "tc2",
-      "label": "I tested it, and I can show what I changed.",
+      "label": "My Empathy Map shows what my client says, thinks, does and feels.",
       "scale": "1-5",
       "required": true
     },
     {
       "id": "tc3",
-      "label": "In my video, I explain my work with my voice.",
+      "label": "My problem sentence is clear.",
       "scale": "1-5",
       "required": true
     },
@@ -58,55 +56,42 @@
     "tiers": {
       "starter": {
         "name": "Starter",
-        "estimatedMinutes": 400,
+        "estimatedMinutes": 120,
         "suggestedReward": {
           "xc": 0,
           "badgeIds": [
-            "Innovative Creator"
+            "Critical Thinker"
           ]
         }
       },
       "novice": {
         "name": "Novice",
-        "estimatedMinutes": 400,
+        "estimatedMinutes": 120,
         "suggestedReward": {
           "xc": 0,
           "badgeIds": [
-            "Innovative Creator"
+            "Critical Thinker"
           ]
         }
       },
       "pro": {
         "name": "Pro",
-        "estimatedMinutes": 400,
+        "estimatedMinutes": 120,
         "suggestedReward": {
           "xc": 0,
           "badgeIds": [
-            "Innovative Creator"
+            "Critical Thinker"
           ]
         }
       }
     },
     "phases": [
       {
-        "id": "CP3",
+        "id": "brandbuilder-1.t1",
         "title": "Client Profile and Empathy Map",
-        "checkpoint": "CP3",
-        "letter": "Beta",
+        "checkpoint": "brandbuilder-1.t1",
         "project": "BrandBuilder",
-        "seasonCheckpointId": "cp-2027-gamma",
-        "turnInTaskId": "task-1787850000004",
         "growthLogSessions": 0
-      },
-      {
-        "id": "CP14",
-        "title": "Exhibit Design",
-        "checkpoint": "CP14",
-        "letter": "Epsilon",
-        "project": "BrandBuilder",
-        "seasonCheckpointId": "cp-2027-omega",
-        "turnInTaskId": "task-1787850000008",
-        "growthLogSessions": 4
       }
     ]
   }

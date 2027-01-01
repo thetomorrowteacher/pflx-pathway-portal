@@ -18,10 +18,8 @@
     "submission": true,
     "hostDashboard": true
   },
-  "mcLink": {
-    "type": "project",
-    "id": "proj-1787761718364"
-  },
+  "mcLink": null,
+  "templateProject": "sparklab",
   "suggestedReward": {
     "xc": 0,
     "badgeIds": [
@@ -89,13 +87,17 @@
     },
     "phases": [
       {
-        "id": "CP4",
-        "title": "SparkLab ideas",
-        "checkpoint": "CP4",
-        "letter": "Beta",
+        "id": "sparklab.t1",
+        "title": "3 Rounds form",
+        "checkpoint": "sparklab.t1",
         "project": "SparkLab",
-        "seasonCheckpointId": "cp-2027-gamma",
-        "turnInTaskId": "task-1787850000014",
+        "growthLogSessions": 0
+      },
+      {
+        "id": "sparklab.t2",
+        "title": "Project Development Infographic",
+        "checkpoint": "sparklab.t2",
+        "project": "SparkLab",
         "growthLogSessions": 0
       }
     ]
