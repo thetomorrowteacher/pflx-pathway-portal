@@ -225,7 +225,22 @@ window.COURSE={
   "A loop, a condition and an event.",
   "You can explain each part.",
   "You fixed 2 bugs and wrote down how.",
-  "You also finish one Code.org hour."
+  "You also finish one Code.org hour.",
+  "2 objects that each have their own code."
+ ],
+ "up": [
+  "objb",
+  "spawn"
+ ],
+ "upq": [
+  [
+   "Each object can have…",
+   [
+    "Its own blocks",
+    "Only 1 color",
+    "No name"
+   ]
+  ]
  ],
  "vid": "think",
  "apps": [

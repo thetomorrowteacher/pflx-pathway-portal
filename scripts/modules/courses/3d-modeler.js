@@ -130,7 +130,7 @@ module.exports={pw:'3D Modeler',m:[
  quiz:[['A world expo is a place where…',['Countries show ideas for the future','People buy cars','Only kings go']],['SDG means…',['Sustainable Development Goals','Super Digital Game','Small Daily Gift']],['A good exhibit lets people…',['Try something','Only read','Wait in line']],['The center plaza helps people…',['Meet and find their way','Sleep','Park a car']]],
  nx:['new3d',['world','Build the center plaza','Everything starts here.',['Open <b>Assets</b>. Tap <b>Structure</b>. Add a <b>Glass Dome</b>.','Add <b>Floor Panel</b> paths that go out from it.','Tap <b>Nature</b>. Add trees.']],['world','Build your pavilions','Each one gets its own shape.',['Use shapes and parts from <b>Structure</b> and <b>Tech</b>.','Give each one a color and a <b>Sign</b>.','Build {n} or more.']],['blocks','Make an exhibit','Visitors do something.',['Tap a part. Open <b>Code</b>. Tap <b>Blocks</b>.','Use a touch or click block from <b>Events</b>.','Make it move, talk or light up. Tap <b>Run</b>.']],'mood3d','walk3d',"view3d"],n:[2,4,6],
  pro:['{n} or more pavilions, one for each big problem.','A center plaza, paths and a park.','2 or more exhibits that react.','A guided tour with 4 or more saved views.','One pavilion with small details that fit its story.'],
- up:['kit','array','together'],
+ up:['kitb','array','together'],
  upq:[['What comes first in a kit?',['The big shapes','The tiny details','The sign']]],
  vid:'model',apps:['sketchup','blender','tinkercad'],test:'Give them a tour. Then ask: which problem does each pavilion solve?',crit:['Each pavilion shows one problem and one solution.','Visitors can walk around and try something.']},
 

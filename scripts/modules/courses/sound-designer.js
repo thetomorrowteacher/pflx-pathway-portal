@@ -13,7 +13,9 @@ module.exports={pw:'Sound Designer',m:[
  spot:[['You want the logo to feel safe and kind.',['Soft, warm notes','A loud alarm','Fast, hard drums']],['The logo is 25 seconds long.',['Cut it to 3 to 5 seconds','Add more notes','Play it twice']],['People can’t sing it back.',['Use fewer notes','Use more notes','Make it louder']],['You want us to feel a huge cave.',['Add reverb','Add drums','Make it high']]],
  quiz:[['Pitch means…',['How high or low','How loud','How long']],['Tempo means…',['How fast','How high','How many people']],['Reverb is…',['The echo of a place','A kind of drum','A microphone']],['A good sound logo is…',['Short and easy to remember','One minute long','Different each time']]],
  nx:['melody',['sound','Try new instruments','The same notes. A new feeling.',['Open <b>Instrument</b>. Try 3 or more.','Move your notes <b>Up an octave</b> or <b>Down an octave</b>.','Pick the one that fits your 3 words.']],['sound','Make more ideas','Do not stop at the first one.',['Tap pattern <b>B</b>. Make a new idea.','Make {n} ideas in all.','Ask a friend: which one do you remember?']],'mix'],n:[2,3,4],
- pro:['{n} ideas, then one finished sound logo.','3 to 5 seconds long.','People can sing it back after 2 listens.','It fits the client’s 3 words.'],
+ pro:['{n} ideas, then one finished sound logo.','3 to 5 seconds long.','People can sing it back after 2 listens.','It fits the client’s 3 words.','You tried 5 instruments and can say why you picked 1.'],
+ up:['slib','vsfx'],
+ upq:[['The same notes on a new instrument…',['Feel different','Are always louder','Cannot play']]],
  vid:'fsound',apps:['bandlab','sound','garage'],test:'Play it 2 times. Ask them to sing it back.',crit:['My sound logo is short and easy to remember.','It gives the feeling my client needs.']},
 
 {id:'sd-music',t:'Music Production',lead:'Make a full track: drums, bass, chords and melody.',ic:'music',badge:'Digital Tool Master',tab:'sound',save:'sound',noun:'track',xc:300,
@@ -30,7 +32,9 @@ module.exports={pw:'Sound Designer',m:[
  spot:[['Every layer plays all the time. It is boring.',['Take some layers out, then bring them back','Add 4 more layers','Make it louder']],['The bass and the kick sound like mud.',['Turn one down','Turn both up','Add reverb']],['The melody sounds wrong with the chords.',['Turn on Scale lock','Play it faster','Add drums']],['The big part does not feel big.',['Make the part before it smaller','Add a long silence at the end','Use a new title']]],
  quiz:[['Chords are…',['Notes played together','Loud drums','The words']],['Which part can you sing?',['The melody','The kick','The mix']],['An arrangement is…',['The order of the parts','The price','A guitar']],['When you mix, you…',['Set how loud each part is','Write the words','Pick the cover']]],
  nx:['beat','kit','bass','chords','melody',['sound','Put your song in order','Start small. Get big. End.',['Tap pattern <b>B</b>. Make a bigger part.','Put A and B on the tracks.','Use {n} or more layers.']],'mix'],n:[3,4,6],
- pro:['{n} or more layers.','60 to 90 seconds, with a start, a big part and an end.','An A part and a B part.','A clean mix. Nothing is too loud.'],
+ pro:['{n} or more layers.','60 to 90 seconds, with a start, a big part and an end.','An A part and a B part.','A clean mix. Nothing is too loud.','Your own parts on top of any loop.'],
+ up:['sloop','splayer','master'],
+ upq:[['You use a ready loop. You should…',['Say it is a loop and add your own parts','Say you made it','Use only the loop']]],
  apps:['bandlab','garage','fl','logic'],test:'Play it once. Ask: where did you want to move?',crit:['My track has drums, bass, chords and melody that fit.','It has parts that change, and a clean mix.']},
 
 {id:'sd-songwriting',t:'Song Writing & Composition',lead:'Write a song that says something true.',ic:'mic-vocal',badge:'Innovative Creator',tab:'sound',save:'sound',noun:'song',xc:200,
@@ -47,7 +51,9 @@ module.exports={pw:'Sound Designer',m:[
  spot:[['The chorus is different every time.',['Keep the main line the same','Add more verses','Sing louder']],['You rhyme “love” with “dove”. It means nothing.',['Say what is true, even with no rhyme','Add “glove”','Repeat it']],['A line has too many words to sing.',['Cut words','Sing faster','Add a drum']],['You like a line from a famous song.',['Write your own line','Copy it','Change one letter']]],
  quiz:[['The chorus…',['Comes back again','Comes only once','Is always first']],['A verse…',['Tells the story','Is the title','Has no words']],['A hook is…',['The part you remember','A guitar','The end']],['The bridge gives us…',['Something new','The same thing','Silence only']]],
  nx:[['notes','Write your words','Say it like you talk.',['Tap <b>Pre-Production</b>. Tap <b>Notes</b>.','Write your chorus. 2 to 4 lines.','Write {n} or more parts in all.']],['chords','Pick your chords','The mood comes first.',['Tap <b>Sound</b>. Tap <b>Chords</b>.','Open <b>Start from</b>. Pick one.','Say your words over it. Does it fit?']],['sound','Write the melody','Hum it first. Then tap it.',['Tap <b>Piano Roll</b>. Turn on <b>Scale lock</b>.','Hum one line. Find the notes.','Make the chorus go higher than the verse.']],'beat','impaud','mix'],n:[2,3,5],
- pro:['{n} or more parts, with a chorus that comes back.','Your own words. True and clear.','Your own chords and melody.','A recording: you sing, speak or rap. Or a friend does.'],
+ pro:['{n} or more parts, with a chorus that comes back.','Your own words. True and clear.','Your own chords and melody.','A recording: you sing, speak or rap. Or a friend does.','A band sound that fits your words.'],
+ up:['splayer','sbus'],
+ upq:[['A reverb bus makes the parts sound…',['Like they are in one room','Like a robot','Faster']]],
  apps:['bandlab','garage','logic'],test:'Sing or read it. Ask: which line do you remember?',crit:['My words are mine and say one clear idea.','My chorus comes back and people remember it.']},
 
 {id:'sd-cover',t:'Cover Song',lead:'Take a song you love and make it yours.',ic:'disc-3',badge:'Resilient Learner',tab:'sound',save:'sound',noun:'cover',xc:200,
@@ -64,7 +70,9 @@ module.exports={pw:'Sound Designer',m:[
  spot:[['You want to post a cover of a new hit.',['Check the rights and name the writer','Say you wrote it','Post it and hide the name']],['Your cover sounds just like the first song.',['Change the style or speed','Make it louder','Add your photo']],['Nobody knows which song it is.',['Keep the main melody','Change more','Change the title']],['It is too high for your voice.',['Move the key down','Sing louder','Skip that part']]],
  quiz:[['A cover is…',['Your version of a song by someone else','A new song','A picture']],['You must always…',['Name the writer','Copy the video','Use the same key']],['A very old folk song is often…',['Free to use','Secret','Only for singers']],['What makes a cover good?',['It is new, but we still know the song','It is the same','It is longer']]],
  nx:['melody',['sound','Change the key and speed','Small change. New feeling.',['Move the notes <b>Up an octave</b> or <b>Down an octave</b>.','Change the speed.','Play it. Is it still the same song?']],'chords','kit',['sound','Change the sound','Now it is yours.',['Open <b>Instrument</b>. Pick a new one. Try <b>Chiptune</b>.','Tap <b>Arpeggiate</b>. Listen.','Change {n} or more things in all.']],'mix'],n:[2,3,5],
- pro:['Change {n} or more things.','People still know the melody.','A new style, on purpose.','The writer’s name, and why you may use the song.'],
+ pro:['Change {n} or more things.','People still know the melody.','A new style, on purpose.','The writer’s name, and why you may use the song.','One new instrument nobody expects.'],
+ up:['starter','slib'],
+ upq:[['Why study a full song?',['To see what each part does','To copy it and sell it','To make it longer']]],
  apps:['bandlab','garage','fl'],test:'Play it. Ask: do you know this song? What is new?',crit:['We know the song, but my version feels new.','I name the writer and I may use the song.']},
 
 {id:'sd-fl-studio',t:'FL Studio',lead:'Learn the beat-maker way of work. Then use it in FL Studio.',ic:'sliders-vertical',badge:'Digital Tool Master',tab:'sound',save:'sound',noun:'beat',xc:200,
@@ -81,7 +89,10 @@ module.exports={pw:'Sound Designer',m:[
  spot:[['Your beat is one pattern for 2 minutes.',['Make a second pattern','Make it 3 minutes','Turn it up']],['The hi-hats sound like a robot.',['Change how loud each hit is','Add 20 hits','Take the kick out']],['You use a sample from a famous song.',['Use a free one, or make your own','Use it. Nobody will know','Play it backwards']],['The drop feels small.',['Take sounds away just before it','Add a new title','Make all of it loud']]],
  quiz:[['The piano roll is for…',['Notes','Photos','Words']],['A pattern is…',['A short part that repeats','A full album','A color']],['In the playlist you…',['Put patterns in order','Buy songs','Record video']],['In the mixer you…',['Set volume and effects','Draw notes','Pick the title']]],
  nx:['beat',['steps','Make it groove','Small changes feel human.',['Make some hits softer.','Move <b>Swing</b> a little.','Open <b>Drum kit</b>. Pick the best one.']],'bass','melody',['sound','Make more patterns','A song needs change.',['Tap <b>Copy to next</b>. Now change it.','Make {n} or more patterns.','Put them in order on the tracks.']],'mix'],n:[2,3,4],
- pro:['{n} or more patterns in order.','A drop: something stops, then it hits.','Your own melody and bass.','You also build it, or a new beat, in FL Studio.'],
+ pro:['{n} or more patterns in order.','A drop: something stops, then it hits.','Your own melody and bass.','You also build it, or a new beat, in FL Studio.','Stems you can open in FL Studio.'],
+ up:['sbus','stems'],
+ bridge:['FL Studio',[['hash','Step Sequencer','Channel Rack','Tap squares to make a beat.'],['music','Piano Roll','Piano Roll','Draw notes, high and low. Same name!'],['layers','Tracks','Playlist','Put your patterns in order.'],['sliders-horizontal','Mixer','Mixer','Make each sound loud or quiet. Same name!'],['download','Stems','Split mixer tracks','Each part is its own file.']]],
+ upq:[['What are stems?',['Each part of a song as its own file','Song words','Cover pictures']]],
  apps:['fl','bandlab','logic'],test:'Play it. Watch their head. When do they move?',crit:['My beat has patterns that change, and a big moment.','My drums, bass and melody have their own space.']},
 
 {id:'sd-challenge',t:'Sound Design Challenge',lead:'One short scene. No sound. You make all of it.',ic:'trophy',badge:'Self Directed Player',tab:'sound',save:'sound',noun:'soundtrack',xc:200,
@@ -98,7 +109,9 @@ module.exports={pw:'Sound Designer',m:[
  spot:[['The door closes. We hear it half a second later.',['Move the sound. Fix the sync','Make it louder','Add a second door']],['You need the sound of a monster.',['Slow down your own voice','Take it from a film','Skip it']],['The scary moment is not scary.',['Make it quiet just before','Play happy music','Add more sounds']],['There are 12 sounds at the same time.',['Pick the 3 that matter','Add 3 more','Turn them all up']]],
  quiz:[['Spotting means…',['You decide where the sounds go','You clean the screen','You find a singer']],['Sync means…',['Sound and picture match in time','The sound is loud','The sound is new']],['The best monster sounds often come from…',['Everyday sounds, changed','Real monsters','Silence only']],['A score is…',['Music for a scene','The points','The poster']]],
  nx:[['sound','Make your sound list','Listen in your head first.',['Pick a scene: your own clip, or your 3D world.','Write each sound you need.','Record {n} or more on your phone.']],'impaud',['sound','Change your sounds','Now nobody knows it was a cup.',['Tap a sound. Tap <b>Edit effects</b>.','Try an echo or a new pitch.','Keep the one that feels right.']],['sound','Match the picture','Timing is everything.',['Tap <b>Score to picture</b>. Follow the steps.','Move each sound to the right moment.','Play it again and again.']],'chords','mix'],n:[5,8,14],
- pro:['30 to 60 seconds. {n} or more sounds.','You made every sound yourself.','2 sounds that nobody can guess.','Sound and picture match.'],
+ pro:['30 to 60 seconds. {n} or more sounds.','You made every sound yourself.','2 sounds that nobody can guess.','Sound and picture match.','One big sound made of 3 layers.'],
+ up:['layer','master'],
+ upq:[['How do you make a big sound?',['Put low, middle and high sounds together','Only turn it up','Use 1 tiny sound']]],
  vid:'fsound',apps:['audition','sound','bandlab'],test:'Play it with eyes closed. Then with the picture. Ask what changed.',crit:['I made or changed my own sounds.','Sound and picture hit at the same time.']},
 
 {id:'sd-podcasting',t:'Podcasting',lead:'Plan, record and share a podcast people want to hear again.',ic:'podcast',badge:'Master Collaborator',tab:'sound',save:'sound',noun:'podcast',xc:200,
@@ -115,6 +128,8 @@ module.exports={pw:'Sound Designer',m:[
  spot:[['Your guest only says yes and no.',['Ask “How?” and “Why?”','Ask faster','Turn up the music']],['There is a loud fan in the room.',['Turn it off. Record again','Talk louder','Say sorry']],['A friend says something private.',['Ask them. Cut it if they want','Keep it. It is funny','Make it the title']],['Your show starts with 2 minutes of hello.',['Start with the hook','Add more hello','Speak fast']]],
  quiz:[['A good question starts with…',['How or why','Is or do','Yes or no']],['Hold the microphone…',['Close to your mouth, a little to the side','On the other side of the room','Under the table']],['Before you share a guest’s voice…',['Ask if it is OK','Change their name','Say nothing']],['A segment is…',['One part of the show','The end','A microphone']]],
  nx:[['notes','Write your plan','Notes, not a full script.',['Tap <b>Pre-Production</b>. Tap <b>Notes</b>.','Write your hook, your parts and your questions.','Plan {n} or more parts.']],['sound','Record it','A small quiet room is best.',['Use your phone. Hold it close to your mouth.','Record one part at a time.','Made a mistake? Stop. Say it again.']],'impaud',['sound','Cut and order','Keep the good parts.',['Put the parts in order on one track.','Cut long stops and mistakes.','Leave short breaths. They sound human.']],['sound','Make your theme','5 seconds is enough.',['Tap <b>Chords</b> or <b>Step Sequencer</b>.','Make a short tune.','Put it at the start and the end.']],'mix'],n:[3,4,5],
- pro:['3 to 8 minutes. {n} or more parts.','An interview with one real person.','Your own theme music.','Clean sound, with no long stops.','A cover picture made in Design.'],
+ pro:['3 to 8 minutes. {n} or more parts.','An interview with one real person.','Your own theme music.','Clean sound, with no long stops.','A cover picture made in Design.','Chapter cards for each part.'],
+ up:['sbus','master','chapc'],
+ upq:[['Chapter cards help listeners…',['Find a part fast','Pay more','Talk to you']]],
  vid:'pod',apps:['sound','audition','bandlab'],test:'Let them listen for 1 minute. Ask: do you want to hear more?',crit:['My episode has a hook, clear parts and a call to action.','My voices are clear and everyone said yes.']}
 ]};

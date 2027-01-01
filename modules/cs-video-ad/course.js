@@ -206,7 +206,23 @@ window.COURSE={
   "30 to 60 seconds. {n} or more shots.",
   "A working demo, not only words.",
   "One line about safe and fair tech.",
-  "Captions, clean sound and a tagline."
+  "Captions, clean sound and a tagline.",
+  "One smart title that names the problem."
+ ],
+ "up": [
+  "vsmart",
+  "vtpl",
+  "expand"
+ ],
+ "upq": [
+  [
+   "Your demo does not do one thing yet. In the ad you…",
+   [
+    "Say what it can do today",
+    "Say it does everything",
+    "Hide it"
+   ]
+  ]
  ],
  "vid": "edit",
  "apps": [

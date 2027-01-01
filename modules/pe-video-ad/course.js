@@ -215,7 +215,22 @@ window.COURSE={
   "A hook in 3 seconds.",
   "One message and one feeling.",
   "Your own music, captions and tagline.",
-  "2 versions. Test which one is better."
+  "2 versions. Test which one is better.",
+  "3 pictures made from your ad, with one headline."
+ ],
+ "up": [
+  "vsmart",
+  "expand"
+ ],
+ "upq": [
+  [
+   "Your ad needs to go on a phone and a website. You…",
+   [
+    "Change the shape for each place",
+    "Use one size for all",
+    "Make no changes"
+   ]
+  ]
  ],
  "vid": "edit",
  "apps": [

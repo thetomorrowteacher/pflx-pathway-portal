@@ -212,7 +212,57 @@ window.COURSE={
   "{n} or more photos that you may use.",
   "Clean cutouts with masks.",
   "One light source.",
-  "One color mood."
+  "One color mood.",
+  "One live effect you can turn off."
+ ],
+ "up": [
+  "adj",
+  "liq"
+ ],
+ "bridge": [
+  "Photoshop",
+  [
+   [
+    "layers",
+    "Layers",
+    "Layers",
+    "Clear sheets, one on top of another. Same name!"
+   ],
+   [
+    "eye",
+    "Add mask",
+    "Layer Mask",
+    "Hide a part. Do not delete it."
+   ],
+   [
+    "palette",
+    "Adjustment layer",
+    "Adjustment Layer",
+    "Change color and light. The photo stays safe."
+   ],
+   [
+    "wand",
+    "Magic wand",
+    "Magic Wand",
+    "It picks parts with the same color."
+   ],
+   [
+    "pencil",
+    "Liquify",
+    "Liquify",
+    "Push and bend the picture. Same name!"
+   ]
+  ]
+ ],
+ "upq": [
+  [
+   "You want to bend a friend’s face. First you…",
+   [
+    "Ask them and use art, not people",
+    "Post it fast",
+    "Hide it"
+   ]
+  ]
  ],
  "vid": "design",
  "apps": [

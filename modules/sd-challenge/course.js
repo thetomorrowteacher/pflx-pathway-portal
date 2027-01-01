@@ -228,7 +228,22 @@ window.COURSE={
   "30 to 60 seconds. {n} or more sounds.",
   "You made every sound yourself.",
   "2 sounds that nobody can guess.",
-  "Sound and picture match."
+  "Sound and picture match.",
+  "One big sound made of 3 layers."
+ ],
+ "up": [
+  "layer",
+  "master"
+ ],
+ "upq": [
+  [
+   "How do you make a big sound?",
+   [
+    "Put low, middle and high sounds together",
+    "Only turn it up",
+    "Use 1 tiny sound"
+   ]
+  ]
  ],
  "vid": "fsound",
  "apps": [

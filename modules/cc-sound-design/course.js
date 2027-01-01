@@ -203,7 +203,22 @@ window.COURSE={
   "30 seconds. {n} or more sounds.",
   "You recorded half of them yourself.",
   "Voice, ambience, foley, effects and music.",
-  "A clean mix. The voice is clear."
+  "A clean mix. The voice is clear.",
+  "A mix that is clear on a phone speaker."
+ ],
+ "up": [
+  "vsfx",
+  "master"
+ ],
+ "upq": [
+  [
+   "Why listen on a phone speaker?",
+   [
+    "Most people will hear it there",
+    "It is louder than all",
+    "It adds bass"
+   ]
+  ]
  ],
  "vid": "fsound",
  "apps": [

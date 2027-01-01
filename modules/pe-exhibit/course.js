@@ -215,7 +215,22 @@ window.COURSE={
   "A clear focal point and flow.",
   "Something to touch and something to scan.",
   "A 3 to 5 minute talk.",
-  "You build one real piece, not only 3D."
+  "You build one real piece, not only 3D.",
+  "A path with numbered stops."
+ ],
+ "up": [
+  "tour",
+  "together"
+ ],
+ "upq": [
+  [
+   "Visitors stop and look lost. You…",
+   [
+    "Add a sign or a light at the next stop",
+    "Turn off the lights",
+    "Ask them to leave"
+   ]
+  ]
  ],
  "vid": "exhibit",
  "apps": [

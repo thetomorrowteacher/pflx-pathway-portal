@@ -219,7 +219,57 @@ window.COURSE={
   "{n} or more patterns in order.",
   "A drop: something stops, then it hits.",
   "Your own melody and bass.",
-  "You also build it, or a new beat, in FL Studio."
+  "You also build it, or a new beat, in FL Studio.",
+  "Stems you can open in FL Studio."
+ ],
+ "up": [
+  "sbus",
+  "stems"
+ ],
+ "bridge": [
+  "FL Studio",
+  [
+   [
+    "hash",
+    "Step Sequencer",
+    "Channel Rack",
+    "Tap squares to make a beat."
+   ],
+   [
+    "music",
+    "Piano Roll",
+    "Piano Roll",
+    "Draw notes, high and low. Same name!"
+   ],
+   [
+    "layers",
+    "Tracks",
+    "Playlist",
+    "Put your patterns in order."
+   ],
+   [
+    "sliders-horizontal",
+    "Mixer",
+    "Mixer",
+    "Make each sound loud or quiet. Same name!"
+   ],
+   [
+    "download",
+    "Stems",
+    "Split mixer tracks",
+    "Each part is its own file."
+   ]
+  ]
+ ],
+ "upq": [
+  [
+   "What are stems?",
+   [
+    "Each part of a song as its own file",
+    "Song words",
+    "Cover pictures"
+   ]
+  ]
  ],
  "apps": [
   "fl",

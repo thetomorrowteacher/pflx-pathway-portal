@@ -229,7 +229,7 @@ window.COURSE={
   "One pavilion with small details that fit its story."
  ],
  "up": [
-  "kit",
+  "kitb",
   "array",
   "together"
  ],

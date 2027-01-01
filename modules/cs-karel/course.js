@@ -224,7 +224,22 @@ window.COURSE={
   "Finish the Karel challenges in CodeHS.",
   "{n} or more steps in your own puzzle.",
   "A loop, an if and a part you use 2 times.",
-  "A friend can solve your puzzle."
+  "A friend can solve your puzzle.",
+  "A puzzle with a switch that opens the way."
+ ],
+ "up": [
+  "hspy",
+  "kswitch"
+ ],
+ "upq": [
+  [
+   "The door needs a switch. Karel must…",
+   [
+    "Go to the switch first",
+    "Go to the door first",
+    "Stop"
+   ]
+  ]
  ],
  "vid": "think",
  "apps": [

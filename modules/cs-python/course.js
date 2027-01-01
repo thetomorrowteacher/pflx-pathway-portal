@@ -234,7 +234,57 @@ window.COURSE={
   "{n} or more shapes, made with a loop.",
   "A variable that changes the size or color.",
   "Your own function in Python.",
-  "A picture of your Python art next to your Nexus Studio work."
+  "A picture of your Python art next to your Nexus Studio work.",
+  "The same loop in Python and in blocks."
+ ],
+ "up": [
+  "hspy",
+  "objb"
+ ],
+ "bridge": [
+  "Python",
+  [
+   [
+    "repeat",
+    "Repeat block",
+    "for i in range(4):",
+    "Do it again and again."
+   ],
+   [
+    "hash",
+    "Variable",
+    "size = 10",
+    "A box that keeps a number."
+   ],
+   [
+    "git-branch",
+    "If block",
+    "if size > 50:",
+    "Do it only when it is true."
+   ],
+   [
+    "box",
+    "My own block",
+    "def draw_star():",
+    "One name for many steps."
+   ],
+   [
+    "play",
+    "Run",
+    "Run",
+    "It starts the code. Same name!"
+   ]
+  ]
+ ],
+ "upq": [
+  [
+   "In Python, range(4) repeats…",
+   [
+    "4 times",
+    "1 time",
+    "40 times"
+   ]
+  ]
  ],
  "vid": "think",
  "apps": [

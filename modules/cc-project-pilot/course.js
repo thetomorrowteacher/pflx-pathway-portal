@@ -221,7 +221,23 @@ window.COURSE={
   "A hook in the first 5 seconds.",
   "A cliffhanger at the end.",
   "2 to 4 minutes, with titles, sound and captions.",
-  "A plan: who does what, and when."
+  "A plan: who does what, and when.",
+  "A plan with 4 or more events in order."
+ ],
+ "up": [
+  "lanes",
+  "vsmart",
+  "wshift"
+ ],
+ "upq": [
+  [
+   "Story lanes help you see…",
+   [
+    "When and where things happen",
+    "How loud it is",
+    "Who pays"
+   ]
+  ]
  ],
  "vid": "edit",
  "apps": [

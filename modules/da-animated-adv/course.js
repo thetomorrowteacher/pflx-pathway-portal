@@ -237,7 +237,23 @@ window.COURSE={
   "{n} or more scenes. 30 seconds or more.",
   "A character sheet and a storyboard.",
   "Use 3 or more animation principles.",
-  "Titles, sound and credits."
+  "Titles, sound and credits.",
+  "One clip that follows a path."
+ ],
+ "up": [
+  "art3d",
+  "vpath",
+  "cam"
+ ],
+ "upq": [
+  [
+   "A motion path tells a clip…",
+   [
+    "Where to travel",
+    "What to say",
+    "When to end the film"
+   ]
+  ]
  ],
  "vid": "anim",
  "apps": [

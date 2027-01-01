@@ -237,7 +237,30 @@ window.COURSE={
   "{n} or more prompts, each with before and after.",
   "Use all 6 parts.",
   "Each one was tested and changed 2 times.",
-  "One page about safe and honest use."
+  "One page about safe and honest use.",
+  "One prompt saved in 3 versions."
+ ],
+ "up": [
+  "pdes",
+  "pver"
+ ],
+ "upq": [
+  [
+   "Your prompt did not work. What do you change?",
+   [
+    "One part, then test again",
+    "All of it at once",
+    "Nothing"
+   ]
+  ],
+  [
+   "What must never go in a prompt?",
+   [
+    "Your full name, address or password",
+    "The goal",
+    "The format"
+   ]
+  ]
  ],
  "vid": "ai2",
  "apps": [

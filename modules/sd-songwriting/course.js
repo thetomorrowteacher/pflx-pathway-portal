@@ -228,7 +228,22 @@ window.COURSE={
   "{n} or more parts, with a chorus that comes back.",
   "Your own words. True and clear.",
   "Your own chords and melody.",
-  "A recording: you sing, speak or rap. Or a friend does."
+  "A recording: you sing, speak or rap. Or a friend does.",
+  "A band sound that fits your words."
+ ],
+ "up": [
+  "splayer",
+  "sbus"
+ ],
+ "upq": [
+  [
+   "A reverb bus makes the parts sound…",
+   [
+    "Like they are in one room",
+    "Like a robot",
+    "Faster"
+   ]
+  ]
  ],
  "apps": [
   "bandlab",

@@ -238,7 +238,23 @@ window.COURSE={
   "An interview with one real person.",
   "Your own theme music.",
   "Clean sound, with no long stops.",
-  "A cover picture made in Design."
+  "A cover picture made in Design.",
+  "Chapter cards for each part."
+ ],
+ "up": [
+  "sbus",
+  "master",
+  "chapc"
+ ],
+ "upq": [
+  [
+   "Chapter cards help listeners…",
+   [
+    "Find a part fast",
+    "Pay more",
+    "Talk to you"
+   ]
+  ]
  ],
  "vid": "pod",
  "apps": [

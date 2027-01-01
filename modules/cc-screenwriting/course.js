@@ -211,7 +211,24 @@ window.COURSE={
   "{n} or more scenes, with correct scene headings.",
   "Every action line can be filmed.",
   "2 or more characters who want different things.",
-  "You read it out loud and cut it down."
+  "You read it out loud and cut it down.",
+  "A PDF script with numbered scenes."
+ ],
+ "up": [
+  "pulse",
+  "wshift",
+  "scrpdf",
+  "word"
+ ],
+ "upq": [
+  [
+   "A good mix of short and long sentences…",
+   [
+    "Keeps people reading",
+    "Is a mistake",
+    "Costs money"
+   ]
+  ]
  ],
  "vid": "script",
  "apps": [

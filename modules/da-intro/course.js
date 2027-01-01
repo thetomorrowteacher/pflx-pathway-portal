@@ -197,7 +197,22 @@ window.COURSE={
   "{n} different versions of one poster.",
   "People can read it from 3 meters away.",
   "2 fonts. 3 colors or fewer.",
-  "Use hierarchy and white space on purpose."
+  "Use hierarchy and white space on purpose.",
+  "A page that started from a template but looks like you made it."
+ ],
+ "up": [
+  "tpl",
+  "bkit"
+ ],
+ "upq": [
+  [
+   "A template is good when you…",
+   [
+    "Change it and make it yours",
+    "Use it with no change",
+    "Say you drew it all"
+   ]
+  ]
  ],
  "vid": "design",
  "apps": [

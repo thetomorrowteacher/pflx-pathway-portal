@@ -210,7 +210,58 @@ window.COURSE={
   "60 seconds. {n} or more cuts.",
   "B-roll over a voice.",
   "One J-cut, montage or match cut, on purpose.",
-  "Titles, captions and a clean mix."
+  "Titles, captions and a clean mix.",
+  "One color look on every clip."
+ ],
+ "up": [
+  "vtakes",
+  "vlook",
+  "vmatte"
+ ],
+ "bridge": [
+  "Premiere Pro",
+  [
+   [
+    "film",
+    "Overlay track",
+    "Video track V2",
+    "A clip that plays on top."
+   ],
+   [
+    "scissors",
+    "Split",
+    "Razor Tool",
+    "It cuts one clip into two."
+   ],
+   [
+    "type",
+    "Lower third",
+    "Graphics",
+    "A name or title on the video."
+   ],
+   [
+    "palette",
+    "Looks",
+    "Lumetri Color",
+    "One color style for your film."
+   ],
+   [
+    "download",
+    "Export video",
+    "Export",
+    "It makes the final file."
+   ]
+  ]
+ ],
+ "upq": [
+  [
+   "A take is…",
+   [
+    "One try at filming a moment",
+    "A title",
+    "A kind of music"
+   ]
+  ]
  ],
  "vid": "cuts",
  "apps": [
