@@ -6286,7 +6286,7 @@ function showDetail(n) {
   const sub = n.submission || {};
   const hasSubmission = sub.link || sub.screenshot || sub.html || sub.description;
   const hasStarted = n.status === 'in_progress' || n.status === 'completed';
-  if (hasSubmission && !editMode && n.status !== 'locked' && !n.comingSoon && (hasStarted || editMode)) {
+  if (hasSubmission && !editMode && !(n.status === 'completed' && n._shared !== undefined) && n.status !== 'locked' && !n.comingSoon && (hasStarted || editMode)) {
     subSection.style.display = 'block';
     document.getElementById('subLinkField').style.display = sub.link ? 'block' : 'none';
     document.getElementById('subScreenshotField').style.display = sub.screenshot ? 'block' : 'none';
@@ -6432,6 +6432,15 @@ function showDetail(n) {
   } else if (n.status === 'completed') {
     btn.className = 'launch-btn completed-btn';
     btn.textContent = 'MISSION COMPLETE ✓';
+    // Finished modules can be opened again, to look back or try a harder level.
+    if (n.coursePackage) {
+      btn.textContent = 'COMPLETE ✓ OPEN AGAIN';
+      btn.onclick = () => {
+        detailOverlay.classList.remove('active');
+        detailOverlay.style.display = 'none';
+        showLaunchOverlay(n);
+      };
+    }
   } else {
     btn.className = 'launch-btn ready';
     if (hasEntryFee) {
@@ -6624,6 +6633,17 @@ var pflxModuleSubs = (function () {
     return { approved: r.status === 'approved', xcAwarded: r.status === 'approved' ? (rw.xc || 0) : 0, badges: rw.badgeIds || [], note: r.status === 'approved' ? '' : note };
   }
   return {
+    // Everything a host has approved for this player, modules and older nodes.
+    approved: function () {
+      var w = me();
+      if (!w.id && !w.brand) return Promise.resolve(null);
+      return read().then(function (list) {
+        return { who: w.id || w.brand, list: list.filter(function (r) {
+          return r && r.nodeId && r.status === 'approved' && (w.id && r.playerId ? r.playerId === w.id : (!!w.brand && r.brand === w.brand));
+        }) };
+      });
+    },
+    who: function () { var w = me(); return w.id || w.brand; },
     send: function (c) {
       var w = who(c.player), sub = c.submission || {};
       push({
@@ -6659,6 +6679,86 @@ var pflxModuleSubs = (function () {
     },
     stop: function () { if (timer) clearInterval(timer); timer = null; }
   };
+})();
+// True when a host is looking. Read from the Platform shell's pflxRole.
+// Moved out of showLaunchOverlay in v1.332: other code already called it, but could not reach it there.
+function isHostViewActive() {
+  try { if (window.pflxRole === 'host') return true; } catch(e) {}
+  try { if (window.parent && window.parent.pflxRole === 'host') return true; } catch(e) {}
+  try { if (window.top && window.top.pflxRole === 'host') return true; } catch(e) {}
+  try { if (localStorage.getItem('pflx_role') === 'host') return true; } catch(e) {}
+  try { if (new URLSearchParams(window.location.search).get('role') === 'host') return true; } catch(e) {}
+  return false;
+}
+// ── Your own path (v1.332) ──
+// node.status in the cloud is one lock for everybody. This lays one player's
+// progress on top of it, in this browser only: work a host approved shows as
+// COMPLETE, and a locked node opens when everything it requires is approved.
+// A node a host opened for everyone stays open. Hosts see the shared locks,
+// and the shared value is always what gets saved.
+var pflxMyPath = (function () {
+  var done = null, doneFor = '';
+  function off() { return editMode || (typeof isHostViewActive === 'function' && isHostViewActive()); }
+  function mod(n) { return String(n.coursePackage || '').split('/').pop(); }
+  function cacheKey(w) { return 'pflx_mypath_' + w; }
+  function load() {
+    var w = pflxModuleSubs.who();
+    if (done && doneFor === w) return;
+    done = { nodes: [], mods: [] }; doneFor = w;
+    try { done = JSON.parse(localStorage.getItem(cacheKey(w)) || 'null') || done; } catch (e) {}
+  }
+  function shared(n) { return n._shared === undefined ? n.status : n._shared; }
+  function reset() {
+    pathway.nodes.forEach(function (n) {
+      if (n._shared === undefined) return;
+      n.status = n._shared; delete n._shared;
+    });
+  }
+  function apply() {
+    reset();
+    if (off()) return;
+    load();
+    // The same module can sit in two pathways. Approved once, it counts in both.
+    function met(id) {
+      var n = pathway.nodes.find(function (x) { return x.id === id; });
+      if (!n) return true;                                            // a rule about a node that is gone
+      return done.nodes.indexOf(id) >= 0 || shared(n) === 'completed' || (!!mod(n) && done.mods.indexOf(mod(n)) >= 0);
+    }
+    pathway.nodes.forEach(function (n) {
+      var next = null;
+      if (done.nodes.indexOf(n.id) >= 0) next = 'completed';
+      else if (shared(n) === 'locked' && !n.comingSoon && n.requires && n.requires.length && n.requires.every(met)) next = 'unlocked';
+      if (next && next !== n.status) { n._shared = n.status; n.status = next; }
+    });
+    // The welcome panel counted before the cloud answered. Count again.
+    function put(id, test) { var el = document.getElementById(id); if (el) el.textContent = pathway.nodes.filter(test).length; }
+    put('welcomeNodeCount', function () { return true; });
+    put('welcomeUnlocked', function (n) { return n.status === 'unlocked' || n.status === 'in_progress'; });
+    put('welcomeCompleted', function (n) { return n.status === 'completed'; });
+  }
+  function refresh() {
+    if (off() || !window._supabase) return;
+    return pflxModuleSubs.approved().then(function (r) {
+      if (!r || off()) return;
+      load();
+      var next = { nodes: [], mods: [] };
+      r.list.forEach(function (x) {
+        if (next.nodes.indexOf(x.nodeId) < 0) next.nodes.push(x.nodeId);
+        if (x.module && x.moduleId && next.mods.indexOf(x.moduleId) < 0) next.mods.push(x.moduleId);
+      });
+      next.nodes.sort(); next.mods.sort();
+      if (r.who === doneFor && JSON.stringify(next) === JSON.stringify(done)) return;
+      var wasLocked = pathway.nodes.filter(function (n) { return n.status === 'locked'; });
+      done = next; doneFor = r.who;
+      try { localStorage.setItem(cacheKey(r.who), JSON.stringify(next)); } catch (e) {}
+      rebuildNodes();
+      var opened = wasLocked.filter(function (n) { return n.status === 'unlocked'; });
+      if (opened.length) showSaveToast('🔓 Now open: ' + opened.map(function (n) { return n.title; }).join(', '));
+    }).catch(function (e) { console.warn('[Pathways] could not check approved work, will try again', e); });
+  }
+  setInterval(function () { if (!document.hidden) refresh(); }, 120000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) refresh(); });
+  return { apply: apply, reset: reset, refresh: refresh, shared: shared };
 })();
 function pflxNodePlayerProgressKey(nodeId) {
   var pid = 'local';
@@ -7430,6 +7530,7 @@ var _pflxDeletedNodeIds = new Set();
   // Always load saved pathway edits (host edits affect all users)
   // MUST await so nodes are rebuilt with saved data before user interacts
   await loadPathwayEdits();
+  pflxMyPath.refresh();
   // centerView is handled by the window load handler at end of script
 })();
 
@@ -7452,6 +7553,7 @@ var _pflxDeletedNodeIds = new Set();
           var row = payload && (payload.new || payload.record);
           var saved = row && row.data;
           if (!Array.isArray(saved)) return;
+          pflxMyPath.reset();
           // Merge the cloud node list into the in-memory pathway.
           saved.forEach(function (sn) {
             var existing = pathway.nodes.find(function (n) { return n.id === sn.id; });
@@ -7522,7 +7624,7 @@ async function savePathwayEdits() {
     for (const n of pathway.nodes) {
       const obj = {
         id: n.id, title: n.title, emoji: n.emoji,
-        x: n.x, y: n.y, status: n.status,
+        x: n.x, y: n.y, status: pflxMyPath.shared(n),
         desc: n.desc, url: n.url || '',
         requiredBadge: n.requiredBadge || '',
         comingSoon: n.comingSoon || false,
@@ -7809,6 +7911,7 @@ async function loadPathwayEdits() {
     return;
   }
   try {
+    pflxMyPath.reset();
     // Merge saved data into pathway.nodes
     saved.forEach(sn => {
       const existing = pathway.nodes.find(n => n.id === sn.id);
@@ -7834,6 +7937,7 @@ async function loadPathwayEdits() {
 }
 
 function rebuildNodes() {
+  pflxMyPath.apply();
   // Clear existing nodes
   Object.values(nodeElements).forEach(ne => ne.el.remove());
   Object.keys(nodeElements).forEach(k => delete nodeElements[k]);
@@ -9337,14 +9441,6 @@ function showLaunchOverlay(node) {
   // (viewer.html for players, host.html for hosts). HOST VIEW state is
   // read from the Platform shell's pflxRole. coursePackage takes priority
   // over legacy contentUrl.
-  function isHostViewActive() {
-    try { if (window.pflxRole === 'host') return true; } catch(e) {}
-    try { if (window.parent && window.parent.pflxRole === 'host') return true; } catch(e) {}
-    try { if (window.top && window.top.pflxRole === 'host') return true; } catch(e) {}
-    try { if (localStorage.getItem('pflx_role') === 'host') return true; } catch(e) {}
-    try { if (new URLSearchParams(window.location.search).get('role') === 'host') return true; } catch(e) {}
-    return false;
-  }
   function resolvedCourseUrl(n) {
     if (!n.coursePackage) return null;
     var viewFile = isHostViewActive() ? 'host.html' : 'viewer.html';
@@ -9769,7 +9865,7 @@ function showLaunchOverlay(node) {
                 pflxModuleSubs.watch(node.id, function (r) {
                   if (window._pflxCourseProgressHandler === null) return;
                   courseFrame.contentWindow.postMessage({ v: 1, type: 'pflx_mod_approval_result', payload: r }, '*');
-                  if (r.approved) document.getElementById('courseContentTitle').textContent = node.title + ' — APPROVED';
+                  if (r.approved) { document.getElementById('courseContentTitle').textContent = node.title + ' — APPROVED'; pflxMyPath.refresh(); }
                 });
                 _modLog('pflx_mod_init delivered (from local) — cloud load may still patch later');
               } catch(e3) {}
