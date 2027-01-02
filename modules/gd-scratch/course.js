@@ -3,7 +3,7 @@ window.COURSE={
  "pw": "Game Designer",
  "id": "gd-scratch",
  "t": "Scratch",
- "lead": "Code a game with blocks. First in Nexus Studio, then in Scratch.",
+ "lead": "Code a game with blocks in Scratch.",
  "ic": "blocks",
  "badge": "Digital Tool Master",
  "tab": "3d",
@@ -180,41 +180,134 @@ window.COURSE={
    ]
   ]
  ],
+ "own": [
+  {
+   "n": "Scratch",
+   "btn": "Open Scratch",
+   "url": "https://scratch.mit.edu/projects/editor/",
+   "need": "It is free. It runs in your browser. You can start with no account.",
+   "tut": [
+    "scratch",
+    "scratch2"
+   ],
+   "map": [
+    "1fr 1.5fr 1.2fr",
+    "\"tabs tabs go\" \"blocks code stage\" \"blocks code list\"",
+    {
+     "tabs": "File · Code · Costumes · Sounds",
+     "go": "Green flag and Stop",
+     "blocks": "Blocks",
+     "code": "Your code",
+     "stage": "Stage",
+     "list": "Sprites and Backdrops"
+    }
+   ]
+  }
+ ],
+ "setup": [
+  "Scratch runs in the browser on a computer, a Chromebook or a tablet.",
+  "No account? Students can save the game to the computer and open it again. A Scratch teacher account lets you make student accounts.",
+  "The Share button puts a game on the public Scratch website. Decide first if students may use it."
+ ],
  "nx": [
-  "new3d",
   [
-   "world",
+   "",
+   "Open Scratch",
+   "You make your game here.",
+   [
+    "Open <b>Scratch</b>.",
+    "Tap the name box at the top. Write the name of your game.",
+    "Close the help window if you see one."
+   ]
+  ],
+  [
+   [
+    "list",
+    "stage"
+   ],
    "Set your stage",
-   "A hero, a thing to catch, a floor.",
+   "A hero and a thing to catch.",
    [
-    "Tap <b>Player</b>. Put it on the floor.",
-    "Open <b>Assets</b>. Tap <b>Game</b>. Add an <b>Energy Coin</b>.",
-    "Name your parts, so your code is easy to read."
-   ]
-  ],
-  "blocks",
-  [
-   "blocks",
-   "Add a loop and an if",
-   "Now it can think.",
-   [
-    "Open <b>Control</b>. Drag out a repeat block.",
-    "Add an if block from <b>Control</b>.",
-    "Tap <b>Run</b>. Does it work?"
+    "Tap <b>Choose a Sprite</b>. Pick your hero. Delete the cat if you don’t need it.",
+    "Add 1 more sprite. This is the thing to catch.",
+    "Tap <b>Choose a Backdrop</b>. Pick a place."
    ]
   ],
   [
-   "blocks",
+   [
+    "blocks",
+    "code"
+   ],
+   "Move the hero",
+   "Your first script.",
+   [
+    "Tap your hero. Open <b>Events</b>. Drag out <b>when right arrow key pressed</b>.",
+    "Open <b>Motion</b>. Put <b>change x by 10</b> under it.",
+    "Do it again for the left arrow. Use <b>-10</b>. Test both keys."
+   ]
+  ],
+  [
+   [
+    "blocks",
+    "code"
+   ],
+   "Make it fall",
+   "A loop does it again and again.",
+   [
+    "Tap the thing to catch. Use <b>when green flag clicked</b>, then <b>forever</b>.",
+    "Put <b>change y by -5</b> in the loop.",
+    "Add <b>if</b>. When <b>y position</b> is less than -150, set y to 160 and set x to <b>pick random -200 to 200</b>."
+   ]
+  ],
+  [
+   [
+    "blocks",
+    "code"
+   ],
    "Keep the score",
    "Players like to count.",
    [
-    "Open <b>Game</b>.",
-    "Find a block for score. Add it to your coin.",
-    "Write {n} or more scripts in all."
+    "Open <b>Variables</b>. Tap <b>Make a Variable</b>. Name it score.",
+    "Use <b>when green flag clicked</b>. Add <b>set score to 0</b>.",
+    "In the forever loop, add <b>if touching</b> your hero, then <b>change score by 1</b> and <b>set y to 160</b>."
    ]
   ],
-  "js",
-  "fix"
+  [
+   [
+    "code",
+    "go"
+   ],
+   "Win or lose",
+   "Every game needs an end.",
+   [
+    "Make a variable. Name it time. Set it to 30 at the start.",
+    "Use <b>repeat until time = 0</b>. Put in <b>wait 1 seconds</b> and <b>change time by -1</b>.",
+    "Add <b>say</b> with the score. Then add <b>stop all</b>."
+   ]
+  ],
+  [
+   [
+    "go",
+    "code"
+   ],
+   "Test and fix",
+   "All coders do this.",
+   [
+    "Tap the green flag. Play 3 times.",
+    "Something is wrong? Change 1 thing. Test again.",
+    "Count your scripts. Do you have {n} or more?"
+   ]
+  ],
+  [
+   "tabs",
+   "Save your game",
+   "Keep it safe. You need it at the end.",
+   [
+    "Open <b>File</b>. Tap <b>Save to your computer</b>.",
+    "Put the file in your Google Drive.",
+    "Test it. Tap <b>File</b>, then <b>Load from your computer</b>. Ask your host before you tap <b>Share</b>."
+   ]
+  ]
  ],
  "n": [
   3,
@@ -229,48 +322,40 @@ window.COURSE={
   "One object has its own blocks."
  ],
  "up": [
-  "objb",
-  "spawn",
-  "gmap"
- ],
- "bridge": [
-  "Scratch",
   [
    [
-    "box",
-    "Object",
-    "Sprite",
-    "A thing in your game that can have code."
+    "blocks",
+    "code"
    ],
+   "Make many with clones",
+   "One sprite. Many copies.",
    [
-    "play",
-    "Run",
-    "Green flag",
-    "It starts the game."
+    "Open <b>Control</b>. In a forever loop, use <b>create clone of myself</b> and <b>wait 1 seconds</b>.",
+    "Move your falling code under <b>when I start as a clone</b>.",
+    "Use <b>delete this clone</b> when you catch it. Hide the first sprite."
+   ]
+  ],
+  [
+   [
+    "blocks",
+    "code"
    ],
+   "Send a message",
+   "One sprite tells another to act.",
    [
-    "mountain",
-    "Scene",
-    "Backdrop",
-    "The picture behind the game."
-   ],
+    "In <b>Events</b>, use <b>broadcast</b>. Make a new message. Name it level 2.",
+    "Send it when the score is 10.",
+    "In another sprite, use <b>when I receive level 2</b>. Make it faster."
+   ]
+  ],
+  [
+   "tabs",
+   "Draw and add sound",
+   "Make it look and sound like you.",
    [
-    "copy",
-    "Spawner",
-    "Clone",
-    "A copy made while you play."
-   ],
-   [
-    "radio",
-    "Message",
-    "Broadcast",
-    "One part tells another part to act."
-   ],
-   [
-    "hash",
-    "Variable",
-    "Variable",
-    "It keeps the score or the time. Same name!"
+    "Tap <b>Costumes</b>. Draw your own hero. Use 2 costumes.",
+    "Use <b>next costume</b> when it moves.",
+    "Tap <b>Sounds</b>. Add a sound for a catch."
    ]
   ]
  ],
@@ -284,11 +369,11 @@ window.COURSE={
    ]
   ],
   [
-   "A spawner…",
+   "A clone is…",
    [
-    "Makes copies",
-    "Ends the game",
-    "Draws the sky"
+    "A copy made while you play",
+    "The end of the game",
+    "A backdrop"
    ]
   ]
  ],

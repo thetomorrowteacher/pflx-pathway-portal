@@ -8,7 +8,7 @@
   "protocolVersion": 1,
   "saveVersion": 1,
   "framework": "FLX",
-  "description": "You build a program with 6/12/20 or more commands in the right order.",
+  "description": "You learn with Code.org Express. Then you build your own program with 6/12/20 or more blocks in the right order.",
   "estimatedMinutes": 90,
   "capabilities": {
     "progress": true,

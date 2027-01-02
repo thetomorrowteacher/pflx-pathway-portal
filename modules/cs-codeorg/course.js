@@ -9,8 +9,8 @@ window.COURSE={
  "tab": "3d",
  "save": "world",
  "noun": "program",
- "make": "You build a program with {n} or more commands in the right order.",
- "eg": "A drone that flies to 3 houses and brings light to each one.",
+ "make": "You learn with Code.org Express. Then you build your own program with {n} or more blocks in the right order.",
+ "eg": "A bird that flies to 3 houses and brings light to each one.",
  "parts": {
   "n": "6 ways a coder thinks",
   "i": [
@@ -180,40 +180,126 @@ window.COURSE={
    ]
   ]
  ],
+ "own": [
+  {
+   "n": "Code.org",
+   "btn": "Open Code.org",
+   "url": "https://studio.code.org/",
+   "need": "It is free. It runs in your browser. Sign in with your class account. No account? Ask your host.",
+   "tut": [],
+   "map": [
+    "1.1fr .9fr 1.6fr",
+    "\"top top top\" \"play tools code\"",
+    {
+     "top": "Name and Share",
+     "play": "Play area and Run",
+     "tools": "Blocks",
+     "code": "Your code"
+    }
+   ]
+  }
+ ],
+ "setup": [
+  "Make a class section on Code.org. Give it the Express course.",
+  "Students build their own program in Sprite Lab, in Code.org projects.",
+  "Students under 13 can’t share a project until you turn on sharing in your section settings."
+ ],
  "nx": [
-  "new3d",
   [
-   "world",
-   "Set the scene",
-   "A thing that moves and places to go.",
+   "",
+   "Open Code.org",
+   "You learn here first.",
    [
-    "Open <b>Assets</b>. Tap <b>Tech</b>. Add a <b>Drone</b>.",
-    "Add 3 places it must visit.",
-    "Name each part."
+    "Open <b>Code.org</b>. Sign in.",
+    "Open your <b>Express</b> course. Finish the lessons your level asks for.",
+    "Write 1 idea for your own program."
    ]
   ],
   [
-   "blocks",
+   "top",
+   "Start your own program",
+   "This one is all yours.",
+   [
+    "Open <b>Projects</b>. Pick <b>Sprite Lab</b>.",
+    "Tap the name. Write a new one.",
+    "Find the <b>when run</b> block. Your code begins there."
+   ]
+  ],
+  [
+   [
+    "tools",
+    "play"
+   ],
+   "Set the scene",
+   "Sprites and a place.",
+   [
+    "Put a block under <b>when run</b> that sets the background.",
+    "Add a block that makes a new sprite. Pick a picture for it.",
+    "Add 3 more sprites. These are the places to visit. Tap <b>Run</b>."
+   ]
+  ],
+  [
+   [
+    "tools",
+    "code"
+   ],
    "Write the steps",
    "One step at a time.",
    [
-    "Tap the drone. Open <b>Code</b>. Tap <b>Blocks</b>.",
-    "Drag a start block from <b>Events</b>.",
-    "Add blocks from <b>Motion</b>. Tap <b>Run</b>."
+    "Write your steps on paper first.",
+    "Open <b>Events</b>. Take a <b>when key pressed</b> block. Put a move block in it.",
+    "Do it for 4 arrow keys. Tap <b>Run</b> after each one."
    ]
   ],
   [
-   "blocks",
-   "Use a loop and an if",
-   "Less code. More power.",
    [
-    "Open <b>Control</b>. Put a repeat block around steps that are the same.",
-    "Add one if block.",
-    "Use {n} or more commands in all."
+    "tools",
+    "code"
+   ],
+   "Make things happen",
+   "If this, then that.",
+   [
+    "Take an event for <b>when</b> 2 sprites <b>touch</b>.",
+    "Pick your hero and the first place.",
+    "What changes? Make the sprite say something or look different."
    ]
   ],
-  "js",
-  "fix"
+  [
+   [
+    "tools",
+    "code"
+   ],
+   "Use a loop",
+   "Less code. More power.",
+   [
+    "Find steps that are the same.",
+    "Put 1 of them in a <b>repeat</b> block.",
+    "Count your blocks. Use {n} or more in all."
+   ]
+  ],
+  [
+   [
+    "play",
+    "code"
+   ],
+   "Fix it",
+   "All coders do this.",
+   [
+    "Run it 3 times. Does it work every time?",
+    "Something is wrong? Change 1 thing. Run it again.",
+    "Write down 1 bug and how you fixed it."
+   ]
+  ],
+  [
+   "top",
+   "Save and share",
+   "Keep it safe. You need it at the end.",
+   [
+    "Your project saves to your account. Close it. Open it again. Is it there?",
+    "Tap <b>Share</b>. Copy the link.",
+    "Can’t share? Ask your host. Or record your screen and put the video in Google Drive."
+   ]
+  ]
  ],
  "n": [
   6,
@@ -221,24 +307,48 @@ window.COURSE={
   20
  ],
  "pro": [
-  "{n} or more commands.",
+  "{n} or more blocks.",
   "A loop, a condition and an event.",
+  "A function that you made.",
   "You can explain each part.",
   "You fixed 2 bugs and wrote down how.",
-  "You also finish one Code.org hour.",
-  "2 objects that each have their own code."
+  "You finish the Express lessons your host picks."
  ],
  "up": [
-  "objb",
-  "spawn"
+  [
+   [
+    "tools",
+    "code"
+   ],
+   "Count with a variable",
+   "A box that keeps a number.",
+   [
+    "Open <b>Variables</b>. Make one. Name it score.",
+    "Set it to 0 under <b>when run</b>.",
+    "Add 1 when your hero touches a place. Show the score."
+   ]
+  ],
+  [
+   [
+    "tools",
+    "code"
+   ],
+   "Teach a new word",
+   "A function keeps code short.",
+   [
+    "Open <b>Functions</b>. Make one. Give it a clear name.",
+    "Put 3 or more blocks in it.",
+    "Use it 2 times in your program."
+   ]
+  ]
  ],
  "upq": [
   [
-   "Each object can have…",
+   "A function is…",
    [
-    "Its own blocks",
-    "Only 1 color",
-    "No name"
+    "A group of steps with a name",
+    "A picture",
+    "The Run button"
    ]
   ]
  ],

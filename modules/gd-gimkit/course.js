@@ -169,40 +169,141 @@ window.COURSE={
    ]
   ]
  ],
+ "own": [
+  {
+   "n": "Gimkit Creative",
+   "btn": "Open Gimkit",
+   "url": "https://www.gimkit.com/",
+   "need": "It runs in your browser. Sign in with your class account. No account? Ask your host.",
+   "tut": [
+    "gim",
+    "gim2"
+   ],
+   "map": [
+    "2.2fr 1fr",
+    "\"world add\" \"world set\"",
+    {
+     "world": "Your map",
+     "add": "Add",
+     "set": "Settings"
+    }
+   ]
+  }
+ ],
+ "setup": [
+  "Each student who builds needs a Gimkit account. Check the age rules and your school’s rules first.",
+  "A free teacher account can host only a few players in Creative at one time. Check your plan before the test day. You can also test in small groups.",
+  "Students do not need to publish. Publishing puts a map on the open web, and it costs GimBucks. Play it live in class."
+ ],
  "nx": [
-  "new3d",
   [
-   "world",
-   "Build the map",
-   "A path with gates.",
+   "",
+   "Write your questions",
+   "Questions come first.",
    [
-    "Open <b>Assets</b>. Tap <b>Structure</b>.",
-    "Use <b>Wall</b> to make a path.",
-    "Tap <b>Player</b>. Put it at the start."
+    "Open <b>Gimkit</b>. Sign in.",
+    "Make a new <b>Kit</b>. A kit is a set of questions.",
+    "Write {n} or more questions. Keep them short. Check every answer."
    ]
   ],
   [
-   "world",
-   "Add Question Gates",
-   "Answer to go on.",
+   "",
+   "Make your map",
+   "A map is your game world.",
    [
-    "Open <b>Assets</b>. Tap <b>Structure</b>. Tap <b>Question Gate</b>.",
-    "Write your question and answers.",
-    "Add {n} or more gates."
+    "Open <b>Gimkit Creative</b>.",
+    "Make a new map. Write a name. Pick a top-down style.",
+    "Move around. Zoom in and out."
    ]
   ],
   [
-   "world",
-   "Give rewards",
+   [
+    "add",
+    "world"
+   ],
+   "Build the place",
+   "A path with a start and an end.",
+   [
+    "Open <b>Add</b>. Pick <b>Terrain</b>. Paint the floor.",
+    "Paint walls around it. Make a path, not a big empty room.",
+    "Add <b>Props</b> that fit your topic."
+   ]
+  ],
+  [
+   [
+    "add",
+    "world"
+   ],
+   "Add the start",
+   "Devices make the game work.",
+   [
+    "Open <b>Add</b>. Pick <b>Devices</b>. Find <b>Spawn Pad</b>.",
+    "Put it at the start of your path.",
+    "Start the game. Do you begin in the right place?"
+   ]
+  ],
+  [
+   [
+    "add",
+    "set"
+   ],
+   "Ask the questions",
+   "Players answer here.",
+   [
+    "Add a <b>Questioner</b>. Put it on the path.",
+    "Tap it. In its settings, pick your kit.",
+    "Start the game. Answer 1 question."
+   ]
+  ],
+  [
+   [
+    "add",
+    "world"
+   ],
+   "Open the way",
+   "Right answers must matter.",
+   [
+    "Add a <b>Barrier</b>. Close the path with it.",
+    "Add a <b>Wire</b> from the Questioner to the Barrier.",
+    "Pick: when a question is answered <b>correctly</b>, <b>deactivate</b> the barrier. Test it."
+   ]
+  ],
+  [
+   [
+    "add",
+    "set"
+   ],
+   "Give a reward",
    "Learning feels good.",
    [
-    "Put an <b>Energy Coin</b> behind each gate.",
-    "Add a <b>Goal Flag</b> at the end.",
-    "Tap <b>Run</b>. Test each question."
+    "Add an <b>Item Granter</b>. Pick an item and how many.",
+    "Wire it: question answered <b>correctly</b>, <b>grant item</b>.",
+    "Give a wrong answer. Do you get nothing? Good."
    ]
   ],
-  "mood3d",
-  "arcade"
+  [
+   [
+    "add",
+    "world"
+   ],
+   "Make an end",
+   "Players must know when they win.",
+   [
+    "Add an <b>End Game</b> device at the end of the path.",
+    "Add a <b>Button</b>. Wire it to End Game.",
+    "Play from start to end. Can you finish?"
+   ]
+  ],
+  [
+   "",
+   "Keep proof of your game",
+   "You need it at the end.",
+   [
+    "Your map is saved in your Gimkit account. Close it. Open it again. Is it there?",
+    "Record your screen while you play. 1 minute is enough.",
+    "Put the video in your Google Drive. Do not publish the map. Ask your host first."
+   ]
+  ]
  ],
  "n": [
   4,
@@ -213,45 +314,45 @@ window.COURSE={
   "{n} or more clear questions about one goal.",
   "Wrong answers teach something.",
   "A map that fits the topic.",
-  "A title screen that tells the goal.",
+  "A start and an end that work every time.",
+  "Wires or channels that you can explain.",
   "Players know more after they play. Show it with a before and after quiz."
  ],
  "up": [
-  "gmap",
-  "together"
- ],
- "bridge": [
-  "Gimkit Creative",
   [
    [
-    "circle-help",
-    "Question Gate",
-    "Questioner",
-    "It asks the player a question."
+    "add",
+    "set"
    ],
+   "Use a channel",
+   "A wire with no line.",
    [
-    "coins",
-    "Energy Coin",
-    "Item",
-    "A thing that players can hold."
+    "Open the Questioner settings. Find the part about <b>channels</b>.",
+    "On a correct answer, send on a channel. Name it door1.",
+    "In the Barrier, <b>deactivate when receiving on</b> door1. Delete the wire. Test it."
+   ]
+  ],
+  [
+   [
+    "add",
+    "set"
    ],
+   "Use a key",
+   "Players must plan.",
    [
-    "door-open",
-    "Door / switch",
-    "Barrier and Button",
-    "Press it to open the way."
-   ],
+    "Give a key with the <b>Item Granter</b>.",
+    "Add a <b>Vending Machine</b>. It takes the key as the price.",
+    "Wire it to a new Barrier. Now a bought key opens the way."
+   ]
+  ],
+  [
+   "world",
+   "Play as a class",
+   "Real players find real problems.",
    [
-    "git-branch",
-    "Wires on the Game Map",
-    "Wires",
-    "They connect one part to another part."
-   ],
-   [
-    "map-pin",
-    "Player start",
-    "Spawn Pad",
-    "The place where players start."
+    "Ask your host to start your game live.",
+    "Watch. Do not help. Where do players stop?",
+    "Fix 2 things. Play again."
    ]
   ]
  ],
@@ -262,6 +363,14 @@ window.COURSE={
     "What they learn and where they stop",
     "Only who wins",
     "The time of day"
+   ]
+  ],
+  [
+   "In Gimkit Creative, a wire…",
+   [
+    "Lets one device start another",
+    "Paints the floor",
+    "Is a question"
    ]
   ]
  ],
