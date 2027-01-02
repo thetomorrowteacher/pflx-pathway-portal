@@ -31,6 +31,9 @@ starter:{n:'Starter',ic:'sprout',d:'I am new to this.',t:'About 2 hours',sp:1,lo
 novice:{n:'Novice',ic:'flame',d:'I know a little.',t:'About 2 hours',sp:2,logs:2,tests:2,k:1},
 pro:{n:'Pro',ic:'crown',d:'I have made this before.',t:'About 90 minutes',sp:2,logs:1,tests:1,k:2}};
 const L=()=>LV[S.tier]||LV.novice;
+/* the look of Ennis’s own slide deck: title art, department logo and background (course.deck) */
+const DK=C.deck,deckTitle=deco=>`<img class="dkt" src="${A}${DK.title}.webp" alt="${deco?'':C.t}">`;
+if(DK)document.body.classList.add('deck');
 const isS=()=>S.tier==='starter';
 const num=()=>C.n?C.n[L().k]:'';
 const fill=t=>String(t).replace(/\{n\}/g,num());
@@ -73,8 +76,8 @@ const CRIT=[['tc1',C.crit[0]],['tc2',C.crit[1]],['tc3',`In my video, I explain m
 /* ---------- pages: on = levels that see it, opt = levels where it can be skipped ---------- */
 const ALL=[
 {id:'welcome',u:0,t:'Welcome',say:`Welcome, creator. This course is ${plain(C.t)}. ${plain(C.lead)} Write your name. Pick your level. Then tap Start.`,
- html(){const lock=S.locked;return `<div style="text-align:center;padding:10px 0 4px"><img src="${A}pflx-emblem.png" alt="Prototype FLX" style="width:clamp(84px,12vw,120px);height:auto;filter:drop-shadow(0 0 12px rgba(63,240,255,.5))"><div class="kick" style="justify-content:center;display:flex">${I(C.ic)}${C.pw}</div>
- <h1 class="wt">${C.t}</h1>
+ html(){const lock=S.locked;return `<div style="text-align:center;padding:10px 0 4px"><div class="dkr"><img src="${A}pflx-emblem.png" alt="Prototype FLX" style="width:clamp(84px,12vw,120px);height:auto;filter:drop-shadow(0 0 12px rgba(63,240,255,.5))">${DK?`<img class="dkd" src="${A}${DK.dept}.webp" alt="${DK.deptName}">`:''}</div><div class="kick" style="justify-content:center;display:flex">${I(C.ic)}${C.pw}</div>
+ <h1 class="wt">${DK?deckTitle():C.t}</h1>
  <p class="lead" style="margin:18px auto 22px">${C.lead}</p>
  <div style="max-width:420px;margin:0 auto 20px;text-align:left"><label class="l" for="nm">Your name or brand name</label><input type="text" id="nm" maxlength="40" autocomplete="off"></div>
  <p class="big" style="margin:0 0 10px">${lock?'Your level':'Pick your level'}</p>
@@ -286,9 +289,9 @@ Object.values(VIDS).forEach(V=>V.segs.forEach(g=>g.qs.forEach(q=>{const r=q.o[q.
 
 /* ---------- phases ---------- */
 const UNITS=[{name:'Start'},{name:'Empathy, Define, Ideate',ic:'lightbulb',blurb:(self?'Know yourself':'Know your client')+'. Find your idea.'},{name:'Prototype and Test',ic:'pen-tool',blurb:'Build it in Nexus Studio. Then test it.'},{name:'Exhibition',ic:'gallery-horizontal-end',blurb:'Share it. Submit it.'}];
-const BG=['studio-greenscreen','studio-greenscreen','bg-'+C.tab,'studio-room'];
+const BG=DK?Array(4).fill(DK.bg):['studio-greenscreen','studio-greenscreen','bg-'+C.tab,'studio-room'];
 const phasePage=n=>({id:'u'+n,u:n,auto:1,t:'Phase '+n,say:'Phase '+n+'. '+UNITS[n].name+'. '+UNITS[n].blurb,
- html(){const U=UNITS[n],pg=P.filter(p=>p.u===n&&p.id!=='u'+n);return `<div style="text-align:center;padding:16px 0"><div class="kick" style="justify-content:center;display:flex;font-size:18px">PHASE ${n} OF 3</div>
+ html(){const U=UNITS[n],pg=P.filter(p=>p.u===n&&p.id!=='u'+n);return `<div style="text-align:center;padding:16px 0">${DK?`<div class="dks">${deckTitle(1)}</div>`:''}<div class="kick" style="justify-content:center;display:flex;font-size:18px">PHASE ${n} OF 3</div>
  <div style="width:84px;height:84px;margin:6px auto 12px;border-radius:18px;display:grid;place-items:center;border:2px solid var(--frame);box-shadow:0 0 18px rgba(63,240,255,.45);color:var(--frame)">${I(U.ic)}</div>
  <h1 style="font-size:clamp(34px,6vw,60px)">${U.name}</h1><p class="lead" style="margin:14px auto 22px">${U.blurb}</p>
  <p class="mut" style="margin:0 0 20px">${pg.length} pages</p>${task('',true)}</div>`}});
