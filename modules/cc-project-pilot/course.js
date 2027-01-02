@@ -2,6 +2,11 @@
 window.COURSE={
  "pw": "Content Creator",
  "id": "cc-project-pilot",
+ "kit": [
+  "camera",
+  "micro",
+  "cast"
+ ],
  "t": "Project Pilot",
  "lead": "Use every skill. Make the first episode of your own show.",
  "ic": "rocket",

@@ -2,6 +2,9 @@
 window.COURSE={
  "pw": "Digital Artist",
  "id": "da-digital-anim",
+ "kit": [
+  "pen"
+ ],
  "t": "Digital Animation",
  "lead": "Bring a character to life with the rules real animators use.",
  "ic": "film",

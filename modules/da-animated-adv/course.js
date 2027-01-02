@@ -2,6 +2,9 @@
 window.COURSE={
  "pw": "Digital Artist",
  "id": "da-animated-adv",
+ "kit": [
+  "pen"
+ ],
  "t": "Animated Adventure",
  "lead": "Use all of your skills. Make a short animated film.",
  "ic": "clapperboard",

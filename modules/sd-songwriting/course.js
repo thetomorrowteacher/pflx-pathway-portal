@@ -2,6 +2,10 @@
 window.COURSE={
  "pw": "Sound Designer",
  "id": "sd-songwriting",
+ "kit": [
+  "micro",
+  "phones"
+ ],
  "t": "Song Writing &amp; Composition",
  "lead": "Write a song that says something true.",
  "ic": "mic-vocal",

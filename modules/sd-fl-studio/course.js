@@ -2,6 +2,9 @@
 window.COURSE={
  "pw": "Sound Designer",
  "id": "sd-fl-studio",
+ "kit": [
+  "phones"
+ ],
  "t": "FL Studio",
  "lead": "Make a beat in FL Studio, the app many hip-hop and pop makers use.",
  "ic": "sliders-vertical",

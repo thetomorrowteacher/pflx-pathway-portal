@@ -2,6 +2,10 @@
 window.COURSE={
  "pw": "Digital Artist",
  "id": "da-digitize",
+ "kit": [
+  "scan",
+  "pen"
+ ],
  "t": "Digitize Art",
  "lead": "Turn your paper drawing into clean digital art.",
  "ic": "scan-line",

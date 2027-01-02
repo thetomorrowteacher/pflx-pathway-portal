@@ -2,6 +2,10 @@
 window.COURSE={
  "pw": "Sound Designer",
  "id": "sd-challenge",
+ "kit": [
+  "micro",
+  "phones"
+ ],
  "t": "Sound Design Challenge",
  "lead": "One short scene. No sound. You make all of it.",
  "ic": "trophy",

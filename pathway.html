@@ -3167,6 +3167,7 @@ body:has(#welcomePanel[style*="display: none"]) .discovery-hud { left: 20px !imp
         </div>
         <div class="detail-desc" id="detailDesc"></div>
         <div class="detail-requires" id="detailRequires"></div>
+        <div class="detail-requires" id="detailNeeds" hidden></div>
         <div id="detailMCData"></div>
         <!--
           This player's progress on this node, for the level picked below.
@@ -6363,6 +6364,17 @@ function showDetail(n) {
     };
   } else {
     subSection.style.display = 'none';
+  }
+
+  // What the build needs, from the module's own manifest, so players can check before they start
+  const needsEl = document.getElementById('detailNeeds');
+  needsEl.hidden = true; needsEl.textContent = ''; needsEl.dataset.node = n.id;
+  if (/^modules\/[\w-]+$/.test(n.coursePackage || '')) {
+    fetch(n.coursePackage + '/manifest.json').then(r => r.ok ? r.json() : null).then(m => {
+      const list = ((m && m.needs) || []).filter(x => x.must && x.main).map(x => x.name + (x.levels ? ' (' + x.levels.join(', ') + ')' : ''));
+      if (!list.length || needsEl.dataset.node !== n.id) return;
+      needsEl.textContent = 'You need: ' + list.join(' · '); needsEl.hidden = false;
+    }).catch(() => {});
   }
 
   // Launch button

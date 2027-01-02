@@ -9,7 +9,54 @@
   "saveVersion": 1,
   "framework": "FLX",
   "description": "You build a LEGO machine. It knows 2/3/4 poses.",
-  "estimatedMinutes": 90,
+  "needs": [
+    {
+      "name": "A phone or a camera",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "LEGO Education Computer Science & AI kit",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "A “yes” for the camera",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "A computer or Chromebook",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "Coding Canvas",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "Google Drive",
+      "must": true,
+      "main": false
+    },
+    {
+      "name": "A way to record your screen and your voice",
+      "must": true,
+      "main": false
+    },
+    {
+      "name": "Someone to test your work",
+      "must": true,
+      "main": false
+    },
+    {
+      "name": "Paper and a pencil",
+      "must": false,
+      "main": true
+    }
+  ],
+  "estimatedMinutes": 180,
   "capabilities": {
     "progress": true,
     "stats": true,
@@ -55,7 +102,7 @@
     "tiers": {
       "starter": {
         "name": "Starter",
-        "estimatedMinutes": 120,
+        "estimatedMinutes": 180,
         "suggestedReward": {
           "xc": 200,
           "badgeIds": [
@@ -65,7 +112,7 @@
       },
       "novice": {
         "name": "Novice",
-        "estimatedMinutes": 90,
+        "estimatedMinutes": 180,
         "suggestedReward": {
           "xc": 200,
           "badgeIds": [
@@ -75,7 +122,7 @@
       },
       "pro": {
         "name": "Pro",
-        "estimatedMinutes": 60,
+        "estimatedMinutes": 120,
         "suggestedReward": {
           "xc": 200,
           "badgeIds": [

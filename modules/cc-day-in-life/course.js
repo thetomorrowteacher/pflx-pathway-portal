@@ -2,6 +2,10 @@
 window.COURSE={
  "pw": "Content Creator",
  "id": "cc-day-in-life",
+ "kit": [
+  "camera",
+  "cast"
+ ],
  "t": "Project: Day in the Life",
  "lead": "Make a funny, true episode about your school day.",
  "ic": "school",

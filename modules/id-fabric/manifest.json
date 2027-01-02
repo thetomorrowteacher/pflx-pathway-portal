@@ -9,7 +9,67 @@
   "saveVersion": 1,
   "framework": "FLX",
   "description": "You draw a fabric pattern with 3/5/8 drawings. Then you show it on a product.",
-  "estimatedMinutes": 90,
+  "needs": [
+    {
+      "name": "A phone or a scanner",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "Paper printer",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "A real thing to put it on",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "A computer or Chromebook",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "Nexus Studio",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "Google Drive",
+      "must": true,
+      "main": false
+    },
+    {
+      "name": "A way to record your screen and your voice",
+      "must": true,
+      "main": false
+    },
+    {
+      "name": "Someone to test your work",
+      "must": true,
+      "main": false
+    },
+    {
+      "name": "Iron-on paper or fabric paint",
+      "must": false,
+      "main": true
+    },
+    {
+      "name": "Laser cutter",
+      "must": false,
+      "main": true,
+      "levels": [
+        "pro"
+      ]
+    },
+    {
+      "name": "Paper and a pencil",
+      "must": false,
+      "main": true
+    }
+  ],
+  "estimatedMinutes": 180,
   "capabilities": {
     "progress": true,
     "stats": true,
@@ -55,7 +115,7 @@
     "tiers": {
       "starter": {
         "name": "Starter",
-        "estimatedMinutes": 120,
+        "estimatedMinutes": 180,
         "suggestedReward": {
           "xc": 200,
           "badgeIds": [
@@ -65,7 +125,7 @@
       },
       "novice": {
         "name": "Novice",
-        "estimatedMinutes": 90,
+        "estimatedMinutes": 180,
         "suggestedReward": {
           "xc": 200,
           "badgeIds": [
@@ -75,7 +135,7 @@
       },
       "pro": {
         "name": "Pro",
-        "estimatedMinutes": 60,
+        "estimatedMinutes": 120,
         "suggestedReward": {
           "xc": 200,
           "badgeIds": [

@@ -58,7 +58,9 @@ module.exports={pw:'3D Modeler',m:[
  upq:[['Why put a home partly under a hill?',['The ground keeps it warm or cool','It looks angry','It makes it louder']]],
  vid:'model',apps:['tinkercad','sketchup'],test:'Let them walk through it. Then ask: how does this home get water and power?',crit:['My home shows how it gets power, water and food.','My design fits a real place and its weather.']},
 
-{id:'3d-3dprint',t:'3D Printing',lead:'Design a small object. Then get it ready for a real 3D printer.',ic:'printer',badge:'Digital Tool Master',tab:'3d',save:'world',noun:'3D print',xc:200,
+{id:'3d-3dprint',kit:['printer'],t:'3D Printing',lead:'Design a small object. Then get it ready for a real 3D printer.',ic:'printer',badge:'Digital Tool Master',tab:'3d',save:'world',noun:'3D print',xc:200,
+ must:{build:'You design an object that solves a problem. It passes {n} print rules. Then it is printed on a 3D printer, and you hold it in your hand.',files:[['link','My model in Tinkercad (share link)'],['image','A photo of my real print (or my card model at the real size)']],
+  pass:['It solves a real problem for your client.','It passes all {n} print rules.','You write the real size in millimeters.','You sliced it. Show the Preview, the time and the grams.','The real object works. Show it in your hand.'],not:'You only have a picture of the model on the screen.'},
  make:'You design a print in Tinkercad. You check {n} print rules. Then you slice it in Flash Studio.',eg:'A clip that holds a light on a bike.',
  parts:{n:'6 rules of 3D printing',i:[
   ['square','Flat base','It must sit flat on the printer','Which side is flat?',['The bottom','The back','I will add a base']],

@@ -406,5 +406,27 @@ hbirdhelp:['Hummingbird help','Connect lights and motors.',['hbird','hbird2'],'h
 mbothelp:['mBot2 help','Make it follow a line.',['mbot','mbot2'],'https://ide.mblock.cc/'],
 spherohelp:['Sphero help','Aim it and roll it.',['sphero','sphero2'],'https://edu.sphero.com/'],
 legoaihelp:['LEGO AI help','Meet the new LEGO kit.',['legoai','legoai2'],'https://teach.legoeducation.com/en-us/computer-science/']});
-window.PFLX_LIB={VIDS,TUTS,APPS,CL,EM,TECH,NEX,HELM,R,SAVE,QSHARED};
+/* What a build needs. [icon, name, why, what to do without it, 1 = nice to have, levels that need it] */
+const NEED={
+ computer:['laptop','A computer or Chromebook','You build on it.','Use a class computer. Ask your host for a time.'],
+ nexus:['sparkles','Nexus Studio','It is free. It runs in your browser. Sign in with your brand name or email, and your PIN.','No PIN? Ask your host.'],
+ drive:['cloud','Google Drive','You keep your files there. You share your link from there.','Ask your host where to save your files.'],
+ record:['mic','A way to record your screen and your voice','At the end, you make a video about your work.','Ask a friend to film your screen with a phone.'],
+ people:['users','Someone to test your work','A friend, a classmate or your family.','Ask your host to find testers.'],
+ paper:['pencil','Paper and a pencil','You sketch your idea.','Draw on the screen. The course has a drawing page.',1],
+ phones:['headphones','Headphones','You hear small sounds better.','Work in a quiet place.',1],
+ camera:['camera','A phone or a camera','You film your own clips.','Borrow a school camera. Or film with a friend’s phone.'],
+ photo:['camera','A phone or a camera','You take your own pictures.','Borrow a school camera. Or use a friend’s phone.'],
+ scan:['camera','A phone or a scanner','You take a clear photo of your drawing.','Use the camera on a Chromebook.'],
+ micro:['mic','A microphone','You record your own sounds. A phone is fine.','Use the microphone on a class computer.'],
+ cast:['user-check','People who say yes to being filmed','Ask each person first. Ask a teacher too.','Film hands, objects and places. Or play all the parts yourself.'],
+ talk:['message-circle','1 real person to talk to','You ask questions and record the answers.','Ask a teacher, a neighbor or someone in your family.'],
+ pen:['pen-tool','A drawing pen or tablet','It makes drawing easier.','Draw with a mouse or a finger.',1],
+ team:['users','A friend who can play with you','You test your game with more than 1 player.','Ask your host for a play time in class.'],
+ hand:['scissors','Cardboard, paper, tape and scissors','You build a real piece by hand.','Ask your host for school materials.'],
+ printer:['printer','A 3D printer and plastic (filament)','It makes your real object. You make an STL file. Then you slice it. An adult starts the printer.','Send your file to your host. They can print it at school or in a maker space. Or build it in card at the real size.'],
+ laser:['zap','A laser cutter or a cutting machine','It cuts your real piece. You make a cut file (SVG). An adult runs the machine.','Send your file to your host. They can cut it at school or in a maker space. Or print it on paper and cut it with scissors.']};
+/* a course's own list (course.kit: names from NEED, or whole items), then the things every course needs (not with course.kitOnly) */
+const needsOf=c=>(c.kit||[]).map(x=>{const r=typeof x==='string'?NEED[x]:x;if(!r)throw Error(c.id+': no need named '+x);return r}).concat(c.kitOnly?[]:[NEED.computer],c.own?c.own.filter(o=>!o.place).map(o=>['app-window',o.n.replace(/^the /,'The '),o.need.replace(/^Kit:.*?Software(?: on it)?: /,''),'Ask your host. They can help you get it.']):c.kitOnly?[]:[NEED.nexus],c.kitOnly?[]:['drive','record','people','paper'].map(k=>NEED[k])).filter((x,i,a)=>a.findIndex(y=>y[1]===x[1])===i).sort((a,b)=>(a[4]||0)-(b[4]||0));
+window.PFLX_LIB={VIDS,TUTS,APPS,CL,EM,TECH,NEX,HELM,R,SAVE,QSHARED,NEED,needsOf};
 })();

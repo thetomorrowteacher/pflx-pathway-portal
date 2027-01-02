@@ -9,7 +9,80 @@
   "saveVersion": 1,
   "framework": "FLX",
   "description": "You build a robot creature. It has 2/3/4 things that move or glow.",
-  "estimatedMinutes": 90,
+  "needs": [
+    {
+      "name": "Cardboard, paper, tape and scissors",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "Hummingbird Bit kit",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "Battery pack with 4 AA batteries",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "USB data cable",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "Paper, cloth, feathers, wire",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "A computer or Chromebook",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "MakeCode",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "Google Drive",
+      "must": true,
+      "main": false
+    },
+    {
+      "name": "A way to record your screen and your voice",
+      "must": true,
+      "main": false
+    },
+    {
+      "name": "Someone to test your work",
+      "must": true,
+      "main": false
+    },
+    {
+      "name": "3D printer",
+      "must": false,
+      "main": true,
+      "levels": [
+        "pro"
+      ]
+    },
+    {
+      "name": "Laser cutter",
+      "must": false,
+      "main": true,
+      "levels": [
+        "pro"
+      ]
+    },
+    {
+      "name": "Paper and a pencil",
+      "must": false,
+      "main": true
+    }
+  ],
+  "estimatedMinutes": 180,
   "capabilities": {
     "progress": true,
     "stats": true,
@@ -55,7 +128,7 @@
     "tiers": {
       "starter": {
         "name": "Starter",
-        "estimatedMinutes": 120,
+        "estimatedMinutes": 180,
         "suggestedReward": {
           "xc": 200,
           "badgeIds": [
@@ -65,7 +138,7 @@
       },
       "novice": {
         "name": "Novice",
-        "estimatedMinutes": 90,
+        "estimatedMinutes": 180,
         "suggestedReward": {
           "xc": 200,
           "badgeIds": [
@@ -75,7 +148,7 @@
       },
       "pro": {
         "name": "Pro",
-        "estimatedMinutes": 60,
+        "estimatedMinutes": 120,
         "suggestedReward": {
           "xc": 200,
           "badgeIds": [

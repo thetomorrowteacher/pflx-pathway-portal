@@ -1,6 +1,6 @@
 const PRG=require('../programs.js');
 module.exports={pw:'Sound Designer',m:[
-{id:'sd-intro',t:'Intro to Sound Design',lead:'Learn how sound tells a story. Make a sound logo people remember.',ic:'audio-lines',badge:'Digital Tool Master',tab:'sound',save:'sound',noun:'sound logo',xc:200,
+{id:'sd-intro',kit:['phones'],t:'Intro to Sound Design',lead:'Learn how sound tells a story. Make a sound logo people remember.',ic:'audio-lines',badge:'Digital Tool Master',tab:'sound',save:'sound',noun:'sound logo',xc:200,
  make:'You make a short sound logo. You try {n} ideas.',eg:'Three soft notes and a splash, for a team that saves the sea.',
  parts:{n:'6 sound words',i:[
   ['arrow-up-down','Pitch','High or low','High or low?',['High and light','Low and strong','Low, then high']],
@@ -19,7 +19,7 @@ module.exports={pw:'Sound Designer',m:[
  upq:[['The same notes on a new instrument…',['Feel different','Are always louder','Cannot play']]],
  vid:'fsound',apps:['bandlab','sound','garage'],test:'Play it 2 times. Ask them to sing it back.',crit:['My sound logo is short and easy to remember.','It gives the feeling my client needs.']},
 
-{id:'sd-music',t:'Music Production',lead:'Make a full track: drums, bass, chords and melody.',ic:'music',badge:'Digital Tool Master',tab:'sound',save:'sound',noun:'track',xc:300,
+{id:'sd-music',kit:['phones'],t:'Music Production',lead:'Make a full track: drums, bass, chords and melody.',ic:'music',badge:'Digital Tool Master',tab:'sound',save:'sound',noun:'track',xc:300,
  make:'You make a track with {n} or more layers.',eg:'A slow beat that grows, like a city that wakes up.',
  parts:{n:'6 layers of a track',i:[
   ['drum','Drums','They keep the time','What do your drums feel like?',['Slow and heavy','Fast and light','Like walking']],
@@ -38,7 +38,7 @@ module.exports={pw:'Sound Designer',m:[
  upq:[['You use a ready loop. You should…',['Say it is a loop and add your own parts','Say you made it','Use only the loop']]],
  apps:['bandlab','garage','fl','logic'],test:'Play it once. Ask: where did you want to move?',crit:['My track has drums, bass, chords and melody that fit.','It has parts that change, and a clean mix.']},
 
-{id:'sd-songwriting',t:'Song Writing & Composition',lead:'Write a song that says something true.',ic:'mic-vocal',badge:'Innovative Creator',tab:'sound',save:'sound',noun:'song',xc:200,
+{id:'sd-songwriting',kit:['micro','phones'],t:'Song Writing & Composition',lead:'Write a song that says something true.',ic:'mic-vocal',badge:'Innovative Creator',tab:'sound',save:'sound',noun:'song',xc:200,
  make:'You write a song with {n} or more parts, and a melody for it.',eg:'A song for people who had to leave home, with one line of hope.',
  parts:{n:'6 parts of a song',i:[
   ['message-circle','Big idea','The one thing the song says','What does your song say?',['You are not alone','We can fix this','I miss home']],
@@ -57,7 +57,7 @@ module.exports={pw:'Sound Designer',m:[
  upq:[['A reverb bus makes the parts sound…',['Like they are in one room','Like a robot','Faster']]],
  apps:['bandlab','garage','logic'],test:'Sing or read it. Ask: which line do you remember?',crit:['My words are mine and say one clear idea.','My chorus comes back and people remember it.']},
 
-{id:'sd-cover',t:'Cover Song',lead:'Take a song you love and make it yours.',ic:'disc-3',badge:'Resilient Learner',tab:'sound',save:'sound',noun:'cover',xc:200,
+{id:'sd-cover',kit:['micro','phones'],t:'Cover Song',lead:'Take a song you love and make it yours.',ic:'disc-3',badge:'Resilient Learner',tab:'sound',save:'sound',noun:'cover',xc:200,
  make:'You make a cover and change {n} or more things.',eg:'A happy old song, played slow and quiet, like a memory.',
  parts:{n:'6 things you can change',i:[
   ['disc-3','Original','The first song','What kind of song do you pick?',['An old folk song','A song with free rights','My own song']],
@@ -76,7 +76,7 @@ module.exports={pw:'Sound Designer',m:[
  upq:[['Why study a full song?',['To see what each part does','To copy it and sell it','To make it longer']]],
  apps:['bandlab','garage','fl'],test:'Play it. Ask: do you know this song? What is new?',crit:['We know the song, but my version feels new.','I name the writer and I may use the song.']},
 
-{id:'sd-fl-studio',t:'FL Studio',lead:'Make a beat in FL Studio, the app many hip-hop and pop makers use.',ic:'sliders-vertical',badge:'Digital Tool Master',tab:'sound',save:'sound',noun:'beat',xc:200,
+{id:'sd-fl-studio',kit:['phones'],t:'FL Studio',lead:'Make a beat in FL Studio, the app many hip-hop and pop makers use.',ic:'sliders-vertical',badge:'Digital Tool Master',tab:'sound',save:'sound',noun:'beat',xc:200,
  make:'You make a beat in FL Studio with {n} or more patterns.',eg:'A dark beat with a clock sound, for a story about lost time.',
  parts:{n:'6 parts of a music studio app',i:[
   ['grid-3x3','Channel Rack','Squares that make drums play','What is your main drum?',['A deep kick','A sharp snare','Claps']],
@@ -107,7 +107,7 @@ module.exports={pw:'Sound Designer',m:[
  upq:[['What are stems?',['Each part of a song as its own file','Song words','Cover pictures']],['You want to hear the whole song. Pick…',['SONG','PAT','Mute']]],
  apps:['fl','bandlab','logic'],test:'Play it. Watch their head. When do they move?',crit:['My beat has patterns that change, and a big moment.','My drums, bass and melody have their own space.']},
 
-{id:'sd-challenge',t:'Sound Design Challenge',lead:'One short scene. No sound. You make all of it.',ic:'trophy',badge:'Self Directed Player',tab:'sound',save:'sound',noun:'soundtrack',xc:200,
+{id:'sd-challenge',kit:['micro','phones'],t:'Sound Design Challenge',lead:'One short scene. No sound. You make all of it.',ic:'trophy',badge:'Self Directed Player',tab:'sound',save:'sound',noun:'soundtrack',xc:200,
  make:'You make the sound for a short scene with {n} or more sounds.',eg:'A door opens under the sea. We hear a sound no one knows.',
  parts:{n:'6 steps of the challenge',i:[
   ['eye','Spotting','Watch the scene. Write where sounds go','Where is the first sound?',['When the door opens','At the first step','Before we see anything']],
@@ -126,7 +126,7 @@ module.exports={pw:'Sound Designer',m:[
  upq:[['How do you make a big sound?',['Put low, middle and high sounds together','Only turn it up','Use 1 tiny sound']]],
  vid:'fsound',apps:['audition','sound','bandlab'],test:'Play it with eyes closed. Then with the picture. Ask what changed.',crit:['I made or changed my own sounds.','Sound and picture hit at the same time.']},
 
-{id:'sd-podcasting',t:'Podcasting',lead:'Plan, record and share a podcast people want to hear again.',ic:'podcast',badge:'Master Collaborator',tab:'sound',save:'sound',noun:'podcast',xc:200,
+{id:'sd-podcasting',kit:['micro','talk','phones'],t:'Podcasting',lead:'Plan, record and share a podcast people want to hear again.',ic:'podcast',badge:'Master Collaborator',tab:'sound',save:'sound',noun:'podcast',xc:200,
  make:'You make a podcast episode with {n} or more parts.',eg:'Three people tell us what the city sounded like before the silence.',
  parts:{n:'6 parts of a podcast',i:[
   ['anchor','Hook','The first 15 seconds','How do you start?',['A question','A strange sound','A surprise fact']],

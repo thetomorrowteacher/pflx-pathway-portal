@@ -1,0 +1,203 @@
+# English | Korean | Japanese | Chinese (Simplified) | Thai | Swahili
+Not yet checked by a fluent reader.|이 번역은 아직 원어민이 확인하지 않았어요.|この翻訳は、まだその言語に詳しい人が確認していません。|这个翻译还没有经过母语者检查。|คำแปลนี้ยังไม่ได้ตรวจโดยผู้ที่ใช้ภาษานี้คล่อง|Tafsiri hii bado haijakaguliwa na msomaji anayeijua lugha vizuri.
+To earn this microcredential, you must make this:|이 마이크로크리덴셜을 받으려면 이것을 꼭 만들어야 해요:|このマイクロクレデンシャルをもらうには、これを必ず作ります:|要获得这个微证书，你必须做出这个：|ถ้าอยากได้ไมโครเครเดนเชียลนี้ คุณต้องสร้างสิ่งนี้:|Ili upate cheti hiki kidogo, lazima utengeneze hiki:
+You need:|필요한 것:|必要なもの:|你需要：|สิ่งที่ต้องมี:|Unahitaji:
+What you need|필요한 것|必要なもの|你需要什么|สิ่งที่ต้องมี|Unachohitaji
+Get ready|준비하기|準備しよう|做好准备|เตรียมตัว|Jiandae
+Do you have these things? Check before you start.|이것들을 가지고 있나요? 시작하기 전에 확인하세요.|これらを持っていますか。始める前に確かめましょう。|你有这些东西吗？开始前先检查。|คุณมีของเหล่านี้ไหม ตรวจดูก่อนเริ่ม|Je, una vitu hivi? Angalia kabla ya kuanza.
+Tap an answer for each thing you must have|꼭 필요한 것마다 답을 누르세요|必ずいるもの全部に答えましょう|每样必须有的东西都要回答|แตะคำตอบสำหรับของที่ต้องมีทุกอย่าง|Gusa jibu kwa kila kitu unachopaswa kuwa nacho
+You must have|꼭 있어야 해요|必ずいるもの|必须有|ต้องมี|Lazima uwe na
+Nice to have|있으면 좋아요|あるとよいもの|有更好|มีก็ดี|Vizuri kuwa na
+I have it|있어요|持っています|我有|มีแล้ว|Ninacho
+Not yet|아직 없어요|まだです|还没有|ยังไม่มี|Bado
+No problem. Do this:|괜찮아요. 이렇게 하세요:|大丈夫。こうしましょう:|没关系。这样做：|ไม่เป็นไร ทำแบบนี้:|Hakuna shida. Fanya hivi:
+Something is missing.|아직 없는 것이 있어요.|足りないものがあります。|还缺东西。|ยังขาดบางอย่าง|Kuna kitu kinakosekana.
+Tell your host today. You can still start. Your finished work must still pass every check.|오늘 호스트에게 말하세요. 시작해도 괜찮아요. 하지만 완성한 작품은 모든 확인 항목을 통과해야 해요.|今日、ホストに伝えましょう。始めてもかまいません。でも、完成した作品は全部のチェックに合格する必要があります。|今天就告诉老师。你可以先开始。但完成的作品仍然要通过每一项检查。|บอกโฮสต์วันนี้ คุณเริ่มได้เลย แต่ผลงานที่เสร็จต้องผ่านการตรวจทุกข้อ|Mwambie mwalimu leo. Bado unaweza kuanza. Lakini kazi yako ya mwisho lazima ipite kila kigezo.
+A computer or Chromebook|컴퓨터 또는 크롬북|パソコンまたはChromebook|电脑或 Chromebook|คอมพิวเตอร์หรือ Chromebook|Kompyuta au Chromebook
+You build on it.|여기에서 작품을 만들어요.|これで作品を作ります。|你用它来制作。|ใช้สร้างผลงาน|Utatengeneza kazi yako humo.
+Use a class computer. Ask your host for a time.|교실 컴퓨터를 쓰세요. 호스트에게 시간을 물어보세요.|教室のパソコンを使いましょう。使える時間をホストに聞いてください。|用教室的电脑。问老师什么时候可以用。|ใช้คอมพิวเตอร์ของห้องเรียน ถามโฮสต์ว่าใช้ได้ตอนไหน|Tumia kompyuta ya darasa. Muulize mwalimu saa ya kuitumia.
+It is free. It runs in your browser. Sign in with your brand name or email, and your PIN.|무료예요. 브라우저에서 열려요. 브랜드 이름이나 이메일, 그리고 PIN으로 로그인하세요.|無料です。ブラウザで動きます。ブランド名かメールとPINでログインします。|免费。在浏览器里使用。用你的品牌名或邮箱加 PIN 登录。|ฟรี ใช้ในเบราว์เซอร์ เข้าสู่ระบบด้วยชื่อแบรนด์หรืออีเมล และ PIN|Ni bure. Inafanya kazi kwenye kivinjari. Ingia kwa jina lako la brand au barua pepe, na PIN yako.
+No PIN? Ask your host.|PIN이 없나요? 호스트에게 물어보세요.|PINがありませんか。ホストに聞きましょう。|没有 PIN？问老师。|ไม่มี PIN ใช่ไหม ถามโฮสต์|Huna PIN? Muulize mwalimu.
+You keep your files there. You share your link from there.|파일을 여기에 저장해요. 링크도 여기에서 공유해요.|ファイルをここに保存します。リンクもここから共有します。|你把文件放在那里，也从那里分享链接。|เก็บไฟล์ไว้ที่นี่ และแชร์ลิงก์จากที่นี่|Unaweka faili zako huko. Unashiriki kiungo chako kutoka huko.
+Ask your host where to save your files.|파일을 어디에 저장할지 호스트에게 물어보세요.|ファイルをどこに保存するか、ホストに聞きましょう。|问老师文件要存在哪里。|ถามโฮสต์ว่าต้องเก็บไฟล์ไว้ที่ไหน|Muulize mwalimu mahali pa kuhifadhi faili zako.
+A way to record your screen and your voice|화면과 목소리를 녹화하는 방법|画面と声を録画する方法|录屏和录音的方法|วิธีอัดหน้าจอและเสียงของคุณ|Njia ya kurekodi skrini na sauti yako
+At the end, you make a video about your work.|마지막에 작품을 설명하는 영상을 만들어요.|最後に、作品について話す動画を作ります。|最后，你要录一个介绍作品的视频。|ตอนท้าย คุณจะทำวิดีโอเกี่ยวกับผลงานของคุณ|Mwishoni, unatengeneza video kuhusu kazi yako.
+Ask a friend to film your screen with a phone.|친구에게 휴대폰으로 화면을 찍어 달라고 하세요.|友だちに、スマホで画面を撮ってもらいましょう。|请朋友用手机拍你的屏幕。|ให้เพื่อนใช้โทรศัพท์ถ่ายหน้าจอของคุณ|Mwombe rafiki arekodi skrini yako kwa simu.
+Someone to test your work|작품을 테스트해 줄 사람|作品を試してくれる人|帮你测试作品的人|คนที่จะช่วยทดสอบผลงาน|Mtu wa kujaribu kazi yako
+A friend, a classmate or your family.|친구, 반 친구 또는 가족.|友だち、クラスメート、家族など。|朋友、同学或家人。|เพื่อน เพื่อนร่วมชั้น หรือครอบครัว|Rafiki, mwanafunzi mwenzako au familia yako.
+Ask your host to find testers.|호스트에게 테스터를 찾아 달라고 하세요.|ホストにテスターを探してもらいましょう。|请老师帮你找测试者。|ขอให้โฮสต์ช่วยหาคนทดสอบ|Mwombe mwalimu akutafutie wajaribu.
+Paper and a pencil|종이와 연필|紙とえんぴつ|纸和铅笔|กระดาษและดินสอ|Karatasi na penseli
+You sketch your idea.|아이디어를 스케치해요.|アイデアをスケッチします。|画出你的想法。|ใช้ร่างไอเดียของคุณ|Unachora wazo lako.
+Draw on the screen. The course has a drawing page.|화면에 그리세요. 이 코스에는 그리기 페이지가 있어요.|画面にかきましょう。このコースには、かくページがあります。|在屏幕上画。课程里有画图页。|วาดบนหน้าจอ คอร์สนี้มีหน้าสำหรับวาด|Chora kwenye skrini. Kozi ina ukurasa wa kuchora.
+Headphones|헤드폰|ヘッドホン|耳机|หูฟัง|Vipokea sauti (headphones)
+You hear small sounds better.|작은 소리가 더 잘 들려요.|小さな音がよく聞こえます。|你能更清楚地听到小声音。|ได้ยินเสียงเบา ๆ ชัดขึ้น|Unasikia sauti ndogo vizuri zaidi.
+Work in a quiet place.|조용한 곳에서 작업하세요.|静かな場所で作業しましょう。|在安静的地方做。|ทำงานในที่เงียบ|Fanya kazi mahali tulivu.
+A phone or a camera|휴대폰 또는 카메라|スマホまたはカメラ|手机或相机|โทรศัพท์หรือกล้อง|Simu au kamera
+You film your own clips.|직접 클립을 찍어요.|自分でクリップを撮ります。|你自己拍片段。|ถ่ายคลิปของคุณเอง|Unarekodi klipu zako mwenyewe.
+Borrow a school camera. Or film with a friend’s phone.|학교 카메라를 빌리세요. 아니면 친구 휴대폰으로 찍으세요.|学校のカメラを借りましょう。または友だちのスマホで撮りましょう。|借学校的相机，或用朋友的手机拍。|ยืมกล้องของโรงเรียน หรือใช้โทรศัพท์ของเพื่อนถ่าย|Azima kamera ya shule. Au rekodi kwa simu ya rafiki.
+You take your own pictures.|직접 사진을 찍어요.|自分で写真を撮ります。|你自己拍照片。|ถ่ายภาพของคุณเอง|Unapiga picha zako mwenyewe.
+Borrow a school camera. Or use a friend’s phone.|학교 카메라를 빌리세요. 아니면 친구 휴대폰을 쓰세요.|学校のカメラを借りましょう。または友だちのスマホを使いましょう。|借学校的相机，或用朋友的手机。|ยืมกล้องของโรงเรียน หรือใช้โทรศัพท์ของเพื่อน|Azima kamera ya shule. Au tumia simu ya rafiki.
+A phone or a scanner|휴대폰 또는 스캐너|スマホまたはスキャナー|手机或扫描仪|โทรศัพท์หรือสแกนเนอร์|Simu au skana
+You take a clear photo of your drawing.|그림을 선명하게 찍어요.|自分の絵をはっきり撮ります。|给你的画拍一张清楚的照片。|ถ่ายภาพวาดของคุณให้ชัด|Unapiga picha safi ya mchoro wako.
+Use the camera on a Chromebook.|크롬북의 카메라를 쓰세요.|Chromebookのカメラを使いましょう。|用 Chromebook 上的摄像头。|ใช้กล้องบน Chromebook|Tumia kamera ya Chromebook.
+A microphone|마이크|マイク|麦克风|ไมโครโฟน|Maikrofoni
+You record your own sounds. A phone is fine.|직접 소리를 녹음해요. 휴대폰도 괜찮아요.|自分で音を録音します。スマホでもかまいません。|你自己录声音。用手机也可以。|อัดเสียงของคุณเอง ใช้โทรศัพท์ก็ได้|Unarekodi sauti zako mwenyewe. Simu inatosha.
+Use the microphone on a class computer.|교실 컴퓨터의 마이크를 쓰세요.|教室のパソコンのマイクを使いましょう。|用教室电脑上的麦克风。|ใช้ไมโครโฟนของคอมพิวเตอร์ในห้องเรียน|Tumia maikrofoni ya kompyuta ya darasa.
+People who say yes to being filmed|촬영에 동의한 사람들|撮影に「いいよ」と言ってくれる人|同意被拍摄的人|คนที่ยอมให้ถ่ายวิดีโอ|Watu wanaokubali kurekodiwa
+Ask each person first. Ask a teacher too.|먼저 한 사람 한 사람에게 물어보세요. 선생님에게도 물어보세요.|先に一人ずつ聞きましょう。先生にも聞きましょう。|先问每一个人，也要问老师。|ถามทุกคนก่อน และถามครูด้วย|Muulize kila mtu kwanza. Muulize mwalimu pia.
+Film hands, objects and places. Or play all the parts yourself.|손, 물건, 장소를 찍으세요. 아니면 모든 역할을 혼자 하세요.|手や物や場所を撮りましょう。または全部の役を自分でやりましょう。|拍手、物品和地点。或者自己演所有角色。|ถ่ายมือ สิ่งของ และสถานที่ หรือเล่นทุกบทเอง|Rekodi mikono, vitu na mahali. Au igiza sehemu zote mwenyewe.
+1 real person to talk to|이야기할 실제 사람 1명|話を聞ける本物の人 1人|1 个可以采访的真人|คนจริง 1 คนที่จะคุยด้วย|Mtu 1 halisi wa kuzungumza naye
+You ask questions and record the answers.|질문하고 대답을 녹음해요.|質問をして、答えを録音します。|你提问并录下回答。|ถามคำถามและอัดคำตอบ|Unauliza maswali na kurekodi majibu.
+Ask a teacher, a neighbor or someone in your family.|선생님, 이웃 또는 가족에게 부탁하세요.|先生、近所の人、家族にたのみましょう。|请老师、邻居或家人帮忙。|ขอครู เพื่อนบ้าน หรือคนในครอบครัว|Mwombe mwalimu, jirani au mtu wa familia yako.
+A drawing pen or tablet|그림용 펜 또는 태블릿|お絵かき用ペンまたはタブレット|手写笔或数位板|ปากกาวาดรูปหรือแท็บเล็ต|Kalamu ya kuchorea au tableti
+It makes drawing easier.|그리기가 더 쉬워져요.|かくのが楽になります。|画起来更容易。|ช่วยให้วาดง่ายขึ้น|Inarahisisha kuchora.
+Draw with a mouse or a finger.|마우스나 손가락으로 그리세요.|マウスか指でかきましょう。|用鼠标或手指画。|วาดด้วยเมาส์หรือนิ้ว|Chora kwa kipanya au kidole.
+A friend who can play with you|함께 플레이할 친구|いっしょに遊べる友だち|能和你一起玩的朋友|เพื่อนที่เล่นกับคุณได้|Rafiki anayeweza kucheza nawe
+You test your game with more than 1 player.|두 명 이상으로 게임을 테스트해요.|2人以上でゲームを試します。|你要用两个以上玩家测试游戏。|ทดสอบเกมกับผู้เล่นมากกว่า 1 คน|Unajaribu mchezo wako na zaidi ya mchezaji 1.
+Ask your host for a play time in class.|수업에서 플레이할 시간을 호스트에게 부탁하세요.|授業で遊ぶ時間をホストにたのみましょう。|请老师在课上安排试玩时间。|ขอเวลาเล่นในห้องเรียนจากโฮสต์|Mwombe mwalimu muda wa kucheza darasani.
+Cardboard, paper, tape and scissors|판지, 종이, 테이프, 가위|段ボール、紙、テープ、はさみ|纸板、纸、胶带和剪刀|กระดาษแข็ง กระดาษ เทป และกรรไกร|Kadibodi, karatasi, tepu na mkasi
+You build a real piece by hand.|진짜 작품을 손으로 만들어요.|本物の作品を手で作ります。|你要动手做一件实物。|สร้างชิ้นงานจริงด้วยมือ|Unatengeneza kipande halisi kwa mkono.
+Ask your host for school materials.|학교 재료를 호스트에게 부탁하세요.|学校の材料をホストにたのみましょう。|向老师要学校的材料。|ขอวัสดุของโรงเรียนจากโฮสต์|Mwombe mwalimu vifaa vya shule.
+A 3D printer and plastic (filament)|3D 프린터와 플라스틱(필라멘트)|3Dプリンターとプラスチック（フィラメント）|3D 打印机和塑料（耗材）|เครื่องพิมพ์ 3 มิติและพลาสติก (ฟิลาเมนต์)|Printa ya 3D na plastiki (filamenti)
+It makes your real object. You make an STL file. Then you slice it. An adult starts the printer.|진짜 물건을 만들어 줘요. STL 파일을 만들고 슬라이스하세요. 프린터는 어른이 켜요.|本物の物ができます。STLファイルを作り、スライスします。プリンターは大人が動かします。|它做出实物。你制作 STL 文件，再切片。由大人启动打印机。|เครื่องนี้สร้างของจริง คุณทำไฟล์ STL แล้วสไลซ์ ผู้ใหญ่เป็นคนเปิดเครื่อง|Inatengeneza kitu halisi. Unatengeneza faili ya STL. Kisha unaikata kwa tabaka (slice). Mtu mzima anawasha printa.
+Send your file to your host. They can print it at school or in a maker space. Or build it in card at the real size.|파일을 호스트에게 보내세요. 학교나 메이커 스페이스에서 출력할 수 있어요. 아니면 두꺼운 종이로 실제 크기로 만드세요.|ファイルをホストに送りましょう。学校やメイカースペースで印刷できます。または厚紙で本当の大きさに作りましょう。|把文件发给老师。可以在学校或创客空间打印。或者用卡纸按真实尺寸做。|ส่งไฟล์ให้โฮสต์ พิมพ์ที่โรงเรียนหรือเมกเกอร์สเปซได้ หรือสร้างด้วยกระดาษแข็งขนาดจริง|Mtumie mwalimu faili yako. Anaweza kuichapisha shuleni au kwenye maker space. Au itengeneze kwa kadibodi kwa ukubwa halisi.
+A laser cutter or a cutting machine|레이저 커터 또는 커팅 기계|レーザーカッターまたはカッティングマシン|激光切割机或刻字机|เครื่องตัดเลเซอร์หรือเครื่องตัด|Mashine ya kukata ya leza au mashine ya kukata
+It cuts your real piece. You make a cut file (SVG). An adult runs the machine.|진짜 작품을 잘라 줘요. 커팅 파일(SVG)을 만드세요. 기계는 어른이 다뤄요.|本物の作品を切ります。カットファイル（SVG）を作ります。機械は大人が動かします。|它切出实物。你制作切割文件（SVG）。由大人操作机器。|เครื่องนี้ตัดชิ้นงานจริง คุณทำไฟล์ตัด (SVG) ผู้ใหญ่เป็นคนใช้เครื่อง|Inakata kipande chako halisi. Unatengeneza faili ya kukata (SVG). Mtu mzima anaendesha mashine.
+Send your file to your host. They can cut it at school or in a maker space. Or print it on paper and cut it with scissors.|파일을 호스트에게 보내세요. 학교나 메이커 스페이스에서 자를 수 있어요. 아니면 종이에 인쇄해서 가위로 자르세요.|ファイルをホストに送りましょう。学校やメイカースペースで切れます。または紙に印刷して、はさみで切りましょう。|把文件发给老师。可以在学校或创客空间切割。或者打印在纸上，用剪刀剪。|ส่งไฟล์ให้โฮสต์ ตัดที่โรงเรียนหรือเมกเกอร์สเปซได้ หรือพิมพ์ลงกระดาษแล้วตัดด้วยกรรไกร|Mtumie mwalimu faili yako. Anaweza kuikata shuleni au kwenye maker space. Au ichapishe kwenye karatasi na ukate kwa mkasi.
+A 3D printer or a laser cutter|3D 프린터 또는 레이저 커터|3Dプリンターまたはレーザーカッター|3D 打印机或激光切割机|เครื่องพิมพ์ 3 มิติหรือเครื่องตัดเลเซอร์|Printa ya 3D au mashine ya kukata ya leza
+You make 1 real piece for your stand. An adult runs the machine.|전시대에 놓을 진짜 작품 1개를 만들어요. 기계는 어른이 다뤄요.|展示台に置く本物の作品を1つ作ります。機械は大人が動かします。|你为展台做 1 件实物。由大人操作机器。|สร้างชิ้นงานจริง 1 ชิ้นสำหรับบูธ ผู้ใหญ่เป็นคนใช้เครื่อง|Unatengeneza kipande 1 halisi cha maonyesho yako. Mtu mzima anaendesha mashine.
+Build the piece by hand with card or wood. Or send your file to your host.|두꺼운 종이나 나무로 손으로 만드세요. 아니면 파일을 호스트에게 보내세요.|厚紙か木で、手で作りましょう。またはファイルをホストに送りましょう。|用卡纸或木头手工做。或者把文件发给老师。|สร้างด้วยมือจากกระดาษแข็งหรือไม้ หรือส่งไฟล์ให้โฮสต์|Tengeneza kwa mkono kwa kadibodi au mbao. Au mtumie mwalimu faili yako.
+Ask your host. They can help you get it.|호스트에게 물어보세요. 준비하도록 도와줄 거예요.|ホストに聞きましょう。用意を手伝ってくれます。|问老师。老师可以帮你准备。|ถามโฮสต์ เขาช่วยคุณหาได้|Muulize mwalimu. Anaweza kukusaidia kukipata.
+Your name or brand name|이름 또는 브랜드 이름|名前またはブランド名|你的名字或品牌名|ชื่อของคุณหรือชื่อแบรนด์|Jina lako au jina la brand
+Your level|내 레벨|あなたのレベル|你的级别|ระดับของคุณ|Kiwango chako
+Pick your level|레벨을 고르세요|レベルを選びましょう|选择你的级别|เลือกระดับของคุณ|Chagua kiwango chako
+Starter|스타터 (처음)|スターター（はじめて）|入门|สตาร์ตเตอร์ (เริ่มต้น)|Starter (mwanzo)
+Novice|노비스 (중간)|ノービス（中級）|中级|โนวิซ (กลาง)|Novice (kati)
+Pro|프로 (어려움)|プロ（上級）|高级|โปร (ยาก)|Pro (ngumu)
+I am new to this.|처음 해 봐요.|はじめてです。|我是第一次。|ฉันเพิ่งเริ่ม|Hii ni mara yangu ya kwanza.
+I know a little.|조금 알아요.|少し知っています。|我会一点。|ฉันรู้นิดหน่อย|Najua kidogo.
+I have made this before.|만들어 본 적이 있어요.|作ったことがあります。|我以前做过。|ฉันเคยทำมาก่อน|Nimewahi kutengeneza hii.
+About {n} hours|약 {n}시간|約{n}時間|大约 {n} 小时|ประมาณ {n} ชั่วโมง|Karibu saa {n}
+Start|시작|スタート|开始|เริ่ม|Anza
+Next|다음|次へ|下一步|ถัดไป|Mbele
+Back|뒤로|もどる|返回|กลับ|Rudi
+Listen|듣기|聞く|听|ฟัง|Sikiliza
+Contents|목차|もくじ|目录|สารบัญ|Yaliyomo
+My build|내 작품|私の作品|我的作品|ผลงานของฉัน|Kazi yangu
+Help|도움|ヘルプ|帮助|ช่วยเหลือ|Msaada
+Close|닫기|閉じる|关闭|ปิด|Funga
+Close video|영상 닫기|動画を閉じる|关闭视频|ปิดวิดีโอ|Funga video
+Close picture|사진 닫기|写真を閉じる|关闭图片|ปิดภาพ|Funga picha
+Language and help|언어와 도움|言語とヘルプ|语言和帮助|ภาษาและความช่วยเหลือ|Lugha na msaada
+Open contents|목차 열기|もくじを開く|打开目录|เปิดสารบัญ|Fungua yaliyomo
+Read this page out loud|이 페이지 소리 내어 읽기|このページを読み上げる|朗读本页|อ่านหน้านี้ออกเสียง|Soma ukurasa huu kwa sauti
+Welcome|환영해요|ようこそ|欢迎|ยินดีต้อนรับ|Karibu
+Your goals|나의 목표|あなたの目標|你的目标|เป้าหมายของคุณ|Malengo yako
+What you must build|꼭 만들어야 하는 것|必ず作るもの|你必须做什么|สิ่งที่คุณต้องสร้าง|Unachopaswa kutengeneza
+Empathy: pick a client|공감: 의뢰인 고르기|共感: 依頼人を選ぶ|共情：选一位客户|เข้าใจผู้อื่น: เลือกลูกค้า|Kuelewa wengine: chagua mteja
+Empathy Map|공감 지도|共感マップ|共情图|แผนที่ความเข้าใจ|Ramani ya hisia
+Define the problem|문제 정하기|問題を決める|说清问题|ระบุปัญหา|Eleza tatizo
+Video: {0}|영상: {0}|動画: {0}|视频：{0}|วิดีโอ: {0}|Video: {0}
+Game: match the words|게임: 단어 짝 맞추기|ゲーム: 言葉合わせ|游戏：单词配对|เกม: จับคู่คำ|Mchezo: linganisha maneno
+SparkLab: idea race|SparkLab: 아이디어 레이스|SparkLab: アイデアレース|SparkLab：点子竞赛|SparkLab: แข่งคิดไอเดีย|SparkLab: mbio za mawazo
+Pick your best idea|가장 좋은 아이디어 고르기|一番よいアイデアを選ぶ|选出最好的点子|เลือกไอเดียที่ดีที่สุด|Chagua wazo lako bora
+Sketch it|스케치하기|スケッチする|画草图|ร่างภาพ|Lichore
+Your plan|나의 계획|あなたの計画|你的计划|แผนของคุณ|Mpango wako
+Game: you are the host|게임: 내가 호스트|ゲーム: あなたがホスト|游戏：你来当老师|เกม: คุณเป็นโฮสต์|Mchezo: wewe ndiye mwalimu
+Game: put it in order|게임: 순서대로 놓기|ゲーム: 順番にならべる|游戏：排顺序|เกม: เรียงลำดับ|Mchezo: panga kwa mfuatano
+Game: you decide|게임: 내가 결정하기|ゲーム: あなたが決める|游戏：你来决定|เกม: คุณตัดสินใจ|Mchezo: wewe amua
+Growth Log: start|성장 기록: 시작|成長ログ: 始め|成长日志：开始|บันทึกการเติบโต: เริ่ม|Kumbukumbu ya Ukuaji: mwanzo
+Growth Log: end|성장 기록: 끝|成長ログ: 終わり|成长日志：结束|บันทึกการเติบโต: จบ|Kumbukumbu ya Ukuaji: mwisho
+Growth Log: build again|성장 기록: 다시 만들기|成長ログ: もう一度作る|成长日志：再做一次|บันทึกการเติบโต: สร้างอีกครั้ง|Kumbukumbu ya Ukuaji: tengeneza tena
+Growth Log|성장 기록|成長ログ|成长日志|บันทึกการเติบโต|Kumbukumbu ya Ukuaji
+Nexus: {0}|Nexus: {0}|Nexus: {0}|Nexus：{0}|Nexus: {0}|Nexus: {0}
+Build: {0}|만들기: {0}|作る: {0}|制作：{0}|สร้าง: {0}|Tengeneza: {0}
+Level up: {0}|레벨 업: {0}|レベルアップ: {0}|进阶：{0}|เลเวลอัป: {0}|Panda kiwango: {0}
+Same idea in {0}|{0}에서도 같은 기능|{0}でも同じこと|在 {0} 里也一样|แนวคิดเดียวกันใน {0}|Wazo hilohilo kwenye {0}
+Show your first build|첫 작품 보여 주기|最初の作品を見せる|展示你的初稿|โชว์ผลงานแรก|Onyesha kazi yako ya kwanza
+Developer’s Workshop|개발자 작업실|開発者ワークショップ|开发者工坊|เวิร์กช็อปนักพัฒนา|Karakana ya Msanidi
+Developer’s Workshop · optional|개발자 작업실 · 선택|開発者ワークショップ · 自由|开发者工坊 · 选做|เวิร์กช็อปนักพัฒนา · ไม่บังคับ|Karakana ya Msanidi · si lazima
+Pro brief|프로 과제|プロの課題|高级任务书|โจทย์ระดับโปร|Maelekezo ya Pro
+Test it|테스트하기|試す|测试|ทดสอบ|Ijaribu
+Make it better|더 좋게 만들기|もっとよくする|改得更好|ทำให้ดีขึ้น|Iboreshe
+Exhibit check|전시 점검|展示チェック|展示检查|ตรวจก่อนจัดแสดง|Ukaguzi wa maonyesho
+Add your finished work|완성한 작품 올리기|完成した作品を入れる|提交完成的作品|ใส่ผลงานที่เสร็จแล้ว|Weka kazi yako iliyokamilika
+Pitch Card|피치 카드|ピッチカード|介绍卡|การ์ดนำเสนอ|Kadi ya Uwasilishaji
+Record your video|영상 녹화하기|動画を録画する|录制你的视频|อัดวิดีโอ|Rekodi video yako
+Final quiz|마지막 퀴즈|最後のクイズ|最终测验|ควิซสุดท้าย|Jaribio la mwisho
+Check your own work|내 작품 스스로 점검하기|自分の作品をチェック|自己检查作品|ตรวจผลงานของตัวเอง|Kagua kazi yako mwenyewe
+Send your work|작품 보내기|作品を送る|提交作品|ส่งผลงาน|Tuma kazi yako
+Finish|마무리|おわり|完成|จบ|Mwisho
+Phase {n}|{n}단계|フェーズ{n}|第 {n} 阶段|เฟส {n}|Awamu ya {n}
+Phase {n} · {0}|{n}단계 · {0}|フェーズ{n} · {0}|第 {n} 阶段 · {0}|เฟส {n} · {0}|Awamu ya {n} · {0}
+PHASE {n} OF 3|3단계 중 {n}단계|フェーズ {n} / 3|第 {n} 阶段，共 3 个|เฟส {n} จาก 3|AWAMU YA {n} KATI YA 3
+Empathy, Define, Ideate|공감, 문제 정하기, 아이디어|共感・問題を決める・アイデア|共情、定义、构思|เข้าใจ ระบุปัญหา คิดไอเดีย|Elewa, Eleza, Buni mawazo
+Prototype and Test|만들고 테스트하기|作って試す|制作与测试|สร้างต้นแบบและทดสอบ|Tengeneza na Jaribu
+Exhibition|전시|展示|展示|จัดแสดง|Maonyesho
+Exhibition and Implementation|전시와 실행|展示と実行|展示与应用|จัดแสดงและนำไปใช้|Maonyesho na Utekelezaji
+Know your client. Find your idea.|의뢰인을 알아보고 아이디어를 찾으세요.|依頼人を知り、アイデアを見つけましょう。|了解客户，找到点子。|รู้จักลูกค้า หาไอเดีย|Mfahamu mteja wako. Tafuta wazo lako.
+Know yourself. Find your idea.|나를 알아보고 아이디어를 찾으세요.|自分を知り、アイデアを見つけましょう。|了解自己，找到点子。|รู้จักตัวเอง หาไอเดีย|Jifahamu. Tafuta wazo lako.
+Build it in {0}. Then test it.|{0}에서 만들고 테스트하세요.|{0}で作って、試しましょう。|在 {0} 里制作，然后测试。|สร้างใน {0} แล้วทดสอบ|Itengeneze kwenye {0}. Kisha uijaribu.
+Share it. Submit it.|나누고 제출하세요.|見せて、提出しましょう。|分享并提交。|แบ่งปันและส่ง|Ishiriki. Iwasilishe.
+{n} pages|{n}쪽|{n}ページ|{n} 页|{n} หน้า|Kurasa {n}
+optional|선택|自由|选做|ไม่บังคับ|si lazima
+Review mode: every page is open. Nothing is sent to PFLX.|보기 모드: 모든 페이지가 열려 있어요. PFLX로 보내지 않아요.|確認モード: 全ページが開いています。PFLXには送られません。|查看模式：所有页面都打开。不会发送到 PFLX。|โหมดดู: เปิดทุกหน้า ไม่ส่งอะไรไป PFLX|Hali ya ukaguzi: kurasa zote ziko wazi. Hakuna kinachotumwa PFLX.
+Help me learn|학습 도움|学習サポート|学习帮助|ตัวช่วยเรียน|Nisaidie kujifunza
+You can write your answers in your own language.|답은 내 언어로 써도 돼요.|答えは自分の言語で書いてもよいです。|你可以用自己的语言写答案。|คุณเขียนคำตอบเป็นภาษาของคุณได้|Unaweza kuandika majibu kwa lugha yako.
+Reading|읽기|読む|阅读|การอ่าน|Kusoma
+Text size|글자 크기|文字の大きさ|字号|ขนาดตัวอักษร|Ukubwa wa maandishi
+Normal|보통|ふつう|正常|ปกติ|Kawaida
+Big|크게|大きい|大|ใหญ่|Kubwa
+Very big|아주 크게|とても大きい|特大|ใหญ่มาก|Kubwa sana
+Slow|느리게|ゆっくり|慢|ช้า|Polepole
+More space between letters and lines|글자와 줄 사이를 더 넓게|文字と行の間を広くする|加大字距和行距|เพิ่มช่องว่างระหว่างตัวอักษรและบรรทัด|Nafasi zaidi kati ya herufi na mistari
+Yes|예|はい|是|ใช่|Ndiyo
+No|아니요|いいえ|否|ไม่|Hapana
+Listen button speed|듣기 버튼 속도|「聞く」ボタンの速さ|朗读速度|ความเร็วของปุ่มฟัง|Kasi ya kitufe cha Sikiliza
+Calm view|차분한 화면|落ち着いた画面|安静视图|มุมมองสบายตา|Mwonekano tulivu
+No moving parts and a plain background|움직임이 없고 배경이 단순해요|動きがなく、背景がシンプル|没有动画，背景简单|ไม่มีสิ่งเคลื่อนไหว พื้นหลังเรียบ|Hakuna vitu vinavyosogea, mandhari rahisi
+Quiz time|퀴즈 시간|クイズの時間|测验时间|เวลาทำควิซ|Muda wa jaribio
+Seconds for each question. Your host can see this.|문제마다 주어지는 초. 호스트가 볼 수 있어요.|1問ごとの秒数。ホストも見られます。|每题的秒数。老师能看到。|วินาทีต่อข้อ โฮสต์เห็นค่านี้|Sekunde kwa kila swali. Mwalimu anaweza kuona hii.
+Words in this course|이 코스의 단어|このコースの言葉|本课词汇|คำศัพท์ในคอร์สนี้|Maneno ya kozi hii
+Show the English too?|영어도 같이 볼까요?|英語もいっしょに表示しますか。|同时显示英文吗？|แสดงภาษาอังกฤษด้วยไหม|Onyesha Kiingereza pia?
+This translation was made by AI. A fluent reader has not checked it yet. Button names stay in English, so you can find them.|이 번역은 AI가 만들었어요. 아직 원어민이 확인하지 않았어요. 프로그램 버튼 이름은 찾기 쉽게 영어 그대로예요.|この翻訳はAIが作りました。まだ詳しい人が確認していません。アプリのボタン名は、見つけやすいように英語のままです。|这个翻译由 AI 制作，还没有母语者检查。软件按钮的名称保留英文，方便你找到。|คำแปลนี้ทำโดย AI ยังไม่ได้ตรวจโดยผู้ใช้ภาษาคล่อง ชื่อปุ่มในโปรแกรมยังเป็นภาษาอังกฤษ เพื่อให้หาเจอ|Tafsiri hii imetengenezwa na AI. Msomaji mahiri bado hajaikagua. Majina ya vitufe vya programu yanabaki kwa Kiingereza ili uvipate.
+Start over|처음부터|最初から|重新开始|เริ่มใหม่|Anza upya
+Start over?|처음부터 할까요?|最初からやり直しますか。|要重新开始吗？|เริ่มใหม่ไหม|Uanze upya?
+This clears your progress and your writing.|진행 상황과 쓴 글이 모두 지워져요.|進み具合と書いた文が消えます。|这会清除你的进度和写的内容。|ความคืบหน้าและสิ่งที่เขียนจะหายไป|Hii inafuta maendeleo na maandishi yako.
+Yes, start over|네, 처음부터 할게요|はい、やり直します|是，重新开始|ใช่ เริ่มใหม่|Ndiyo, anza upya
+Keep going|계속하기|続ける|继续|ทำต่อ|Endelea
+Mission goals|미션 목표|ミッションの目標|任务目标|เป้าหมายภารกิจ|Malengo ya misheni
+What will you make?|무엇을 만들까요?|何を作りますか。|你要做什么？|คุณจะทำอะไร|Utatengeneza nini?
+Tap each card.|카드를 하나씩 누르세요.|カードを1枚ずつタップしましょう。|点每张卡片。|แตะการ์ดทุกใบ|Gusa kila kadi.
+Open all {n} cards|카드 {n}장을 모두 여세요|カード{n}枚を全部開きましょう|打开全部 {n} 张卡片|เปิดการ์ดทั้ง {n} ใบ|Fungua kadi zote {n}
+Heads up! There is a final quiz.|잠깐! 마지막에 퀴즈가 있어요.|注意！最後にクイズがあります。|注意！最后有测验。|ระวัง! มีควิซตอนท้าย|Angalia! Kuna jaribio la mwisho.
+10 questions · {n} seconds each · you need <b>7 / 10</b>.|10문제 · 문제마다 {n}초 · <b>7 / 10</b> 이상이어야 해요.|10問 · 1問{n}秒 · <b>7 / 10</b>が必要です。|10 道题 · 每题 {n} 秒 · 需要 <b>7 / 10</b>。|10 ข้อ · ข้อละ {n} วินาที · ต้องได้ <b>7 / 10</b>|Maswali 10 · sekunde {n} kila moja · unahitaji <b>7 / 10</b>.
+Under 7? You do the lessons again. Your own work stays saved.|7점보다 낮으면 수업을 다시 해요. 내 작품은 그대로 저장돼요.|7より少ないときは、レッスンをやり直します。作品は保存されたままです。|低于 7 分？要重新学习课程。你的作品会保留。|ได้ต่ำกว่า 7 ต้องเรียนบทเรียนอีกครั้ง ผลงานของคุณยังถูกเก็บไว้|Chini ya 7? Unarudia masomo. Kazi yako inabaki imehifadhiwa.
+Under 7? You do the lessons again.|7점보다 낮으면 수업을 다시 해요.|7より少ないときは、レッスンをやり直します。|低于 7 分？要重新学习课程。|ได้ต่ำกว่า 7 ต้องเรียนบทเรียนอีกครั้ง|Chini ya 7? Unarudia masomo.
+Learn|배우기|学ぶ|学习|เรียนรู้|Jifunze
+Make|만들기|作る|制作|สร้าง|Tengeneza
+Share|공유하기|見せる|分享|แบ่งปัน|Shiriki
+Tap to open|눌러서 열기|タップして開く|点开|แตะเพื่อเปิด|Gusa kufungua
+You learn the {0}.|{0}을(를) 배워요.|{0}を学びます。|你会学到{0}。|คุณจะเรียนรู้{0}|Unajifunza {0}.
+You send your work. The course is complete when a host says yes.|작품을 보내요. 호스트가 승인해야 코스가 끝나요.|作品を送ります。ホストが「よし」と言ったら、コース完了です。|你提交作品。老师同意后，课程才算完成。|คุณส่งผลงาน คอร์สจะจบเมื่อโฮสต์อนุมัติ|Unatuma kazi yako. Kozi inakamilika mwalimu akikubali.
+Done! Tap Next.|끝! 다음을 누르세요.|できました！「次へ」をタップ。|完成！点“下一步”。|เสร็จแล้ว! แตะ ถัดไป|Tayari! Gusa Mbele.
+Your build|나의 작품|あなたの作品|你的作品|ผลงานของคุณ|Kazi yako
+You can see this list any time. Tap <b>My build</b> at the top.|이 목록은 언제든 볼 수 있어요. 위의 <b>내 작품</b>을 누르세요.|このリストはいつでも見られます。上の<b>私の作品</b>をタップ。|你随时可以看这张清单。点上面的<b>我的作品</b>。|ดูรายการนี้ได้ทุกเมื่อ แตะ <b>ผลงานของฉัน</b> ด้านบน|Unaweza kuona orodha hii wakati wowote. Gusa <b>Kazi yangu</b> juu.
+Read the list. Then answer the question.|목록을 읽고 질문에 답하세요.|リストを読んで、質問に答えましょう。|读清单，然后回答问题。|อ่านรายการ แล้วตอบคำถาม|Soma orodha. Kisha jibu swali.
+Hand in|제출할 것|提出するもの|要提交的|สิ่งที่ต้องส่ง|Cha kuwasilisha
+My video where I explain my work|내 작품을 설명하는 영상|作品を説明する動画|我讲解作品的视频|วิดีโอที่ฉันอธิบายผลงาน|Video yangu nikielezea kazi yangu
+A host checks|호스트가 확인하는 것|ホストがチェックすること|老师会检查|โฮสต์จะตรวจ|Mwalimu atakagua
+Not finished if:|이러면 완성이 아니에요:|これでは完成ではありません:|这样不算完成：|ยังไม่เสร็จถ้า:|Haijakamilika ikiwa:
+You passed the quiz, but there is no finished {0} to open.|퀴즈는 통과했지만, 열어 볼 완성된 {0}이(가) 없어요.|クイズは合格したけれど、開ける完成した{0}がない。|你通过了测验，但没有可以打开的完成的{0}。|ผ่านควิซแล้ว แต่ไม่มี{0}ที่เสร็จแล้วให้เปิดดู|Umefaulu jaribio, lakini hakuna {0} iliyokamilika ya kufungua.
+My finished {0}|완성한 {0}|完成した{0}|我完成的{0}|{0}ที่เสร็จแล้วของฉัน|{0} yangu iliyokamilika
+When is this course complete?|이 코스는 언제 끝나나요?|このコースはいつ完了しますか。|这门课什么时候算完成？|คอร์สนี้จบเมื่อไร|Kozi hii inakamilika lini?
+When I read all the pages|모든 페이지를 읽었을 때|全部のページを読んだとき|我读完所有页面时|เมื่อฉันอ่านครบทุกหน้า|Nikisoma kurasa zote
+When I pass the quiz|퀴즈를 통과했을 때|クイズに合格したとき|我通过测验时|เมื่อฉันผ่านควิซ|Nikifaulu jaribio
+When I send my work and a host says yes|작품을 보내고 호스트가 승인했을 때|作品を送って、ホストが「よし」と言ったとき|我提交作品并且老师同意时|เมื่อฉันส่งผลงานและโฮสต์อนุมัติ|Nikituma kazi yangu na mwalimu akakubali
+Course complete|코스 완료|コース完了|课程完成|จบคอร์สแล้ว|Kozi imekamilika
+Not complete yet|아직 완료가 아니에요|まだ完了ではありません|还没完成|ยังไม่จบ|Bado haijakamilika
+Not complete yet.|아직 완료가 아니에요.|まだ完了ではありません。|还没完成。|ยังไม่จบ|Bado haijakamilika.
+Not complete yet. Build and send your work.|아직 완료가 아니에요. 작품을 만들어 보내세요.|まだ完了ではありません。作品を作って送りましょう。|还没完成。制作并提交作品。|ยังไม่จบ สร้างและส่งผลงาน|Bado haijakamilika. Tengeneza na utume kazi yako.
+Ready to send. Not complete yet.|보낼 준비가 됐어요. 아직 완료가 아니에요.|送る準備ができました。まだ完了ではありません。|可以提交了。还没完成。|พร้อมส่งแล้ว แต่ยังไม่จบ|Tayari kutumwa. Bado haijakamilika.
+Sent. Not complete yet. A host must say yes.|보냈어요. 아직 완료가 아니에요. 호스트가 승인해야 해요.|送りました。まだ完了ではありません。ホストの「よし」が必要です。|已提交。还没完成。需要老师同意。|ส่งแล้ว ยังไม่จบ โฮสต์ต้องอนุมัติก่อน|Imetumwa. Bado haijakamilika. Mwalimu lazima akubali.
+You add your links on two pages: “Add your finished work” and “Record your video”.|링크는 두 페이지에서 넣어요: “완성한 작품 올리기”와 “영상 녹화하기”.|リンクは2つのページで入れます:「完成した作品を入れる」と「動画を録画する」。|你在两个页面添加链接：“提交完成的作品”和“录制你的视频”。|ใส่ลิงก์ใน 2 หน้า: “ใส่ผลงานที่เสร็จแล้ว” และ “อัดวิดีโอ”|Unaweka viungo kwenye kurasa mbili: “Weka kazi yako iliyokamilika” na “Rekodi video yako”.

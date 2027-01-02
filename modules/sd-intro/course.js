@@ -2,6 +2,9 @@
 window.COURSE={
  "pw": "Sound Designer",
  "id": "sd-intro",
+ "kit": [
+  "phones"
+ ],
  "t": "Intro to Sound Design",
  "lead": "Learn how sound tells a story. Make a sound logo people remember.",
  "ic": "audio-lines",

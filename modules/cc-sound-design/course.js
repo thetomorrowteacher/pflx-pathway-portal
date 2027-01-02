@@ -2,6 +2,10 @@
 window.COURSE={
  "pw": "Content Creator",
  "id": "cc-sound-design",
+ "kit": [
+  "micro",
+  "phones"
+ ],
  "t": "Sound Design",
  "lead": "Build the sound for a short scene: voice, sounds and music.",
  "ic": "volume-2",
