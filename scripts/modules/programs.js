@@ -16,4 +16,12 @@ tinkercad:{n:'Tinkercad',btn:'Open Tinkercad',url:'https://www.tinkercad.com/',n
 slicer:{n:'Flash Studio',btn:'Open the guide',url:'https://wiki.flashforge.com/en/Flash-Studio/Desktop/quick-start-guide',need:'It needs a Windows or Mac computer. Its old name is Orca-Flashforge.',tut:[],
  map:['1.1fr 2.2fr','"tabs go" "set tools" "set plate"',{tabs:'Prepare and Preview',go:'Slice and export',set:'Printer, filament, process',tools:'Tools',plate:'The plate'}]},
 codehs:{n:'CodeHS',btn:'Open CodeHS',url:'https://codehs.com/sandbox',need:'It runs in your browser. Sign in with your class account. No account? Ask your host.',tut:[],
- map:['1.2fr 1fr','"bar run" "code world"',{bar:'Program name and Share',run:'Run and Docs',code:'Your code',world:'What your code does'}]}};
+ map:['1.2fr 1fr','"bar run" "code world"',{bar:'Program name and Share',run:'Run and Docs',code:'Your code',world:'What your code does'}]},
+scratch:{n:'Scratch',btn:'Open Scratch',url:'https://scratch.mit.edu/projects/editor/',need:'It is free. It runs in your browser. You can start with no account.',tut:['scratch','scratch2'],
+ map:['1fr 1.5fr 1.2fr','"tabs tabs go" "blocks code stage" "blocks code list"',{tabs:'File · Code · Costumes · Sounds',go:'Green flag and Stop',blocks:'Blocks',code:'Your code',stage:'Stage',list:'Sprites and Backdrops'}]},
+arcade:{n:'MakeCode Arcade',btn:'Open MakeCode Arcade',url:'https://arcade.makecode.com/',need:'It is free. It runs in your browser. You do not need an account.',tut:['mc','mc2'],
+ map:['1.1fr .9fr 1.7fr','"top top top" "sim tools code" "low low low"',{top:'Home · Share · Blocks or JavaScript',sim:'Simulator',tools:'Blocks',code:'Your code',low:'Name and Save'}]},
+gimkit:{n:'Gimkit Creative',btn:'Open Gimkit',url:'https://www.gimkit.com/',need:'It runs in your browser. Sign in with your class account. No account? Ask your host.',tut:['gim','gim2'],
+ map:['2.2fr 1fr','"world add" "world set"',{world:'Your map',add:'Add',set:'Settings'}]},
+codeorg:{n:'Code.org',btn:'Open Code.org',url:'https://studio.code.org/',need:'It is free. It runs in your browser. Sign in with your class account. No account? Ask your host.',tut:[],
+ map:['1.1fr .9fr 1.6fr','"top top top" "play tools code"',{top:'Name and Share',play:'Play area and Run',tools:'Blocks',code:'Your code'}]}};
