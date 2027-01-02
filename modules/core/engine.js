@@ -82,10 +82,13 @@ const QZ0=(()=>{const q=C.quiz.map(x=>[x[0],x[1],0]);
  seeded(LIB.QSHARED,'s').forEach(x=>{if(q.length<10)q.push([x[0],x[1],0])});return q.slice(0,10)})();
 const CRIT=[['tc1',C.crit[0]],['tc2',C.crit[1]],['tc3',`In my video, I explain my work with my voice.`],['tc4','My work is clear and finished.']];
 
+/* a course or series can have its own background and colors (course.look, from scripts/modules/looks.js) */
+const LK=C.look;if(LK){document.body.classList.add('look');for(const k in LK.v)document.documentElement.style.setProperty('--'+k,LK.v[k])}
+
 /* ---------- pages: on = levels that see it, opt = levels where it can be skipped ---------- */
 const ALL=[
 {id:'welcome',u:0,t:'Welcome',say:`Welcome, creator. This course is ${plain(C.t)}. ${plain(C.lead)} Write your name. Pick your level. Then tap Start.`,
- html(){const lock=S.locked;return `<div style="text-align:center;padding:10px 0 4px"><img src="${A}pflx-emblem.png" alt="Prototype FLX" style="width:clamp(84px,12vw,120px);height:auto;filter:drop-shadow(0 0 12px rgba(63,240,255,.5))"><div class="kick" style="justify-content:center;display:flex">${I(C.ic)}${C.pw}</div>
+ html(){const lock=S.locked;return `<div style="text-align:center;padding:10px 0 4px"><img src="${A}pflx-emblem.png" alt="Prototype FLX" style="width:clamp(84px,12vw,120px);height:auto;filter:drop-shadow(0 0 12px rgba(var(--fr),.5))">${LK?`<img class="logo2" src="${A}${LK.logo[0]}.webp" alt="${LK.logo[1]}">`:''}<div class="kick" style="justify-content:center;display:flex">${I(C.ic)}${C.pw}</div>
  <h1 class="wt">${C.t}</h1>
  <p class="lead" style="margin:18px auto 22px">${C.lead}</p>
  <div style="max-width:420px;margin:0 auto 20px;text-align:left"><label class="l" for="nm">Your name or brand name</label><input type="text" id="nm" maxlength="40" autocomplete="off"></div>
@@ -275,7 +278,7 @@ const ALL=[
  <div class="card" style="margin:20px 0 16px;border-color:${st[3]}"><b class="big" style="color:${st[3]}">${I(st[0])} ${st[1]}</b><br>${st[2]}${ap&&!ap.approved?'<p style="margin:12px 0 0"><button class="btn pri" id="fix">Fix and send again</button></p>':''}</div>
  <div class="card" style="margin-bottom:16px"><b>For your portfolio</b><p style="margin:6px 0 0">Save your video, your file and this sentence:<br><i>${v('line')||'My work in one sentence'}</i></p></div>
  <details class="more"><summary>${I('copy')}Completion code for Google Classroom</summary><pre id="sum" style="white-space:pre-wrap;font:15px/1.5 ui-monospace,monospace"></pre><p><button class="btn" id="cp">${I('copy')}Copy</button> <span id="cpok" style="color:var(--good);font-weight:700"></span></p></details></div>
- <div style="text-align:center"><img src="${A}pflx-emblem.png" alt="PFLX badge" style="width:min(260px,70%);height:auto;filter:drop-shadow(0 0 18px rgba(63,240,255,.6))"><p class="kick" style="display:block;margin-top:10px">${C.badge} · ${L().n}</p>${sigBox()}</div></div>`},
+ <div style="text-align:center"><img src="${A}pflx-emblem.png" alt="PFLX badge" style="width:min(260px,70%);height:auto;filter:drop-shadow(0 0 18px rgba(var(--fr),.6))"><p class="kick" style="display:block;margin-top:10px">${C.badge} · ${L().n}</p>${sigBox()}</div></div>`},
  mount(el){finish('finish',true);el.querySelector('#sum').textContent=summary();const f=el.querySelector('#fix');f&&(f.onclick=()=>go(P.findIndex(p=>p.id==='submit')));
   el.querySelector('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(summary());el.querySelector('#cpok').textContent='Copied!'}catch(e){const r=document.createRange();r.selectNodeContents(el.querySelector('#sum'));const q=getSelection();q.removeAllRanges();q.addRange(r);el.querySelector('#cpok').textContent='Selected. Press Ctrl + C'}}}}
 ];
@@ -284,10 +287,10 @@ Object.values(VIDS).forEach(V=>V.segs.forEach(g=>g.qs.forEach(q=>{const r=q.o[q.
 
 /* ---------- phases ---------- */
 const UNITS=[{name:'Start'},{name:'Empathy, Define, Ideate',ic:'lightbulb',blurb:(self?'Know yourself':'Know your client')+'. Find your idea.'},{name:'Prototype and Test',ic:'pen-tool',blurb:'Build it in '+TOOL+'. Then test it.'},{name:'Exhibition',ic:'gallery-horizontal-end',blurb:'Share it. Submit it.'}];
-const BG=['studio-greenscreen','studio-greenscreen',OWN?'studio-room':'bg-'+C.tab,'studio-room'];
+const BG=LK?Array(4).fill(LK.bg):['studio-greenscreen','studio-greenscreen',OWN?'studio-room':'bg-'+C.tab,'studio-room'];
 const phasePage=n=>({id:'u'+n,u:n,auto:1,t:'Phase '+n,say:'Phase '+n+'. '+UNITS[n].name+'. '+UNITS[n].blurb,
  html(){const U=UNITS[n],pg=P.filter(p=>p.u===n&&p.id!=='u'+n);return `<div style="text-align:center;padding:16px 0"><div class="kick" style="justify-content:center;display:flex;font-size:18px">PHASE ${n} OF 3</div>
- <div style="width:84px;height:84px;margin:6px auto 12px;border-radius:18px;display:grid;place-items:center;border:2px solid var(--frame);box-shadow:0 0 18px rgba(63,240,255,.45);color:var(--frame)">${I(U.ic)}</div>
+ <div style="width:84px;height:84px;margin:6px auto 12px;border-radius:18px;display:grid;place-items:center;border:2px solid var(--frame);box-shadow:0 0 18px rgba(var(--fr),.45);color:var(--frame)">${I(U.ic)}</div>
  <h1 style="font-size:clamp(34px,6vw,60px)">${U.name}</h1><p class="lead" style="margin:14px auto 22px">${U.blurb}</p>
  <p class="mut" style="margin:0 0 20px">${pg.length} pages</p>${task('',true)}</div>`}});
 let P=[];

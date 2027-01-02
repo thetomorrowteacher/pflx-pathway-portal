@@ -4,6 +4,8 @@
 import fs from 'node:fs';import path from 'node:path';import {createRequire} from 'node:module';import {fileURLToPath} from 'node:url';
 const here=path.dirname(fileURLToPath(import.meta.url)),M=path.join(here,'../../modules'),req=createRequire(import.meta.url);
 const all=[];for(const f of fs.readdirSync(path.join(here,'courses')).sort()){const s=req('./courses/'+f);for(const c of s.m)all.push({pw:s.pw,...c})}
+/* look:'wood' in a course becomes the background and colors from looks.js */
+const LOOKS=req('./looks.js');for(const c of all)if(c.look){if(!LOOKS[c.look])throw Error(c.id+': no look named '+c.look);c.look=LOOKS[c.look]}
 const esc=t=>t.replace(/&(?!amp;)/g,'&amp;').replace(/"/g,'&quot;');
 const page=(c,host)=>`<!DOCTYPE html>
 <html lang="en">

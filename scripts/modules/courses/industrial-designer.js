@@ -6,7 +6,7 @@ const PRG=require('../programs.js');
 const NX=1; /* in workshop courses, Nexus Studio is program 1 */
 module.exports={pw:'Industrial Designer',m:[
 
-{id:'id-intro',t:'Intro to Industrial Design',lead:'You get a small kit of parts. Make something useful. Then sell the idea.',ic:'hammer',badge:'Innovative Creator',tab:'3d',save:'world',noun:'invention',xc:200,film:1,
+{id:'id-intro',look:'makers',t:'Intro to Industrial Design',lead:'You get a small kit of parts. Make something useful. Then sell the idea.',ic:'hammer',badge:'Innovative Creator',tab:'3d',save:'world',noun:'invention',xc:200,film:1,
  make:'You build an invention from a small kit. You test it {n} times.',eg:'A paper crane that lifts a marble out of a cup.',
  parts:{n:'6 questions designers ask',i:[
   ['user','User','The person who will use it','Who will use it?',['A child','An old person','A busy worker']],
@@ -34,7 +34,7 @@ module.exports={pw:'Industrial Designer',m:[
  upq:[['An exploded view shows…',['All the parts, a little apart','A fire','Only the price']]],
  vid:'design',apps:['tinkercad','automata','slides'],test:'Give them your invention. Say nothing. Watch their hands.',crit:['My invention does one clear job for my client.','I tested it, and version 2 is better than version 1.']},
 
-{id:'id-vex',t:'VEX Helper Robot',lead:'Build a VEX IQ robot. Code it to do a job and never hit a thing.',ic:'bot',badge:'Problem Solver',tab:'3d',save:'world',noun:'robot',xc:200,film:1,
+{id:'id-vex',look:'robots',t:'VEX Helper Robot',lead:'Build a VEX IQ robot. Code it to do a job and never hit a thing.',ic:'bot',badge:'Problem Solver',tab:'3d',save:'world',noun:'robot',xc:200,film:1,
  make:'You build and code a VEX IQ robot. It does a job with {n} stops.',eg:'A robot that brings medicine to 3 rooms and waits at each door.',
  parts:{n:'6 parts of a robot',i:[
   ['cpu','Brain','The computer that runs your code','Where does the Brain sit?',['On top','In the middle','At the back']],
@@ -64,7 +64,7 @@ module.exports={pw:'Industrial Designer',m:[
  upq:[['My Blocks help you to…',['Use the same code again','Charge the robot','Draw a map']]],
  vid:'think',apps:['vexiq','vexvr','python'],test:'Put an empty box in its way. Ask: do you trust this robot? Why?',crit:['My robot does its job and stops before it hits something.','I can explain what my code tells the robot to do.']},
 
-{id:'id-vex-ai',t:'Robot with Eyes',lead:'Code a VEX AIM robot. It finds things with AI vision and brings them home.',ic:'scan-eye',badge:'Critical Thinker',tab:'3d',save:'world',noun:'rescue robot',xc:200,film:1,
+{id:'id-vex-ai',look:'robots',t:'Robot with Eyes',lead:'Code a VEX AIM robot. It finds things with AI vision and brings them home.',ic:'scan-eye',badge:'Critical Thinker',tab:'3d',save:'world',noun:'rescue robot',xc:200,film:1,
  make:'You code a robot that sees. It saves {n} barrels by itself.',eg:'After a flood, a robot finds water barrels and takes them to the right house.',
  parts:{n:'6 words for robot vision',i:[
   ['camera','AI vision','The robot uses a camera to know what it sees','What must it find?',['A blue barrel','An orange barrel','A ball']],
@@ -94,7 +94,7 @@ module.exports={pw:'Industrial Designer',m:[
  upq:[['You test the robot in new light. Why?',['The real world changes','To save power','For a nice photo']]],
  vid:'ai1',apps:['vexaim','vexvr','teach'],test:'Let them move the barrels first. Ask: when should a person take over?',crit:['My robot finds the right thing and brings it home.','I know when its eyes are wrong, and I planned for it.']},
 
-{id:'id-lego',t:'LEGO Robot Trainer',lead:'Train a LEGO robot for a factory. It drives, stops, lifts and sorts.',ic:'blocks',badge:'Digital Tool Master',tab:'3d',save:'world',noun:'factory robot',xc:200,film:1,
+{id:'id-lego',look:'robots',t:'LEGO Robot Trainer',lead:'Train a LEGO robot for a factory. It drives, stops, lifts and sorts.',ic:'blocks',badge:'Digital Tool Master',tab:'3d',save:'world',noun:'factory robot',xc:200,film:1,
  make:'You train a LEGO robot. It learns {n} factory moves.',eg:'A robot that takes a box from the truck to the right shelf.',
  parts:{n:'6 moves of a factory robot',i:[
   ['move','Straight move','It goes forward and comes back to the same place','How far does it go?',['20 cm','50 cm','1 meter']],
@@ -125,7 +125,7 @@ module.exports={pw:'Industrial Designer',m:[
  upq:[['A triangle with 3 equal sides. The robot turns…',['120 degrees','90 degrees','60 degrees']]],
  vid:'think',apps:['spike','vexvr','scratch'],test:'Ask them to put a box in a new place. Can the robot still do it?',crit:['My robot does all the moves in the right order.','I can name each move and show its code.']},
 
-{id:'id-machines',t:'Moving Machines',lead:'Turn a handle. Make a tiny world move. No batteries.',ic:'cog',badge:'Innovative Creator',tab:'3d',save:'world',noun:'moving machine',xc:200,film:1,
+{id:'id-machines',look:'toys',t:'Moving Machines',lead:'Turn a handle. Make a tiny world move. No batteries.',ic:'cog',badge:'Innovative Creator',tab:'3d',save:'world',noun:'moving machine',xc:200,film:1,
  make:'You build a tiny world in a box. A handle moves {n} things.',eg:'A little city where a robot plants trees when you turn the handle.',
  parts:{n:'6 parts of a moving machine',i:[
   ['rotate-cw','Crank','The handle that you turn','Where is the handle?',['On the right','On the left','At the back']],
@@ -155,7 +155,7 @@ module.exports={pw:'Industrial Designer',m:[
  upq:[['You want it to spin and go up. You move the cam…',['To one side of the follower','Out of the box','Into water']]],
  vid:'design',apps:['automata','tinkercad','slicer'],test:'Let them turn the handle. Ask: what story do you see?',crit:['My machine moves well when I turn the handle.','I can explain how each part moves the next part.']},
 
-{id:'id-solder',t:'Solder a Light-Up Sign',lead:'Join metal with heat. Make a small sign that shines.',ic:'lightbulb',badge:'Digital Tool Master',tab:'design',save:'design',noun:'light-up sign',xc:200,film:1,
+{id:'id-solder',look:'metal',t:'Solder a Light-Up Sign',lead:'Join metal with heat. Make a small sign that shines.',ic:'lightbulb',badge:'Digital Tool Master',tab:'design',save:'design',noun:'light-up sign',xc:200,film:1,
  make:'You solder a sign with {n} lights and a switch.',eg:'A red “ON AIR” sign for a podcast room.',
  parts:{n:'6 parts of your circuit',i:[
   ['battery','Battery','It pushes the electricity around','Where do you hide it?',['At the back','In the base','In a small box']],
@@ -184,7 +184,7 @@ module.exports={pw:'Industrial Designer',m:[
  upq:[['A bridge is…',['Solder that joins 2 joints by mistake','A long wire','A kind of LED']]],
  vid:'design',apps:['solder','circuits','tinkercad'],test:'Turn it on in a dark room. Ask: what does it tell you?',crit:['My sign lights up each time I turn it on.','My joints are clean, and I worked safely.']},
 
-{id:'id-nightlight',t:'Smart Night Light',lead:'Make a light that knows when it is dark. Test it on screen. Then solder it.',ic:'moon',badge:'Problem Solver',tab:'3d',save:'world',noun:'night light',xc:200,film:1,
+{id:'id-nightlight',look:'metal',t:'Smart Night Light',lead:'Make a light that knows when it is dark. Test it on screen. Then solder it.',ic:'moon',badge:'Problem Solver',tab:'3d',save:'world',noun:'night light',xc:200,film:1,
  make:'You build a light that turns on in the dark. You test it in {n} places.',eg:'A soft light on the stairs for a grandmother.',
  parts:{n:'6 parts of a smart light',i:[
   ['eye','Light sensor','It feels if the room is bright or dark','Where does it look?',['Up','To the window','To the door']],
@@ -213,7 +213,7 @@ module.exports={pw:'Industrial Designer',m:[
  upq:[['You want the lamp to wait until it is darker. You use…',['A bigger resistor next to the sensor','A louder battery','A longer LED']]],
  vid:'design',apps:['circuits','solder','slicer'],test:'Turn off the room light. Say nothing. Ask: where would you put this?',crit:['My lamp turns on in the dark and off in the light.','I tested it in real places and changed something.']},
 
-{id:'id-ai-sorter',t:'AI Recycling Sorter',lead:'Train an AI to sort trash. Then build the station that uses it.',ic:'recycle',badge:'Critical Thinker',tab:'3d',save:'world',noun:'sorting station',xc:200,film:1,
+{id:'id-ai-sorter',look:'steam',t:'AI Recycling Sorter',lead:'Train an AI to sort trash. Then build the station that uses it.',ic:'recycle',badge:'Critical Thinker',tab:'3d',save:'world',noun:'sorting station',xc:200,film:1,
  make:'You train an AI to know {n} kinds of trash. You build a sorting station.',eg:'A lunch room bin that says: “Bottle! Blue box, please.”',
  parts:{n:'6 words for training an AI',i:[
   ['folder','Class','A group that the AI learns','What is your first group?',['Plastic','Paper','Metal']],
@@ -243,7 +243,7 @@ module.exports={pw:'Industrial Designer',m:[
  upq:[['The best way to help the planet is often…',['Use less','Buy more bins','Train a bigger AI']]],
  vid:'ai1',apps:['teach','microbit','scratch'],test:'Give them 5 pieces of trash. Say nothing. Count the right boxes.',crit:['My AI sorts new things well, and I can show the score.','My station is clear, and a person checks when the AI is not sure.']},
 
-{id:'id-ai-move',t:'AI Move Coach',lead:'Teach a tiny computer to know how you move. Wear it. Let it help someone.',ic:'activity',badge:'Innovative Creator',tab:'3d',save:'world',noun:'move coach',xc:200,film:1,
+{id:'id-ai-move',look:'steam',t:'AI Move Coach',lead:'Teach a tiny computer to know how you move. Wear it. Let it help someone.',ic:'activity',badge:'Innovative Creator',tab:'3d',save:'world',noun:'move coach',xc:200,film:1,
  make:'You train a wearable AI. It knows {n} moves.',eg:'A wrist band that counts good stretches for a grandfather.',
  parts:{n:'6 words for a wearable AI',i:[
   ['cpu','micro:bit','A tiny computer that you can wear','Where do you wear it?',['On the wrist','On the ankle','On the belt']],
@@ -273,7 +273,7 @@ module.exports={pw:'Industrial Designer',m:[
  upq:[['Your AI knows only your moves. This is…',['Bias','Magic','A battery problem']]],
  vid:'ai1',apps:['microbit','teach','sewhelp'],test:'Let them wear it. Say only the name of one move. Does it know?',crit:['My AI knows each move, for me and for another person.','My band is easy to wear and helps my client.']},
 
-{id:'id-wood',t:'Wood Shop: Build a Stand',lead:'Measure. Saw. Sand. Make a stand that lasts for years.',ic:'axe',badge:'Problem Solver',tab:'design',save:'design',noun:'wood stand',xc:200,film:1,
+{id:'id-wood',look:'wood',t:'Wood Shop: Build a Stand',lead:'Measure. Saw. Sand. Make a stand that lasts for years.',ic:'axe',badge:'Problem Solver',tab:'design',save:'design',noun:'wood stand',xc:200,film:1,
  make:'You build a wood stand with {n} parts.',eg:'A stand that holds a phone, a pen and a key next to the door.',
  parts:{n:'6 words from the wood shop',i:[
   ['ruler','Measure twice','Check your number again before you cut','What do you measure first?',['The phone','The wood','The hand']],
@@ -304,7 +304,7 @@ module.exports={pw:'Industrial Designer',m:[
  upq:[['“Measure twice, cut once” means…',['Check before you cut','Cut 2 times','Use 2 saws']]],
  vid:'design',apps:['woodhelp','tinkercad','sketchup'],test:'Ask them to use it for one day. Then ask: what moved? What was in the way?',crit:['My stand is strong, smooth and the right size.','I worked safely and followed my plan.']},
 
-{id:'id-materials',t:'Invent a New Material',lead:'Cook a plastic from seaweed. Test it. Design something that the earth can eat.',ic:'leaf',badge:'Critical Thinker',tab:'design',save:'design',noun:'material',xc:200,film:1,
+{id:'id-materials',look:'earth',t:'Invent a New Material',lead:'Cook a plastic from seaweed. Test it. Design something that the earth can eat.',ic:'leaf',badge:'Critical Thinker',tab:'design',save:'design',noun:'material',xc:200,film:1,
  make:'You make {n} new materials. You test them and design a product.',eg:'A bag for fruit that turns into soil.',
  parts:{n:'6 words for better materials',i:[
   ['leaf','Renewable','Nature can make it again soon','Which one is renewable?',['Bamboo','Seaweed','Cotton']],
@@ -334,7 +334,7 @@ module.exports={pw:'Industrial Designer',m:[
  upq:[['“Green” words with no facts are called…',['Greenwashing','Composting','Sanding']]],
  vid:'design',apps:['biohelp','sheets','canva'],test:'Let them touch it with closed eyes. Ask: what is it? What would you use it for?',crit:['I tested my samples in a fair way and wrote the numbers.','My product fits my material and has a good end of life.']},
 
-{id:'id-fashion',t:'Fashion Design: Second Life',lead:'Old clothes. New style. Design a piece that tells a story.',ic:'shirt',badge:'Innovative Creator',tab:'art',save:'art',noun:'fashion piece',xc:200,film:1,
+{id:'id-fashion',look:'fashion',t:'Fashion Design: Second Life',lead:'Old clothes. New style. Design a piece that tells a story.',ic:'shirt',badge:'Innovative Creator',tab:'art',save:'art',noun:'fashion piece',xc:200,film:1,
  make:'You turn old clothes into a new piece. You change {n} things.',eg:'An old jacket with a map of the city on its back.',
  parts:{n:'6 words of fashion design',i:[
   ['user','Silhouette','The outside shape of the clothes','What shape is it?',['Wide','Long','Close to the body']],
@@ -364,7 +364,7 @@ module.exports={pw:'Industrial Designer',m:[
  upq:[['Visible mending means…',['A repair that you want people to see','A repair with glue','New jeans']]],
  vid:'design',apps:['fashion','sewhelp','canva'],test:'Do not tell the story. Ask: who would wear this? What does it say?',crit:['My old clothes have a new and clear design.','It is strong, and a person can wear it and move.']},
 
-{id:'id-fabric',t:'Design Your Own Fabric',lead:'Draw a pattern that never ends. Put it on clothes, bags and shoes.',ic:'swatch-book',badge:'Digital Tool Master',tab:'art',save:'art',noun:'fabric pattern',xc:200,
+{id:'id-fabric',look:'fashion',t:'Design Your Own Fabric',lead:'Draw a pattern that never ends. Put it on clothes, bags and shoes.',ic:'swatch-book',badge:'Digital Tool Master',tab:'art',save:'art',noun:'fabric pattern',xc:200,
  make:'You draw a fabric pattern with {n} drawings. Then you show it on a product.',eg:'A pattern of fish and boats for a river city.',
  parts:{n:'6 words of fabric design',i:[
   ['flower-2','Motif','The small drawing that you repeat','What is your motif?',['A plant','An animal','A machine']],
@@ -391,7 +391,7 @@ module.exports={pw:'Industrial Designer',m:[
  bridge:['Adobe Illustrator',[['layout-grid','Make seamless','Pattern Options','It repeats your square for you.'],['palette','Palette','Swatches','Your colors in one small box.'],['copy','Symbol','Symbols','Change one. All copies change.'],['pencil','Trace to vector','Image Trace','A sketch gets sharp edges.']]],
  vid:'design',apps:['krita','inkscape','canva'],test:'Show only the pattern. Ask: what place or person do you think of?',crit:['My pattern repeats with no lines or holes.','My pattern has a meaning, and I can explain it.']},
 
-{id:'id-wearable',t:'Wearable Tech: Clothes That Glow',lead:'Sew a circuit with metal thread. Make clothes that shine.',ic:'sparkles',badge:'Problem Solver',tab:'art',save:'art',noun:'glowing wearable',xc:200,film:1,
+{id:'id-wearable',look:'fashion',t:'Wearable Tech: Clothes That Glow',lead:'Sew a circuit with metal thread. Make clothes that shine.',ic:'sparkles',badge:'Problem Solver',tab:'art',save:'art',noun:'glowing wearable',xc:200,film:1,
  make:'You sew a circuit into cloth. It lights {n} LEDs.',eg:'A bike band that helps drivers see you at night.',
  parts:{n:'6 parts of a sewn circuit',i:[
   ['minus','Conductive thread','Thread with metal in it. Electricity can move in it','What color is the thread?',['Silver','Gray','I will look']],

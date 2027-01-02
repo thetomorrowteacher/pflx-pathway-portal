@@ -2,6 +2,32 @@
 window.COURSE={
  "pw": "Industrial Designer",
  "id": "id-wood",
+ "look": {
+  "bg": "lk-wood",
+  "logo": [
+   "lk-logo-makers",
+   "Maker’s Space"
+  ],
+  "v": {
+   "frame": "#eab05a",
+   "fr": "234,176,90",
+   "line": "rgba(234,176,90,.38)",
+   "mag": "#ffd08a",
+   "lb": "255,208,138",
+   "rec": "#f4b95e",
+   "sup": "#f4b95e",
+   "bt": "244,185,94",
+   "supSoft": "rgba(244,185,94,.14)",
+   "recInk": "#190e06",
+   "h": "#74430f",
+   "hs": "#ffeccd",
+   "soft": "rgba(59,35,17,.82)",
+   "soft2": "rgba(234,176,90,.22)",
+   "bg": "#190e06",
+   "nv": "25,14,6",
+   "mute": "#e0cdb4"
+  }
+ },
  "t": "Wood Shop: Build a Stand",
  "lead": "Measure. Saw. Sand. Make a stand that lasts for years.",
  "ic": "axe",

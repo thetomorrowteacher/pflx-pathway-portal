@@ -2,6 +2,32 @@
 window.COURSE={
  "pw": "Industrial Designer",
  "id": "id-machines",
+ "look": {
+  "bg": "lk-toys",
+  "logo": [
+   "lk-logo-makers",
+   "Maker’s Space"
+  ],
+  "v": {
+   "frame": "#ffd24a",
+   "fr": "255,210,74",
+   "line": "rgba(255,210,74,.38)",
+   "mag": "#ff9ccb",
+   "lb": "255,156,203",
+   "rec": "#6fe6cd",
+   "sup": "#6fe6cd",
+   "bt": "111,230,205",
+   "supSoft": "rgba(111,230,205,.14)",
+   "recInk": "#120a1e",
+   "h": "#a3247c",
+   "hs": "#ffffff",
+   "soft": "rgba(44,29,64,.82)",
+   "soft2": "rgba(255,210,74,.22)",
+   "bg": "#120a1e",
+   "nv": "18,10,30",
+   "mute": "#d6cbe6"
+  }
+ },
  "t": "Moving Machines",
  "lead": "Turn a handle. Make a tiny world move. No batteries.",
  "ic": "cog",

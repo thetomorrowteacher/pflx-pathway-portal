@@ -2,6 +2,32 @@
 window.COURSE={
  "pw": "Industrial Designer",
  "id": "id-vex-ai",
+ "look": {
+  "bg": "lk-robots",
+  "logo": [
+   "lk-logo-autoworld",
+   "AutoWorld"
+  ],
+  "v": {
+   "frame": "#ff5a52",
+   "fr": "255,90,82",
+   "line": "rgba(255,90,82,.38)",
+   "mag": "#ffa08c",
+   "lb": "255,160,140",
+   "rec": "#ff8478",
+   "sup": "#ff8478",
+   "bt": "255,132,120",
+   "supSoft": "rgba(255,132,120,.14)",
+   "recInk": "#12090c",
+   "h": "#a8121a",
+   "hs": "#ffffff",
+   "soft": "rgba(44,23,27,.82)",
+   "soft2": "rgba(255,90,82,.22)",
+   "bg": "#12090c",
+   "nv": "18,9,12",
+   "mute": "#d8c8c8"
+  }
+ },
  "t": "Robot with Eyes",
  "lead": "Code a VEX AIM robot. It finds things with AI vision and brings them home.",
  "ic": "scan-eye",

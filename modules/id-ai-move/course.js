@@ -2,6 +2,32 @@
 window.COURSE={
  "pw": "Industrial Designer",
  "id": "id-ai-move",
+ "look": {
+  "bg": "lk-steam",
+  "logo": [
+   "lk-logo-makers",
+   "Maker’s Space"
+  ],
+  "v": {
+   "frame": "#ffb64a",
+   "fr": "255,182,74",
+   "line": "rgba(255,182,74,.38)",
+   "mag": "#8fe0c8",
+   "lb": "143,224,200",
+   "rec": "#ffc35c",
+   "sup": "#ffc35c",
+   "bt": "255,195,92",
+   "supSoft": "rgba(255,195,92,.14)",
+   "recInk": "#0a120d",
+   "h": "#22603f",
+   "hs": "#ffe29a",
+   "soft": "rgba(31,44,36,.82)",
+   "soft2": "rgba(255,182,74,.22)",
+   "bg": "#0a120d",
+   "nv": "10,18,13",
+   "mute": "#c9d6c8"
+  }
+ },
  "t": "AI Move Coach",
  "lead": "Teach a tiny computer to know how you move. Wear it. Let it help someone.",
  "ic": "activity",

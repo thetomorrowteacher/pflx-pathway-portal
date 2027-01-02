@@ -2,6 +2,32 @@
 window.COURSE={
  "pw": "Industrial Designer",
  "id": "id-materials",
+ "look": {
+  "bg": "lk-earth",
+  "logo": [
+   "lk-logo-makers",
+   "Maker’s Space"
+  ],
+  "v": {
+   "frame": "#9ad673",
+   "fr": "154,214,115",
+   "line": "rgba(154,214,115,.38)",
+   "mag": "#ffc46b",
+   "lb": "255,196,107",
+   "rec": "#aee08a",
+   "sup": "#aee08a",
+   "bt": "174,224,138",
+   "supSoft": "rgba(174,224,138,.14)",
+   "recInk": "#140e06",
+   "h": "#35641f",
+   "hs": "#ffe9b8",
+   "soft": "rgba(51,38,15,.82)",
+   "soft2": "rgba(154,214,115,.22)",
+   "bg": "#140e06",
+   "nv": "20,14,6",
+   "mute": "#dbd2b8"
+  }
+ },
  "t": "Invent a New Material",
  "lead": "Cook a plastic from seaweed. Test it. Design something that the earth can eat.",
  "ic": "leaf",

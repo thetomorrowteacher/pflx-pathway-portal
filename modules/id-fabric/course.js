@@ -2,6 +2,32 @@
 window.COURSE={
  "pw": "Industrial Designer",
  "id": "id-fabric",
+ "look": {
+  "bg": "lk-fashion",
+  "logo": [
+   "lk-logo-makers",
+   "Maker’s Space"
+  ],
+  "v": {
+   "frame": "#ff9bd3",
+   "fr": "255,155,211",
+   "line": "rgba(255,155,211,.38)",
+   "mag": "#ffc978",
+   "lb": "255,201,120",
+   "rec": "#ffabd9",
+   "sup": "#ffabd9",
+   "bt": "255,171,217",
+   "supSoft": "rgba(255,171,217,.14)",
+   "recInk": "#170a24",
+   "h": "#82277e",
+   "hs": "#ffe3f4",
+   "soft": "rgba(54,26,71,.82)",
+   "soft2": "rgba(255,155,211,.22)",
+   "bg": "#170a24",
+   "nv": "23,10,36",
+   "mute": "#e2cde6"
+  }
+ },
  "t": "Design Your Own Fabric",
  "lead": "Draw a pattern that never ends. Put it on clothes, bags and shoes.",
  "ic": "swatch-book",

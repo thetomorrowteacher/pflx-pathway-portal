@@ -2,6 +2,32 @@
 window.COURSE={
  "pw": "Industrial Designer",
  "id": "id-nightlight",
+ "look": {
+  "bg": "lk-metal",
+  "logo": [
+   "lk-logo-makers",
+   "Maker’s Space"
+  ],
+  "v": {
+   "frame": "#c9d8e6",
+   "fr": "201,216,230",
+   "line": "rgba(201,216,230,.38)",
+   "mag": "#8fe0ff",
+   "lb": "143,224,255",
+   "rec": "#d5e4f1",
+   "sup": "#d5e4f1",
+   "bt": "213,228,241",
+   "supSoft": "rgba(213,228,241,.14)",
+   "recInk": "#0e1216",
+   "h": "#47545f",
+   "hs": "#ffffff",
+   "soft": "rgba(42,50,58,.82)",
+   "soft2": "rgba(201,216,230,.22)",
+   "bg": "#0e1216",
+   "nv": "14,18,22",
+   "mute": "#c9d1d9"
+  }
+ },
  "t": "Smart Night Light",
  "lead": "Make a light that knows when it is dark. Test it on screen. Then solder it.",
  "ic": "moon",

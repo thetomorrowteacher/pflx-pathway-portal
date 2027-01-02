@@ -2,6 +2,32 @@
 window.COURSE={
  "pw": "Industrial Designer",
  "id": "id-intro",
+ "look": {
+  "bg": "lk-makers",
+  "logo": [
+   "lk-logo-makers",
+   "Maker’s Space"
+  ],
+  "v": {
+   "frame": "#3ff0ff",
+   "fr": "63,240,255",
+   "line": "rgba(63,240,255,.38)",
+   "mag": "#ff7df3",
+   "lb": "255,125,243",
+   "rec": "#4deaff",
+   "sup": "#4deaff",
+   "bt": "77,234,255",
+   "supSoft": "rgba(77,234,255,.14)",
+   "recInk": "#0b0820",
+   "h": "#8d0f9c",
+   "hs": "#ffd9fb",
+   "soft": "rgba(26,20,66,.82)",
+   "soft2": "rgba(63,240,255,.22)",
+   "bg": "#0b0820",
+   "nv": "11,8,32",
+   "mute": "#c3c4e6"
+  }
+ },
  "t": "Intro to Industrial Design",
  "lead": "You get a small kit of parts. Make something useful. Then sell the idea.",
  "ic": "hammer",
