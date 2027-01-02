@@ -175,16 +175,6 @@
     }
     .field-input.error { border-color: rgba(255,80,80,0.6); }
 
-    /* Select */
-    .field-text {
-      width: 100%; padding: 16px 18px;
-      font-family: 'Rajdhani'; font-weight: 500; font-size: 16px;
-      color: #e0e0e0; background: rgba(5,8,16,0.8);
-      border: 1.5px solid rgba(0,212,255,0.25); border-radius: 8px;
-      outline: none; appearance: none; -webkit-appearance: none;
-      cursor: text; transition: all 0.3s ease;
-    }
-    .field-text:focus { border-color: rgba(0,212,255,0.6); box-shadow: 0 0 15px rgba(0,212,255,0.15); }
     .field-group + .btn-primary { margin-top: 20px; }
 
     /* Checkbox */
@@ -263,20 +253,11 @@
     .user-brand {
       font-family: 'Rajdhani'; font-weight: 700; font-size: 15px;
       color: #ffffff; letter-spacing: 0.02em;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
     .user-email {
       font-family: 'Rajdhani'; font-size: 12px;
       color: rgba(0,212,255,0.6); letter-spacing: 0.05em;
-    }
-    .user-role-tag {
-      font-family: 'Orbitron'; font-size: 9px; font-weight: 600;
-      padding: 3px 8px; border-radius: 4px; letter-spacing: 2px; text-transform: uppercase;
-    }
-    .user-role-tag.host {
-      background: rgba(0,212,255,0.12); color: var(--pflx-cyan); border: 1px solid rgba(0,212,255,0.3);
-    }
-    .user-role-tag.player {
-      background: rgba(139,92,246,0.12); color: #a78bfa; border: 1px solid rgba(139,92,246,0.3);
     }
     .change-btn {
       background: none; border: none; color: rgba(0,212,255,0.6);
@@ -515,12 +496,11 @@
     <!-- Form Card -->
     <div class="form-card">
 
-      <!-- ═══ STEP 1: Select Brand ═══ -->
+      <!-- ═══ STEP 1: Brand name or email ═══ -->
       <div class="step active" id="stepSelect">
-        <!-- Brand Select -->
         <div class="field-group">
           <label class="field-label" for="brandInput">Brand name or email</label>
-          <input class="field-text" id="brandInput" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="120">
+          <input class="field-input" id="brandInput" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="120">
         </div>
         <button class="btn-primary btn-initialize" id="brandNextBtn">Next</button>
       </div>
@@ -534,7 +514,6 @@
             <div class="user-brand" id="userBrand"></div>
             <div class="user-email" id="userEmail"></div>
           </div>
-          <span class="user-role-tag" id="userRole"></span>
           <button class="change-btn" id="changeBtn">Change</button>
         </div>
 
@@ -599,7 +578,6 @@ function goToPin() {
   document.getElementById('userAvatar').textContent = who.slice(0, 2).toUpperCase();
   document.getElementById('userBrand').textContent = who;
   document.getElementById('userEmail').textContent = '';
-  document.getElementById('userRole').style.display = 'none';
 
   // Switch steps
   stepSelect.classList.remove('active');
@@ -645,14 +623,19 @@ pinInput.addEventListener('keydown', e => {
 pinSubmitBtn.addEventListener('click', handlePinSubmit);
 
 function handlePinSubmit() {
-  if (!selectedUser || pinInput.value.length < 4) return;
+  if (!selectedUser || pinInput.value.length < 4 || pinSubmitBtn.disabled) return;
+  const label = pinSubmitBtn.innerHTML;
+  const busy = on => { pinSubmitBtn.disabled = pinInput.disabled = document.getElementById('changeBtn').disabled = on; pinSubmitBtn.innerHTML = on ? 'Signing in...' : label; };
+  busy(true);
 
   // v295: PIN checked by the server; no default-PIN fallback.
   const __pinVal = pinInput.value;
   window.pflxAuth.login(selectedUser.who, __pinVal).then(async function (r) {
     const ok = !!(r && r.ok && r.player);
     if (ok) selectedUser = await ownRecord(r.player);
+    if (!ok) busy(false);
     __afterPin(ok, r && r.error);
+    if (!ok) pinInput.focus();
   });
 }
 function __afterPin(ok, err) {
@@ -663,7 +646,7 @@ function __afterPin(ok, err) {
     // Navigate to portal
     window.location.href = 'preview.html';
   } else {
-    pinError.textContent = err === 'too_many_attempts' ? 'Too many tries — wait 15 minutes.' : err === 'offline' ? 'No connection. Check your internet and try again.' : 'Brand name or PIN not recognized. Check both, or ask your instructor.';
+    pinError.textContent = err === 'too_many_attempts' ? 'Too many tries — wait 15 minutes.' : err === 'offline' ? 'No connection. Check your internet and try again.' : 'Name, email or PIN not recognized. Check both, or ask your instructor.';
     pinError.style.display = 'block';
     pinInput.classList.add('error');
     pinInput.value = '';
