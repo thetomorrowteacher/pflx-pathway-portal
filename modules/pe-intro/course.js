@@ -217,7 +217,22 @@ window.COURSE={
   "{n} or more slides.",
   "You talked to 5 people. Show what they said.",
   "A table with costs and price.",
-  "A small test, and what you learned."
+  "A small test, and what you learned.",
+  "A table that adds up your costs by itself."
+ ],
+ "up": [
+  "costs",
+  "chart"
+ ],
+ "upq": [
+  [
+   "Your cost is 3. Your price is 5. Your profit is…",
+   [
+    "2",
+    "8",
+    "15"
+   ]
+  ]
  ],
  "vid": "biz",
  "apps": [

@@ -2,6 +2,10 @@
 window.COURSE={
  "pw": "Digital Artist",
  "id": "da-digitize",
+ "kit": [
+  "scan",
+  "pen"
+ ],
  "t": "Digitize Art",
  "lead": "Turn your paper drawing into clean digital art.",
  "ic": "scan-line",
@@ -204,7 +208,22 @@ window.COURSE={
   "Start from your own paper drawing.",
   "{n} or more layers with clear names.",
   "Clean line art, flat color and shading.",
-  "One clear light source."
+  "One clear light source.",
+  "A scan with no shadows and straight edges."
+ ],
+ "up": [
+  "scan",
+  "adj"
+ ],
+ "upq": [
+  [
+   "What does an adjustment layer do?",
+   [
+    "It changes the look and keeps your art safe",
+    "It deletes your art",
+    "It adds a page"
+   ]
+  ]
  ],
  "apps": [
   "krita",

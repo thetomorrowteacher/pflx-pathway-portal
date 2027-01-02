@@ -215,7 +215,23 @@ window.COURSE={
   "{n} or more dead ends.",
   "3 areas. Each one has its own look.",
   "2 or more living parts that move or react.",
-  "A player can finish it in 1 to 4 minutes."
+  "A player can finish it in 1 to 4 minutes.",
+  "A door that needs a switch."
+ ],
+ "up": [
+  "door",
+  "chase",
+  "mlab"
+ ],
+ "upq": [
+  [
+   "A door with a switch makes players…",
+   [
+    "Look for the switch",
+    "Stop playing",
+    "Close the game"
+   ]
+  ]
  ],
  "vid": "model",
  "apps": [

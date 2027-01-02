@@ -237,7 +237,22 @@ window.COURSE={
   "{n} or more notes in clear groups.",
   "You used it for 7 days. Show it.",
   "A weekly review with a date.",
-  "2 ideas from different groups became 1 new thing."
+  "2 ideas from different groups became 1 new thing.",
+  "5 links between notes, each with a reason."
+ ],
+ "up": [
+  "blink",
+  "track"
+ ],
+ "upq": [
+  [
+   "A link between 2 notes should say…",
+   [
+    "Why they fit",
+    "The date only",
+    "Nothing"
+   ]
+  ]
  ],
  "vid": "think",
  "apps": [

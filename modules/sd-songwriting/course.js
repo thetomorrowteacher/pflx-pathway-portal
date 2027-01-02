@@ -2,6 +2,10 @@
 window.COURSE={
  "pw": "Sound Designer",
  "id": "sd-songwriting",
+ "kit": [
+  "micro",
+  "phones"
+ ],
  "t": "Song Writing &amp; Composition",
  "lead": "Write a song that says something true.",
  "ic": "mic-vocal",
@@ -228,7 +232,22 @@ window.COURSE={
   "{n} or more parts, with a chorus that comes back.",
   "Your own words. True and clear.",
   "Your own chords and melody.",
-  "A recording: you sing, speak or rap. Or a friend does."
+  "A recording: you sing, speak or rap. Or a friend does.",
+  "A band sound that fits your words."
+ ],
+ "up": [
+  "splayer",
+  "sbus"
+ ],
+ "upq": [
+  [
+   "A reverb bus makes the parts sound…",
+   [
+    "Like they are in one room",
+    "Like a robot",
+    "Faster"
+   ]
+  ]
  ],
  "apps": [
   "bandlab",

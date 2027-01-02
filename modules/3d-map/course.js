@@ -1,16 +1,16 @@
 /* Made by scripts/modules/build.mjs. Edit scripts/modules/courses instead. */
 window.COURSE={
  "pw": "3D Modeler",
- "id": "3d-asd-map",
- "t": "ASD 3D Map",
- "lead": "Build your school in 3D so new students never get lost.",
+ "id": "3d-map",
+ "t": "3D Map Project",
+ "lead": "Pick any place. Build a 3D map that helps people find their way.",
  "ic": "map",
  "badge": "Master Collaborator",
  "tab": "3d",
  "save": "world",
  "noun": "3D map",
- "make": "You build a 3D map of your school with {n} or more labeled places.",
- "eg": "A new student can find the library before the first day.",
+ "make": "You pick a place and build a 3D map of it with {n} or more labeled places.",
+ "eg": "A visitor can find the best food in my market.",
  "parts": {
   "n": "6 parts of a map",
   "i": [
@@ -32,8 +32,8 @@ window.COURSE={
     "Where do people start?",
     [
      "The main gate",
-     "The front desk",
-     "The bus stop"
+     "The bus stop",
+     "The town square"
     ]
    ],
    [
@@ -42,9 +42,9 @@ window.COURSE={
     "The name of a place",
     "Which places need a name?",
     [
-     "Library, gym, office",
-     "All classrooms",
-     "The quiet places"
+     "Shops and food",
+     "Parks and paths",
+     "Every room"
     ]
    ],
    [
@@ -54,8 +54,8 @@ window.COURSE={
     "What does everyone know?",
     [
      "The big tree",
-     "The flag",
-     "The field"
+     "The tower",
+     "The bridge"
     ]
    ],
    [
@@ -64,9 +64,9 @@ window.COURSE={
     "The way from A to B",
     "Which way is most important?",
     [
-     "Gate to office",
-     "Class to lunch",
-     "To the safe place outside"
+     "Gate to center",
+     "Home to park",
+     "A tour of the best places"
     ]
    ],
    [
@@ -83,8 +83,8 @@ window.COURSE={
   ]
  },
  "sk": [
-  "Walk the school. Draw it from above.",
-  "Count your steps. Write them down.",
+  "Pick your place: your town, a park, a museum, a market, or a world you invent.",
+  "Draw it from above. Use steps, photos or an online map to get the sizes.",
   "Mark the start and 3 landmarks."
  ],
  "order": [
@@ -92,7 +92,7 @@ window.COURSE={
   [
    [
     "footprints",
-    "Walk and measure"
+    "Explore and measure"
    ],
    [
     "pencil",
@@ -114,7 +114,7 @@ window.COURSE={
  ],
  "spot": [
   [
-   "The gym is smaller than a classroom on your map.",
+   "The park is smaller than a house on your map.",
    [
     "Check the scale",
     "Add a door",
@@ -122,7 +122,7 @@ window.COURSE={
    ]
   ],
   [
-   "You want to show the door codes on the map.",
+   "You want to show your home address on the map.",
    [
     "Never. Keep it private",
     "Yes, in big letters",
@@ -130,7 +130,7 @@ window.COURSE={
    ]
   ],
   [
-   "A student with a wheelchair uses your map.",
+   "A visitor with a wheelchair uses your map.",
    [
     "Show the ramps and lifts",
     "Show only stairs",
@@ -138,7 +138,7 @@ window.COURSE={
    ]
   ],
   [
-   "The new student looks at your map. They ask: where am I?",
+   "A visitor looks at your map. They ask: where am I?",
    [
     "Add “You are here”",
     "Add more rooms",
@@ -166,15 +166,15 @@ window.COURSE={
   [
    "What must you leave out?",
    [
-    "Codes, cameras and private rooms",
-    "The library",
-    "The field"
+    "Home addresses, codes and private places",
+    "The park",
+    "The bridge"
    ]
   ],
   [
    "Who is the best tester?",
    [
-    "A person who is new here",
+    "A person who does not know the place",
     "You",
     "Nobody"
    ]
@@ -222,10 +222,26 @@ window.COURSE={
  ],
  "pro": [
   "{n} or more labeled places.",
-  "The sizes match the real school.",
+  "The sizes match the real place, or the rules of your world.",
   "A route for wheels, with no stairs.",
   "A tour: 3 saved views or a guide who moves.",
-  "No private or safety information."
+  "No home addresses or other private information.",
+  "A flat plan that matches the 3D map."
+ ],
+ "up": [
+  "plan2d",
+  "array",
+  "prefab"
+ ],
+ "upq": [
+  [
+   "A plan from above helps people see…",
+   [
+    "How rooms connect",
+    "What music plays",
+    "Who is absent"
+   ]
+  ]
  ],
  "vid": "model",
  "apps": [
@@ -238,7 +254,7 @@ window.COURSE={
   "A new person can use it to find a place."
  ],
  "deck": {
-  "title": "dk-3d-asd-map",
+  "title": "",
   "dept": "dk-3d-dept",
   "deptName": "The Third Dimension",
   "bg": "dk-3d-grid"

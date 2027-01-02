@@ -233,7 +233,22 @@ window.COURSE={
   "{n} or more rules.",
   "It asks questions and gives different answers.",
   "It says “I am not sure” when it does not know.",
-  "A sign that explains the data and one possible bias."
+  "A sign that explains the data and one possible bias.",
+  "A character that reacts to the player."
+ ],
+ "up": [
+  "objb",
+  "chase"
+ ],
+ "upq": [
+  [
+   "A computer character reacts. It uses…",
+   [
+    "Rules",
+    "Feelings",
+    "Magic"
+   ]
+  ]
  ],
  "vid": "ai1",
  "apps": [

@@ -2,6 +2,10 @@
 window.COURSE={
  "pw": "Content Creator",
  "id": "cc-day-in-life",
+ "kit": [
+  "camera",
+  "cast"
+ ],
  "t": "Project: Day in the Life",
  "lead": "Make a funny, true episode about your school day.",
  "ic": "school",
@@ -208,7 +212,22 @@ window.COURSE={
   "3 or more talking heads.",
   "1 running joke that comes back 3 times.",
   "Everyone on camera said yes. A teacher said yes too.",
-  "Titles, name strips, captions and a clean mix."
+  "Titles, name strips, captions and a clean mix.",
+  "Captions you checked line by line."
+ ],
+ "up": [
+  "vcap",
+  "vtakes"
+ ],
+ "upq": [
+  [
+   "Why read your captions before you share?",
+   [
+    "Some words can be wrong",
+    "To make them longer",
+    "To hide them"
+   ]
+  ]
  ],
  "vid": "edit",
  "apps": [

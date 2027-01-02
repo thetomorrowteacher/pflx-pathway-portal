@@ -2,6 +2,9 @@
 window.COURSE={
  "pw": "Digital Artist",
  "id": "da-flipbook",
+ "kit": [
+  "pen"
+ ],
  "t": "Flipbook Animation",
  "lead": "Draw a little, change a little. Make your drawing move.",
  "ic": "book-open",
@@ -203,7 +206,22 @@ window.COURSE={
   "{n} or more frames.",
   "3 clear key poses.",
   "Something goes flat or stretches.",
-  "It loops, with no jump."
+  "It loops, with no jump.",
+  "A camera move or a hero with bones."
+ ],
+ "up": [
+  "bones",
+  "cam"
+ ],
+ "upq": [
+  [
+   "Why give a drawing bones?",
+   [
+    "To move it without drawing it again",
+    "To make it scary",
+    "To print it"
+   ]
+  ]
  ],
  "vid": "anim",
  "apps": [

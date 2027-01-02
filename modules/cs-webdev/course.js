@@ -237,7 +237,57 @@ window.COURSE={
   "{n} or more sections and 2 or more pages.",
   "It works on a computer and a phone.",
   "Good color contrast and text for each picture.",
-  "You write a small HTML page by hand too."
+  "You write a small HTML page by hand too.",
+  "The HTML file of your own page, with 3 tags you can explain."
+ ],
+ "up": [
+  "phone",
+  "realweb"
+ ],
+ "bridge": [
+  "HTML",
+  [
+   [
+    "type",
+    "Heading",
+    "&lt;h1&gt;",
+    "The biggest words on the page."
+   ],
+   [
+    "file-text",
+    "Text",
+    "&lt;p&gt;",
+    "A normal paragraph."
+   ],
+   [
+    "image",
+    "Picture",
+    "&lt;img&gt;",
+    "A picture on the page."
+   ],
+   [
+    "link",
+    "Button or link",
+    "&lt;a&gt;",
+    "It takes you to a new place."
+   ],
+   [
+    "palette",
+    "Brand kit",
+    "CSS",
+    "The code for color, size and place."
+   ]
+  ]
+ ],
+ "upq": [
+  [
+   "Which tag makes the biggest heading?",
+   [
+    "h1",
+    "p",
+    "img"
+   ]
+  ]
  ],
  "vid": "web",
  "apps": [

@@ -214,7 +214,22 @@ window.COURSE={
   "5 team rules that everyone agreed to.",
   "A plan with dates for 2 weeks.",
   "A plan for when people do not agree.",
-  "A real team used it. Show what changed."
+  "A real team used it. Show what changed.",
+  "A board with to do, doing and done."
+ ],
+ "up": [
+  "wboard",
+  "teamt"
+ ],
+ "upq": [
+  [
+   "A team board shows…",
+   [
+    "Who does what, and what is done",
+    "Who is the best",
+    "Your grades"
+   ]
+  ]
  ],
  "vid": "biz",
  "apps": [

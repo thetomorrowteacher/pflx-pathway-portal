@@ -1,6 +1,6 @@
 // Content for the Content Creator modules. The first answer in every list is the right one; the page mixes them.
 module.exports={pw:'Content Creator',m:[
-{id:'cc-intro',t:'Intro to Media Production',lead:'Plan, film and finish a 30-second video.',ic:'clapperboard',badge:'Digital Tool Master',tab:'video',save:'video',noun:'video',xc:200,
+{id:'cc-intro',kit:['camera'],t:'Intro to Media Production',lead:'Plan, film and finish a 30-second video.',ic:'clapperboard',badge:'Digital Tool Master',tab:'video',save:'video',noun:'video',xc:200,
  make:'You make a 30-second video with {n} or more clips.',eg:'A 30-second video that shows how to get home when the trains stop.',
  parts:{n:'5 parts of media production',i:[
   ['clipboard-list','Pre-production','Plan before you film','What will you plan first?',['A shot list','A script','Who does what']],
@@ -13,7 +13,9 @@ module.exports={pw:'Content Creator',m:[
  spot:[['It rains on film day. You had no plan B. Which step went wrong?',['Pre-production','Post-production','Sharing']],['You need to cut out a cough. Which step is it?',['Post-production','Production','Pre-production']],['Nobody knows what your video is about. What is missing?',['A clear message','More clips','A longer video']],['The person talks but we can’t hear them. What do you do?',['Record the voice again, close up','Add more music','Make it black and white']]],
  quiz:[['Which step comes first?',['Pre-production','Production','Post-production']],['When do you add titles and music?',['Post-production','Pre-production','Never']],['A shot list helps you…',['Remember every clip you need','Edit faster than light','Find a client']],['Your video is for small kids. What do you change?',['Words and speed, so kids understand','Nothing','Only the file name']]],
  nx:['shots',['video','Go to the Video studio','Now you use your clips.',['Film the clips on your shot list with a phone or camera.','Tap <b>Video</b> at the top.','Open <b>Shape</b>. Pick wide, tall or square.']],'vimp','vcut','vtext','vaudio'],n:[3,5,8],
- pro:['A shot list with {n} or more shots.','{n} or more clips, cut to 30 seconds.','A <b>Title card</b> and captions.','Clean voice. Quiet music.'],
+ pro:['A shot list with {n} or more shots.','{n} or more clips, cut to 30 seconds.','A <b>Title card</b> and captions.','Clean voice. Quiet music.','Smart titles in your own colors.'],
+ up:['vsmart','vtpl'],
+ upq:[['A lower third shows…',['Who is talking','The price','The weather']]],
  vid:'edit',apps:['capcut','resolve','sound'],crit:['My video has a clear start, middle and end.','I planned it with a shot list.']},
 
 {id:'cc-screenwriting',t:'Screenwriting',lead:'Write a short film script that a real crew could use.',ic:'file-text',badge:'Innovative Creator',tab:'pre',save:'script',noun:'script',xc:200,
@@ -29,10 +31,12 @@ module.exports={pw:'Content Creator',m:[
  spot:[['Your scene is outside at night. Which one is right?',['EXT. PARK – NIGHT','INT. PARK – NIGHT','PARK, OUTSIDE, LATE']],['Which action line can we film?',['She drops the letter.','She thinks about her past.','She is a kind person.']],['Your hero talks for a whole page. What do you do?',['Cut it. Add action','Add more words','Make the font small']],['Who tells the actor how to say a line?',['The words in brackets','The scene heading','The title']]],
  quiz:[['INT. means…',['Inside','Outside','Internet']],['Which one is an action line?',['He runs to the bus.','INT. BUS – DAY','“Wait for me!”']],['Where does the character’s name go?',['Above the words they say','At the end of the script','On the last page only']],['A script needs action AND dialogue because…',['Film is what we see and hear','It makes it longer','Actors like it']]],
  nx:['script',['scripte','Write your scenes','One scene is one place and one time.',['Write 1 or 2 <b>Action</b> lines.','Add a <b>Character</b> name. Then add <b>Dialogue</b>.','Tap <b>Add a scene</b>. Write {n} or more scenes.']],['scripte','Read it out loud','Your ears find mistakes.',['Read it with a friend. Take one part each.','Cut any line that sounds strange.','Cut 5 or more words you do not need.']],['board','See it in pictures','Your script turns into a storyboard.',['Tap <b>Make a storyboard</b>.','Look at each panel. Is a scene missing?','Go back to <b>Script</b> and fix it.']]],n:[3,5,8],
- pro:['{n} or more scenes, with correct scene headings.','Every action line can be filmed.','2 or more characters who want different things.','You read it out loud and cut it down.'],
+ pro:['{n} or more scenes, with correct scene headings.','Every action line can be filmed.','2 or more characters who want different things.','You read it out loud and cut it down.','A PDF script with numbered scenes.'],
+ up:['pulse','wshift','scrpdf','word'],
+ upq:[['A good mix of short and long sentences…',['Keeps people reading','Is a mistake','Costs money']]],
  vid:'script',apps:['slides','canva'],test:'Read it out loud together. Do not explain it. Then ask.',crit:['My script has correct headings, action and dialogue.','We can film everything on the page.']},
 
-{id:'cc-media-capture',t:'Media Capture Techniques',lead:'Take photos and clips that look like a pro made them.',ic:'camera',badge:'Digital Tool Master',tab:'design',save:'design',noun:'photo set',xc:200,
+{id:'cc-media-capture',kit:['photo'],t:'Media Capture Techniques',lead:'Take photos and clips that look like a pro made them.',ic:'camera',badge:'Digital Tool Master',tab:'design',save:'design',noun:'photo set',xc:200,
  make:'You make a photo set with {n} or more strong pictures.',eg:'Six photos that show one day at the farm that feeds our street.',
  parts:{n:'6 camera skills',i:[
   ['grid-3x3','Rule of thirds','Put the subject on a line, not in the middle','Where will your subject be?',['On the left line','On the right line','Low in the picture']],
@@ -46,10 +50,12 @@ module.exports={pw:'Content Creator',m:[
  spot:[['The window is behind your friend. Their face is dark. What do you do?',['Turn them to face the window','Stand on a chair','Use a filter']],['You want a small robot to look big and strong.',['Low angle','High angle','From far away']],['Your photo is blurry.',['Hold still and use more light','Add text','Zoom in more']],['Your subject is right in the middle. It looks boring.',['Move them to a grid line','Make it black','Add a frame']]],
  quiz:[['The rule of thirds helps you…',['Place the subject','Pick a phone','Add music']],['Where is a good place for soft light?',['Near a window','Under one small lamp behind you','In a dark room']],['A high angle makes a person look…',['Small','Powerful','Older']],['Why take 5 photos, not 1?',['So you can pick the best','To fill the phone','Because 1 is not allowed']]],
  nx:[['artc','Fix your light','A small change is enough.',['Take {n} or more photos first.','Tap <b>Art</b>. Open <b>Image</b>. Tap <b>Place image…</b>','Open <b>Adjust</b>. Make it a little brighter.']],['artc','Give it one look','One look makes a set.',['Find <b>Presets…</b> in <b>LAYERS</b>.','Try <b>Golden hour</b> or <b>Cool night</b>.','Use the same one on every photo.']],'dsize','dpic','dwords','dpresent'],n:[4,6,9],
- pro:['{n} or more photos, all yours.','Use 4 or more camera skills.','One look for the whole set.','A page with a title and 1 line for each photo.'],
+ pro:['{n} or more photos, all yours.','Use 4 or more camera skills.','One look for the whole set.','A page with a title and 1 line for each photo.','A photo set in matching frames.'],
+ up:['pframe','vlook'],
+ upq:[['Why use the same look on every clip?',['They feel like one story','It makes them longer','It makes them loud']]],
  vid:'design',apps:['photopea','canva'],test:'Show each photo for 3 seconds. Ask: what did you see first?',crit:['My photos use the rule of thirds, light and angles.','My photos look like one set.']},
 
-{id:'cc-sound-design',t:'Sound Design',lead:'Build the sound for a short scene: voice, sounds and music.',ic:'volume-2',badge:'Innovative Creator',tab:'sound',save:'sound',noun:'sound scene',xc:200,
+{id:'cc-sound-design',kit:['micro','phones'],t:'Sound Design',lead:'Build the sound for a short scene: voice, sounds and music.',ic:'volume-2',badge:'Innovative Creator',tab:'sound',save:'sound',noun:'sound scene',xc:200,
  make:'You make a 30-second sound scene with {n} or more sounds.',eg:'You hear a storm, a radio and a small voice that asks for help.',
  parts:{n:'5 layers of sound',i:[
   ['mic','Dialogue','The words people say','Who talks, and what do they say?',['A child asks for help','A radio voice','Nobody talks']],
@@ -62,11 +68,14 @@ module.exports={pw:'Content Creator',m:[
  spot:[['The scene is in a jungle. It feels empty. What do you add?',['Ambience','Louder voices','A title']],['The music is louder than the voice.',['Turn the music down','Turn the voice off','Add more music']],['You need the sound of walking in snow.',['Record it yourself: that is foley','Skip it','Use a piano']],['You want people to feel scared.',['Low, slow sounds','Fast, happy drums','No sound at the start or the end']]],
  quiz:[['Ambience is…',['The sound of the place','The main song','The credits']],['You record your own steps. This is…',['Foley','Dialogue','A script']],['Which sound must be clear?',['The voice','The wind','The music']],['Silence can be…',['A strong choice','Always a mistake','Too loud']]],
  nx:[['sound','Record your sounds','Your phone is enough.',['Find a quiet room. Turn off fans.','Record {n} or more sounds with your phone.','Give each file a clear name.']],'impaud',['sound','Put sounds in layers','Ambience first. Then the rest.',['Put the place sound on its own track.','Put voice and foley on the next tracks.','Leave a little silence.']],'chords','mix'],n:[4,6,9],
- pro:['30 seconds. {n} or more sounds.','You recorded half of them yourself.','Voice, ambience, foley, effects and music.','A clean mix. The voice is clear.'],
+ pro:['30 seconds. {n} or more sounds.','You recorded half of them yourself.','Voice, ambience, foley, effects and music.','A clean mix. The voice is clear.','A mix that is clear on a phone speaker.'],
+ up:['vsfx','master'],
+ upq:[['Why listen on a phone speaker?',['Most people will hear it there','It is louder than all','It adds bass']]],
  vid:'fsound',apps:['sound','bandlab','audition'],test:'Ask them to close their eyes and listen. Then ask: where are you?',crit:['My sounds tell us where we are and how to feel.','My mix is clean. We hear the important part.']},
 
-{id:'cc-video-editing',t:'Video Editing',lead:'Cut your clips into a video people want to finish.',ic:'scissors',badge:'Digital Tool Master',tab:'video',save:'video',noun:'video',xc:200,
+{id:'cc-video-editing',kit:['camera','phones'],t:'Video Editing',lead:'Cut your clips into a video people want to finish.',ic:'scissors',badge:'Digital Tool Master',tab:'video',save:'video',noun:'video',xc:200,
  make:'You edit a 60-second video with {n} or more cuts.',eg:'A 60-second video that shows how trash turns into money.',
+ must:{build:'You film or collect your own clips. You edit them into 1 finished 60-second video with {n} or more cuts.',files:[['video','My finished video (not my timeline)']],pass:['It is 45 to 75 seconds long.','It has {n} or more cuts.','B-roll plays over a voice in 1 place or more.','1 J-cut, montage or match cut, on purpose.','A title, captions, and music that is quieter than the voice.'],not:'You watched the videos and passed the quiz, but you did not export a video.'},
  parts:{n:'6 editing words',i:[
   ['scissors','Cut','Go from one clip to the next','Where is your first cut?',['When she stands up','When the door opens','On the beat']],
   ['film','B-roll','Extra clips that show what you talk about','What extra clips do you need?',['Hands at work','The street','A close-up']],
@@ -79,10 +88,13 @@ module.exports={pw:'Content Creator',m:[
  spot:[['She has a hat. In the next shot she has no hat.',['A continuity mistake','A J-cut','A montage']],['He talks for 40 seconds. It is boring to look at.',['Put B-roll over his voice','Make him bigger','Add 5 effects']],['You want to show 3 weeks of work in 10 seconds.',['A montage','One long shot','A black screen']],['You used 7 different transitions.',['Use plain cuts. Keep 1','Add 1 more','Make them slower']]],
  quiz:[['B-roll is…',['Extra clips that show the topic','A kind of music','The last cut']],['When is a good time to cut?',['When someone moves','When it is quiet and still for no reason','At a random time']],['The best editing is often…',['Hard to notice','Very loud','Full of effects']],['Why add captions?',['Many people watch with no sound','To fill space','To hide mistakes']]],
  nx:['vimp','vcut',['video','Add B-roll','Show it. Do not just say it.',['Find a part where someone only talks.','Put another clip on the <b>Overlay</b> track above it.','Play it. Can you still hear the voice?']],'vtext','vtrans','vaudio'],n:[6,12,20],
- pro:['60 seconds. {n} or more cuts.','B-roll over a voice.','One J-cut, montage or match cut, on purpose.','Titles, captions and a clean mix.'],
- vid:'cuts',apps:['capcut','resolve','sound'],crit:['My cuts are smooth and every clip has a job.','My sound is clear, with titles and captions.']},
+ pro:['60 seconds. {n} or more cuts.','B-roll over a voice.','One J-cut, montage or match cut, on purpose.','Titles, captions and a clean mix.','One color look on every clip.'],
+ up:['vtakes','vlook','vmatte'],
+ bridge:['Premiere Pro',[['film','Overlay track','Video track V2','A clip that plays on top.'],['scissors','Split','Razor Tool','It cuts one clip into two.'],['type','Lower third','Graphics','A name or title on the video.'],['palette','Looks','Lumetri Color','One color style for your film.'],['download','Export video','Export','It makes the final file.']]],
+ upq:[['A take is…',['One try at filming a moment','A title','A kind of music']]],
+ vid:['edit','cuts'],apps:['capcut','resolve','sound'],crit:['My cuts are smooth and every clip has a job.','My sound is clear, with titles and captions.']},
 
-{id:'cc-project-pilot',t:'Project Pilot',lead:'Use every skill. Make the first episode of your own show.',ic:'rocket',badge:'Self Directed Player',tab:'video',save:'video',noun:'pilot',xc:200,
+{id:'cc-project-pilot',kit:['camera','micro','cast'],t:'Project Pilot',lead:'Use every skill. Make the first episode of your own show.',ic:'rocket',badge:'Self Directed Player',tab:'video',save:'video',noun:'pilot',xc:200,
  make:'You make a pilot with {n} or more scenes.',eg:'Two friends run a radio show from a boat in a city under the sea.',
  parts:{n:'6 parts of a pilot',i:[
   ['zap','Hook','The first seconds that make us stay','What happens in the first 5 seconds?',['A loud knock','A strange question','Someone runs']],
@@ -96,10 +108,12 @@ module.exports={pw:'Content Creator',m:[
  spot:[['Your show starts with 20 seconds of names.',['Start with a hook','Add more names','Make it slower']],['The end answers every question.',['Leave one question open','Add 5 more scenes','Cut the start']],['Your friend can’t film on Tuesday.',['Check the plan. Move the day','Stop the project','Film with no plan']],['Half of your team does not know what to do.',['Give each person a job','Do it all alone','Wait']]],
  quiz:[['A pilot is…',['The first episode of a show','The last episode','A song']],['A hook comes…',['In the first seconds','At the very end','After the credits']],['A cliffhanger makes people…',['Want the next episode','Fall asleep','Forget the show']],['Why plan before you film?',['You save time and forget nothing','It is a rule with no reason','To make it longer']]],
  nx:[['script','Write your pilot','2 pages are enough.',['Tap <b>Pre-Production</b>. Tap <b>Script</b>.','Tap <b>Start writing</b>. Write {n} or more scenes.','Start with your hook.']],['board','Draw your storyboard','One box is one shot.',['Tap <b>Make a storyboard</b>.','Draw in each panel. Stick figures are fine.','Pick a <b>Shot</b> for each panel.']],'sched','vimp','vcut','vtext','vaudio'],n:[3,5,7],
- pro:['A script and a storyboard with {n} or more scenes.','A hook in the first 5 seconds.','A cliffhanger at the end.','2 to 4 minutes, with titles, sound and captions.','A plan: who does what, and when.'],
+ pro:['A script and a storyboard with {n} or more scenes.','A hook in the first 5 seconds.','A cliffhanger at the end.','2 to 4 minutes, with titles, sound and captions.','A plan: who does what, and when.','A plan with 4 or more events in order.'],
+ up:['lanes','vsmart','wshift'],
+ upq:[['Story lanes help you see…',['When and where things happen','How loud it is','Who pays']]],
  vid:'edit',apps:['capcut','resolve','sound'],crit:['My pilot has a hook, a problem and a cliffhanger.','I used a script, a storyboard and a plan.']},
 
-{id:'cc-day-in-life',node:'co-new-mpobrljp',t:'Project: Day in the Life',lead:'Make a funny, true episode about your school day.',ic:'school',badge:'Self Directed Player',tab:'video',save:'video',noun:'episode',xc:1000,
+{id:'cc-day-in-life',kit:['camera','cast'],node:'co-new-mpobrljp',t:'Project: Day in the Life',lead:'Make a funny, true episode about your school day.',ic:'school',badge:'Self Directed Player',tab:'video',save:'video',noun:'episode',xc:1000,
  make:'You make an episode with {n} or more scenes. It looks like a real documentary.',eg:'The printer stops on test day, and one calm student must save the class.',
  parts:{n:'6 parts of a mockumentary',i:[
   ['mic','Talking head','One person talks to the camera, alone','Who talks to the camera?',['The class helper','The new student','The coach']],
@@ -113,6 +127,8 @@ module.exports={pw:'Content Creator',m:[
  spot:[['You film in the hall. A student does not want to be on camera.',['Do not film them','Film them from far away','Blur it later, tell no one']],['A joke makes one person feel bad.',['Cut the joke','Make it louder','Say sorry after you post it']],['All of your scenes are talking heads.',['Add scenes where things happen','Add more talking','Add music only']],['Your scene has no problem. It is boring.',['Add a small thing that goes wrong','Make it longer','Add a filter']]],
  quiz:[['A mockumentary is…',['A made-up story that looks like a documentary','The news','A cartoon']],['In a talking head, the person…',['Talks to the camera','Has no body','Sleeps']],['Before you film a person, you…',['Ask if it is OK','Hide','Say nothing']],['Good jokes at school…',['Do not hurt people','Are always about one person','Are very long']]],
  nx:[['script','Write your episode','True is funny.',['Tap <b>Pre-Production</b>. Tap <b>Script</b>.','Write {n} or more scenes.','Write 3 talking heads.']],'shots','sched','vimp','vcut','vtext','vaudio'],n:[4,6,9],
- pro:['3 to 5 minutes. {n} or more scenes.','3 or more talking heads.','1 running joke that comes back 3 times.','Everyone on camera said yes. A teacher said yes too.','Titles, name strips, captions and a clean mix.'],
+ pro:['3 to 5 minutes. {n} or more scenes.','3 or more talking heads.','1 running joke that comes back 3 times.','Everyone on camera said yes. A teacher said yes too.','Titles, name strips, captions and a clean mix.','Captions you checked line by line.'],
+ up:['vcap','vtakes'],
+ upq:[['Why read your captions before you share?',['Some words can be wrong','To make them longer','To hide them']]],
  vid:'edit',apps:['capcut','resolve','sound'],test:'Watch it together. Do not explain it. Count the laughs.',crit:['My episode uses talking heads and a small problem that grows.','It is funny and kind. Everyone agreed to be filmed.']}
 ]};

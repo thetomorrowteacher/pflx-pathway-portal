@@ -2,6 +2,9 @@
 window.COURSE={
  "pw": "Digital Artist",
  "id": "da-digital-anim",
+ "kit": [
+  "pen"
+ ],
  "t": "Digital Animation",
  "lead": "Bring a character to life with the rules real animators use.",
  "ic": "film",
@@ -223,7 +226,22 @@ window.COURSE={
   "{n} or more frames.",
   "Use 4 of the 6 principles.",
   "We can see what the character feels.",
-  "A title and one sound."
+  "A title and one sound.",
+  "A hero with bones and 3 saved poses."
+ ],
+ "up": [
+  "bones",
+  "cam"
+ ],
+ "upq": [
+  [
+   "Which bones do you add first?",
+   [
+    "Body and head",
+    "The fingers",
+    "The shoes"
+   ]
+  ]
  ],
  "vid": "anim",
  "apps": [

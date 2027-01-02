@@ -3,13 +3,13 @@ window.COURSE={
  "pw": "CS/AI Specialist",
  "id": "cs-python",
  "t": "Intro to Python with Tracy",
- "lead": "Write real Python. Make a turtle draw your art.",
+ "lead": "Write real Python in CodeHS. Make a turtle draw your art.",
  "ic": "turtle",
  "badge": "Resilient Learner",
  "tab": "3d",
  "save": "world",
  "noun": "code art",
- "make": "You learn with Tracy in CodeHS. Then you build code art with {n} or more shapes.",
+ "make": "You learn with Tracy in CodeHS. Then you write your own Python art with {n} or more shapes.",
  "eg": "A pattern of waves that gets bigger each time.",
  "parts": {
   "n": "6 Python ideas",
@@ -180,49 +180,129 @@ window.COURSE={
    ]
   ]
  ],
+ "own": [
+  {
+   "n": "CodeHS",
+   "btn": "Open CodeHS",
+   "url": "https://codehs.com/sandbox",
+   "need": "It runs in your browser. Sign in with your class account. No account? Ask your host.",
+   "tut": [
+    "py"
+   ],
+   "map": [
+    "1.2fr 1fr",
+    "\"bar run\" \"code world\"",
+    {
+     "bar": "Program name and Share",
+     "run": "Run and Docs",
+     "code": "Your code",
+     "world": "What your code does"
+    }
+   ]
+  }
+ ],
+ "setup": [
+  "Make a class in CodeHS and give it the Python with Tracy the Turtle course.",
+  "Students build their own art in the CodeHS Sandbox. Check that they can open it and that sharing is on."
+ ],
  "nx": [
   [
-   "code",
-   "Practice in CodeHS first",
-   "Tracy lives there.",
+   "",
+   "Open CodeHS",
+   "Tracy lives here.",
    [
-    "Open CodeHS from your class.",
-    "Finish the Tracy lessons your level asks for.",
-    "Come back with 1 shape you like."
+    "Open <b>CodeHS</b>. Sign in.",
+    "Go to your class. Finish the Tracy lessons your level asks for.",
+    "Write down 1 shape you like."
    ]
   ],
-  "new3d",
   [
-   "world",
-   "Make one shape",
+   "bar",
+   "Start your own program",
+   "This one is all yours.",
+   [
+    "Open the <b>Sandbox</b>. Tap <b>Create Program</b>.",
+    "Write a name. Pick <b>Python (turtle)</b>.",
+    "Tap <b>Create Program</b>."
+   ]
+  ],
+  [
+   [
+    "code",
+    "world"
+   ],
+   "Draw one shape",
    "One part of your pattern.",
    [
-    "Use <b>Cube</b>, <b>Sphere</b> or <b>Cylinder</b>.",
-    "Think: what would the turtle draw?",
-    "Give it a name."
-   ]
-  ],
-  [
-   "blocks",
-   "Repeat it with code",
-   "Same idea as range().",
+    "Paste this code. Tap <b>Run</b>.",
+    "Change 4 to 3, and 90 to 120. What do you see?",
+    "Draw the shape from your sketch."
+   ],
    [
-    "Open <b>Code</b>. Tap <b>Blocks</b>.",
-    "Use a repeat block from <b>Control</b>.",
-    "Move and turn a little each time. Make {n} or more shapes."
+    "main.py",
+    "speed(0)\n\nfor i in range(4):\n    forward(60)\n    left(90)"
    ]
   ],
   [
    "code",
-   "Compare the code",
-   "Two languages. One idea.",
+   "Use a variable",
+   "Change the size in 1 place.",
    [
-    "Tap <b>JavaScript</b>. Find the loop.",
-    "Look at your Python loop.",
-    "Write 1 thing that is the same and 1 that is different."
+    "Put <b>size = 60</b> at the top.",
+    "Write <b>forward(size)</b> in your loop.",
+    "Change the number. Tap <b>Run</b>. Try 20. Then try 100."
    ]
   ],
-  "fix"
+  [
+   [
+    "code",
+    "world"
+   ],
+   "Repeat the shape",
+   "Now it is art.",
+   [
+    "Paste this code. Tap <b>Run</b>. It draws {n} shapes.",
+    "Put your own shape in the function.",
+    "Change a number. Then run it again."
+   ],
+   [
+    "main.py",
+    "speed(0)\nsize = 60\nshapes = {n}\n\ndef draw_shape():\n    for i in range(4):\n        forward(size)\n        left(90)\n\nfor i in range(shapes):\n    draw_shape()\n    left(360 / shapes)"
+   ]
+  ],
+  [
+   [
+    "code",
+    "world"
+   ],
+   "Add color",
+   "Color gives it a mood.",
+   [
+    "Write <b>color(\"blue\")</b> before your loop. Try more colors.",
+    "Write <b>pensize(3)</b>. The line gets thicker.",
+    "Pick colors that fit your client."
+   ]
+  ],
+  [
+   "code",
+   "Fix it",
+   "All coders do this.",
+   [
+    "Read the red words. They tell you the line.",
+    "Check the spaces at the start of each line.",
+    "Add 1 comment before each part. Start it with #"
+   ]
+  ],
+  [
+   "bar",
+   "Save and share",
+   "Keep it safe. You need it at the end.",
+   [
+    "Tap <b>Save</b>.",
+    "Tap <b>Share</b>. Copy the link. Can’t share? Ask your host.",
+    "Take a screenshot of your art. Put it in your Google Drive."
+   ]
+  ]
  ],
  "n": [
   8,
@@ -233,8 +313,63 @@ window.COURSE={
   "Finish the Tracy challenges in CodeHS.",
   "{n} or more shapes, made with a loop.",
   "A variable that changes the size or color.",
-  "Your own function in Python.",
-  "A picture of your Python art next to your Nexus Studio work."
+  "2 functions of your own. One has a parameter.",
+  "Something changes each time it repeats.",
+  "A comment before each part."
+ ],
+ "up": [
+  [
+   [
+    "code",
+    "world"
+   ],
+   "Make it grow",
+   "Each shape is a little bigger.",
+   [
+    "Paste this code. Tap <b>Run</b>.",
+    "Find the line that makes it grow. Change the 3.",
+    "Use this idea in your art."
+   ],
+   [
+    "main.py",
+    "speed(0)\n\ndef draw_shape(size):\n    for i in range(4):\n        forward(size)\n        left(90)\n\nsize = 10\nfor i in range(36):\n    draw_shape(size)\n    left(10)\n    size = size + 3"
+   ]
+  ],
+  [
+   [
+    "code",
+    "world"
+   ],
+   "Pick a surprise color",
+   "It is new every time.",
+   [
+    "Paste this code. Tap <b>Run</b> 3 times.",
+    "Change the list of colors.",
+    "Use it in your art."
+   ],
+   [
+    "main.py",
+    "import random\n\nspeed(0)\ncolors = [\"red\", \"blue\", \"orange\", \"purple\"]\n\nfor i in range(12):\n    color(random.choice(colors))\n    circle(50)\n    left(30)"
+   ]
+  ]
+ ],
+ "upq": [
+  [
+   "In Python, range(4) repeats…",
+   [
+    "4 times",
+    "1 time",
+    "40 times"
+   ]
+  ],
+  [
+   "def draw_shape(size): What is size?",
+   [
+    "A value you give the function",
+    "A color",
+    "A mistake"
+   ]
+  ]
  ],
  "vid": "think",
  "apps": [
@@ -244,6 +379,6 @@ window.COURSE={
  "test": "Show the art. Ask: what repeats? What changes?",
  "crit": [
   "My code uses a loop and a variable.",
-  "I can explain the same idea in Python and in Nexus Studio."
+  "I can explain my function, line by line."
  ]
 };

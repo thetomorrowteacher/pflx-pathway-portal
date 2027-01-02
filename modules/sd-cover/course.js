@@ -2,6 +2,10 @@
 window.COURSE={
  "pw": "Sound Designer",
  "id": "sd-cover",
+ "kit": [
+  "micro",
+  "phones"
+ ],
  "t": "Cover Song",
  "lead": "Take a song you love and make it yours.",
  "ic": "disc-3",
@@ -219,7 +223,22 @@ window.COURSE={
   "Change {n} or more things.",
   "People still know the melody.",
   "A new style, on purpose.",
-  "The writer’s name, and why you may use the song."
+  "The writer’s name, and why you may use the song.",
+  "One new instrument nobody expects."
+ ],
+ "up": [
+  "starter",
+  "slib"
+ ],
+ "upq": [
+  [
+   "Why study a full song?",
+   [
+    "To see what each part does",
+    "To copy it and sell it",
+    "To make it longer"
+   ]
+  ]
  ],
  "apps": [
   "bandlab",

@@ -199,7 +199,66 @@ window.COURSE={
   "One hole that has a job.",
   "The size makes sense next to a person.",
   "A sign that explains how it helps.",
-  "It looks good from every side."
+  "It looks good from every side.",
+  "A modifier, like Round edges or Mirror."
+ ],
+ "up": [
+  "soft",
+  "mirror",
+  "array"
+ ],
+ "bridge": [
+  "Tinkercad",
+  [
+   [
+    "box",
+    "Floor",
+    "Workplane",
+    "The flat place where you build."
+   ],
+   [
+    "circle",
+    "Hole",
+    "Hole",
+    "A shape that cuts another shape. Same name!"
+   ],
+   [
+    "layers",
+    "Group",
+    "Group",
+    "Many parts become one. Same name!"
+   ],
+   [
+    "copy",
+    "Duplicate",
+    "Duplicate",
+    "Make one more. Same name!"
+   ],
+   [
+    "download",
+    "Export for 3D printing",
+    "Export as .STL",
+    "A file for a 3D printer."
+   ]
+  ]
+ ],
+ "upq": [
+  [
+   "Round edges is good because…",
+   [
+    "Real things have soft edges",
+    "It makes the file louder",
+    "It hides your model"
+   ]
+  ],
+  [
+   "You want the same left and right side. Use…",
+   [
+    "Mirror",
+    "A sign",
+    "A light"
+   ]
+  ]
  ],
  "vid": "model",
  "apps": [

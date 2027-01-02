@@ -215,7 +215,22 @@ window.COURSE={
   "{n} or more pages with one look.",
   "A true fact with a source.",
   "A clear action on every page.",
-  "You showed it to a real group, like a class."
+  "You showed it to a real group, like a class.",
+  "A chart with a source people can check."
+ ],
+ "up": [
+  "chart",
+  "phone"
+ ],
+ "upq": [
+  [
+   "A true chart needs…",
+   [
+    "A source",
+    "Many colors",
+    "A sticker"
+   ]
+  ]
  ],
  "vid": "foot",
  "apps": [

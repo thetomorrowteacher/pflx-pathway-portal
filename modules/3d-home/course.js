@@ -225,7 +225,58 @@ window.COURSE={
   "{n} or more rooms with a clear flow.",
   "3 pieces of furniture you made yourself.",
   "Light and color that fit the mood.",
-  "Someone in a wheelchair can use it."
+  "Someone in a wheelchair can use it.",
+  "A flat plan with room sizes."
+ ],
+ "up": [
+  "plan2d",
+  "mlab",
+  "soft"
+ ],
+ "bridge": [
+  "SketchUp",
+  [
+   [
+    "layers",
+    "Prefab",
+    "Component",
+    "Change one copy. All copies change."
+   ],
+   [
+    "box",
+    "Group",
+    "Group",
+    "Many parts become one. Same name!"
+   ],
+   [
+    "ruler",
+    "Measure a distance",
+    "Tape Measure",
+    "It tells you how long something is."
+   ],
+   [
+    "palette",
+    "Materials",
+    "Paint Bucket",
+    "It puts color, wood or brick on a part."
+   ],
+   [
+    "camera",
+    "Saved view",
+    "Scene",
+    "A view you can go back to."
+   ]
+  ]
+ ],
+ "upq": [
+  [
+   "Why draw a flat plan first?",
+   [
+    "To check room sizes early",
+    "To pick a song",
+    "To hide mistakes"
+   ]
+  ]
  ],
  "vid": "model",
  "apps": [

@@ -2,6 +2,11 @@
 window.COURSE={
  "pw": "Sound Designer",
  "id": "sd-podcasting",
+ "kit": [
+  "micro",
+  "talk",
+  "phones"
+ ],
  "t": "Podcasting",
  "lead": "Plan, record and share a podcast people want to hear again.",
  "ic": "podcast",
@@ -238,7 +243,23 @@ window.COURSE={
   "An interview with one real person.",
   "Your own theme music.",
   "Clean sound, with no long stops.",
-  "A cover picture made in Design."
+  "A cover picture made in Design.",
+  "Chapter cards for each part."
+ ],
+ "up": [
+  "sbus",
+  "master",
+  "chapc"
+ ],
+ "upq": [
+  [
+   "Chapter cards help listeners…",
+   [
+    "Find a part fast",
+    "Pay more",
+    "Talk to you"
+   ]
+  ]
  ],
  "vid": "pod",
  "apps": [

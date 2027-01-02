@@ -236,8 +236,25 @@ window.COURSE={
   "{n} or more tasks with success checks.",
   "A story that needs the skill.",
   "A playable world with a final test.",
+  "A title screen and a short story scene.",
   "3 testers finished it. You fixed what they found.",
   "A suggested reward with a reason."
+ ],
+ "up": [
+  "gmap",
+  "gcut",
+  "door",
+  "together"
+ ],
+ "upq": [
+  [
+   "A story scene at the start tells players…",
+   [
+    "Why the mission matters",
+    "The price",
+    "The code"
+   ]
+  ]
  ],
  "vid": "game",
  "apps": [

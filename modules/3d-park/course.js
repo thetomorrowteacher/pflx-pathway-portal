@@ -217,7 +217,23 @@ window.COURSE={
   "{n} or more zones that people can walk to.",
   "One icon you can see from every zone.",
   "3 attractions. One of them moves.",
-  "Shade, seats, signs and exits."
+  "Shade, seats, signs and exits.",
+  "Plants that look natural, not in a line."
+ ],
+ "up": [
+  "scatter",
+  "array",
+  "prefab"
+ ],
+ "upq": [
+  [
+   "Trees look real when they are…",
+   [
+    "Different in size and place",
+    "All the same",
+    "In one straight line"
+   ]
+  ]
  ],
  "vid": "model",
  "apps": [

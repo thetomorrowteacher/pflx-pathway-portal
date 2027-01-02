@@ -237,7 +237,72 @@ window.COURSE={
   "{n} or more parts, in clean groups.",
   "You know them from the shadow.",
   "A face, a costume and a prop that fit the story.",
-  "2 poses or one movement."
+  "2 poses or one movement.",
+  "A skeleton and 2 recorded poses."
+ ],
+ "up": [
+  "sculpt",
+  "paint3d",
+  "rig"
+ ],
+ "bridge": [
+  "Blender",
+  [
+   [
+    "circle",
+    "Smooth",
+    "Subdivision Surface",
+    "It makes a shape round and soft."
+   ],
+   [
+    "copy",
+    "Mirror",
+    "Mirror",
+    "Build half. Get both sides. Same name!"
+   ],
+   [
+    "box",
+    "Round edges",
+    "Bevel",
+    "It cuts the sharp edge off."
+   ],
+   [
+    "pencil",
+    "Sculpt",
+    "Sculpt Mode",
+    "Push and pull it like clay."
+   ],
+   [
+    "user",
+    "Skeleton",
+    "Armature",
+    "Bones that move the model."
+   ],
+   [
+    "palette",
+    "Paint on model",
+    "Texture Paint",
+    "Paint right on the shape."
+   ]
+  ]
+ ],
+ "upq": [
+  [
+   "What does a skeleton do?",
+   [
+    "It lets the character bend and pose",
+    "It makes the file smaller",
+    "It adds music"
+   ]
+  ],
+  [
+   "Which tool makes a rough part soft?",
+   [
+    "Smooth",
+    "Pull",
+    "Sticker"
+   ]
+  ]
  ],
  "vid": "model",
  "apps": [
