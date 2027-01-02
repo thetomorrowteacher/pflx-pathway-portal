@@ -20069,3 +20069,20 @@ The Archive token set is now available locally alongside the Evo tokens: eight e
 - CORE PATHWAYS: a player is matched by email only when there is one.
 - Verified: syntax gate; sign-in, wrong PIN, claim, register, phone keyboard and sign-out flows in a browser for each app; account checks in `docs/edge-functions/test`. NOT tested: a real Discord or Slack post from the new path.
 - UNDO: revert the merge in each repo. The server answers old pages too.
+
+## PATCH PLATFORM v1.334 — PROTODEV SPRINT, a quick BrandBuilder in Creator's Showdown (Jan 2 2027, Ennis)
+- WHAT PLAYERS SEE: Battle Arena, Creator's Showdown has a new design challenge, ProtoDev Sprint. Players get a brief, write their own Ideate step, then build a prototype in 60, 45 or 30 minutes. All nine Showdown challenges now offer a challenge pack (download .md or copy) for any AI the player is allowed to use, and a button that opens ProtoDev in X-Bot.
+- HOW: ProtoDev guides, it does not build for the player. AI help and the pack open only after the player's own Ideate step. The pack holds no names, ids or player writing. X-Bot's box is filled but never sent, and a player's own draft is kept.
+- FIX: votes, entries, joins and squad boxes could be lost when two players saved at once. Each device now re-sends its own missing data (`lostInCloud` in `pull()`).
+- WHERE: pflx-battle-arena ea11271 (PR #11): public/creator-sprint.js, public/creator-showdown.js, public/showdown-packs/proto-sprint/. pflx-platform 0cff86d (PR #28): `pflx_open_xgem` handler, PFLX_PATCH 334.
+- DATA: no new tables, rows or rights. Same app_data rows as before: pflx_esports_matches and pflx_esports_sub_*.
+- Verified on merged code with a stand-in database: syntax gate 54 blocks clean, 21 unit checks, solo desktop and phone, 3-player matches, forced save clash, pack download and copy, X-Bot hand-off, sign-in with wrong and right PIN, and a Showdown save carrying the v333 session and surviving a reload. Production deploys READY on both commits.
+- NOT TESTED: a real student account on the live site, a real ProtoDev reply, a real send-back from Nexus Studio.
+- UNDO: revert ea11271 (Arena) and 0cff86d plus its merge of PR #28 (platform), then bump PFLX_PATCH again.
+
+## PATCH PLATFORM v1.335 — 3D MODELER MODULES WEAR THEIR OWN SLIDE ART (Jan 2 2027, Ennis)
+- WHAT PLAYERS SEE: the nine 3D Modeler modules show the title art, the 3D Modeler logo and the background from Ennis's own Google Slides. Lessons, quizzes and saved work are the same.
+- HOW: optional `deck` field in `scripts/modules/courses/3d-modeler.js`; art in `modules/core/assets/dk-3d-*`; drawn by `engine.js` and `course.css`. A course with no `deck` looks as before.
+- SIGN-IN: merged on top of v1.333. No sign-in or save file changed.
+- Verified: all nine modules played to the end as Starter, two as Pro at phone width; `player-saves` and `my-path` tests pass. NOT tested: a real student account.
+- UNDO: remove the `deck` fields and run `node scripts/modules/build.mjs`.
