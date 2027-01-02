@@ -317,3 +317,24 @@ Digital Artist|디지털 아티스트|デジタルアーティスト|数字艺�
 Professional Entrepreneur|프로 창업가|プロの起業家|专业创业者|ผู้ประกอบการมืออาชีพ|Mjasiriamali Mtaalamu
 Sound Designer|사운드 디자이너|サウンドデザイナー|声音设计师|นักออกแบบเสียง|Mbunifu wa Sauti
 Some parts of this course are still in English.|이 수업의 일부는 아직 영어예요.|このコースの一部は、まだ英語です。|这门课程有些部分还是英文。|บางส่วนของคอร์สนี้ยังเป็นภาษาอังกฤษ|Sehemu fulani za kozi hii bado ziko kwa Kiingereza.
+Your BrandBuilder project|내 BrandBuilder 프로젝트|あなたの BrandBuilder プロジェクト|你的 BrandBuilder 项目|โปรเจกต์ BrandBuilder ของคุณ|Mradi wako wa BrandBuilder
+Your project|내 프로젝트|あなたのプロジェクト|你的项目|โปรเจกต์ของคุณ|Mradi wako
+Do you want to use your BrandBuilder project in this course? Tap Use this project, or Start something new.|이 코스에서 내 BrandBuilder 프로젝트를 쓸까요? ‘이 프로젝트 쓰기’ 또는 ‘새로 시작하기’를 누르세요.|このコースで BrandBuilder プロジェクトを使いますか。「このプロジェクトを使う」か「新しく始める」をタップしましょう。|要在这门课程里用你的 BrandBuilder 项目吗？点“用这个项目”或“开始新的”。|อยากใช้โปรเจกต์ BrandBuilder ในคอร์สนี้ไหม แตะ “ใช้โปรเจกต์นี้” หรือ “เริ่มสิ่งใหม่”|Je, unataka kutumia mradi wako wa BrandBuilder katika kozi hii? Gusa Tumia mradi huu, au Anza kitu kipya.
+Use your BrandBuilder project?|내 BrandBuilder 프로젝트를 쓸까요?|BrandBuilder プロジェクトを使いますか。|用你的 BrandBuilder 项目吗？|ใช้โปรเจกต์ BrandBuilder ของคุณไหม|Utumie mradi wako wa BrandBuilder?
+The work you make here goes with your project.|여기서 만든 작품이 내 프로젝트에 들어가요.|ここで作った作品は、あなたのプロジェクトに入ります。|你在这里做的作品会放进你的项目。|งานที่คุณทำที่นี่จะอยู่ในโปรเจกต์ของคุณ|Kazi unayotengeneza hapa inaenda na mradi wako.
+Your answers fill in the next pages. You can change them.|내 답이 다음 페이지에 채워져요. 바꿀 수 있어요.|あなたの答えが次のページに入ります。変えることもできます。|你的回答会填进后面的页面。你可以修改。|คำตอบของคุณจะเติมในหน้าถัดไป คุณแก้ได้|Majibu yako yanajaza kurasa zinazofuata. Unaweza kuyabadilisha.
+Season story|시즌 이야기|シーズンのストーリー|赛季故事|เรื่องของซีซัน|Hadithi ya msimu
+My own project|나만의 프로젝트|自分のプロジェクト|我自己的项目|โปรเจกต์ของฉันเอง|Mradi wangu mwenyewe
+Big idea|큰 아이디어|大きなアイデア|大创意|ไอเดียหลัก|Wazo kuu
+Your project changed. Do you want the new answers?|프로젝트가 바뀌었어요. 새 답을 쓸까요?|プロジェクトが変わりました。新しい答えを使いますか。|你的项目变了。要用新的回答吗？|โปรเจกต์ของคุณเปลี่ยนแล้ว อยากใช้คำตอบใหม่ไหม|Mradi wako umebadilika. Je, unataka majibu mapya?
+Linked|연결됨|つながっています|已连接|เชื่อมแล้ว|Imeunganishwa
+Use the new answers|새 답 쓰기|新しい答えを使う|用新的回答|ใช้คำตอบใหม่|Tumia majibu mapya
+Use this project|이 프로젝트 쓰기|このプロジェクトを使う|用这个项目|ใช้โปรเจกต์นี้|Tumia mradi huu
+Something new|새로운 것|新しいもの|新的东西|สิ่งใหม่|Kitu kipya
+This course is not part of my project.|이 코스는 내 프로젝트와 관계없어요.|このコースは自分のプロジェクトに入りません。|这门课程不属于我的项目。|คอร์สนี้ไม่ได้อยู่ในโปรเจกต์ของฉัน|Kozi hii si sehemu ya mradi wangu.
+Start something new|새로 시작하기|新しく始める|开始新的|เริ่มสิ่งใหม่|Anza kitu kipya
+A project replaces your client, Empathy Map and problem here.|프로젝트를 쓰면 여기의 클라이언트, 공감 지도, 문제가 바뀌어요.|プロジェクトを使うと、ここのクライアント、共感マップ、問題が入れかわります。|用项目会替换这里的客户、同理心地图和问题。|โปรเจกต์จะแทนที่ลูกค้า แผนที่ความเข้าใจ และปัญหาในหน้านี้|Mradi unabadilisha mteja, Ramani ya Huruma na tatizo lako hapa.
+From your BrandBuilder project.|내 BrandBuilder 프로젝트에서 가져왔어요.|BrandBuilder プロジェクトから入れました。|来自你的 BrandBuilder 项目。|มาจากโปรเจกต์ BrandBuilder ของคุณ|Kutoka mradi wako wa BrandBuilder.
+Check it. You can change it.|확인하세요. 바꿀 수 있어요.|たしかめましょう。変えることもできます。|检查一下。你可以修改。|ตรวจดู คุณแก้ได้|Kagua. Unaweza kubadilisha.
+Your project idea:|내 프로젝트 아이디어:|あなたのプロジェクトのアイデア：|你的项目创意：|ไอเดียโปรเจกต์ของคุณ:|Wazo la mradi wako:
+Do not write a full name, an email or a phone number.|이름 전체, 이메일, 전화번호는 쓰지 마세요.|フルネーム、メールアドレス、電話番号は書かないでください。|不要写全名、邮箱或电话号码。|อย่าเขียนชื่อเต็ม อีเมล หรือเบอร์โทร|Usiandike jina kamili, barua pepe au namba ya simu.
