@@ -120,6 +120,28 @@ const ALL=[
 
 ...(VIDS.v1?[{id:'v1',u:1,opt:'pro',t:'Video: '+VIDS.v1.short,say:'Watch the video. It stops and asks you a question. Answer it to keep watching.',html(){return videoPage('v1',VIDS.v1,'Learn')},mount(el){mountVideoPage(el,'v1')}}]:[]),
 
+...(C.depth?[{id:'depth',u:1,t:'One scene, 6 tricks',say:'This game is flat. But it looks deep. Try 6 tricks. The top picture is the game. The bottom picture is the same scene from the side. '+C.depth.map((d,i)=>PT[i][1]+': '+plain(d[0])).join(' '),
+ html(){return `${kick('layers','Learn')}<h2>One scene, 6 tricks</h2><p class="lead">This game is flat. But it looks deep. How?</p>${task('Try all 6 tricks',done('depth'))}
+ <div class="dpv"><figure><canvas id="dpA" role="img" aria-label="The 2D game: a small robot walks in a night garden"></canvas><figcaption>The game</figcaption></figure>
+ <figure><canvas id="dpB" role="img" aria-label="The same scene from the side: five flat pictures, one behind the other, and a camera on the left"></canvas><figcaption>The same scene from the side</figcaption></figure></div>
+ <div class="chips" role="group" aria-label="Pick a trick">${PT.map((x,i)=>`<button class="chip num" data-dp="${i}" aria-label="Trick ${i+1}: ${x[1]}">${i+1}</button>`).join('')}<button class="chip" id="dpW"></button></div>
+ <div class="card dpc" id="dpC"></div>`},
+ mount(el){const q=x=>el.querySelector(x),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;let n=0,V=null;const tried=()=>D('depth')||[];
+  const first=tried().length<6?[0,1,2,3,4,5].find(i=>!tried().includes(i)):0;
+  const mark=()=>{if(!tried().includes(n)){D('depth',[...tried(),n].sort());if(tried().length===6)finishLive('depth')}paint()};
+  const paint=()=>{el.querySelectorAll('[data-dp]').forEach(b=>{const i=+b.dataset.dp;b.classList.toggle('right',tried().includes(i));b.classList.toggle('now',i===n);b.setAttribute('aria-pressed',i===n)});const b=q('#dpN');if(b){const ok=tried().includes(n);b.hidden=!ok||n===5}};
+  const range=(id,l,min,max,step,v)=>`<label class="dpr" for="${id}"><span>${l}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${v}"></label>`;
+  const walk=()=>{q('#dpW').innerHTML=V.st.walk?I('octagon-x')+'Stop':I('play')+'Walk'};
+  const show=i=>{n=i;const s=V.st,d=C.depth[i];if(i===5&&!tried().includes(5))V.set({smooth:false});
+   const ctl=[()=>V0.NAMES.map((x,k)=>range('dp'+k,`<b>${k+1}</b> ${x}`,0,2,.1,s.f[k])).join(''),()=>range('dpz','Zoom',1,1.8,.05,s.zoom),()=>`<button class="btn" id="dpT" aria-pressed="${s.fade}">${I('eye')}Fade the front leaves</button>`,()=>`<button class="btn" id="dpT" aria-pressed="${s.chunks}">${I('recycle')}Draw only near pieces</button><p id="dpK" class="mut"></p>`,()=>range('dph','Haze',0,1,.05,s.haze),()=>`<button class="btn" id="dpT" aria-pressed="${s.smooth}">${I('repeat')}Fix the join</button>`][i]();
+   q('#dpC').innerHTML=`<p class="mut">Trick ${i+1} of 6</p><p class="big">${PT[i][1]}</p><p>${d[0]}</p><p><b>${d[1]}</b></p><div class="dpx">${ctl}</div><button class="btn pri" id="dpN" hidden>Next trick${I('chevron-right')}</button>`;
+   q('#dpN').onclick=()=>{show(n+1);q('[data-dp="'+n+'"]').focus({preventScroll:true})};
+   el.querySelectorAll('#dpC input').forEach(r=>r.oninput=()=>{const v=+r.value;if(r.id==='dpz')V.set({zoom:v});else if(r.id==='dph')V.set({haze:v});else{const f=[...V.st.f];f[+r.id.slice(2)]=v;V.set({f})}mark()});
+   const t=q('#dpT'),k=['','','fade','chunks','','smooth'][i];if(t)t.onclick=()=>{V.set({[k]:!V.st[k]});t.setAttribute('aria-pressed',V.st[k]);mark()};
+   paint()};
+  let V0;const start=()=>{if(!q('#dpA')||!el.isConnected)return;V0=window.PFLX_DEPTH;V=V0.mount(q('#dpA'),q('#dpB'),{still:calm,count(a,b){const e=q('#dpK'),t=a+' pieces drawn. '+b+' resting.';if(e&&e.textContent!==t)e.textContent=t}});walk();q('#dpW').onclick=()=>{V.set({walk:!V.st.walk});walk()};el.querySelectorAll('[data-dp]').forEach(b=>b.onclick=()=>show(+b.dataset.dp));show(first)};
+  if(window.PFLX_DEPTH)start();else{const s=document.createElement('script');s.src=window.PFLX_CORE+'depth2d.js';s.onload=start;document.head.append(s)}}}]:[]),
+
 {id:'match',u:1,t:'Game: match the words',say:'Memory game. Match each word with its meaning. '+PT.map(p=>p[1]+': '+plain(p[2])+'.').join(' '),
  html(){return `${kick('puzzle','Game')}<h2>${Cap(C.parts.n)}</h2><p class="lead">Turn over 2 cards. Match the word and its meaning.</p>${task(`Find all ${MT.length} pairs`,done('match'))}<div class="mem" id="mem"></div>
  <details class="more"><summary>${I('book-open')}Read the words first</summary><ul>${PT.map(p=>`<li><b>${p[1]}</b>: ${p[2]}</li>`).join('')}</ul></details>${C.credit?`<p class="mut" style="margin-top:14px">${C.credit}</p>`:''}`},
