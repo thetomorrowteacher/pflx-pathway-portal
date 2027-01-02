@@ -185,6 +185,10 @@ h2+.task{margin-top:18px}
 .wt{font-size:clamp(34px,7vw,66px)}
 .shot figcaption b{color:var(--ink)}
 .mem button{overflow-wrap:anywhere}
+/* a course that follows the Activity Guide (BrandBuilder) */
+.tocg{margin:10px 0 2px 12px;color:var(--frame);font-weight:700;font-size:15px}
+.cpl{margin:0;padding:0;list-style:none}.cpl li{padding:6px 0}.cpl b{color:var(--frame)}
+.sess summary .mut{margin-left:auto}.sess .sb{margin:20px 0 4px;font-weight:700;color:var(--yel)}.sess{padding-bottom:4px}.sess[open]{padding-bottom:16px}
 
 /* courses that use their own program: window map and code */
 .wmap{display:grid;gap:6px;padding:8px;border:2px solid var(--frame);border-radius:10px;background:rgba(var(--nv),.88);grid-auto-rows:minmax(56px,auto)}

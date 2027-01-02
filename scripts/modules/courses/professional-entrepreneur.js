@@ -1,3 +1,75 @@
+/* The Class Activity Guide, guide checkpoints 1 to 14. Ids match Helm (helm/guide/data.json) and Mission Control. Grades use these numbers: never renumber.
+   Each project is one module, and each checkpoint is in only one module (own). Not built, because the guide has no page for them yet:
+   The Digital Citizen, Creator's Showdown / Launchpad, Final Reload. xc is 0 because Mission Control already pays each task. */
+const GUIDE={links:{portfolio:'https://www.canva.com/design/DAHRff57HDw/11Zx6zoAvCgOhC8q4VpAiA/view?mode=preview',forge:'https://gemini.google.com/gem/b3f8b96ef0e5',bbvideo:'https://youtu.be/aKzcVQe1Avs?t=104',bbdone:'https://drive.google.com/file/d/1b8A7aFW5lC73jjIxM3Hx3lUo1LLo-Unp/view',briefing:'https://docs.google.com/presentation/d/e/2PACX-1vQ72bPxm9Kn5lMdnE4g_Tf1evJn3ZcV7yW7zj4U9HdlRwOwahnOZZ0fa0Wl9tEgl40GlRA8JNQwL23S/pub',clientcall:'https://gemini.google.com/gem/1lHxVbRQKPZKU7iJrimTMvNiOCmCgVeYp',logovideo:'https://www.youtube.com/watch?v=RBTiTcHm_ac&t=17s',profile:'https://canva.link/g3swbn7quo6ywr4',sparklab:'https://pflxsparklab.my.canva.site/',form:'https://canva.link/6vwh7opmw3fzubf',thinktable:'https://gemini.google.com/gem/008e61cf5816',protodev:'https://gemini.google.com/gem/13hACoHOicvsImpHROFAjDKWCJTNYTqs-',feedforward:'https://drive.google.com/file/d/1LHRX_Doaf0BB-k6u7mJ8RGsnfvOw0Vjb/view'},
+ /* The guide's five AI helpers. u: its link above. gem: also an X-Gem in PFLX (row pflx_xgems). in: the module parts that use it. */
+ ai:{forge:{n:'Character Forge',ic:'theater',d:'It turns your traits into a character.',u:'forge',gem:1,in:['alterego']},
+  clientcall:{n:'ClientCall',ic:'message-circle',d:'Talk to your client. Ask what they need.',u:'clientcall',gem:1,in:['brandbuilder']},
+  thinktable:{n:'ThinkTable',ic:'lightbulb',d:'It helps your team make bad ideas good.',u:'thinktable',gem:1,in:['sparklab']},
+  protodev:{n:'ProtoDev',ic:'wrench',d:'Your build coach. It makes your Build Map.',u:'protodev',gem:1,in:['workshop','feedforward','exhibit']},
+  feedforward:{n:'FeedForward',ic:'users',d:'It helps you ask testers good questions. Put the file in your AI chat.',u:'feedforward',b:'Get the FeedForward file',in:['feedforward']}},
+ /* The official PFLX season template: pflx-platform public/activity-guide/map.json. One letter is one two-week checkpoint. Five letters make a season, and there are four seasons. This is not the ASBGV class guide, and its numbers are not used here.
+    seasons: letters and projects, for the map page. cps: one row for each turn-in. id: short name used in guide.js. t: the template's turn-in id. l: its letter.
+    No Mission Control ids here: each season that starts gets new ones, and something has to look them up by t when a module opens. Not built yet. */
+ seasons:[['Season 1',[['Alpha','Beta','The Alter Ego'],['Gamma','Epsilon','The Digital Citizen']]],
+  ['Season 2',[['Zeta','','BrandBuilder'],['Theta','Iota','SparkLab'],['Kappa','Lambda','Pitch Stage']]],
+  ['Season 3',[['Nu','Pi','Developer’s Workshop 1'],['Rho','','FeedForward'],['Sigma','','Developer’s Workshop 2, Part 1']]],
+  ['Season 4',[['Tau','Chi','Developer’s Workshop 2, Part 2'],['Xi','Omega','Creator’s Showdown'],['Omega','','Final Reload']]]],
+ cps:[
+  {id:'T1',t:'alter-ego.t1',l:'Alpha',p:'The Alter Ego',n:'Character'},
+  {id:'T2',t:'alter-ego.t2',l:'Beta',p:'The Alter Ego',n:'Brand Board'},
+  {id:'T3',t:'brandbuilder-1.t1',l:'Zeta',p:'BrandBuilder',n:'Client Profile and Empathy Map'},
+  {id:'T4',t:'sparklab.t1',l:'Theta',p:'SparkLab',n:'3 Rounds form'},
+  {id:'T5',t:'sparklab.t2',l:'Iota',p:'SparkLab',n:'Project Development Infographic'},
+  {id:'T6',t:'developers-workshop-1.t1',l:'Nu',p:'Developer’s Workshop 1',n:'Start building',s:3},
+  {id:'T7',t:'developers-workshop-1.t2',l:'Omicron',p:'Developer’s Workshop 1',n:'Keep building',s:3},
+  {id:'T8',t:'developers-workshop-1.t3',l:'Pi',p:'Developer’s Workshop 1',n:'First version',s:3},
+  {id:'T9',t:'feedforward.t1',l:'Rho',p:'FeedForward',n:'One full round with 4 testers',s:1},
+  {id:'T10',t:'developers-workshop-2.t1',l:'Sigma',p:'Developer’s Workshop 2',n:'Exhibit Plan',s:3},
+  {id:'T11',t:'developers-workshop-2.t2',l:'Tau',p:'Developer’s Workshop 2',n:'Posters',s:3},
+  {id:'T12',t:'developers-workshop-2.t3',l:'Chi',p:'Developer’s Workshop 2',n:'Exhibit Ready',s:1}]};
+const g=(project,...own)=>({project,own,...GUIDE});
+/* needs of the season projects. NEED in core/lib.js has the shared ones. */
+const CANVA=['presentation','Canva','Your portfolio is in Canva. Sign in with your school account.','No account? Ask your host.'];
+const MAKE=['computer','nexus','drive',CANVA,'people','paper'];
+const BB={id:'pe-brandbuilder',flow:'guide',kitOnly:1,kit:['computer','drive',CANVA,'paper'],part:'brandbuilder',t:'BrandBuilder',lead:'Meet a client. Find out what they need.',ic:'rocket',badge:'Critical Thinker',tab:'design',save:'design',noun:'project',xc:0,mins:120,match:6,brings:1,
+ about:'Students meet a client, make a Client Profile and an Empathy Map, and submit them for your approval.',learn:'You learn how to find out what a person needs.',
+ guide:g('brandbuilder-1','T3'),
+ make:'You make a Client Profile and an Empathy Map.',eg:'A quiet game that helps new students make friends.',
+ parts:{n:'words of a Build Map',i:[
+  ['box','Prototype','A first version that works','What will people be able to do with it?',['Play it','Watch it','Use it']],
+  ['compass','Core Pathway','The skill you build with','Which skill do you need most?',['Game Designer','Digital Artist','3D Modeler']],
+  ['wrench','Main tool','The app where you build most of it','Which studio will you use in Nexus Studio?',['3D & Games','Design','Video']],
+  ['list-ordered','First step','The thing you build before anything else','What will you build first?',['The main screen','The main character','The first room']],
+  ['timer','Sprint','A short time to build one part','What can you finish in 3 sessions?',['One level','One page','One minute of video']],
+  ['users','Tester','A person who tries your work','Who can try it?',['A classmate','My teacher','My sister']]]},
+ sk:['Draw your 3 good ideas. One box for each.','Circle the best part of each one.','Take a clear photo. Add it to your Ideation Form.'],
+ order:['How a BrandBuilder works',[['heart','Know your client'],['zap','Get ideas'],['wrench','Build it'],['users','Test it'],['refresh-cw','Make it better'],['gallery-horizontal-end','Show it']]],
+ spot:[['Your idea is fun, but it does not help your client.',['Change it so it helps them','Keep it. Fun is enough','Change the client']],['You missed a class. Your last entry was number 6.',['Your next entry is number 7','Start again at 1','Write number 9']],['Two testers stop at the same place.',['Fix that place first','Tell them the answer','Find new testers']],['You finished your build early.',['Ask ProtoDev for a new step','Stop and wait','Delete some of it']]],
+ quiz:[['What comes first?',['Know your client','Build it','Show it']],['A prototype is…',['A first version that works','The final product','A drawing of your logo']],['What goes at the end of a Growth Log entry?',['What changed and your next goal','Only your name','Nothing']],['An exhibit that is “engaging” lets people…',['Do something','Walk past','Read a long page']]],
+ nx:[],n:[3,4,5],
+ pro:['I know 1 real problem my client has.','My Empathy Map has all 4 parts.','My problem sentence says who, what and why.'],
+ vid:'exhibit',apps:['canva'],crit:['My Client Profile shows a real problem.','My Empathy Map shows what my client says, thinks, does and feels.','My problem sentence is clear.','My work is clear and finished.']};
+
+/* the other guide projects share BrandBuilder's words, games and targets */
+const P=(o)=>({...BB,brings:1,...o});
+const SPARKLAB=P({id:'pe-sparklab',part:'sparklab',t:'SparkLab',lead:'Win the ideation race. Turn bad ideas into 1 great idea.',ic:'zap',badge:'Problem Solver',mins:120,noun:'big idea',guide:g('sparklab','T4','T5'),
+ about:'Students do 3 rounds of SparkLab, make 1 big idea, and submit it for your approval.',learn:'You learn how a bad idea can help you find a good one.',make:'You make 1 big idea with 4 pictures.',
+ pro:['My idea solves my client’s problem.','I used parts of all 3 ideas.','My 4 pictures show 4 sides.'],apps:['canva'],
+ crit:['My big idea helps my client.','It uses the best parts of my 3 ideas.','My 4 pictures show it from different sides.','My work is clear and finished.']});
+const WORKSHOP=P({id:'pe-developers-workshop',kit:MAKE,part:'workshop',t:'Developer’s Workshop 1',lead:'Build your idea, one part at a time.',ic:'wrench',badge:'Digital Tool Master',mins:360,guide:g('developers-workshop-1','T6','T7','T8'),
+ about:'Students make a Build Map, build in Nexus Studio, keep a Growth Log, and submit the build for your approval.',learn:'You learn to plan a build and use Nexus Studio.',make:'You make a first version that people can try.',
+ pro:['It uses 2 or more studios in Nexus Studio.','1 part works from start to end.','My Growth Log shows each step.'],apps:['canva','tinkercad','scratch','capcut'],
+ crit:['My build follows my Build Map.','1 part works and people can try it.','My Growth Log shows what changed each time.','My work is clear and finished.']});
+const FEEDFORWARD=P({id:'pe-feedforward',kit:MAKE,part:'feedforward',t:'FeedForward',lead:'Let 4 people try your build. Make it better each time.',ic:'message-circle',badge:'Resilient Learner',mins:150,guide:g('feedforward','T9'),
+ about:'Students test with 4 people, write a Revision Plan, keep a Growth Log, and submit it for your approval.',learn:'You learn to ask good questions and use the answers.',make:'You make your build better with help from 4 testers.',apps:['canva'],
+ crit:['4 people tested my build.','I can show what I changed after a test.','My Growth Log shows what changed each time.','My work is clear and finished.']});
+/* not pe-exhibit: that is the live Exhibit Design course, where students build the space in 3D. This one holds the season turn-in. */
+const EXHIBIT=P({id:'pe-developers-workshop-2',kit:['computer','nexus','drive',CANVA,'record','people','hand','paper'],part:'exhibit',t:'Developer’s Workshop 2',lead:'Finish your build. Plan how people will see it.',ic:'gallery-horizontal-end',badge:'Innovative Creator',mins:420,guide:{...g('developers-workshop-2','T10','T11','T12'),pause:'T10'},
+ about:'Students improve their build, plan an exhibit, make 3 posters, record a 3-minute talk, and submit it for your approval.',learn:'You learn to show your work so people want to try it.',make:'You make an exhibit with 3 posters and a 3-minute talk.',brings:0,
+ pro:['It solves my client’s problem. I can say how.','It uses 2 or more studios in Nexus Studio.','My logo, colors and font are on it.','I used the 3 changes in my Revision Plan.','It works from start to end with no help.'],
+ vid:'exhibit',apps:['canva','tinkercad','scratch','capcut'],crit:['My project helps my client. I can say how.','I tested it, and I can show what I changed.']});
+
 module.exports={pw:'Professional Entrepreneur',m:[
 {id:'pe-intro',t:'Intro to Entrepreneurship',lead:'Find a real problem. Turn it into an idea people want.',ic:'rocket',badge:'Entrepreneurial Spirit',tab:'pre',save:'deck',noun:'business idea',xc:200,
  make:'You make a business plan with {n} or more slides.',eg:'We rent clean water bottles at events, so there is no plastic trash.',
@@ -18,7 +90,7 @@ module.exports={pw:'Professional Entrepreneur',m:[
  upq:[['Your cost is 3. Your price is 5. Your profit is…',['2','8','15']]],
  vid:'biz',apps:['slides','sheets','canva'],test:'Tell your idea in 30 seconds. Ask: would you use it? Why?',crit:['I show a real problem and a clear customer.','I tested my idea with people and changed it.']},
 
-{id:'pe-branding',t:'Personal Branding: The Alter Ego Project',lead:'Find out who you are. Turn it into a brand.',ic:'fingerprint',badge:'Personal Branding (Level 1)',tab:'design',save:'design',noun:'personal brand',xc:0,self:true,match:6,
+{id:'pe-branding',flow:'guide',part:'alterego',guide:g('alter-ego','T1','T2'),t:'Personal Branding: The Alter Ego Project',lead:'Find out who you are. Turn it into a brand.',ic:'fingerprint',badge:'Personal Branding (Level 1)',tab:'design',save:'design',noun:'personal brand',xc:0,self:true,match:6,
  credit:'The nine questions come from the “Personal Brand” poster by Kenny Song, © Ken Ray Communications. The words here are our own.',
  need:['a brand that shows the real me','people should know what I can do'],
  make:'You make a brand sheet for you and your alter ego, with {n} or more pages.',eg:'Nova is the brave side of me. She turns quiet ideas into loud art.',
@@ -39,6 +111,8 @@ module.exports={pw:'Professional Entrepreneur',m:[
  nx:[['design','Set up your page','Your brand sheet starts here.',['Open <b>Size</b>. Pick <b>Poster</b> or <b>Slide</b>.','Tap things you do not need. Press <b>Delete</b>.','Add your brand name with <b>Heading</b>.']],['design','Make your brand kit','3 colors. 2 fonts.',['Open <b>Brand kit</b>.','Pick colors that feel like your 3 words.','Use only these colors on every page.']],['art','Draw your alter ego','A mask, a hero or a symbol.',['Tap <b>Art</b>. Tap <b>New drawing</b>.','Draw your alter ego with simple shapes.','Open <b>Send or save…</b> Tap <b>Save PNG</b>.']],['design','Tell your story','Short and true.',['Tap <b>Design</b>. Add your art with <b>Picture from file</b>.','Write 3 sentences: before, the change, now.','Add your tagline.']],'dpages','dpresent'],n:[2,3,4],
  pro:['{n} or more pages: who I am, my alter ego, my look, my story.','All 9 questions have an answer.','A brand kit with 3 colors and 2 fonts.','A logo or symbol that works in black.','You asked 3 people how they see you. You changed something.'],
  vid:'brand',apps:['canva','photopea','inkscape'],test:'Show your brand sheet for 10 seconds. Ask: which 3 words fit me?',crit:['My brand is true to me and answers the 9 questions.','My colors, fonts and symbol are the same on every page.']},
+
+BB,SPARKLAB,WORKSHOP,FEEDFORWARD,EXHIBIT,
 
 {id:'pe-pitch',t:'Perfect Pitch',lead:'Say your idea in one minute. Make people say: tell me more.',ic:'presentation',badge:'Entrepreneurial Spirit',tab:'pre',save:'deck',noun:'pitch',xc:200,
  make:'You make a 1-minute pitch with {n} or more slides.',eg:'What if every roof in this city could catch clean water?',

@@ -12,6 +12,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const plain=s=>String(s).replace(/<[^>]+>/g,'').replace(/&amp;/g,'and').replace(/☰ /g,'');
 const I=n=>{if(!ICONS[n])console.warn('missing icon',n);return `<svg class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||''}</svg>`};
 const fresh=()=>({mod:MOD,cur:0,pid:'welcome',done:{},d:{},tier:'',locked:false});
+let F=null,PID=''; /* F: a course with its own flow, like the Activity Guide projects */
 let S=fresh(),linked=false,review=QP.get('review')==='1';
 const shell=window.parent!==window&&QP.get('shell')==='1'; /* running inside the sidebar, next to Nexus Studio */
 const framed=window.parent!==window&&!(shell&&QP.get('solo')==='1');
@@ -76,7 +77,9 @@ const UP=(C.up||[]).map(x=>typeof x==='string'?LIB.R[x]:x); /* Level up lessons:
 const KIND={video:'video',sound:'sound',art:'image',design:'image',script:'doc',sheet:'sheet'};
 /* What the build needs at this level */
 const NL=LIB.needsOf(C),kit=()=>NL.filter(x=>!x[5]||!S.tier||x[5].split(' ').includes(S.tier));
-const must=()=>{const m=C.must||{};return {build:fill(m.build||C.make),files:(m.files||[[OWN?'link':KIND[C.save]||'file',`My finished ${C.noun}`]]).map(x=>[x[0],fill(x[1])]),
+/* a short project module (course.flow, no quiz): the student hands in the portfolio. Each checkpoint was already turned in. */
+const SHORT=()=>!!C.guide&&!hasQ();
+const must=()=>{const m=C.must||{};if(SHORT())return {build:fill(m.build||C.make),files:[['link','My Canva portfolio, with this work in it']],pass:CRIT.map(c=>c[1]),not:fill(m.not||'A checkpoint is missing, or the portfolio does not open.')};return {build:fill(m.build||C.make),files:(m.files||[[OWN?'link':KIND[C.save]||'file',`My finished ${C.noun}`]]).map(x=>[x[0],fill(x[1])]),
  pass:(m.pass||C.pro.slice(0,[3,4,9][L().k])).map(fill),not:fill(m.not||`You passed the quiz, but there is no finished ${C.noun} to open.`)}};
 const EXF=['video','My video where I explain my work'];
 const LESSON=Object.values(LIB.VIDS).concat(Object.values(TUTS)).map(x=>x.id);
@@ -106,15 +109,16 @@ function mountFiles(el,cb){el.querySelectorAll('[data-fb]').forEach(b=>{const k=
   o.onclick=()=>{window.open(fv(k).u,'_blank','noopener');D('file_'+k,Object.assign({},fv(k),{op:1}));draw()};
   t.onclick=()=>{const f=fv(k);D('file_'+k,Object.assign({},f,{ok:f.ok?0:1}));draw()};draw()})}
 const shareTip=()=>`<details class="more"><summary>${I('circle-help')}How do I get a link?</summary><ol><li>Put your file in Google Drive.</li><li>Right-click the file. Tap <b>Share</b>.</li><li>Pick <b>Anyone with the link</b>. Tap <b>Copy link</b>.</li><li>Paste the link here.</li></ol></details>`;
-const evOk=i=>(D('ev_'+i)||'').trim().length>1;
+const evOk=i=>SHORT()?(D('self')||{})['tc'+(i+1)]>0:(D('ev_'+i)||'').trim().length>1;
 /* what is still missing before the work can be sent: [words, page id] */
-function gaps(){const m=must(),g=[];m.files.forEach((f,i)=>{if(!fileOk(i,f[0]))g.push([f[1],'files'])});
+function gaps(){const m=must(),g=[];if(SHORT()){if(!fileOk(0,'link'))g.push([m.files[0][1],'submit']);P.forEach(p=>{if(!p.opt&&!p.auto&&!S.done[p.id]&&!['submit','finish'].includes(p.id))g.push([p.t,p.id])});return g}
+ m.files.forEach((f,i)=>{if(!fileOk(i,f[0]))g.push([f[1],'files'])});
  m.pass.forEach((t,i)=>{if(!evOk(i))g.push([t,'files'])});if(!fileOk('ex','video'))g.push([EXF[1],'record']);
  P.forEach(p=>{if(!p.opt&&!p.auto&&!S.done[p.id]&&!['files','record','submit','finish'].includes(p.id))g.push([p.t,p.id])});return g}
 const sent=()=>{const s=D('submitted');return !!(s&&s.live)},passedCourse=()=>!!(D('approval')||{}).approved;
 const state=()=>passedCourse()?3:sent()?2:gaps().length?0:1;
 const STAT=['Not complete yet. Build and send your work.','Ready to send. Not complete yet.','Sent. Not complete yet. A host must say yes.','Course complete'];
-const mustCard=live=>{const m=must(),row=(ok,t)=>`<li class="${ok?'ok':''}">${I(live&&ok?'circle-check':'circle')}<span>${t}</span></li>`;return `<div class="must"><p class="big">${m.build}</p><h3>Hand in</h3><ul>${m.files.map((f,i)=>row(fileOk(i,f[0]),f[1])).join('')}${row(fileOk('ex','video'),EXF[1])}</ul>
+const mustCard=live=>{const m=must(),row=(ok,t)=>`<li class="${ok?'ok':''}">${I(live&&ok?'circle-check':'circle')}<span>${t}</span></li>`;return `<div class="must"><p class="big">${m.build}</p><h3>Hand in</h3><ul>${m.files.map((f,i)=>row(fileOk(i,f[0]),f[1])).join('')}${SHORT()?'':row(fileOk('ex','video'),EXF[1])}</ul>
  <h3>A host checks</h3><ul>${m.pass.map((t,i)=>row(evOk(i),t)).join('')}</ul><div class="warn" style="max-width:none;margin:14px 0 0">${I('triangle-alert')}<div><b>Not finished if:</b><br><span>${m.not}</span></div></div></div>`};
 const starters=()=>{const h=HP.get();return isS()||h.lang!=='en'};
 const HP=window.PFLX_HELP;
@@ -132,7 +136,8 @@ const PT=C.parts.i,MT=PT.slice(0,C.match||PT.length);
 const QZ0=(()=>{const q=C.quiz.map(x=>[x[0],x[1],0]);
  seeded(PT,'q').slice(0,4).forEach(p=>q.push([`Which word means: “${p[2]}”?`,[p[1]].concat(seeded(PT.filter(x=>x!==p),p[1]).slice(0,2).map(x=>x[1])),0]));
  seeded(LIB.QSHARED,'s').forEach(x=>{if(q.length<10)q.push([x[0],x[1],0])});return q.slice(0,10)})();
-const CRIT=[['tc1',C.crit[0]],['tc2',C.crit[1]],['tc3',`In my video, I explain my work with my voice.`],['tc4','My work is clear and finished.']];
+const CRIT=C.crit.concat(C.crit.length<4?['In my video, I explain my work with my voice.','My work is clear and finished.']:[]).map((t,i)=>['tc'+(i+1),t]);
+const hasQ=()=>P.some(p=>p.id==='quiz'); /* a short project module has no quiz and no video */
 
 /* a course or series can have its own background and colors (course.look, from scripts/modules/looks.js) */
 const LK=C.look;if(LK){document.body.classList.add('look');for(const k in LK.v)document.documentElement.style.setProperty('--'+k,LK.v[k])}
@@ -142,6 +147,8 @@ const LK=C.look;if(LK){document.body.classList.add('look');for(const k in LK.v)d
    The course keeps a copy, and every answer can still be changed. snapshot() adds `piece`, so the project can show this work. */
 let PROJ=[];const PF=['client','ownname','need','why'].concat(EM.map(e=>'em_'+e[0]));
 const cleanProj=a=>(Array.isArray(a)?a:[]).filter(x=>x&&typeof x==='object'&&typeof x.id==='string').slice(0,6).map(x=>{const o={id:x.id.slice(0,120),camp:!!x.camp,at:+x.at||0};['title','line'].concat(PF).forEach(k=>{if(typeof x[k]==='string')o[k]=x[k].trim().slice(0,600)});if(!['own','me'].includes(o.client)&&!(o.client in CL))delete o.client;return o}).filter(o=>o.client);
+/* the BrandBuilder project itself (guide.js): the student picked the season story (1) or their own project (0) */
+const camp=()=>F&&F.camp?F.camp():null,given=()=>camp()===1||isS()&&!pj().on&&camp()!==0;
 const pj=()=>D('proj')||{},projOf=()=>PROJ.find(x=>x.id===pj().id);
 const projClient=x=>x.client==='me'?'Me':x.client==='own'?x.ownname||'My client':CL[x.client][0];
 function useProj(x){if(!self){PF.forEach(k=>{if(x[k])S.d[k]=x[k];else delete S.d[k]});S.d.emap={};['client','emap','define'].forEach(k=>delete S.done[k]);S.done.client=true}
@@ -194,11 +201,11 @@ const ALL=[
  mount(el){const fin=()=>{const y=scrollY;save();finish('proj');scrollTo(0,y)};el.querySelectorAll('[data-pj]').forEach(b=>b.onclick=()=>{const x=PROJ[+b.dataset.pj];if(pj().on&&pj().id===x.id&&x.at<=(pj().at||0))return;useProj(x);fin()});
   el.querySelector('[data-pjno]').onclick=()=>{S.d.proj={on:0};if(isS()&&!self&&['own','me'].includes(S.d.client))buildPages();fin()}}},
 
-...(self?[]:[{id:'client',u:1,t:'Empathy: pick a client',get say(){return isS()?'Who will your work help? Pick one client from the Nexus Narratives.':'Who will your work help? Pick your own client, pick yourself, or pick a client from the Nexus Narratives.'},
- html(){const c=D('client');return `${kick('heart-handshake','Empathy')}<h2>Who is it for?</h2><p class="lead">${isS()&&!pj().on?`Pick one client. Your ${C.noun} will help them.`:'Pick someone you know, yourself, or a client below.'}</p>${projNote()}${task('Pick 1 client',done('client'))}
- ${c==='own'?`<label class="l" for="own">Who is your client?</label><input type="text" id="own" maxlength="60" value="${v('ownname')}" placeholder="My little brother">${privacy}`:''}
- <div class="cgrid" style="margin-top:16px">${isS()&&!pj().on?'':`<button class="ccard own ${c==='own'?'on':''}" data-c="own" aria-pressed="${c==='own'}"><span class="cb">${I('user-plus')}<span class="big">My own client</span><span>A real person, group or business you want to help.</span></span></button>
- <button class="ccard own ${c==='me'?'on':''}" data-c="me" aria-pressed="${c==='me'}"><span class="cb">${I('user')}<span class="big">Me</span><span>Solve your own problem, or tell your own story.</span></span></button>`}${Object.keys(CL).map(k=>{const x=CL[k];return `<button class="ccard ${c===k?'on':''}" data-c="${k}" aria-pressed="${c===k}" style="--ci:url(${A}client-${x[2]}.jpg)"><span class="cb"><span class="big">${x[0]}</span><span class="mut">${x[1]}</span><span>${x[3]}</span></span></button>`}).join('')}</div>`},
+...(self?[]:[{id:'client',u:1,t:'Empathy: pick a client',get say(){return given()?'Who will your work help? Pick one client from the Nexus Narratives.':camp()===0?'Who is your project for? Pick your own client or subject, or pick yourself.':'Who will your work help? Pick your own client, pick yourself, or pick a client from the Nexus Narratives.'},
+ html(){const c=D('client');return `${kick('heart-handshake','Empathy')}<h2>Who is it for?</h2><p class="lead">${given()?`Pick one client. Your ${C.noun} will help them.`:camp()===0?'Pick your own client or subject, or pick yourself.':'Pick someone you know, yourself, or a client below.'}</p>${projNote()}${task('Pick 1 client',done('client'))}
+ ${c==='own'?`<label class="l" for="own">${camp()===0?'Who is your client? Or what is your subject?':'Who is your client?'}</label><input type="text" id="own" maxlength="60" value="${v('ownname')}" placeholder="${camp()===0?'My little brother, or clean oceans':'My little brother'}">${privacy}${camp()===0?'<p class="mut" style="margin:6px 0 0">A subject? Think of one person who cares about it. Answer the next pages for them.</p>':''}`:''}
+ <div class="cgrid" style="margin-top:16px">${given()?'':`<button class="ccard own ${c==='own'?'on':''}" data-c="own" aria-pressed="${c==='own'}"><span class="cb">${I('user-plus')}<span class="big">${camp()===0?'My own client or subject':'My own client'}</span><span>A real person, group or business you want to help.</span></span></button>
+ <button class="ccard own ${c==='me'?'on':''}" data-c="me" aria-pressed="${c==='me'}"><span class="cb">${I('user')}<span class="big">Me</span><span>Solve your own problem, or tell your own story.</span></span></button>`}${(camp()===0?[]:Object.keys(CL)).map(k=>{const x=CL[k];return `<button class="ccard ${c===k?'on':''}" data-c="${k}" aria-pressed="${c===k}" style="--ci:url(${A}client-${x[2]}.jpg)"><span class="cb"><span class="big">${x[0]}</span><span class="mut">${x[1]}</span><span>${x[3]}</span></span></button>`}).join('')}</div>`},
  mount(el){el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{if(D('client')!==b.dataset.c){D('client',b.dataset.c);D('emap',{});delete S.done.emap}const y=scrollY;
    if(b.dataset.c!=='own')finish('client');else{if(!(D('ownname')||'').trim())delete S.done.client;save();render()}scrollTo(0,y);const o=document.getElementById('own');o&&o.focus()});
   const o=el.querySelector('#own');if(o)o.oninput=()=>{D('ownname',o.value);if(o.value.trim().length>1)finishLive('client')}}}]),
@@ -375,16 +382,16 @@ const ALL=[
  mount(el){el.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const r=D('self')||{};r[b.dataset.c]=+b.dataset.n;D('self',r);el.querySelectorAll('[data-c="'+b.dataset.c+'"]').forEach(x=>{x.classList.toggle('right',x===b);x.setAttribute('aria-pressed',x===b)});if(CRIT.every(c=>r[c[0]]))finishLive('self')})}},
 
 {id:'submit',u:3,t:'Send your work',cp:['delta','Delta: work submitted'],say:'Send your work. Check your list. Write your reflection. A host will check it.',
- html(){const s=D('submitted'),ap=D('approval'),g=gaps();return `${kick('send','Final submission')}<h2>Send your work</h2><div class="task ${state()>1?'ok':''}" id="task" role="status">${I(state()>1?'circle-check':'target')}<span>${g.length?'You can’t send it yet. See what is missing.':STAT[state()]}</span></div>
+ html(){const s=D('submitted'),ap=D('approval'),g=gaps().filter(x=>x[1]!=='submit');return `${kick('send','Final submission')}<h2>Send your work</h2><div class="task ${state()>1?'ok':''}" id="task" role="status">${I(state()>1?'circle-check':'target')}<span>${g.length?'You can’t send it yet. See what is missing.':STAT[state()]}</span></div>
  ${ap&&!ap.approved?`<div class="warn" style="max-width:none;margin:0 0 18px">${I('message-circle')}<div><b>Your host sent it back.</b><br><span data-no-tr>${esc(ap.note||'')}</span><br><span>Fix it. Then send it again.</span></div></div>`:''}
  ${s?`<div class="card" style="border-color:var(--good);margin-bottom:16px"><b style="color:var(--good)">${s.live?'Sent to your host':'Saved on this device. Not sent.'}</b><br><span class="mut">${esc(new Date(s.at).toLocaleString())}</span><br><span class="mut">You can send it again.</span></div>`:''}
  ${g.length?`<div class="card miss"><b class="big">Still missing</b><ul>${g.map(x=>`<li><button class="toc" data-go="${x[1]}"><span class="st">${I('circle')}</span><span>${x[0]}</span>${I('chevron-right')}</button></li>`).join('')}</ul></div>`:''}
- <div class="card" style="margin-top:16px">${mustCard(1)}</div>
+ ${SHORT()?`<div style="margin-top:16px">${fileBox(0,'link',must().files[0][1])}</div>`:''}<div class="card" style="margin-top:16px">${mustCard(1)}</div>
  <label class="l" for="snm">Your name or brand name</label><input type="text" id="snm" maxlength="60" autocomplete="off">
  <button class="check" id="sshare" style="margin-top:14px"><span class="box"></span><span class="ct">Sharing is on: “Anyone with the link can view”</span></button>
  <label class="l" for="sref">What did you learn? What will you do better next time?</label><textarea id="sref" rows="4" maxlength="1500"></textarea>${starters()?`<div class="picks">${['I learned how to…','The hardest part was…','Next time, I will…'].map(o=>`<button class="pick" data-start="sref">${o}</button>`).join('')}</div>`:''}
  <p style="margin:18px 0 0"><button class="btn pri" id="ssend">${I('send')}Send to my host</button> <span id="smsg" role="status" style="font-weight:600"></span></p>`},
- mount(el){bindStart(el);el.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>jump(b.dataset.go));mountSubmit(el)}},
+ mount(el){bindStart(el);if(SHORT())mountFiles(el,()=>{});el.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>jump(b.dataset.go));mountSubmit(el)}},
 
 {id:'finish',u:3,t:'Finish',say:'Look at the top of this page. It tells you if your course is complete.',
  html(){const n=(D('name')||'').trim(),ap=D('approval'),k=state();const st=ap&&!ap.approved&&k<2?['rotate-ccw','Your host sent it back',esc(ap.note||''),'var(--yel)']:k===3?['circle-check','Your host said yes',`${ap.xcAwarded?ap.xcAwarded+' XC. ':''}Great work.`,'var(--good)']:k===2?['hourglass','Waiting for your host','You get your XC and badge after a host says yes.','var(--yel)']:['info','Not sent to PFLX','Open this course inside Core Pathways to send your work.','var(--yel)'];
@@ -408,8 +415,8 @@ const phasePage=n=>({id:'u'+n,u:n,auto:1,t:'Phase '+n,say:'Phase '+n+'. '+UNITS[
  <h1 style="font-size:clamp(34px,6vw,60px)">${U.name}</h1><p class="lead" style="margin:14px auto 22px">${U.blurb}</p>
  <p class="mut" style="margin:0 0 20px">${pg.length} pages</p>${task('',true)}</div>`}});
 let P=[];
-function buildPages(){const t=S.tier||'novice';if(t==='starter'&&!self&&!pj().on&&['own','me'].includes(S.d.client)){delete S.d.client;delete S.done.client;delete S.done.emap;S.d.emap={}}
- P=[];[0,1,2,3].forEach(u=>{if(u)P.push(phasePage(u));ALL.filter(p=>p.u===u&&(!p.on||p.on.includes(t))&&(!p.show||p.show())).forEach(p=>{const q=Object.create(p);q.opt=!!(p.opt&&p.opt.includes(t));P.push(q)})});
+function buildPages(){const t=S.tier||'novice';if(t==='starter'&&!self&&!pj().on&&!(F&&F.camp)&&['own','me'].includes(S.d.client)){delete S.d.client;delete S.done.client;delete S.done.emap;S.d.emap={}}
+ P=[];[0,1,2,3].forEach(u=>{if(u&&ALL.some(p=>p.u===u))P.push(phasePage(u));ALL.filter(p=>p.u===u&&(!p.on||p.on.includes(t))&&(!p.show||p.show())).forEach(p=>{const q=Object.create(p);q.opt=!!(p.opt&&p.opt.includes(t));P.push(q)})});
  const i=P.findIndex(p=>p.id===S.pid);S.cur=i<0?0:i}
 function setTier(t){if(!LV[t])return;S.tier=t;buildPages();save()}
 
@@ -417,8 +424,8 @@ function setTier(t){if(!LV[t])return;S.tier=t;buildPages();save()}
 let saveT=null;
 /* 90% is the most a student reaches alone. Sent is 95%. Only a host's yes is 100%. */
 const pct=()=>{if(passedCourse())return 100;if(sent())return 95;const r=P.filter(p=>!p.opt&&!['submit','finish'].includes(p.id));return Math.floor(r.filter(p=>S.done[p.id]).length/r.length*90)};
-function snapshot(){const p=P[S.cur]||{};return Object.assign({},S,{progressPct:pct(),percent:pct(),currentSlide:S.cur+1,checkpoint:S.d.lastCp||'',lastStep:p.t||'',moduleVersion:VER},pj().on?{piece:{project:pj().id,title:plain(C.t),mod:MOD,work:D('line')||'',link:fv(0).u||'',at:Date.now(),status:STAT[state()]}}:{piece:null})}
-function flush(){clearTimeout(saveT);if(linked)post('pflx_mod_save',{state:snapshot()});else try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function snapshot(){const p=P[S.cur]||{};return Object.assign({},S,{progressPct:pct(),percent:pct(),currentSlide:S.cur+1,checkpoint:S.d.lastCp||'',lastStep:p.t||'',moduleVersion:VER},pj().on?{piece:{project:pj().id,title:plain(C.t),mod:MOD,work:D('line')||'',link:fv(0).u||'',at:Date.now(),status:STAT[state()]}}:{piece:null},F&&F.project&&!review&&F.project()?{project:F.project()}:{})}
+function flush(){clearTimeout(saveT);if(F&&F.keep)F.keep();if(linked)post('pflx_mod_save',{state:snapshot()});else try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function save(){clearTimeout(saveT);if(linked)saveT=setTimeout(flush,700);else flush()}
 function load(o){S=fresh();if(o&&o.done){if(o.mod&&o.mod!==MOD)return;['pid','tier'].forEach(k=>{if(typeof o[k]==='string')S[k]=o[k]});S.done=Object.assign({},o.done);S.d=Object.assign({},o.d)}}
 
@@ -453,9 +460,10 @@ function mountSpark(el){const need=L().sp,draw=()=>{clearInterval(slT);const sp=
 const ent=i=>(D('log')||[])[i]||{};
 const setEnt=(i,k,val)=>{const l=D('log')||[];l[i]=Object.assign({at:new Date().toISOString()},l[i]);l[i][k]=val;D('log',l)};
 const lf=(i,k,l,ph,rows)=>`<label class="l" for="lg${i}${k}">${l}</label>${rows?`<textarea id="lg${i}${k}" data-l="${k}" rows="${rows}" maxlength="500" placeholder="${ph}">${esc(ent(i)[k]||'')}</textarea>`:`<input type="text" id="lg${i}${k}" data-l="${k}" maxlength="300" placeholder="${ph}" value="${esc(ent(i)[k]||'')}" autocomplete="off">`}`;
-const logStart=i=>`<div data-ls><b class="big">Start of entry ${i+1}</b>${lf(i,'now','What do you have now?','A sketch on paper',2)}${lf(i,'goal','My goal for today','Build the first part')}${lf(i,'pic','Link to a photo <span class="mut">optional</span>','https://')}</div>`;
-const logEnd=i=>`<div data-le><b class="big">End of entry ${i+1}</b>${lf(i,'end','What do you have now?','The first part is built',2)}<label class="l" for="lg${i}m">How many minutes did you build?</label><input type="number" id="lg${i}m" data-l="mins" min="1" max="300" inputmode="numeric" value="${esc(ent(i).mins||'')}" placeholder="30"><p class="l" style="font-weight:600;margin:16px 0 6px">Which check did you work on?</p><div class="opts1">${must().pass.concat('Something else').map(t=>`<button class="chip ${ent(i).part===t?'right':''}" data-lp="${esc(t)}" aria-pressed="${ent(i).part===t}">${t}</button>`).join('')}</div>${lf(i,'next','My next goal','Add color')}${lf(i,'pic2','Link to a photo <span class="mut">optional</span>','https://')}</div>`;
-const okS=i=>['now','goal'].every(k=>(ent(i)[k]||'').trim().length>2),okE=i=>['end','next'].every(k=>(ent(i)[k]||'').trim().length>2)&&+ent(i).mins>=30&&!!ent(i).part,logOk=i=>okS(i)&&okE(i);
+const eno=i=>F?F.no(i):i+1;
+const logStart=i=>`<div data-ls><b class="big">Start of entry ${eno(i)}</b>${lf(i,'now','What do you have now?','A sketch on paper',2)}${lf(i,'goal','My goal for today','Build the first part')}${lf(i,'pic','Link to a photo <span class="mut">optional</span>','https://')}</div>`;
+const logEnd=i=>`<div data-le><b class="big">End of entry ${eno(i)}</b>${lf(i,'end','What do you have now?','The first part is built',2)}<label class="l" for="lg${i}m">How many minutes did you build?</label><input type="number" id="lg${i}m" data-l="mins" min="1" max="300" inputmode="numeric" value="${esc(ent(i).mins||'')}" placeholder="30">${F&&F.logs?'':`<p class="l" style="font-weight:600;margin:16px 0 6px">Which check did you work on?</p><div class="opts1">${must().pass.concat('Something else').map(t=>`<button class="chip ${ent(i).part===t?'right':''}" data-lp="${esc(t)}" aria-pressed="${ent(i).part===t}">${t}</button>`).join('')}</div>`}${lf(i,'next','My next goal','Add color')}${lf(i,'pic2','Link to a photo <span class="mut">optional</span>','https://')}</div>`;
+const okS=i=>['now','goal'].every(k=>(ent(i)[k]||'').trim().length>2),okE=i=>['end','next'].every(k=>(ent(i)[k]||'').trim().length>2)&&+ent(i).mins>=30&&(!!ent(i).part||!!(F&&F.logs)),logOk=i=>okS(i)&&okE(i);
 const mountL=(el,sel,i,ok,cb)=>{const f=()=>{if(ok(i))cb()};el.querySelectorAll(sel+' [data-l]').forEach(x=>x.oninput=()=>{setEnt(i,x.dataset.l,x.value);f()});f()};
 /* the check they worked on */
 const bindPart=(el,i,f)=>el.querySelectorAll('[data-le] [data-lp]').forEach(b=>b.onclick=()=>{setEnt(i,'part',b.dataset.lp);el.querySelectorAll('[data-le] [data-lp]').forEach(x=>{x.classList.toggle('right',x===b);x.setAttribute('aria-pressed',x===b)});f()});
@@ -463,7 +471,7 @@ const mountLogStart=(el,i,cb)=>mountL(el,'[data-ls]',i,okS,cb),mountLogEnd=(el,i
 
 
 /* the student can paste the same entry into Helm */
-const logText=i=>{const e=ent(i);return `${plain(C.t)}: Growth Log ${i+1}\nStart: ${e.now||''}\nGoal: ${e.goal||''}\nEnd: ${e.end||''}\nMinutes: ${e.mins||''}\nWorked on: ${e.part||''}\nNext goal: ${e.next||''}`+(e.pic?`\nPhoto: ${e.pic}`:'')+(e.pic2?`\nPhoto: ${e.pic2}`:'')};
+const logText=i=>{const e=ent(i);return `${plain(C.t)}: Growth Log ${eno(i)}\nStart: ${e.now||''}\nGoal: ${e.goal||''}\nEnd: ${e.end||''}\nMinutes: ${e.mins||''}\nWorked on: ${e.part||''}\nNext goal: ${e.next||''}`+(e.pic?`\nPhoto: ${e.pic}`:'')+(e.pic2?`\nPhoto: ${e.pic2}`:'')};
 const helmBox=i=>`<div class="card" style="margin-top:16px"><b class="big">Do you use Helm?</b><p style="margin:4px 0 12px">Copy this entry. Paste it into your Helm Growth Log.</p><div class="chips"><button class="btn" data-hc="${i}">${I('copy')}Copy my entry</button><a class="btn" href="${HELM}" target="_blank" rel="noopener" style="text-decoration:none">${I('external-link')}Open Helm</a></div><span data-hok role="status" style="color:var(--good);font-weight:700"></span></div>`;
 function bindHelm(el){el.querySelectorAll('[data-hc]').forEach(b=>b.onclick=async()=>{const ok=el.querySelector('[data-hok]');try{await navigator.clipboard.writeText(logText(+b.dataset.hc));ok.textContent='Copied!'}catch(e){ok.textContent='Copy did not work here. Type it into Helm.'}})}
 
@@ -578,7 +586,7 @@ function runQuiz(box){const QZ=S.tier==='novice'&&C.upq?C.upq.map(x=>[x[0],x[1],
 function reviewModule(){const less=P.filter(p=>['v1','v2','judge','match','order','spot'].includes(p.id));less.forEach(p=>{delete S.done[p.id];delete S.d[p.id];delete S.d['vp_'+p.id];delete S.d['miss_'+p.id]});S.cur=P.findIndex(p=>less.includes(p));save();render();window.scrollTo(0,0)}
 
 /* ---------- submission ---------- */
-function report(){const s=D('self')||{},lg=D('log')||[],q=D('quizLog')||[];const m=must();return [`BUILD: ${m.build}`,...m.files.map((f,i)=>`- ${f[1]}: ${fv(i).u||'MISSING'}`),`- Explains the work (video): ${fv('ex').u||'MISSING'}`,'WHERE TO SEE EACH CHECK',...m.pass.map((t,i)=>`- ${plain(t)} → ${D('ev_'+i)||'MISSING'}`),...(kit().some(x=>(D('kit')||{})[x[1]]===2)?[`Did not have at the start: ${kit().filter(x=>(D('kit')||{})[x[1]]===2).map(x=>x[1]).join(', ')}`]:[]),`First build: ${fv('draft').u||''}`,...(HP.used()?[`Supports used: ${HP.used()}`]:[]),`Level: ${L().n}`,`Client: ${isMe()?'Myself':cname()+(D('client')==='own'?' (own client)':'')}`,...(pj().on?[`BrandBuilder project: ${pj().title}`]:[]),`Work: ${D('line')||''}`,`Reflection: ${D('refl')||''}`,`Self-check (1-5): ${CRIT.map(c=>s[c[0]]||'-').join(' / ')}`,`Quiz: ${q.length?Math.max(...q.map(x=>x.s)):0}/10`,`Growth Log: ${lg.length} entries, ${lg.reduce((a,e)=>a+(+(e&&e.mins)||0),0)} minutes`,`Changed after testing: ${D('chg')||''}`].join('\n')}
+function report(){const s=D('self')||{},lg=D('log')||[],q=D('quizLog')||[];const m=must();return [`BUILD: ${m.build}`,...m.files.map((f,i)=>`- ${f[1]}: ${fv(i).u||'MISSING'}`),...(SHORT()?[]:[`- Explains the work (video): ${fv('ex').u||'MISSING'}`,'WHERE TO SEE EACH CHECK',...m.pass.map((t,i)=>`- ${plain(t)} → ${D('ev_'+i)||'MISSING'}`)]),...(kit().some(x=>(D('kit')||{})[x[1]]===2)?[`Did not have at the start: ${kit().filter(x=>(D('kit')||{})[x[1]]===2).map(x=>x[1]).join(', ')}`]:[]),...(SHORT()?[]:[`First build: ${fv('draft').u||''}`]),...(HP.used()?[`Supports used: ${HP.used()}`]:[]),`Level: ${L().n}`,`Client: ${isMe()?'Myself':cname()+(D('client')==='own'?' (own client)':'')}`,...(pj().on?[`BrandBuilder project: ${pj().title}`]:[]),`Work: ${D('line')||''}`,`Reflection: ${D('refl')||''}`,`Self-check (1-5): ${CRIT.map(c=>s[c[0]]||'-').join(' / ')}`,...(hasQ()?[`Quiz: ${q.length?Math.max(...q.map(x=>x.s)):0}/10`]:[]),`Growth Log: ${lg.filter(Boolean).length} entries, ${lg.reduce((a,e)=>a+(+(e&&e.mins)||0),0)} minutes`,...(D('chg')||hasQ()?[`Changed after testing: ${D('chg')||''}`]:[]),...(F?F.report():[])].join('\n')}
 function mountSubmit(el){const g=i=>el.querySelector(i),nm=g('#snm'),sh=g('#sshare'),rf=g('#sref'),msg=g('#smsg');
  nm.value=D('name')||'';nm.oninput=()=>D('name',nm.value);rf.value=D('refl')||'';rf.oninput=()=>D('refl',rf.value);
  const drawSh=()=>{const on=!!D('sshare');sh.classList.toggle('on',on);sh.setAttribute('aria-pressed',on);sh.querySelector('.box').innerHTML=on?I('check'):''};drawSh();sh.onclick=()=>{D('sshare',!D('sshare'));drawSh()};
@@ -588,7 +596,7 @@ function mountSubmit(el){const g=i=>el.querySelector(i),nm=g('#snm'),sh=g('#ssha
   if(!D('sshare'))return bad('Turn on sharing. Then tick the box.',sh);if(rf.value.trim().length<40)return bad('Write a little more. Two sentences or more.',rf);
   const live=linked&&!review;D('submitted',{at:Date.now(),link:fv(0).u,live});delete S.d.approval;if(live)finish('submit',true);
   if(live)sendComplete();flush();render(true);window.scrollTo(0,0)}}
-function sendComplete(){const q=D('quizLog')||[],s=D('submitted')||{};post('pflx_mod_complete',{score:q.length?Math.max(...q.map(x=>x.s))*10:0,finalState:snapshot(),submission:{link:s.link||'',screenshot:'',description:report()}})}
+function sendComplete(){const q=D('quizLog')||[],s=D('submitted')||{};post('pflx_mod_complete',{score:!hasQ()?100:q.length?Math.max(...q.map(x=>x.s))*10:0,finalState:snapshot(),submission:{link:s.link||'',screenshot:'',description:report()}})}
 function summary(){const n=(D('name')||'').trim()||'(no name)',raw=n.toLowerCase()+'|'+S.tier+'|'+pct()+'|'+MOD;let h=5381;for(const c of raw)h=((h<<5)+h+c.charCodeAt(0))>>>0;
  return `${plain(C.t)}\nSTATUS: ${['NOT COMPLETE. Nothing was sent.','NOT COMPLETE. Nothing was sent.','SENT. A host has not said yes yet.','COMPLETE. A host said yes.'][state()]}\nName: ${n}\nProgress: ${pct()}%\n${report()}\nCode: CP-${h.toString(36).toUpperCase().slice(0,6)}`}
 
@@ -599,18 +607,18 @@ const firstOpen=()=>{const i=P.findIndex(p=>!S.done[p.id]&&!p.opt);return i<0?P.
 const reach=i=>review||i<=Math.max(firstOpen(),S.cur+(S.done[(P[S.cur]||{}).id]?1:0))||!!S.done[(P[i]||{}).id];
 function jump(id){const i=P.findIndex(p=>p.id===id);if(i<0)return;S.cur=i;save();stopSay();render();window.scrollTo(0,0);document.getElementById('stage').focus({preventScroll:true})}
 function mark(id){if(S.done[id])return;S.done[id]=true;const p=P.find(x=>x.id===id);if(p&&p.cp&&!(D('cps')||[]).includes(p.cp[0])){D('cps',(D('cps')||[]).concat(p.cp[0]));D('lastCp',p.cp[1]);post('pflx_mod_checkpoint',{checkpointId:p.cp[0],label:p.cp[1]})}
- const q=D('quizLog')||[];post('pflx_mod_progress',{percent:pct()});post('pflx_mod_stat',{stats:[{key:'quiz',label:'Quiz',value:q.length?Math.max(...q.map(x=>x.s)):0,max:10},{key:'growthLog',label:'Growth Log',value:(D('log')||[]).filter((_,i)=>logOk(i)).length,max:L().logs}]});save()}
+ const q=D('quizLog')||[];post('pflx_mod_progress',{percent:pct()});post('pflx_mod_stat',{stats:[...(hasQ()?[{key:'quiz',label:'Quiz',value:q.length?Math.max(...q.map(x=>x.s)):0,max:10}]:[]),{key:'growthLog',label:'Growth Log',value:(D('log')||[]).filter((_,i)=>logOk(i)).length,max:F&&F.logs||L().logs}]});save()}
 function finish(id,quiet){mark(id);if(!quiet)render(true);else bar()}
 /* done without redrawing the page, so typing is never interrupted */
 function finishLive(id){if(S.done[id])return;mark(id);const t=document.getElementById('task');if(t){t.outerHTML=task('',true);document.getElementById('task').classList.add('pop')}bar()}
 function go(i){if(i<0||i>=P.length||!reach(i))return;clearInterval(qTimer);clearInterval(slT);S.cur=i;save();stopSay();render();window.scrollTo(0,0);document.getElementById('stage').focus({preventScroll:true})}
 function bar(){const cp=P[S.cur];S.pid=cp.id;if((cp.opt||cp.auto)&&!S.done[cp.id])mark(cp.id);
- document.getElementById('uname').innerHTML=cp.u?'Phase '+cp.u+'<span class="lvn"> · '+L().n+'</span>':plain(C.t);
- const mm=must(),bn=mm.files.length+1,bd=mm.files.filter((f,i)=>fileOk(i,f[0])).length+(fileOk('ex','video')?1:0);document.getElementById('bcount').textContent=bd+'/'+bn;const pc=pct();document.getElementById('pct').textContent=pc+'%';
+ document.getElementById('uname').innerHTML=cp.u?(cp.g&&F?F.cpName(cp.g):'Phase '+cp.u)+'<span class="lvn"> · '+L().n+'</span>':plain(C.t);
+ const mm=must(),bn=mm.files.length+(SHORT()?0:1),bd=mm.files.filter((f,i)=>fileOk(i,f[0])).length+(!SHORT()&&fileOk('ex','video')?1:0);document.getElementById('bcount').textContent=bd+'/'+bn;const pc=pct();document.getElementById('pct').textContent=pc+'%';
  document.getElementById('track').innerHTML=P.map((p,i)=>`<div class="seg ${S.done[p.id]?'done':''} ${i===S.cur?'cur':''} ${i&&p.u!==P[i-1].u?'ustart':''}"></div>`).join('')+`<div class="head" style="left:calc(${(S.cur+.5)/P.length*100}% - 1.5px)"></div>`;
  const nx=document.getElementById('next'),last=S.cur===P.length-1,ok=S.done[cp.id]||review;nx.disabled=!ok||last;nx.innerHTML=ok?'Next'+I('chevron-right'):I('lock')+'Next';nx.style.visibility=last?'hidden':'visible';
  document.getElementById('back').style.visibility=S.cur?'visible':'hidden';
- document.getElementById('tocList').innerHTML=P.map((p,i)=>`${!i||p.u!==P[i-1].u?`<p class="toch">${p.u?'Phase '+p.u+' · ':''}${UNITS[p.u].name}</p>`:''}<button class="toc ${i===S.cur?'cur':''} ${S.done[p.id]?'d':''}" data-g="${i}" ${reach(i)?'':'disabled'}><span class="st">${I(S.done[p.id]?'circle-check':reach(i)?'circle':'lock')}</span><span>${i+1}. ${p.t}${p.opt?' <span class="mut">optional</span>':''}</span></button>`).join('');
+ document.getElementById('tocList').innerHTML=P.map((p,i)=>`${!i||p.u!==P[i-1].u?`<p class="toch">${p.u?'Phase '+p.u+' · ':''}${UNITS[p.u].name}</p>`:''}${p.g&&F&&p.g!==(P[i-1]||{}).g?`<p class="tocg">${F.ref(p.g)}</p>`:''}<button class="toc ${i===S.cur?'cur':''} ${S.done[p.id]?'d':''}" data-g="${i}" ${reach(i)?'':'disabled'}><span class="st">${I(S.done[p.id]?'circle-check':reach(i)?'circle':'lock')}</span><span>${i+1}. ${p.t}${p.opt?' <span class="mut">optional</span>':''}</span></button>`).join('');
  document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{closeD();go(+b.dataset.g)})}
 function render(pulse){const p=P[S.cur],el=document.getElementById('stage');document.body.style.setProperty('--pagebg','url('+A+BG[p.u]+'.jpg)');document.getElementById('rv').hidden=!review;el.innerHTML=p.html();p.mount&&p.mount(el);bar();if(pulse){const t=document.getElementById('task');t&&t.classList.add('pop')}}
 function stopSay(){try{speechSynthesis.cancel()}catch(e){}}
@@ -640,6 +648,8 @@ document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target
 if(shell){document.addEventListener('click',e=>{if(e.target.closest('[data-nxo]'))openStudio()});
  window.addEventListener('message',e=>{if(e.source!==window.parent||e.origin!==location.origin)return;const m=e.data;if(m&&m.v===1&&m.type==='studio_state'){studio=m.payload;document.querySelectorAll('[data-nxs]').forEach(x=>x.innerHTML=nexIn())}})}
 
+if(C.flow)F=window.PFLX_FLOW({pid:()=>PID,review:()=>review,C,LIB,ALL,UNITS,LV,D,I,S:()=>S,isS,isMe,cname,needs,who,kick,task,done,v,esc,plain,fill,ticks,mountTicks,fieldsPage,mountFields,nexBtn,zoomFig,bindZoom,bindHelm,finishLive,finish,render,save,reveal,tapCard,logOk,logStart,logEnd,mountLogStart,mountLogEnd,helmBox,projNote,level:()=>L().n,at:()=>(P[S.cur]||{}).id});
+
 /* ---------- Core Pathways connection ---------- */
 HP.init({words:PT.map(p=>[p[1],p[2]]),safe:C.safe,save:h=>{S.d.help=Object.assign({},h);save()}});
 function start(){buildPages();if(!reach(S.cur))S.cur=firstOpen();render()}
@@ -648,9 +658,10 @@ if(framed)window.addEventListener('message',e=>{if(e.source!==window.parent)retu
   /* a second init can bring a newer cloud save; take it only when it is further along */
   if(linked&&!(o&&o.done&&Object.keys(o.done).length>Object.keys(S.done).length))return;
   load(o);linked=true;const c=p.context||{};if(LV[c.tier]){S.tier=c.tier;S.locked=true}
-  if(p.player){if(p.player.isHost)review=true;if(!S.d.name&&p.player.brand)S.d.name=p.player.brand}
+  if(p.player){PID=String(p.player.id||p.player.brand||'');if(p.player.isHost)review=true;if(!S.d.name&&p.player.brand)S.d.name=p.player.brand}
   if(p.player&&p.player.id)HP.player(p.player.id,S.d.help);
   start();post('pflx_mod_progress',{percent:pct()})}
+ else if(m.type==='pflx_mod_project'&&F){if(F.projects&&F.projects(p.projects,p.pieces))render()}
  else if(m.type==='pflx_mod_project'){const had=P.some(x=>x.id==='proj'),at=(P[S.cur]||{}).id;PROJ=cleanProj(p.projects);S.pid=at||S.pid;buildPages();
   /* past this page already, or sent: never pull the student back */
   if(!had&&!S.done.proj&&(S.done.client||self&&S.done.spark||D('submitted')))S.done.proj=true;if(!had||at==='proj')render();else bar()}

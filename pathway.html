@@ -3609,10 +3609,11 @@ const PATHWAYS = {
     accent: '#00d4ff',
     nodes: [
       { id: 'pe-intro', title: 'Intro to Entrepreneurship', emoji: '🚀', x: 50, y: 85, status: 'unlocked', desc: 'Begin your entrepreneurship journey. Learn the mindset, tools, and strategies of successful founders.' },
-      { id: 'pe-branding', title: 'Personal Branding', emoji: '🏷️', x: 30, y: 72, status: 'locked', requires: ['pe-intro'], desc: 'Craft your personal brand identity. Define your story, style, and audience reach.' },
+      { id: 'pe-branding', title: 'The Alter Ego', emoji: '🏷️', x: 34, y: 49, status: 'locked', requires: ['pe-intro'], nodeType: 'course', coursePackage: 'modules/pe-branding', taggedBadges: ['Personal Branding (Level 1)'], desc: 'Find out who you are. Turn it into a brand.' },
       { id: 'pe-pitch', title: 'Perfect Pitch', emoji: '🎯', x: 18, y: 58, status: 'locked', requires: ['pe-branding'], desc: 'Master the art of pitching your ideas. Elevator pitches, investor decks, and persuasion.' },
       { id: 'pe-team', title: 'Team Building', emoji: '👥', x: 18, y: 42, status: 'locked', requires: ['pe-pitch'], desc: 'Build and lead a high-performing team. Communication, delegation, and culture.' },
       { id: 'pe-digital-citizen', title: 'Digital Citizen & Age of Tech', emoji: '🌐', x: 50, y: 56, status: 'locked', requires: ['pe-branding'], desc: 'Navigate the digital world responsibly. Ethics, media literacy, and digital footprints.' },
+      { id: 'pe-brandbuilder', title: 'BrandBuilder', emoji: '🤝', x: 50, y: 49, status: 'locked', requires: ['pe-branding'], nodeType: 'course', coursePackage: 'modules/pe-brandbuilder', taggedBadges: ['Critical Thinker'], desc: 'Meet a client. Find out what they need.' },
       { id: 'pe-video-ad', title: 'Brand Video Ad Dev', emoji: '🎬', x: 42, y: 40, status: 'locked', requires: ['pe-digital-citizen'], desc: 'Create professional brand video advertisements using modern production techniques.' },
       { id: 'pe-exhibit', title: 'Exhibit Design', emoji: '🏛️', x: 55, y: 28, status: 'locked', requires: ['pe-video-ad'], desc: 'Design immersive exhibition experiences. Spatial design, visitor flow, and storytelling.' },
       { id: 'pe-portfolio', title: 'Portfolio Development', emoji: '📁', x: 72, y: 56, status: 'locked', requires: ['pe-digital-citizen'], desc: 'Build a professional portfolio showcasing your skills, projects, and growth.' },

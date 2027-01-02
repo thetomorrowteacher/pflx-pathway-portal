@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 3,
+  "moduleId": "pe-feedforward",
+  "moduleType": "course",
+  "name": "FeedForward",
+  "subtitle": "Let 4 people try your build. Make it better each time.",
+  "version": "1.0.0",
+  "protocolVersion": 1,
+  "saveVersion": 1,
+  "framework": "FLX",
+  "description": "You make your build better with help from 4 testers.",
+  "needs": [
+    {
+      "name": "A computer or Chromebook",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "Nexus Studio",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "Google Drive",
+      "must": true,
+      "main": false
+    },
+    {
+      "name": "Canva",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "Someone to test your work",
+      "must": true,
+      "main": false
+    },
+    {
+      "name": "Paper and a pencil",
+      "must": false,
+      "main": true
+    }
+  ],
+  "estimatedMinutes": 150,
+  "capabilities": {
+    "progress": true,
+    "stats": true,
+    "checkpoints": true,
+    "coop": false,
+    "submission": true,
+    "hostDashboard": true
+  },
+  "mcLink": null,
+  "templateProject": "feedforward",
+  "suggestedReward": {
+    "xc": 0,
+    "badgeIds": [
+      "Resilient Learner"
+    ]
+  },
+  "taskCriteria": [
+    {
+      "id": "tc1",
+      "label": "4 people tested my build.",
+      "scale": "1-5",
+      "required": true
+    },
+    {
+      "id": "tc2",
+      "label": "I can show what I changed after a test.",
+      "scale": "1-5",
+      "required": true
+    },
+    {
+      "id": "tc3",
+      "label": "My Growth Log shows what changed each time.",
+      "scale": "1-5",
+      "required": true
+    },
+    {
+      "id": "tc4",
+      "label": "My work is clear and finished.",
+      "scale": "1-5",
+      "required": true
+    }
+  ],
+  "structure": {
+    "tiers": {
+      "starter": {
+        "name": "Starter",
+        "estimatedMinutes": 150,
+        "suggestedReward": {
+          "xc": 0,
+          "badgeIds": [
+            "Resilient Learner"
+          ]
+        }
+      },
+      "novice": {
+        "name": "Novice",
+        "estimatedMinutes": 150,
+        "suggestedReward": {
+          "xc": 0,
+          "badgeIds": [
+            "Resilient Learner"
+          ]
+        }
+      },
+      "pro": {
+        "name": "Pro",
+        "estimatedMinutes": 150,
+        "suggestedReward": {
+          "xc": 0,
+          "badgeIds": [
+            "Resilient Learner"
+          ]
+        }
+      }
+    },
+    "phases": [
+      {
+        "id": "feedforward.t1",
+        "title": "One full round with 4 testers",
+        "checkpoint": "feedforward.t1",
+        "project": "FeedForward",
+        "growthLogSessions": 1
+      }
+    ]
+  }
+}

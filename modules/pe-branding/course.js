@@ -2,6 +2,254 @@
 window.COURSE={
  "pw": "Professional Entrepreneur",
  "id": "pe-branding",
+ "flow": "guide",
+ "part": "alterego",
+ "guide": {
+  "project": "alter-ego",
+  "own": [
+   "T1",
+   "T2"
+  ],
+  "links": {
+   "portfolio": "https://www.canva.com/design/DAHRff57HDw/11Zx6zoAvCgOhC8q4VpAiA/view?mode=preview",
+   "forge": "https://gemini.google.com/gem/b3f8b96ef0e5",
+   "bbvideo": "https://youtu.be/aKzcVQe1Avs?t=104",
+   "bbdone": "https://drive.google.com/file/d/1b8A7aFW5lC73jjIxM3Hx3lUo1LLo-Unp/view",
+   "briefing": "https://docs.google.com/presentation/d/e/2PACX-1vQ72bPxm9Kn5lMdnE4g_Tf1evJn3ZcV7yW7zj4U9HdlRwOwahnOZZ0fa0Wl9tEgl40GlRA8JNQwL23S/pub",
+   "clientcall": "https://gemini.google.com/gem/1lHxVbRQKPZKU7iJrimTMvNiOCmCgVeYp",
+   "logovideo": "https://www.youtube.com/watch?v=RBTiTcHm_ac&t=17s",
+   "profile": "https://canva.link/g3swbn7quo6ywr4",
+   "sparklab": "https://pflxsparklab.my.canva.site/",
+   "form": "https://canva.link/6vwh7opmw3fzubf",
+   "thinktable": "https://gemini.google.com/gem/008e61cf5816",
+   "protodev": "https://gemini.google.com/gem/13hACoHOicvsImpHROFAjDKWCJTNYTqs-",
+   "feedforward": "https://drive.google.com/file/d/1LHRX_Doaf0BB-k6u7mJ8RGsnfvOw0Vjb/view"
+  },
+  "ai": {
+   "forge": {
+    "n": "Character Forge",
+    "ic": "theater",
+    "d": "It turns your traits into a character.",
+    "u": "forge",
+    "gem": 1,
+    "in": [
+     "alterego"
+    ]
+   },
+   "clientcall": {
+    "n": "ClientCall",
+    "ic": "message-circle",
+    "d": "Talk to your client. Ask what they need.",
+    "u": "clientcall",
+    "gem": 1,
+    "in": [
+     "brandbuilder"
+    ]
+   },
+   "thinktable": {
+    "n": "ThinkTable",
+    "ic": "lightbulb",
+    "d": "It helps your team make bad ideas good.",
+    "u": "thinktable",
+    "gem": 1,
+    "in": [
+     "sparklab"
+    ]
+   },
+   "protodev": {
+    "n": "ProtoDev",
+    "ic": "wrench",
+    "d": "Your build coach. It makes your Build Map.",
+    "u": "protodev",
+    "gem": 1,
+    "in": [
+     "workshop",
+     "feedforward",
+     "exhibit"
+    ]
+   },
+   "feedforward": {
+    "n": "FeedForward",
+    "ic": "users",
+    "d": "It helps you ask testers good questions. Put the file in your AI chat.",
+    "u": "feedforward",
+    "b": "Get the FeedForward file",
+    "in": [
+     "feedforward"
+    ]
+   }
+  },
+  "seasons": [
+   [
+    "Season 1",
+    [
+     [
+      "Alpha",
+      "Beta",
+      "The Alter Ego"
+     ],
+     [
+      "Gamma",
+      "Epsilon",
+      "The Digital Citizen"
+     ]
+    ]
+   ],
+   [
+    "Season 2",
+    [
+     [
+      "Zeta",
+      "",
+      "BrandBuilder"
+     ],
+     [
+      "Theta",
+      "Iota",
+      "SparkLab"
+     ],
+     [
+      "Kappa",
+      "Lambda",
+      "Pitch Stage"
+     ]
+    ]
+   ],
+   [
+    "Season 3",
+    [
+     [
+      "Nu",
+      "Pi",
+      "Developer’s Workshop 1"
+     ],
+     [
+      "Rho",
+      "",
+      "FeedForward"
+     ],
+     [
+      "Sigma",
+      "",
+      "Developer’s Workshop 2, Part 1"
+     ]
+    ]
+   ],
+   [
+    "Season 4",
+    [
+     [
+      "Tau",
+      "Chi",
+      "Developer’s Workshop 2, Part 2"
+     ],
+     [
+      "Xi",
+      "Omega",
+      "Creator’s Showdown"
+     ],
+     [
+      "Omega",
+      "",
+      "Final Reload"
+     ]
+    ]
+   ]
+  ],
+  "cps": [
+   {
+    "id": "T1",
+    "t": "alter-ego.t1",
+    "l": "Alpha",
+    "p": "The Alter Ego",
+    "n": "Character"
+   },
+   {
+    "id": "T2",
+    "t": "alter-ego.t2",
+    "l": "Beta",
+    "p": "The Alter Ego",
+    "n": "Brand Board"
+   },
+   {
+    "id": "T3",
+    "t": "brandbuilder-1.t1",
+    "l": "Zeta",
+    "p": "BrandBuilder",
+    "n": "Client Profile and Empathy Map"
+   },
+   {
+    "id": "T4",
+    "t": "sparklab.t1",
+    "l": "Theta",
+    "p": "SparkLab",
+    "n": "3 Rounds form"
+   },
+   {
+    "id": "T5",
+    "t": "sparklab.t2",
+    "l": "Iota",
+    "p": "SparkLab",
+    "n": "Project Development Infographic"
+   },
+   {
+    "id": "T6",
+    "t": "developers-workshop-1.t1",
+    "l": "Nu",
+    "p": "Developer’s Workshop 1",
+    "n": "Start building",
+    "s": 3
+   },
+   {
+    "id": "T7",
+    "t": "developers-workshop-1.t2",
+    "l": "Omicron",
+    "p": "Developer’s Workshop 1",
+    "n": "Keep building",
+    "s": 3
+   },
+   {
+    "id": "T8",
+    "t": "developers-workshop-1.t3",
+    "l": "Pi",
+    "p": "Developer’s Workshop 1",
+    "n": "First version",
+    "s": 3
+   },
+   {
+    "id": "T9",
+    "t": "feedforward.t1",
+    "l": "Rho",
+    "p": "FeedForward",
+    "n": "One full round with 4 testers",
+    "s": 1
+   },
+   {
+    "id": "T10",
+    "t": "developers-workshop-2.t1",
+    "l": "Sigma",
+    "p": "Developer’s Workshop 2",
+    "n": "Exhibit Plan",
+    "s": 3
+   },
+   {
+    "id": "T11",
+    "t": "developers-workshop-2.t2",
+    "l": "Tau",
+    "p": "Developer’s Workshop 2",
+    "n": "Posters",
+    "s": 3
+   },
+   {
+    "id": "T12",
+    "t": "developers-workshop-2.t3",
+    "l": "Chi",
+    "p": "Developer’s Workshop 2",
+    "n": "Exhibit Ready",
+    "s": 1
+   }
+  ]
+ },
  "t": "Personal Branding: The Alter Ego Project",
  "lead": "Find out who you are. Turn it into a brand.",
  "ic": "fingerprint",
