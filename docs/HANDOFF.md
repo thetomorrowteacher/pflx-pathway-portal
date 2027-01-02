@@ -20043,7 +20043,8 @@ The Archive token set is now available locally alongside the Evo tokens: eight e
 - SUBMISSIONS FIXED: a finished module used to post pflx_module_completion, which was saved only in the player's own browser (Console approvals are not a cloud collection), so hosts never saw it. pathway.html `pflxModuleSubs` now writes to the shared cloud `submissions` row (module:true), reads each write back, retries when offline, and tells the open module when a host answers. An approved module is never queued or paid twice.
 - pflx-platform preview.html: node submissions show in Approvals as soon as they arrive (realtime too), update when sent again, and close on other hosts' devices once answered. The answer is stamped on a fresh copy of the row.
 - REWARDS: nothing pays until a host approves (type node_submission in the Approvals Queue).
--- ADDED 2027-01-01 (module content only, no PFLX_PATCH bump): Storybuilding teaches the story loop (Stakes, Big question, Head fake, Rehook; same names as the Nexus Studio Writing Room). Pages `loop`, `loopgame` (Starter/Novice) and `loopbuild` in `modules/storybuilding-nexus/lesson.html`; 1 loop for Starter, 2 chained loops for Novice/Pro, up to 4. The loops go into the host report. Students who had already planned their story see these pages as optional.
+- ADDED 2027-01-01 (module content only, no PFLX_PATCH bump): Storybuilding teaches the story loop (Stakes, Big question, Head fake, Rehook; same names as the Nexus Studio Writing Room). Pages `loop`, `loopgame` (Starter/Novice) and `loopbuild` in `modules/storybuilding-nexus/lesson.html`; 1 loop for Starter, 2 chained loops for Novice/Pro, up to 4. The loops go into the host report. Students who had already planned their story see these pages as optional.
+- ADDED 2027-01-01 (module content only, no PFLX_PATCH bump): new module `modules/gd-scene`, Game Scene in 8 Steps (cloth, procedural geometry, rigged character, PBR, emissive, fog, rain, reflections). The engine shows a page `layers` when a course has `layers`; it draws the scene with `modules/core/scene8.js` (source and build steps in `scripts/modules/scene8/`), with still pictures as the fallback. Scene and character are original. Nexus Studio has no Rain look, so the lesson turns the fountain upside down. Not on the live map until Ennis says yes.
 - Verified: 58 modules x 3 levels start to finish in a browser with a mock video player, Storybuilding, all host guides at 1280 and 390, sidebar with a real Nexus build. NOT tested: real YouTube playback, a real signed-in submission.
 - BACKLOG: Growth Log is copied into Helm by the student (Helm's log runs on a school Sheet); Digital Animation and Animated Adventure require each other.
 
@@ -20086,3 +20087,11 @@ The Archive token set is now available locally alongside the Evo tokens: eight e
 - SIGN-IN: merged on top of v1.333. No sign-in or save file changed.
 - Verified: all nine modules played to the end as Starter, two as Pro at phone width; `player-saves` and `my-path` tests pass. NOT tested: a real student account.
 - UNDO: remove the `deck` fields and run `node scripts/modules/build.mjs`.
+
+## PATCH PLATFORM v1.336 — GAME SCENE IN 8 STEPS, a new Game Designer module (Jan 2 2027, Ennis)
+- WHAT PLAYERS SEE: a new node, Game Scene in 8 Steps, near Unreal Engine on the Game Designer map. Players build one game scene, adding one thing at a time. 200 XC and the Innovative Creator badge after approval.
+- HOW: `modules/gd-scene` (course in `scripts/modules/courses/game-designer.js`, scene drawing in `modules/core/scene8.js`).
+- SIGN-IN: merged on top of v1.335. No sign-in or save file changed.
+- DATA: one node added to app_data `pathway_game-designer`. Backup in `pflx_private.app_data_archive`, key `backup_v336_pathway_game-designer`.
+- Verified: played to the end at all three levels, and at phone width; `player-saves` and `my-path` tests pass. NOT tested: a real student account.
+- UNDO: remove the node from the map row; the module files can stay.

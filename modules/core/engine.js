@@ -120,6 +120,23 @@ const ALL=[
 
 ...(VIDS.v1?[{id:'v1',u:1,opt:'pro',t:'Video: '+VIDS.v1.short,say:'Watch the video. It stops and asks you a question. Answer it to keep watching.',html(){return videoPage('v1',VIDS.v1,'Learn')},mount(el){mountVideoPage(el,'v1')}}]:[]),
 
+...(C.layers?[{id:'layers',u:1,t:'One scene, 8 steps',say:'Watch one game scene get better. Tap Add the next step. '+C.layers.map((l,i)=>(i?PT[i-1][1]+': ':'')+l).join(' '),
+ html(){const n=Math.min((D('layers')||[]).length,8);return `${kick('layers','Learn')}<h2>One scene, 8 steps</h2><p class="lead">Every step adds one thing. Look for what changes.</p>${task('Add all 8 steps',done('layers'))}
+ <div id="scnW"><div class="scn" id="scn"><img id="scnI" alt=""></div>
+ <div class="card scnc"><div id="scnT" aria-live="polite"></div><button class="btn pri" id="scnN"></button></div></div>
+ <div class="chips" role="group" aria-label="Go to a step">${C.layers.map((_,i)=>`<button class="chip num" data-ly="${i}" aria-label="${i?'Step '+i+': '+PT[i-1][1]:'Start: plain blocks'}">${i||I('box')}</button>`).join('')}</div>
+ <details class="more"><summary>${I('book-open')}Read the 8 steps</summary><ol>${PT.map((x,i)=>`<li><b>${x[1]}</b>: ${C.layers[i+1]}</li>`).join('')}</ol></details>`},
+ mount(el){const q=x=>el.querySelector(x),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;let n=done('layers')?8:Math.max(0,...(D('layers')||[]));
+  const show=k=>{n=k;q('#scnI').src=A+'scene8-'+n+'.jpg';q('#scnI').alt=(n?'Step '+n+', '+PT[n-1][1]:'Plain blocks')+': '+C.layers[n];scene&&scene.set(n);
+   q('#scnT').innerHTML=`<span class="mut">${n?'Step '+n+' of 8':'Start'}</span><p class="big">${n?PT[n-1][1]:'Plain blocks'}</p><p>${C.layers[n]}</p>`;
+   q('#scnN').innerHTML=n<8?I('plus')+'Add the next step':I('rotate-ccw')+'Start again';
+   el.querySelectorAll('[data-ly]').forEach(b=>{const i=+b.dataset.ly;b.classList.toggle('right',i>0&&(D('layers')||[]).includes(i));b.classList.toggle('now',i===n);b.setAttribute('aria-pressed',i===n)});
+   };
+  const to=k=>{const s=D('layers')||[];if(k&&!s.includes(k))D('layers',[...s,k]);show(k);q('#scnW').scrollIntoView({block:'center',behavior:calm?'auto':'smooth'});if((D('layers')||[]).length===8)finishLive('layers')};
+  show(n);q('#scnN').onclick=()=>to(n<8?n+1:0);el.querySelectorAll('[data-ly]').forEach(b=>b.onclick=()=>to(+b.dataset.ly));
+  const box=q('#scn'),start=()=>{if(!box.isConnected||scene)return;try{scene=window.PFLX_SCENE8.mount(box,{still:calm,step:n})}catch(e){const c=box.querySelector('canvas');c&&c.remove()}};
+  if(window.PFLX_SCENE8)start();else{const s=document.createElement('script');s.src=window.PFLX_CORE+'scene8.js';s.onload=start;document.head.append(s)}}}]:[]),
+
 {id:'match',u:1,t:'Game: match the words',say:'Memory game. Match each word with its meaning. '+PT.map(p=>p[1]+': '+plain(p[2])+'.').join(' '),
  html(){return `${kick('puzzle','Game')}<h2>${Cap(C.parts.n)}</h2><p class="lead">Turn over 2 cards. Match the word and its meaning.</p>${task(`Find all ${MT.length} pairs`,done('match'))}<div class="mem" id="mem"></div>
  <details class="more"><summary>${I('book-open')}Read the words first</summary><ul>${PT.map(p=>`<li><b>${p[1]}</b>: ${p[2]}</li>`).join('')}</ul></details>${C.credit?`<p class="mut" style="margin-top:14px">${C.credit}</p>`:''}`},
@@ -463,7 +480,8 @@ function bar(){const cp=P[S.cur];S.pid=cp.id;if((cp.opt||cp.auto)&&!S.done[cp.id
  document.getElementById('back').style.visibility=S.cur?'visible':'hidden';
  document.getElementById('tocList').innerHTML=P.map((p,i)=>`${!i||p.u!==P[i-1].u?`<p class="toch">${p.u?'Phase '+p.u+' · ':''}${UNITS[p.u].name}</p>`:''}<button class="toc ${i===S.cur?'cur':''} ${S.done[p.id]?'d':''}" data-g="${i}" ${reach(i)?'':'disabled'}><span class="st">${I(S.done[p.id]?'circle-check':reach(i)?'circle':'lock')}</span><span>${i+1}. ${p.t}${p.opt?' <span class="mut">optional</span>':''}</span></button>`).join('');
  document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{closeD();go(+b.dataset.g)})}
-function render(pulse){const p=P[S.cur],el=document.getElementById('stage');document.body.style.setProperty('--pagebg','url('+A+BG[p.u]+'.jpg)');document.getElementById('rv').hidden=!review;el.innerHTML=p.html();p.mount&&p.mount(el);bar();if(pulse){const t=document.getElementById('task');t&&t.classList.add('pop')}}
+let scene=null;
+function render(pulse){if(scene){scene.dispose();scene=null}const p=P[S.cur],el=document.getElementById('stage');document.body.style.setProperty('--pagebg','url('+A+BG[p.u]+'.jpg)');document.getElementById('rv').hidden=!review;el.innerHTML=p.html();p.mount&&p.mount(el);bar();if(pulse){const t=document.getElementById('task');t&&t.classList.add('pop')}}
 function stopSay(){try{speechSynthesis.cancel()}catch(e){}}
 document.getElementById('say').onclick=()=>{try{stopSay();const u=new SpeechSynthesisUtterance(P[S.cur].say);u.lang='en-US';u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
 document.getElementById('next').onclick=()=>go(S.cur+1);document.getElementById('back').onclick=()=>go(S.cur-1);
