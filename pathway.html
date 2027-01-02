@@ -6698,7 +6698,7 @@ var pflxMyPath = (function () {
   }
   function readWork() {
     var w = pflxPlayer().key;
-    if (!w || off() || !window._supabase) return Promise.resolve();
+    if (!pflxPlayer().id || off() || !window._supabase) return Promise.resolve();
     return window._supabase.from('module_saves').select('node_id, tier, pct:save_state->progressPct').eq('player_id', w.slice(0, 60)).then(function (res) {
       if (!res || res.error || !Array.isArray(res.data) || pflxPlayer().key !== w) return;
       loadWork();
@@ -9530,12 +9530,60 @@ function showLaunchOverlay(node) {
         }
 
         var CLOUD_SAVE_CTX = {
-          player_id: pflxPlayer().key.slice(0, 60),
+          player_id: pflxPlayer().id.slice(0, 60),   // the account id only: the cloud refuses a save under a brand name
           node_id:   node.id,
           module_id: node.moduleId || node.id,
           tier:      _resolveTier()
         };
         var moduleSaveKey = 'pflx_modsave_' + _slot + '_' + CLOUD_SAVE_CTX.tier;   // phase-based Module Save Slot
+        if (!CLOUD_SAVE_CTX.player_id && pflxPlayer().brand && typeof pflxSpaceToast === 'function') pflxSpaceToast('Sign in again. Your work is only saved on this computer now.');
+
+        // ── The player's BrandBuilder project ──
+        // BrandBuilder modules keep a `project` inside their own save. Courses that
+        // the player links to it keep a `piece` (title, link, status) in theirs.
+        // Only this player's own saves are read. Nothing new is stored here.
+        function _sendProjects() {
+          var w = pflxPlayer(), found = [];
+          function add(nodeId, st) {
+            if (!st || typeof st !== 'object') return;
+            if (st.project && st.project.id) found.push({ project: st.project });
+            if (st.piece && st.piece.project) found.push({ piece: Object.assign({}, st.piece, { node: nodeId }) });
+          }
+          function send() {
+            var pr = {}, pc = {};
+            found.sort(function (a, b) { return ((b.project || b.piece).at || 0) - ((a.project || a.piece).at || 0); });
+            found.forEach(function (f) {
+              if (f.project) {   // several modules share one project: newest answer first, older ones fill the gaps
+                var o = pr[f.project.id] || (pr[f.project.id] = Object.assign({}, f.project));
+                // client and its details come from one save, never mixed
+                if (o.client === f.project.client && o.ownname === f.project.ownname) Object.keys(f.project).forEach(function (k) { if (o[k] === undefined || o[k] === '') o[k] = f.project[k]; });
+              } else if (!pc[f.piece.node]) {
+                pc[f.piece.node] = Object.assign({}, f.piece, { link: /^https:\/\//.test(f.piece.link || '') ? f.piece.link : '' });
+              }
+            });
+            var out = { projects: Object.keys(pr).map(function (k) { return pr[k]; }), pieces: Object.keys(pc).map(function (k) { return pc[k]; }) };
+            if (!out.projects.length && !out.pieces.length) return;
+            try { courseFrame.contentWindow.postMessage({ v: 1, type: 'pflx_mod_project', payload: out }, '*'); } catch (e) {}
+          }
+          if (!w.key) return;
+          try {
+            Object.keys(localStorage).forEach(function (k) {
+              var m = k.indexOf('pflx_modsave_') === 0 && k.match(/_(starter|novice|pro)$/), tail = m && '_' + w.key + m[0];
+              if (!m || k.slice(-tail.length) !== tail) return;
+              try { add(k.slice(13, -tail.length), JSON.parse(localStorage.getItem(k))); } catch (e) {}
+            });
+          } catch (e) {}
+          send();
+          if (!CLOUD_SAVES_ENABLED || !window._supabase || !CLOUD_SAVE_CTX.player_id) return;
+          window._supabase.from('module_saves').select('node_id, project:save_state->project, piece:save_state->piece')
+            .eq('player_id', CLOUD_SAVE_CTX.player_id).or('save_state->project.not.is.null,save_state->piece.not.is.null')
+            .then(function (res) {
+              if (!res || res.error || !Array.isArray(res.data)) { _modLog('projects not read', res && res.error); return; }
+              if (pflxPlayer().id.slice(0, 60) !== CLOUD_SAVE_CTX.player_id) return;
+              res.data.forEach(function (r) { add(r.node_id, r); });
+              if (res.data.length) send();
+            }, function () {});
+        }
 
         // Wire the launch-overlay tier picker. Highlights the current choice;
         // clicking a different tier persists it, updates CLOUD_SAVE_CTX so
@@ -9606,9 +9654,15 @@ function showLaunchOverlay(node) {
         function _cloudUpsertModuleSave(state) {
           if (!window._supabase || !CLOUD_SAVE_CTX.player_id) return;
           if (!CLOUD_SAVES_ENABLED || _cloudRead !== 'ok') { _cloudNext = state; _cloudLoad(); return; }
-          window._supabase.from('module_saves')
-            .upsert(Object.assign({}, CLOUD_SAVE_CTX, { save_state: state || {}, updated_at: new Date().toISOString() }), { onConflict: 'player_id,node_id,tier' })
-            .then(function (res) { _modLog(res && res.error ? 'cloud save error' : 'cloud save OK', res && res.error); },
+          // An older tab must not wipe a newer BrandBuilder project: the newest one stays.
+          var _pr = state && state.project, _ask = !_pr ? Promise.resolve(null) : window._supabase.from('module_saves').select('project:save_state->project')
+            .eq('player_id', CLOUD_SAVE_CTX.player_id).eq('node_id', CLOUD_SAVE_CTX.node_id).eq('tier', CLOUD_SAVE_CTX.tier).maybeSingle();
+          _ask.then(function (r) {
+            var old = r && r.data && r.data.project;
+            if (old && (old.at || 0) > (_pr.at || 0)) state = Object.assign({}, state, { project: old });
+            return window._supabase.from('module_saves')
+              .upsert(Object.assign({}, CLOUD_SAVE_CTX, { save_state: state || {}, updated_at: new Date().toISOString() }), { onConflict: 'player_id,node_id,tier' });
+          }).then(function (res) { _modLog(res && res.error ? 'cloud save error' : 'cloud save OK', res && res.error); },
                   function (e) { _modLog('cloud save failed', e); });
         }
         _cloudLoad();
@@ -9791,6 +9845,7 @@ function showLaunchOverlay(node) {
                   }
                 }, '*');
                 _cloudInitDelivered = true;
+                try { _sendProjects(); } catch (e4) { _modLog('projects not read', e4); }
                 pflxModuleSubs.watch(node.id, function (r) {
                   if (window._pflxCourseProgressHandler === null) return;
                   courseFrame.contentWindow.postMessage({ v: 1, type: 'pflx_mod_approval_result', payload: r }, '*');

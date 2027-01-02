@@ -247,3 +247,6 @@ body.deck{background-image:linear-gradient(180deg,rgba(4,10,24,.12),rgba(4,10,24
 .dktx{display:none}.foreign .dktx:has(.tr){display:block;font-size:.6em;margin-top:8px}
 [data-langs] .chips{justify-content:center}
 .fo{display:none;margin:-8px 0 20px}.foreign .fo{display:block}
+/* BrandBuilder project */
+.pjc{display:flex;flex-direction:column;gap:8px;margin:0}.pjc.good{border-color:var(--good)}.pjc dl{margin:4px 0}.pjc dt{color:var(--mute);font-size:15px}.pjc dd{margin:0 0 8px;overflow-wrap:anywhere}.pjc .btn{margin-top:auto;align-self:flex-start}
+.pjn{display:flex;gap:12px;align-items:flex-start;margin:0 0 16px}.pjn svg{flex:none;width:24px;height:24px;color:rgb(var(--fr))}
