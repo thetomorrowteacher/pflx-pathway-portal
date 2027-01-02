@@ -4,6 +4,7 @@
 <!-- Reality Warp skins from PFLX (PFLX patch 313) -->
 <script src="https://thetomorrowteacher.github.io/tttps-hub/pflx-skin.js" data-app="pathways" async></script>
   <meta charset="UTF-8">
+<script src="/pflx-db-pass.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- ═══════════════════════════════════════════════════════════════════
        PFLX PLATFORM SSO — IMMEDIATE REDIRECT
@@ -68,6 +69,7 @@
     const SUPABASE_URL = 'https://hyxiagexyptzvetqjmnj.supabase.co';
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh5eGlhZ2V4eXB0enZldHFqbW5qIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQwODM4MTYsImV4cCI6MjA4OTY1OTgxNn0.hqHVlRu775dZfJrKxSFMNEPhANu5EFm7gJpaJ3RnbnY';
     const _supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    if (window.pflxDbPass) window.pflxDbPass.bind(_supabase);
   </script>
   <style>
     :root {
