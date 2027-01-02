@@ -178,6 +178,14 @@ window.COURSE={
     "English",
     "HTML"
    ]
+  ],
+  [
+   "Your game shows 12 fps. What do you do?",
+   [
+    "Use fewer parts",
+    "Add more parts",
+    "Make the level bigger"
+   ]
   ]
  ],
  "nx": [
@@ -214,6 +222,16 @@ window.COURSE={
   ],
   "blocks",
   "js",
+  [
+   "fps",
+   "Make it run smoothly",
+   "A slow game is hard to play.",
+   [
+    "Tap <b>Gizmos</b>. Tap <b>Stats</b>. Find the number next to <b>fps</b>.",
+    "fps means pictures in 1 second. 30 or more is good.",
+    "Under 30? Delete parts that players never see."
+   ]
+  ],
   "arcade"
  ],
  "n": [
@@ -226,6 +244,7 @@ window.COURSE={
   "A trigger that opens or starts something.",
   "Danger, checkpoints and a way to win.",
   "You read the JavaScript and change one number.",
+  "Your game runs at 30 fps or more.",
   "You also open Unity and finish the first tutorial."
  ],
  "vid": "game",

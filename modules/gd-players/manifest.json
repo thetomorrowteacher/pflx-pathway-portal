@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 3,
+  "moduleId": "gd-players",
+  "moduleType": "course",
+  "name": "Know Your Players",
+  "subtitle": "Learn what players feel, what numbers show, and how to sell in a fair way.",
+  "version": "1.0.0",
+  "protocolVersion": 1,
+  "saveVersion": 1,
+  "framework": "FLX",
+  "description": "You test a game with 3/5/8 or more players, fix one thing, and design a fair shop.",
+  "estimatedMinutes": 90,
+  "capabilities": {
+    "progress": true,
+    "stats": true,
+    "checkpoints": true,
+    "coop": false,
+    "submission": true,
+    "hostDashboard": true
+  },
+  "mcLink": null,
+  "suggestedReward": {
+    "xc": 200,
+    "badgeIds": [
+      "Critical Thinker"
+    ]
+  },
+  "taskCriteria": [
+    {
+      "id": "tc1",
+      "label": "I tested with real players and used numbers to change one thing.",
+      "scale": "1-5",
+      "required": true
+    },
+    {
+      "id": "tc2",
+      "label": "My shop is fair. Prices are clear and there is no pressure.",
+      "scale": "1-5",
+      "required": true
+    },
+    {
+      "id": "tc3",
+      "label": "In my video, I explain my work with my voice.",
+      "scale": "1-5",
+      "required": true
+    },
+    {
+      "id": "tc4",
+      "label": "My work is clear and finished.",
+      "scale": "1-5",
+      "required": true
+    }
+  ],
+  "structure": {
+    "tiers": {
+      "starter": {
+        "name": "Starter",
+        "estimatedMinutes": 120,
+        "suggestedReward": {
+          "xc": 200,
+          "badgeIds": [
+            "Critical Thinker"
+          ]
+        }
+      },
+      "novice": {
+        "name": "Novice",
+        "estimatedMinutes": 90,
+        "suggestedReward": {
+          "xc": 200,
+          "badgeIds": [
+            "Critical Thinker"
+          ]
+        }
+      },
+      "pro": {
+        "name": "Pro",
+        "estimatedMinutes": 60,
+        "suggestedReward": {
+          "xc": 200,
+          "badgeIds": [
+            "Critical Thinker"
+          ]
+        }
+      }
+    },
+    "phases": [
+      {
+        "id": "phase-1",
+        "title": "Empathy, Define, Ideate",
+        "checkpoint": "alpha"
+      },
+      {
+        "id": "phase-2",
+        "title": "Prototype and Test",
+        "checkpoints": [
+          "beta",
+          "gamma"
+        ]
+      },
+      {
+        "id": "phase-3",
+        "title": "Exhibition",
+        "checkpoint": "delta"
+      }
+    ]
+  }
+}

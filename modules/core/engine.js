@@ -201,7 +201,7 @@ const ALL=[
 
 {id:'test',u:2,t:'Test it',say:'Test your work. Show it to a tester. Do not explain it. Then write what works and what is not clear.',
  html(){const n=L().tests;return `${kick('users','FeedForward · Test')}<h2>Show it to ${n===1?'a tester':n+' testers'}</h2><p class="lead">${C.test||`Let them try your ${C.noun}. Do not explain it. Then ask.`}</p>${task(n===1?'Fill in 1 Tester Card':`Fill in ${n} Tester Cards`,done('test'))}
- ${Array.from({length:n},(_,i)=>`<div class="card" style="margin-bottom:14px"><b class="big">Tester ${i+1}</b>${fieldsPage('test',[{k:'t'+i+'w',l:'What works?'},{k:'t'+i+'c',l:'What is not clear?'},{k:'t'+i+'m',l:'What is missing?'}])}</div>`).join('')}`},
+ ${Array.from({length:n},(_,i)=>`<div class="card" style="margin-bottom:14px"><b class="big">Tester ${i+1}</b>${fieldsPage('test',[{k:'t'+i+'w',l:'What works?'},{k:'t'+i+'c',l:'What is not clear?'},{k:'t'+i+'m',l:'What is missing?'},...(C.feel?[{k:'t'+i+'f',l:C.feel}]:[])])}</div>`).join('')}`},
  mount(el){mountFields(el,'test',[...el.querySelectorAll('[data-f]')].map(i=>i.dataset.f))}},
 
 {id:'revise',u:2,t:'Make it better',cp:['gamma','Gamma: tested and improved'],say:'Pick one thing to change. Change it in Nexus Studio. Then tell us why it is better.',

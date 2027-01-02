@@ -12,7 +12,7 @@ window.COURSE={
  "make": "You design a digital board game with {n} or more spaces.",
  "eg": "Players share clean water and race to save the reef.",
  "parts": {
-  "n": "5 parts of a great game",
+  "n": "6 parts of a great game",
   "i": [
    [
     "user",
@@ -67,6 +67,17 @@ window.COURSE={
      "The story",
      "The sounds",
      "The art"
+    ]
+   ],
+   [
+    "users",
+    "Player type",
+    "What a player loves to do",
+    "Who is your game for?",
+    [
+     "Explorers find secrets",
+     "Champions love to win",
+     "Friends love to play together"
     ]
    ]
   ]
@@ -132,6 +143,14 @@ window.COURSE={
     "Write them in 3 short steps",
     "Write 3 more pages",
     "Say nothing"
+   ]
+  ],
+  [
+   "Your players love secrets. Your game has only a race.",
+   [
+    "Hide secret cards on the board",
+    "Make the race longer",
+    "Find new players"
    ]
   ]
  ],
@@ -211,7 +230,7 @@ window.COURSE={
  ],
  "pro": [
   "{n} or more spaces and 12 or more cards.",
-  "Use all 5 parts of a great game.",
+  "Use all 6 parts of a great game.",
   "A real choice on every turn.",
   "Rules that fit on one page.",
   "You played it 2 times and changed it."
@@ -221,7 +240,8 @@ window.COURSE={
   "canva",
   "scratch"
  ],
- "test": "Give them the rules and play. Do not help.",
+ "test": "Give them the rules and play. Do not help. Then ask: what did you feel?",
+ "feel": "What did the player feel? When?",
  "crit": [
   "My game has a goal, real choices and rewards.",
   "New players can play it with only the rules."
