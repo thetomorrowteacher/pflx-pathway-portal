@@ -2,6 +2,9 @@
 window.COURSE={
  "pw": "Content Creator",
  "id": "cc-intro",
+ "kit": [
+  "camera"
+ ],
  "t": "Intro to Media Production",
  "lead": "Plan, film and finish a 30-second video.",
  "ic": "clapperboard",

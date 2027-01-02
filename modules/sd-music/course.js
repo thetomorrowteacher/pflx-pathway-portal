@@ -2,6 +2,9 @@
 window.COURSE={
  "pw": "Sound Designer",
  "id": "sd-music",
+ "kit": [
+  "phones"
+ ],
  "t": "Music Production",
  "lead": "Make a full track: drums, bass, chords and melody.",
  "ic": "music",

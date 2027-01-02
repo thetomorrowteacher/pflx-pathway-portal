@@ -2,6 +2,9 @@
 window.COURSE={
  "pw": "Digital Artist",
  "id": "da-flipbook",
+ "kit": [
+  "pen"
+ ],
  "t": "Flipbook Animation",
  "lead": "Draw a little, change a little. Make your drawing move.",
  "ic": "book-open",

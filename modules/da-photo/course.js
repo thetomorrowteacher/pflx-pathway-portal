@@ -2,6 +2,9 @@
 window.COURSE={
  "pw": "Digital Artist",
  "id": "da-photo",
+ "kit": [
+  "photo"
+ ],
  "t": "Photo Art",
  "lead": "Mix photos to make a picture that can’t be real.",
  "ic": "image",

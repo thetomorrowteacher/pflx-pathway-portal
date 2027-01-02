@@ -2,6 +2,9 @@
 window.COURSE={
  "pw": "Digital Artist",
  "id": "da-comic",
+ "kit": [
+  "pen"
+ ],
  "t": "Comicbook Creator",
  "lead": "Make your own comic, from the first idea to the cover.",
  "ic": "book-image",

@@ -2,6 +2,17 @@
 window.COURSE={
  "pw": "Professional Entrepreneur",
  "id": "pe-exhibit",
+ "kit": [
+  "hand",
+  [
+   "printer",
+   "A 3D printer or a laser cutter",
+   "You make 1 real piece for your stand. An adult runs the machine.",
+   "Build the piece by hand with card or wood. Or send your file to your host.",
+   0,
+   "pro"
+  ]
+ ],
  "t": "Exhibit Design",
  "lead": "Design a stand that pulls people in and tells your story.",
  "ic": "gallery-horizontal-end",

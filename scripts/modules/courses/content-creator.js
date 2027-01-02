@@ -1,6 +1,6 @@
 // Content for the Content Creator modules. The first answer in every list is the right one; the page mixes them.
 module.exports={pw:'Content Creator',m:[
-{id:'cc-intro',t:'Intro to Media Production',lead:'Plan, film and finish a 30-second video.',ic:'clapperboard',badge:'Digital Tool Master',tab:'video',save:'video',noun:'video',xc:200,
+{id:'cc-intro',kit:['camera'],t:'Intro to Media Production',lead:'Plan, film and finish a 30-second video.',ic:'clapperboard',badge:'Digital Tool Master',tab:'video',save:'video',noun:'video',xc:200,
  make:'You make a 30-second video with {n} or more clips.',eg:'A 30-second video that shows how to get home when the trains stop.',
  parts:{n:'5 parts of media production',i:[
   ['clipboard-list','Pre-production','Plan before you film','What will you plan first?',['A shot list','A script','Who does what']],
@@ -36,7 +36,7 @@ module.exports={pw:'Content Creator',m:[
  upq:[['A good mix of short and long sentences…',['Keeps people reading','Is a mistake','Costs money']]],
  vid:'script',apps:['slides','canva'],test:'Read it out loud together. Do not explain it. Then ask.',crit:['My script has correct headings, action and dialogue.','We can film everything on the page.']},
 
-{id:'cc-media-capture',t:'Media Capture Techniques',lead:'Take photos and clips that look like a pro made them.',ic:'camera',badge:'Digital Tool Master',tab:'design',save:'design',noun:'photo set',xc:200,
+{id:'cc-media-capture',kit:['photo'],t:'Media Capture Techniques',lead:'Take photos and clips that look like a pro made them.',ic:'camera',badge:'Digital Tool Master',tab:'design',save:'design',noun:'photo set',xc:200,
  make:'You make a photo set with {n} or more strong pictures.',eg:'Six photos that show one day at the farm that feeds our street.',
  parts:{n:'6 camera skills',i:[
   ['grid-3x3','Rule of thirds','Put the subject on a line, not in the middle','Where will your subject be?',['On the left line','On the right line','Low in the picture']],
@@ -55,7 +55,7 @@ module.exports={pw:'Content Creator',m:[
  upq:[['Why use the same look on every clip?',['They feel like one story','It makes them longer','It makes them loud']]],
  vid:'design',apps:['photopea','canva'],test:'Show each photo for 3 seconds. Ask: what did you see first?',crit:['My photos use the rule of thirds, light and angles.','My photos look like one set.']},
 
-{id:'cc-sound-design',t:'Sound Design',lead:'Build the sound for a short scene: voice, sounds and music.',ic:'volume-2',badge:'Innovative Creator',tab:'sound',save:'sound',noun:'sound scene',xc:200,
+{id:'cc-sound-design',kit:['micro','phones'],t:'Sound Design',lead:'Build the sound for a short scene: voice, sounds and music.',ic:'volume-2',badge:'Innovative Creator',tab:'sound',save:'sound',noun:'sound scene',xc:200,
  make:'You make a 30-second sound scene with {n} or more sounds.',eg:'You hear a storm, a radio and a small voice that asks for help.',
  parts:{n:'5 layers of sound',i:[
   ['mic','Dialogue','The words people say','Who talks, and what do they say?',['A child asks for help','A radio voice','Nobody talks']],
@@ -73,8 +73,9 @@ module.exports={pw:'Content Creator',m:[
  upq:[['Why listen on a phone speaker?',['Most people will hear it there','It is louder than all','It adds bass']]],
  vid:'fsound',apps:['sound','bandlab','audition'],test:'Ask them to close their eyes and listen. Then ask: where are you?',crit:['My sounds tell us where we are and how to feel.','My mix is clean. We hear the important part.']},
 
-{id:'cc-video-editing',t:'Video Editing',lead:'Cut your clips into a video people want to finish.',ic:'scissors',badge:'Digital Tool Master',tab:'video',save:'video',noun:'video',xc:200,
+{id:'cc-video-editing',kit:['camera','phones'],t:'Video Editing',lead:'Cut your clips into a video people want to finish.',ic:'scissors',badge:'Digital Tool Master',tab:'video',save:'video',noun:'video',xc:200,
  make:'You edit a 60-second video with {n} or more cuts.',eg:'A 60-second video that shows how trash turns into money.',
+ must:{build:'You film or collect your own clips. You edit them into 1 finished 60-second video with {n} or more cuts.',files:[['video','My finished video (not my timeline)']],pass:['It is 45 to 75 seconds long.','It has {n} or more cuts.','B-roll plays over a voice in 1 place or more.','1 J-cut, montage or match cut, on purpose.','A title, captions, and music that is quieter than the voice.'],not:'You watched the videos and passed the quiz, but you did not export a video.'},
  parts:{n:'6 editing words',i:[
   ['scissors','Cut','Go from one clip to the next','Where is your first cut?',['When she stands up','When the door opens','On the beat']],
   ['film','B-roll','Extra clips that show what you talk about','What extra clips do you need?',['Hands at work','The street','A close-up']],
@@ -91,9 +92,9 @@ module.exports={pw:'Content Creator',m:[
  up:['vtakes','vlook','vmatte'],
  bridge:['Premiere Pro',[['film','Overlay track','Video track V2','A clip that plays on top.'],['scissors','Split','Razor Tool','It cuts one clip into two.'],['type','Lower third','Graphics','A name or title on the video.'],['palette','Looks','Lumetri Color','One color style for your film.'],['download','Export video','Export','It makes the final file.']]],
  upq:[['A take is…',['One try at filming a moment','A title','A kind of music']]],
- vid:'cuts',apps:['capcut','resolve','sound'],crit:['My cuts are smooth and every clip has a job.','My sound is clear, with titles and captions.']},
+ vid:['edit','cuts'],apps:['capcut','resolve','sound'],crit:['My cuts are smooth and every clip has a job.','My sound is clear, with titles and captions.']},
 
-{id:'cc-project-pilot',t:'Project Pilot',lead:'Use every skill. Make the first episode of your own show.',ic:'rocket',badge:'Self Directed Player',tab:'video',save:'video',noun:'pilot',xc:200,
+{id:'cc-project-pilot',kit:['camera','micro','cast'],t:'Project Pilot',lead:'Use every skill. Make the first episode of your own show.',ic:'rocket',badge:'Self Directed Player',tab:'video',save:'video',noun:'pilot',xc:200,
  make:'You make a pilot with {n} or more scenes.',eg:'Two friends run a radio show from a boat in a city under the sea.',
  parts:{n:'6 parts of a pilot',i:[
   ['zap','Hook','The first seconds that make us stay','What happens in the first 5 seconds?',['A loud knock','A strange question','Someone runs']],
@@ -112,7 +113,7 @@ module.exports={pw:'Content Creator',m:[
  upq:[['Story lanes help you see…',['When and where things happen','How loud it is','Who pays']]],
  vid:'edit',apps:['capcut','resolve','sound'],crit:['My pilot has a hook, a problem and a cliffhanger.','I used a script, a storyboard and a plan.']},
 
-{id:'cc-day-in-life',node:'co-new-mpobrljp',t:'Project: Day in the Life',lead:'Make a funny, true episode about your school day.',ic:'school',badge:'Self Directed Player',tab:'video',save:'video',noun:'episode',xc:1000,
+{id:'cc-day-in-life',kit:['camera','cast'],node:'co-new-mpobrljp',t:'Project: Day in the Life',lead:'Make a funny, true episode about your school day.',ic:'school',badge:'Self Directed Player',tab:'video',save:'video',noun:'episode',xc:1000,
  make:'You make an episode with {n} or more scenes. It looks like a real documentary.',eg:'The printer stops on test day, and one calm student must save the class.',
  parts:{n:'6 parts of a mockumentary',i:[
   ['mic','Talking head','One person talks to the camera, alone','Who talks to the camera?',['The class helper','The new student','The coach']],

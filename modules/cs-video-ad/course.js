@@ -2,6 +2,9 @@
 window.COURSE={
  "pw": "CS/AI Specialist",
  "id": "cs-video-ad",
+ "kit": [
+  "camera"
+ ],
  "t": "CS/AI Brand Video Ad",
  "lead": "Make a short ad for an app or a bot that solves a real problem.",
  "ic": "monitor-play",

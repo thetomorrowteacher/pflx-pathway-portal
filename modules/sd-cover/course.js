@@ -2,6 +2,10 @@
 window.COURSE={
  "pw": "Sound Designer",
  "id": "sd-cover",
+ "kit": [
+  "micro",
+  "phones"
+ ],
  "t": "Cover Song",
  "lead": "Take a song you love and make it yours.",
  "ic": "disc-3",
