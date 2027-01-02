@@ -137,6 +137,18 @@ const CRIT=[['tc1',C.crit[0]],['tc2',C.crit[1]],['tc3',`In my video, I explain m
 /* a course or series can have its own background and colors (course.look, from scripts/modules/looks.js) */
 const LK=C.look;if(LK){document.body.classList.add('look');for(const k in LK.v)document.documentElement.style.setProperty('--'+k,LK.v[k])}
 
+/* ---------- the student's BrandBuilder project ----------
+   Core Pathways sends the student's own projects (pflx_mod_project). The student links one. Its answers fill in this course's pages.
+   The course keeps a copy, and every answer can still be changed. snapshot() adds `piece`, so the project can show this work. */
+let PROJ=[];const PF=['client','ownname','need','why'].concat(EM.map(e=>'em_'+e[0]));
+const cleanProj=a=>(Array.isArray(a)?a:[]).filter(x=>x&&typeof x==='object'&&typeof x.id==='string').slice(0,6).map(x=>{const o={id:x.id.slice(0,120),camp:!!x.camp,at:+x.at||0};['title','line'].concat(PF).forEach(k=>{if(typeof x[k]==='string')o[k]=x[k].trim().slice(0,600)});if(!['own','me'].includes(o.client)&&!(o.client in CL))delete o.client;return o}).filter(o=>o.client);
+const pj=()=>D('proj')||{},projOf=()=>PROJ.find(x=>x.id===pj().id);
+const projClient=x=>x.client==='me'?'Me':x.client==='own'?x.ownname||'My client':CL[x.client][0];
+function useProj(x){if(!self){PF.forEach(k=>{if(x[k])S.d[k]=x[k];else delete S.d[k]});S.d.emap={};['client','emap','define'].forEach(k=>delete S.done[k]);S.done.client=true}
+ S.d.proj={on:1,id:x.id,title:x.title||projClient(x),line:x.line||'',at:x.at}}
+const privacy=`<p class="mut" style="margin:8px 0 0">Do not write a full name, an email or a phone number.</p>`;
+const projNote=()=>pj().on?`<div class="card pjn">${I('folder-open')}<span><b>From your BrandBuilder project.</b> <span>Check it. You can change it.</span></span></div>`:'';
+
 /* ---------- pages: on = levels that see it, opt = levels where it can be skipped ---------- */
 const ALL=[
 {id:'welcome',u:0,t:'Welcome',say:`Welcome, creator. This course is ${plain(C.t)}. ${plain(C.lead)} Write your name. Pick your level. Then tap Start.`,
@@ -174,10 +186,18 @@ const ALL=[
  mount(el){mountAsk(el,'brief',1)}},
 
 /* PHASE 1 */
+{id:'proj',u:1,show:()=>PROJ.length||pj().on,t:'Your BrandBuilder project',say:'Do you want to use your BrandBuilder project in this course? Tap Use this project, or Start something new.',
+ html(){const c=pj(),ls=PROJ.length?PROJ:[];return `${kick('folder-open','Your project')}<h2>Use your BrandBuilder project?</h2><p class="lead">${self?'The work you make here goes with your project.':'Your answers fill in the next pages. You can change them.'}</p>${task('Pick 1',done('proj'))}
+ <div class="ndg">${ls.map((x,i)=>{const on=c.on&&c.id===x.id,nw=on&&x.at>(c.at||0);return `<div class="card pjc ${on?'good':''}"><b class="big" data-no-tr>${esc(x.title||projClient(x))}</b><span class="mut">${x.camp?'Season story':'My own project'}</span><dl><dt>Client</dt><dd data-no-tr>${esc(projClient(x))}</dd>${x.need?`<dt>Need</dt><dd data-no-tr>${esc(x.need)}</dd>`:''}${x.line?`<dt>Big idea</dt><dd data-no-tr>${esc(x.line)}</dd>`:''}</dl>${nw?'<p class="why">Your project changed. Do you want the new answers?</p>':''}<button class="btn ${on&&!nw?'':'pri'}" data-pj="${i}" aria-pressed="${!!on}">${on&&!nw?I('circle-check')+'Linked':nw?'Use the new answers':'Use this project'}</button></div>`}).join('')||`<div class="card pjc good"><b class="big" data-no-tr>${esc(c.title)}</b><span class="mut">Linked</span></div>`}
+ <div class="card pjc ${c.on===0?'good':''}"><b class="big">Something new</b><span>This course is not part of my project.</span><button class="btn" data-pjno aria-pressed="${c.on===0}">${c.on===0?I('circle-check'):''}Start something new</button></div></div>
+ ${!self&&done('client')&&!c.on?`<p class="mut" style="margin:16px 0 0">A project replaces your client, Empathy Map and problem here.</p>`:''}`},
+ mount(el){const fin=()=>{const y=scrollY;save();finish('proj');scrollTo(0,y)};el.querySelectorAll('[data-pj]').forEach(b=>b.onclick=()=>{const x=PROJ[+b.dataset.pj];if(pj().on&&pj().id===x.id&&x.at<=(pj().at||0))return;useProj(x);fin()});
+  el.querySelector('[data-pjno]').onclick=()=>{S.d.proj={on:0};if(isS()&&!self&&['own','me'].includes(S.d.client))buildPages();fin()}}},
+
 ...(self?[]:[{id:'client',u:1,t:'Empathy: pick a client',get say(){return isS()?'Who will your work help? Pick one client from the Nexus Narratives.':'Who will your work help? Pick your own client, pick yourself, or pick a client from the Nexus Narratives.'},
- html(){const c=D('client');return `${kick('heart-handshake','Empathy')}<h2>Who is it for?</h2><p class="lead">${isS()?`Pick one client. Your ${C.noun} will help them.`:'Pick someone you know, yourself, or a client below.'}</p>${task('Pick 1 client',done('client'))}
- ${c==='own'?`<label class="l" for="own">Who is your client?</label><input type="text" id="own" maxlength="60" value="${v('ownname')}" placeholder="My little brother">`:''}
- <div class="cgrid" style="margin-top:16px">${isS()?'':`<button class="ccard own ${c==='own'?'on':''}" data-c="own" aria-pressed="${c==='own'}"><span class="cb">${I('user-plus')}<span class="big">My own client</span><span>A real person, group or business you want to help.</span></span></button>
+ html(){const c=D('client');return `${kick('heart-handshake','Empathy')}<h2>Who is it for?</h2><p class="lead">${isS()&&!pj().on?`Pick one client. Your ${C.noun} will help them.`:'Pick someone you know, yourself, or a client below.'}</p>${projNote()}${task('Pick 1 client',done('client'))}
+ ${c==='own'?`<label class="l" for="own">Who is your client?</label><input type="text" id="own" maxlength="60" value="${v('ownname')}" placeholder="My little brother">${privacy}`:''}
+ <div class="cgrid" style="margin-top:16px">${isS()&&!pj().on?'':`<button class="ccard own ${c==='own'?'on':''}" data-c="own" aria-pressed="${c==='own'}"><span class="cb">${I('user-plus')}<span class="big">My own client</span><span>A real person, group or business you want to help.</span></span></button>
  <button class="ccard own ${c==='me'?'on':''}" data-c="me" aria-pressed="${c==='me'}"><span class="cb">${I('user')}<span class="big">Me</span><span>Solve your own problem, or tell your own story.</span></span></button>`}${Object.keys(CL).map(k=>{const x=CL[k];return `<button class="ccard ${c===k?'on':''}" data-c="${k}" aria-pressed="${c===k}" style="--ci:url(${A}client-${x[2]}.jpg)"><span class="cb"><span class="big">${x[0]}</span><span class="mut">${x[1]}</span><span>${x[3]}</span></span></button>`}).join('')}</div>`},
  mount(el){el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{if(D('client')!==b.dataset.c){D('client',b.dataset.c);D('emap',{});delete S.done.emap}const y=scrollY;
    if(b.dataset.c!=='own')finish('client');else{if(!(D('ownname')||'').trim())delete S.done.client;save();render()}scrollTo(0,y);const o=document.getElementById('own');o&&o.focus()});
@@ -187,13 +207,13 @@ const ALL=[
  html(){const x=CL[D('client')],m=D('emap')||{};
  if(isS()&&x&&!self){const ord=[2,0,3,1];return `${kick('heart','Empathy')}<h2>Read your client</h2><p class="lead">These are clues about ${x[0]}. What does each clue show?</p>${task('Match all 4 clues',done('emap'))}
   ${ord.map(i=>`<div class="q"><p>${x[4][i]}</p><div class="chips">${EM.map((e,j)=>`<button class="chip ${m['c'+i]&&j===i?'right':''}" data-q="c${i}" data-o="${j}" data-a="${i}">${I(e[1])} ${e[2]}</button>`).join('')}</div></div>`).join('')}`}
- return `${kick('heart','Empathy')}<h2>${isMe()?'Know yourself':'Read your client'}</h2><p class="lead">Write one note in each box about ${esc(who())}.</p>${task('Fill in all 4 boxes',done('emap'))}
+ return `${kick('heart','Empathy')}<h2>${isMe()?'Know yourself':'Read your client'}</h2><p class="lead">Write one note in each box about ${esc(who())}.</p>${projNote()}${task('Fill in all 4 boxes',done('emap'))}
   ${x?`<details class="more" style="margin:0 0 14px"><summary>${I('search')}Clues about ${x[0]}</summary><ul>${x[4].map(t=>`<li>${t}</li>`).join('')}</ul></details>`:''}
-  <div class="grid g2">${EM.map((e,i)=>`<div class="card"><label class="l" style="margin-top:0" for="f_em_${e[0]}">${I(e[1])} ${e[2]}</label><textarea id="f_em_${e[0]}" data-f="em_${e[0]}" rows="2" maxlength="200" placeholder="${isMe()?['What do you say a lot?','What do you think about?','What do you do each day?','How do you feel about it?'][i]:''}">${v('em_'+e[0])}</textarea></div>`).join('')}</div>`},
+  <div class="grid g2">${EM.map((e,i)=>`<div class="card"><label class="l" style="margin-top:0" for="f_em_${e[0]}">${I(e[1])} ${e[2]}</label><textarea id="f_em_${e[0]}" data-f="em_${e[0]}" rows="2" maxlength="200" placeholder="${isMe()?['What do you say a lot?','What do you think about?','What do you do each day?','How do you feel about it?'][i]:''}">${v('em_'+e[0])}</textarea></div>`).join('')}</div>${D('client')==='own'?privacy:''}`},
  mount(el){if(el.querySelector('[data-f]'))mountFields(el,'emap',EM.map(e=>'em_'+e[0]));else mountAsk(el,'emap',4)}},
 
 {id:'define',u:1,t:'Define the problem',get say(){return 'Define the problem. Finish the sentence. What '+(isMe()?'do you':'does your client')+' need, and why?'},
- html(){return `${kick('crosshair','Define')}<h2>${isMe()?'What do you need?':'What do they need?'}</h2><p class="lead">Finish the sentence about ${esc(who())}.</p>${task('Fill in all 3 boxes',done('define'))}
+ html(){return `${kick('crosshair','Define')}<h2>${isMe()?'What do you need?':'What do they need?'}</h2><p class="lead">Finish the sentence about ${esc(who())}.</p>${projNote()}${task('Fill in all 3 boxes',done('define'))}
  ${fieldsPage('define',[{k:'need',l:esc(needs())+'…',ph:self?C.need[0]:'people to listen'},{k:'why',l:'because…',ph:self?C.need[1]:'nobody sees the problem yet'},{k:'feel',l:`My ${C.noun} will make people feel…`,ph:'hopeful',pick:isS()?['Hopeful','Brave','Curious','Proud']:null}])}
  <div class="card" style="margin-top:18px;border-color:var(--yel)"><span class="mut">Your problem sentence</span><p class="big" id="pvw" style="margin:4px 0 0"></p></div>`},
  mount(el){const w=()=>el.querySelector('#pvw').textContent=`${needs()} ${D('need')||'…'} because ${D('why')||'…'}`;mountFields(el,'define',['need','why','feel'],w)}},
@@ -219,7 +239,7 @@ const ALL=[
  mount(el){mountSpark(el.querySelector('#sl'))}},
 
 {id:'pick',u:1,t:'Pick your best idea',say:'Look at all your ideas. Pick the best one. Then write it in one sentence.',
- html(){const a=allIdeas(),b=D('best');return `${kick('star','Ideate')}<h2>Pick your best idea</h2><p class="lead">Which idea helps ${esc(who())} the most?</p>${task('Pick 1 idea. Then write 1 sentence.',done('pick'))}
+ html(){const a=allIdeas(),b=D('best');return `${kick('star','Ideate')}<h2>Pick your best idea</h2><p class="lead">Which idea helps ${esc(who())} the most?</p>${pj().on&&pj().line?`<div class="card pjn">${I('folder-open')}<span><b>Your project idea:</b> <span data-no-tr>${esc(pj().line)}</span></span></div>`:''}${task('Pick 1 idea. Then write 1 sentence.',done('pick'))}
  <div class="chips">${a.map((t,i)=>`<button class="chip ${b===t?'right':''}" data-i="${i}" aria-pressed="${b===t}">${I('star')} ${esc(t)}</button>`).join('')||'<p>No ideas yet. Go back to SparkLab.</p>'}</div>
  ${fieldsPage('pick',[{k:'line',l:`My ${C.noun} in one sentence`,ph:C.eg,rows:2}])}
  <details class="more"><summary>${I('sparkles')}Want more ideas? (optional)</summary><p>Ask your host first. Then talk to <a href="https://gemini.google.com/gem/008e61cf5816" target="_blank" rel="noopener">ThinkTable</a>. It asks you questions about your idea.</p></details>`},
@@ -388,8 +408,8 @@ const phasePage=n=>({id:'u'+n,u:n,auto:1,t:'Phase '+n,say:'Phase '+n+'. '+UNITS[
  <h1 style="font-size:clamp(34px,6vw,60px)">${U.name}</h1><p class="lead" style="margin:14px auto 22px">${U.blurb}</p>
  <p class="mut" style="margin:0 0 20px">${pg.length} pages</p>${task('',true)}</div>`}});
 let P=[];
-function buildPages(){const t=S.tier||'novice';if(t==='starter'&&!self&&['own','me'].includes(S.d.client)){delete S.d.client;delete S.done.client;delete S.done.emap;S.d.emap={}}
- P=[];[0,1,2,3].forEach(u=>{if(u)P.push(phasePage(u));ALL.filter(p=>p.u===u&&(!p.on||p.on.includes(t))).forEach(p=>{const q=Object.create(p);q.opt=!!(p.opt&&p.opt.includes(t));P.push(q)})});
+function buildPages(){const t=S.tier||'novice';if(t==='starter'&&!self&&!pj().on&&['own','me'].includes(S.d.client)){delete S.d.client;delete S.done.client;delete S.done.emap;S.d.emap={}}
+ P=[];[0,1,2,3].forEach(u=>{if(u)P.push(phasePage(u));ALL.filter(p=>p.u===u&&(!p.on||p.on.includes(t))&&(!p.show||p.show())).forEach(p=>{const q=Object.create(p);q.opt=!!(p.opt&&p.opt.includes(t));P.push(q)})});
  const i=P.findIndex(p=>p.id===S.pid);S.cur=i<0?0:i}
 function setTier(t){if(!LV[t])return;S.tier=t;buildPages();save()}
 
@@ -397,7 +417,7 @@ function setTier(t){if(!LV[t])return;S.tier=t;buildPages();save()}
 let saveT=null;
 /* 90% is the most a student reaches alone. Sent is 95%. Only a host's yes is 100%. */
 const pct=()=>{if(passedCourse())return 100;if(sent())return 95;const r=P.filter(p=>!p.opt&&!['submit','finish'].includes(p.id));return Math.floor(r.filter(p=>S.done[p.id]).length/r.length*90)};
-function snapshot(){const p=P[S.cur]||{};return Object.assign({},S,{progressPct:pct(),percent:pct(),currentSlide:S.cur+1,checkpoint:S.d.lastCp||'',lastStep:p.t||'',moduleVersion:VER})}
+function snapshot(){const p=P[S.cur]||{};return Object.assign({},S,{progressPct:pct(),percent:pct(),currentSlide:S.cur+1,checkpoint:S.d.lastCp||'',lastStep:p.t||'',moduleVersion:VER},pj().on?{piece:{project:pj().id,title:plain(C.t),mod:MOD,work:D('line')||'',link:fv(0).u||'',at:Date.now(),status:STAT[state()]}}:{piece:null})}
 function flush(){clearTimeout(saveT);if(linked)post('pflx_mod_save',{state:snapshot()});else try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function save(){clearTimeout(saveT);if(linked)saveT=setTimeout(flush,700);else flush()}
 function load(o){S=fresh();if(o&&o.done){if(o.mod&&o.mod!==MOD)return;['pid','tier'].forEach(k=>{if(typeof o[k]==='string')S[k]=o[k]});S.done=Object.assign({},o.done);S.d=Object.assign({},o.d)}}
@@ -558,7 +578,7 @@ function runQuiz(box){const QZ=S.tier==='novice'&&C.upq?C.upq.map(x=>[x[0],x[1],
 function reviewModule(){const less=P.filter(p=>['v1','v2','judge','match','order','spot'].includes(p.id));less.forEach(p=>{delete S.done[p.id];delete S.d[p.id];delete S.d['vp_'+p.id];delete S.d['miss_'+p.id]});S.cur=P.findIndex(p=>less.includes(p));save();render();window.scrollTo(0,0)}
 
 /* ---------- submission ---------- */
-function report(){const s=D('self')||{},lg=D('log')||[],q=D('quizLog')||[];const m=must();return [`BUILD: ${m.build}`,...m.files.map((f,i)=>`- ${f[1]}: ${fv(i).u||'MISSING'}`),`- Explains the work (video): ${fv('ex').u||'MISSING'}`,'WHERE TO SEE EACH CHECK',...m.pass.map((t,i)=>`- ${plain(t)} → ${D('ev_'+i)||'MISSING'}`),...(kit().some(x=>(D('kit')||{})[x[1]]===2)?[`Did not have at the start: ${kit().filter(x=>(D('kit')||{})[x[1]]===2).map(x=>x[1]).join(', ')}`]:[]),`First build: ${fv('draft').u||''}`,...(HP.used()?[`Supports used: ${HP.used()}`]:[]),`Level: ${L().n}`,`Client: ${isMe()?'Myself':cname()+(D('client')==='own'?' (own client)':'')}`,`Work: ${D('line')||''}`,`Reflection: ${D('refl')||''}`,`Self-check (1-5): ${CRIT.map(c=>s[c[0]]||'-').join(' / ')}`,`Quiz: ${q.length?Math.max(...q.map(x=>x.s)):0}/10`,`Growth Log: ${lg.length} entries, ${lg.reduce((a,e)=>a+(+(e&&e.mins)||0),0)} minutes`,`Changed after testing: ${D('chg')||''}`].join('\n')}
+function report(){const s=D('self')||{},lg=D('log')||[],q=D('quizLog')||[];const m=must();return [`BUILD: ${m.build}`,...m.files.map((f,i)=>`- ${f[1]}: ${fv(i).u||'MISSING'}`),`- Explains the work (video): ${fv('ex').u||'MISSING'}`,'WHERE TO SEE EACH CHECK',...m.pass.map((t,i)=>`- ${plain(t)} → ${D('ev_'+i)||'MISSING'}`),...(kit().some(x=>(D('kit')||{})[x[1]]===2)?[`Did not have at the start: ${kit().filter(x=>(D('kit')||{})[x[1]]===2).map(x=>x[1]).join(', ')}`]:[]),`First build: ${fv('draft').u||''}`,...(HP.used()?[`Supports used: ${HP.used()}`]:[]),`Level: ${L().n}`,`Client: ${isMe()?'Myself':cname()+(D('client')==='own'?' (own client)':'')}`,...(pj().on?[`BrandBuilder project: ${pj().title}`]:[]),`Work: ${D('line')||''}`,`Reflection: ${D('refl')||''}`,`Self-check (1-5): ${CRIT.map(c=>s[c[0]]||'-').join(' / ')}`,`Quiz: ${q.length?Math.max(...q.map(x=>x.s)):0}/10`,`Growth Log: ${lg.length} entries, ${lg.reduce((a,e)=>a+(+(e&&e.mins)||0),0)} minutes`,`Changed after testing: ${D('chg')||''}`].join('\n')}
 function mountSubmit(el){const g=i=>el.querySelector(i),nm=g('#snm'),sh=g('#sshare'),rf=g('#sref'),msg=g('#smsg');
  nm.value=D('name')||'';nm.oninput=()=>D('name',nm.value);rf.value=D('refl')||'';rf.oninput=()=>D('refl',rf.value);
  const drawSh=()=>{const on=!!D('sshare');sh.classList.toggle('on',on);sh.setAttribute('aria-pressed',on);sh.querySelector('.box').innerHTML=on?I('check'):''};drawSh();sh.onclick=()=>{D('sshare',!D('sshare'));drawSh()};
@@ -631,6 +651,9 @@ if(framed)window.addEventListener('message',e=>{if(e.source!==window.parent)retu
   if(p.player){if(p.player.isHost)review=true;if(!S.d.name&&p.player.brand)S.d.name=p.player.brand}
   if(p.player&&p.player.id)HP.player(p.player.id,S.d.help);
   start();post('pflx_mod_progress',{percent:pct()})}
+ else if(m.type==='pflx_mod_project'){const had=P.some(x=>x.id==='proj'),at=(P[S.cur]||{}).id;PROJ=cleanProj(p.projects);S.pid=at||S.pid;buildPages();
+  /* past this page already, or sent: never pull the student back */
+  if(!had&&!S.done.proj&&(S.done.client||self&&S.done.spark||D('submitted')))S.done.proj=true;if(!had||at==='proj')render();else bar()}
  else if(m.type==='pflx_mod_approval_result'){D('approval',{approved:!!p.approved,xcAwarded:+p.xcAwarded||0,note:String(p.note||''),at:Date.now()});if(p.approved)S.done.finish=true;post('pflx_mod_progress',{percent:pct()});if(['submit','finish'].includes(P[S.cur].id))render();else bar()}
  else if(m.type==='pflx_mod_command'){if(p.command==='reset'||p.action==='reset')reset();else if((p.command||p.action)==='force_complete')sendComplete()}
  else if(m.type==='pflx_mod_teardown')flush()});
