@@ -1,0 +1,319 @@
+Empathy|공감|共感|共情|เข้าใจผู้อื่น|Kuelewa wengine
+Who is it for?|누구를 위한 건가요?|だれのためですか。|给谁做的？|ทำเพื่อใคร|Ni kwa ajili ya nani?
+Pick one client. Your {0} will help them.|의뢰인 한 명을 고르세요. {0}(으)로 그 사람을 도와요.|依頼人を1人選びましょう。あなたの{0}がその人を助けます。|选一位客户。你的{0}会帮助他们。|เลือกลูกค้า 1 คน {0}ของคุณจะช่วยเขา|Chagua mteja mmoja. {0} yako itamsaidia.
+Pick someone you know, yourself, or a client below.|아는 사람, 나 자신, 또는 아래 의뢰인을 고르세요.|知っている人、自分、または下の依頼人を選びましょう。|选你认识的人、你自己，或下面的客户。|เลือกคนที่รู้จัก ตัวเอง หรือลูกค้าด้านล่าง|Chagua mtu unayemjua, wewe mwenyewe, au mteja hapa chini.
+Pick 1 client|의뢰인 1명 고르기|依頼人を1人選ぶ|选 1 位客户|เลือกลูกค้า 1 คน|Chagua mteja 1
+My own client|내가 정한 의뢰인|自分で決めた依頼人|我自己的客户|ลูกค้าของฉันเอง|Mteja wangu mwenyewe
+My client|나의 의뢰인|私の依頼人|我的客户|ลูกค้าของฉัน|Mteja wangu
+A real person, group or business you want to help.|돕고 싶은 실제 사람, 모임, 가게.|助けたい本物の人、グループ、お店。|你想帮助的真实的人、团体或商家。|คน กลุ่ม หรือร้านจริงที่อยากช่วย|Mtu, kikundi au biashara halisi unayotaka kusaidia.
+Me|나|自分|我|ฉัน|Mimi
+Solve your own problem, or tell your own story.|내 문제를 해결하거나 내 이야기를 하세요.|自分の問題を解決するか、自分の話をしましょう。|解决自己的问题，或讲自己的故事。|แก้ปัญหาของตัวเอง หรือเล่าเรื่องของตัวเอง|Tatua tatizo lako, au simulia hadithi yako.
+Who is your client?|의뢰인은 누구인가요?|依頼人はだれですか。|你的客户是谁？|ลูกค้าของคุณคือใคร|Mteja wako ni nani?
+Read your client|의뢰인 알아보기|依頼人を知る|了解你的客户|อ่านใจลูกค้า|Msome mteja wako
+These are clues about {0}. What does each clue show?|{0}에 대한 단서예요. 각 단서는 무엇을 보여 주나요?|{0}についてのヒントです。それぞれ何を表していますか。|这些是关于{0}的线索。每条线索说明什么？|นี่คือเบาะแสเกี่ยวกับ {0} แต่ละข้อบอกอะไร|Hizi ni dalili kuhusu {0}. Kila dalili inaonyesha nini?
+Match all 4 clues|단서 4개 모두 맞추기|ヒント4つを全部合わせる|配对全部 4 条线索|จับคู่เบาะแสทั้ง 4 ข้อ|Linganisha dalili zote 4
+Says|말해요|言う|说|พูด|Anasema
+Thinks|생각해요|考える|想|คิด|Anafikiri
+Does|행동해요|する|做|ทำ|Anafanya
+Feels|느껴요|感じる|感受|รู้สึก|Anahisi
+Write one note in each box about {0}.|{0}에 대해 칸마다 하나씩 쓰세요.|{0}について、それぞれの箱に1つ書きましょう。|在每个框里写一条关于{0}的笔记。|เขียนเกี่ยวกับ {0} ช่องละ 1 ข้อ|Andika jambo moja kuhusu {0} katika kila kisanduku.
+Write one note in each box about you.|나에 대해 칸마다 하나씩 쓰세요.|自分について、それぞれの箱に1つ書きましょう。|在每个框里写一条关于你自己的笔记。|เขียนเกี่ยวกับตัวคุณ ช่องละ 1 ข้อ|Andika jambo moja kukuhusu katika kila kisanduku.
+Fill in all {n} boxes|칸 {n}개를 모두 채우기|{n}つの箱を全部うめる|填好全部 {n} 个框|กรอกให้ครบ {n} ช่อง|Jaza visanduku vyote {n}
+Fill in both boxes|두 칸을 모두 채우기|2つの箱をうめる|填好两个框|กรอกทั้งสองช่อง|Jaza visanduku vyote viwili
+Fill in the boxes. Build for 30 minutes or more.|칸을 채우세요. 30분 이상 만드세요.|箱をうめましょう。30分以上作りましょう。|填好这些框。制作 30 分钟或更久。|กรอกช่องให้ครบ สร้างอย่างน้อย 30 นาที|Jaza visanduku. Tengeneza kwa dakika 30 au zaidi.
+Define|문제 정하기|問題を決める|定义|ระบุปัญหา|Eleza
+What do they need?|그 사람에게 무엇이 필요한가요?|その人には何が必要ですか。|他们需要什么？|เขาต้องการอะไร|Wanahitaji nini?
+What do you need?|나에게 무엇이 필요한가요?|自分には何が必要ですか。|你需要什么？|คุณต้องการอะไร|Unahitaji nini?
+Finish the sentence about {0}.|{0}에 대한 문장을 완성하세요.|{0}についての文を完成させましょう。|把关于{0}的句子写完整。|เติมประโยคเกี่ยวกับ {0} ให้จบ|Kamilisha sentensi kuhusu {0}.
+Finish the sentence about you.|나에 대한 문장을 완성하세요.|自分についての文を完成させましょう。|把关于你自己的句子写完整。|เติมประโยคเกี่ยวกับตัวคุณให้จบ|Kamilisha sentensi kukuhusu.
+{0} needs…|{0}에게 필요한 것은…|{0}に必要なのは…|{0}需要……|{0} ต้องการ…|{0} anahitaji…
+I need…|나에게 필요한 것은…|私に必要なのは…|我需要……|ฉันต้องการ…|Ninahitaji…
+because…|왜냐하면…|なぜなら…|因为……|เพราะ…|kwa sababu…
+My {0} will make people feel…|내 {0}을(를) 보면 사람들이 이렇게 느낄 거예요…|私の{0}を見た人の気持ちは…|我的{0}会让人感到……|{0}ของฉันจะทำให้คนรู้สึก…|{0} yangu itawafanya watu wahisi…
+Hopeful|희망차요|希望がわく|充满希望|มีความหวัง|Matumaini
+Brave|용감해요|勇気が出る|勇敢|กล้าหาญ|Ujasiri
+Curious|궁금해요|知りたくなる|好奇|อยากรู้|Udadisi
+Proud|자랑스러워요|ほこらしい|自豪|ภูมิใจ|Fahari
+Your problem sentence|나의 문제 문장|あなたの問題の文|你的问题句子|ประโยคปัญหาของคุณ|Sentensi yako ya tatizo
+{0} needs {1} because {2}|{0}에게는 이것이 필요해요: {1}. 왜냐하면: {2}|{0}に必要なのは: {1}。なぜなら: {2}|{0}需要：{1}。因为：{2}|{0} ต้องการ {1} เพราะ {2}|{0} anahitaji {1} kwa sababu {2}
+I need {1} because {2}|나에게는 이것이 필요해요: {1}. 왜냐하면: {2}|私に必要なのは: {1}。なぜなら: {2}|我需要：{1}。因为：{2}|ฉันต้องการ {1} เพราะ {2}|Ninahitaji {1} kwa sababu {2}
+The video stops {n} times to ask you a question.|영상이 {n}번 멈추고 질문해요.|動画は{n}回止まって質問します。|视频会停 {n} 次向你提问。|วิดีโอจะหยุด {n} ครั้งเพื่อถามคำถาม|Video itasimama mara {n} kukuuliza swali.
+Watch and answer every stop|보고, 멈출 때마다 답하기|見て、止まるたびに答える|观看并回答每次提问|ดูและตอบทุกครั้งที่หยุด|Tazama na ujibu kila kituo
+Ready?|준비됐나요?|準備はいいですか。|准备好了吗？|พร้อมไหม|Uko tayari?
+{0} · {n} min of parts · captions on|{0} · {n}분 분량 · 자막 켜짐|{0} · 合計{n}分 · 字幕あり|{0} · 共 {n} 分钟 · 已开字幕|{0} · รวม {n} นาที · เปิดคำบรรยาย|{0} · dakika {n} · manukuu yamewashwa
+{0} · {n} min · captions on|{0} · {n}분 · 자막 켜짐|{0} · {n}分 · 字幕あり|{0} · {n} 分钟 · 已开字幕|{0} · {n} นาที · เปิดคำบรรยาย|{0} · dakika {n} · manukuu yamewashwa
+Start video|영상 시작|動画をスタート|开始视频|เริ่มวิดีโอ|Anza video
+Before|보기 전|見る前|观看前|ก่อนดู|Kabla
+Headphones on.|헤드폰을 쓰세요.|ヘッドホンをつけましょう。|戴上耳机。|ใส่หูฟัง|Vaa headphones.
+While|보는 중|見ている間|观看时|ระหว่างดู|Wakati wa
+Watch one part. Answer.|한 부분을 보고 답하세요.|1つ見て、答えましょう。|看一段，回答。|ดูทีละตอน แล้วตอบ|Tazama sehemu moja. Jibu.
+Stuck?|어려운가요?|こまったら|卡住了？|ติดขัดไหม|Umekwama?
+Tap <i>Rewatch</i> or slow it down.|<i>다시 보기</i>를 누르거나 느리게 하세요.|<i>もう一度見る</i>をタップするか、ゆっくりにしましょう。|点<i>重看</i>，或放慢速度。|แตะ <i>ดูอีกครั้ง</i> หรือลดความเร็ว|Gusa <i>Tazama tena</i> au punguza kasi.
+Rewatch|다시 보기|もう一度見る|重看|ดูอีกครั้ง|Tazama tena
+Rewatch part|이 부분 다시 보기|この部分をもう一度|重看这段|ดูตอนนี้อีกครั้ง|Tazama sehemu tena
+Rewatch this part|이 부분 다시 보기|この部分をもう一度見る|重看这一段|ดูตอนนี้อีกครั้ง|Tazama sehemu hii tena
+Loading video…|영상을 불러오는 중…|動画を読みこみ中…|视频加载中……|กำลังโหลดวิดีโอ…|Video inapakia…
+Part {n} of {m}: <b>{0}</b>|{m}개 중 {n}번째: <b>{0}</b>|{m}つのうち{n}つ目: <b>{0}</b>|第 {n} 段，共 {m} 段：<b>{0}</b>|ตอนที่ {n} จาก {m}: <b>{0}</b>|Sehemu {n} kati ya {m}: <b>{0}</b>
+Speed: normal|속도: 보통|速さ: ふつう|速度：正常|ความเร็ว: ปกติ|Kasi: kawaida
+Speed: slow|속도: 느리게|速さ: ゆっくり|速度：慢|ความเร็ว: ช้า|Kasi: polepole
+Stop {n} · Question {a} of {b}|멈춤 {n} · 질문 {b}개 중 {a}번|ストップ{n} · 質問 {a} / {b}|第 {n} 次停 · 第 {a} 题，共 {b} 题|หยุดครั้งที่ {n} · คำถาม {a} จาก {b}|Kituo {n} · Swali {a} kati ya {b}
+Not yet. Hint: {0}|아직이에요. 힌트: {0}|まだです。ヒント: {0}|还不对。提示：{0}|ยังไม่ใช่ คำใบ้: {0}|Bado. Dokezo: {0}
+Yes!|맞아요!|そうです！|对！|ใช่!|Ndiyo!
+Yes! {0}|맞아요! {0}|そうです！{0}|对！{0}|ใช่! {0}|Ndiyo! {0}
+Keep watching|계속 보기|続きを見る|继续看|ดูต่อ|Endelea kutazama
+Next question|다음 질문|次の質問|下一题|คำถามถัดไป|Swali linalofuata
+Finish video|영상 마치기|動画を終える|看完视频|จบวิดีโอ|Maliza video
+Video complete!|영상 완료!|動画完了！|视频完成！|ดูวิดีโอจบแล้ว!|Video imekamilika!
+You answered every stop. Close the video and tap Next.|모든 질문에 답했어요. 영상을 닫고 다음을 누르세요.|全部の質問に答えました。動画を閉じて「次へ」をタップ。|你回答了所有问题。关闭视频，点“下一步”。|คุณตอบครบแล้ว ปิดวิดีโอแล้วแตะ ถัดไป|Umejibu vituo vyote. Funga video kisha uguse Mbele.
+All stops done!|모두 답했어요!|全部答えました！|全部回答完！|ตอบครบทุกครั้ง!|Vituo vyote vimekamilika!
+Watch again|다시 보기|もう一度見る|再看一次|ดูอีกครั้ง|Tazama tena
+Keep going: stop {n} of {m}|계속하기: {m}개 중 {n}번째|続ける: {n} / {m}|继续：第 {n} 次，共 {m} 次|ทำต่อ: ครั้งที่ {n} จาก {m}|Endelea: kituo {n} kati ya {m}
+Optional. Watch it, or tap Next.|선택이에요. 보거나 다음을 누르세요.|自由です。見るか「次へ」をタップ。|选看。观看，或点“下一步”。|ไม่บังคับ ดูหรือแตะ ถัดไป|Si lazima. Tazama, au gusa Mbele.
+Game|게임|ゲーム|游戏|เกม|Mchezo
+Turn over 2 cards. Match the word and its meaning.|카드 2장을 뒤집으세요. 단어와 뜻을 맞추세요.|カードを2枚めくって、言葉と意味を合わせましょう。|翻开 2 张卡片，把单词和意思配对。|เปิดการ์ด 2 ใบ จับคู่คำกับความหมาย|Geuza kadi 2. Linganisha neno na maana yake.
+Find all {n} pairs|짝 {n}개 모두 찾기|{n}組を全部見つける|找出全部 {n} 对|หาคู่ให้ครบ {n} คู่|Tafuta jozi zote {n}
+Read the words first|단어 먼저 읽기|先に言葉を読む|先读单词|อ่านคำก่อน|Soma maneno kwanza
+<b>{0}</b>: {1}|<b>{0}</b>: {1}|<b>{0}</b>: {1}|<b>{0}</b>：{1}|<b>{0}</b>: {1}|<b>{0}</b>: {1}
+The idea race|아이디어 레이스|アイデアレース|点子竞赛|แข่งคิดไอเดีย|Mbio za mawazo
+SparkLab · Ideate|SparkLab · 아이디어|SparkLab · アイデア|SparkLab · 构思|SparkLab · คิดไอเดีย|SparkLab · Buni mawazo
+Ideate|아이디어|アイデア|构思|คิดไอเดีย|Buni mawazo
+Spin. Get a technique. Write 3 ideas in 3 minutes. Play alone, or in a team of up to 4.|돌리세요. 방법을 하나 받으세요. 3분 안에 아이디어 3개를 쓰세요. 혼자 하거나 최대 4명이 함께 하세요.|回して、方法を1つもらいましょう。3分でアイデアを3つ書きます。1人でも、4人までのチームでもできます。|转动转盘，得到一种方法。3 分钟写 3 个点子。可以一个人玩，也可以最多 4 人一组。|หมุนแล้วรับเทคนิค เขียน 3 ไอเดียใน 3 นาที เล่นคนเดียวหรือเป็นทีมไม่เกิน 4 คน|Zungusha. Pata mbinu. Andika mawazo 3 kwa dakika 3. Cheza peke yako, au kwa timu ya hadi watu 4.
+Finish {a} idea race ({b} of {c} done)|아이디어 레이스 {a}번 하기 ({c}번 중 {b}번 완료)|アイデアレースを{a}回する（{b} / {c} 完了）|完成 {a} 次点子竞赛（已完成 {b}/{c}）|แข่งคิดไอเดีย {a} รอบ (เสร็จ {b} จาก {c})|Maliza mbio {a} za mawazo ({b} kati ya {c} zimekamilika)
+Finish {a} idea races ({b} of {c} done)|아이디어 레이스 {a}번 하기 ({c}번 중 {b}번 완료)|アイデアレースを{a}回する（{b} / {c} 完了）|完成 {a} 次点子竞赛（已完成 {b}/{c}）|แข่งคิดไอเดีย {a} รอบ (เสร็จ {b} จาก {c})|Maliza mbio {a} za mawazo ({b} kati ya {c} zimekamilika)
+Spin|돌리기|回す|转动|หมุน|Zungusha
+The wheel picks your technique.|돌림판이 방법을 골라 줘요.|ルーレットが方法を選びます。|转盘会帮你选方法。|วงล้อจะเลือกเทคนิคให้|Gurudumu linakuchagulia mbinu.
+See all 7 techniques|7가지 방법 모두 보기|7つの方法を全部見る|查看全部 7 种方法|ดูเทคนิคทั้ง 7|Ona mbinu zote 7
+Your problem: {0}|나의 문제: {0}|あなたの問題: {0}|你的问题：{0}|ปัญหาของคุณ: {0}|Tatizo lako: {0}
+{0} needs {1}|{0}에게 필요한 것: {1}|{0}に必要なもの: {1}|{0}需要{1}|{0} ต้องการ {1}|{0} anahitaji {1}
+I need {1}|나에게 필요한 것: {1}|私に必要なもの: {1}|我需要{1}|ฉันต้องการ {1}|Ninahitaji {1}
+Start 3 minutes|3분 시작|3分スタート|开始 3 分钟|เริ่ม 3 นาที|Anza dakika 3
+My ideas. One idea on each line.|내 아이디어. 한 줄에 하나씩.|私のアイデア。1行に1つ。|我的点子。每行一个。|ไอเดียของฉัน บรรทัดละ 1 ไอเดีย|Mawazo yangu. Wazo moja kwa kila mstari.
+Save my ideas|아이디어 저장|アイデアを保存|保存我的点子|บันทึกไอเดีย|Hifadhi mawazo yangu
+{a} of {b} ideas|아이디어 {b}개 중 {a}개|アイデア {a} / {b}|点子 {a}/{b}|{a} จาก {b} ไอเดีย|Mawazo {a} kati ya {b}
+Races done: {a}. Ideas so far: {b}.|끝낸 레이스: {a}. 지금까지 아이디어: {b}.|終わったレース: {a}。今までのアイデア: {b}。|已完成竞赛：{a}。目前点子：{b}。|แข่งไปแล้ว: {a} ไอเดียจนถึงตอนนี้: {b}|Mbio zilizokamilika: {a}. Mawazo hadi sasa: {b}.
+Which idea helps {0} the most?|어떤 아이디어가 {0}에게 가장 도움이 되나요?|どのアイデアが{0}を一番助けますか。|哪个点子对{0}帮助最大？|ไอเดียไหนช่วย {0} ได้มากที่สุด|Wazo gani linamsaidia {0} zaidi?
+Which idea helps you the most?|어떤 아이디어가 나에게 가장 도움이 되나요?|どのアイデアが自分を一番助けますか。|哪个点子对你帮助最大？|ไอเดียไหนช่วยคุณได้มากที่สุด|Wazo gani linakusaidia zaidi?
+Pick 1 idea. Then write 1 sentence.|아이디어 1개를 고르고 한 문장을 쓰세요.|アイデアを1つ選び、1文書きましょう。|选 1 个点子，然后写 1 句话。|เลือก 1 ไอเดีย แล้วเขียน 1 ประโยค|Chagua wazo 1. Kisha andika sentensi 1.
+My {0} in one sentence|내 {0}을(를) 한 문장으로|私の{0}を1文で|用一句话介绍我的{0}|{0}ของฉันใน 1 ประโยค|{0} yangu kwa sentensi moja
+Want more ideas? (optional)|아이디어가 더 필요한가요? (선택)|もっとアイデアがほしいですか。（自由）|想要更多点子？（选做）|อยากได้ไอเดียเพิ่มไหม (ไม่บังคับ)|Unataka mawazo zaidi? (si lazima)
+Ask your host first. Then talk to|먼저 호스트에게 물어보세요. 그다음 이야기해 보세요:|先にホストに聞きましょう。それから話してみましょう:|先问老师，然后可以和它聊聊：|ถามโฮสต์ก่อน แล้วคุยกับ|Muulize mwalimu kwanza. Kisha zungumza na
+. It asks you questions about your idea.|. 아이디어에 대해 질문해 줘요.|。アイデアについて質問してくれます。|。它会问你关于点子的问题。| มันจะถามคำถามเกี่ยวกับไอเดียของคุณ|. Itakuuliza maswali kuhusu wazo lako.
+Draft and sketch|초안과 스케치|下書きとスケッチ|草稿和草图|ร่างและสเก็ตช์|Rasimu na mchoro
+Sketch it first|먼저 스케치하기|まずスケッチする|先画草图|ร่างภาพก่อน|Lichore kwanza
+Use paper. Quick and messy is fine.|종이에 그리세요. 빠르고 대충 그려도 괜찮아요.|紙を使いましょう。速くて雑でもかまいません。|用纸画。画得快、画得乱都没关系。|ใช้กระดาษ วาดเร็ว ๆ ไม่ต้องสวยก็ได้|Tumia karatasi. Haraka na bila unadhifu ni sawa.
+Do all {n} steps|{n}단계를 모두 하기|{n}ステップを全部する|完成全部 {n} 步|ทำให้ครบ {n} ขั้น|Fanya hatua zote {n}
+No paper? Draw here|종이가 없나요? 여기에 그리세요|紙がありませんか。ここにかきましょう|没有纸？在这里画|ไม่มีกระดาษใช่ไหม วาดที่นี่|Huna karatasi? Chora hapa
+Clear my drawing|그림 지우기|絵を消す|清除我的画|ลบภาพวาด|Futa mchoro wangu
+Plan your {0}|{0} 계획하기|{0}の計画を立てる|计划你的{0}|วางแผน{0}ของคุณ|Panga {0} yako
+A few words each. Stuck? Tap an idea.|칸마다 몇 마디만 쓰세요. 어려우면 아이디어를 누르세요.|それぞれ短い言葉で。こまったらアイデアをタップ。|每格写几个词。卡住了？点一个想法。|เขียนช่องละไม่กี่คำ ติดขัดให้แตะไอเดีย|Maneno machache kwa kila kimoja. Umekwama? Gusa wazo.
+A few words each.|칸마다 몇 마디만 쓰세요.|それぞれ短い言葉で。|每格写几个词。|เขียนช่องละไม่กี่คำ|Maneno machache kwa kila kimoja.
+You are the host|내가 호스트예요|あなたがホストです|你来当老师|คุณคือโฮสต์|Wewe ndiye mwalimu
+Is the course complete?|코스가 완료됐나요?|コースは完了ですか。|课程完成了吗？|คอร์สจบหรือยัง|Je, kozi imekamilika?
+Answer all {n}|{n}개 모두 답하기|{n}つ全部に答える|回答全部 {n} 题|ตอบให้ครบ {n} ข้อ|Jibu yote {n}
+Student 1 read every page and passed the quiz. There is no {0}.|학생 1은 모든 페이지를 읽고 퀴즈를 통과했어요. 하지만 {0}이(가) 없어요.|生徒1は全ページを読み、クイズに合格しました。でも{0}がありません。|学生 1 读完所有页面并通过了测验，但没有{0}。|นักเรียน 1 อ่านทุกหน้าและผ่านควิซ แต่ไม่มี{0}|Mwanafunzi 1 alisoma kila ukurasa na kufaulu jaribio. Hakuna {0}.
+Student 2 sent a link. It says “You need access”.|학생 2가 링크를 보냈어요. “액세스 권한이 필요합니다”라고 나와요.|生徒2がリンクを送りました。「アクセス権が必要です」と出ます。|学生 2 发来链接，但显示“你需要访问权限”。|นักเรียน 2 ส่งลิงก์ แต่ขึ้นว่า “คุณต้องมีสิทธิ์เข้าถึง”|Mwanafunzi 2 alituma kiungo. Kinasema “Unahitaji ruhusa”.
+Student 3 sent the {0}, but this check is missing:|학생 3이 {0}을(를) 보냈지만, 이 확인 항목이 빠졌어요:|生徒3は{0}を送りましたが、このチェックが足りません:|学生 3 提交了{0}，但缺少这一项：|นักเรียน 3 ส่ง{0}แล้ว แต่ขาดข้อนี้:|Mwanafunzi 3 alituma {0}, lakini kigezo hiki kinakosekana:
+Student 4 sent the {0}. Every check is there. The link opens. A video explains it.|학생 4가 {0}을(를) 보냈어요. 확인 항목이 모두 있어요. 링크가 열려요. 설명 영상도 있어요.|生徒4は{0}を送りました。チェックは全部あります。リンクが開きます。説明の動画もあります。|学生 4 提交了{0}。每项都有，链接能打开，还有讲解视频。|นักเรียน 4 ส่ง{0}แล้ว ครบทุกข้อ ลิงก์เปิดได้ มีวิดีโออธิบาย|Mwanafunzi 4 alituma {0}. Kila kigezo kipo. Kiungo kinafunguka. Video inaielezea.
+Yes, complete|네, 완료예요|はい、完了です|是，完成了|ใช่ จบแล้ว|Ndiyo, imekamilika
+No work, no microcredential.|작품이 없으면 마이크로크리덴셜도 없어요.|作品がなければ、マイクロクレデンシャルもありません。|没有作品，就没有微证书。|ไม่มีผลงาน ก็ไม่มีไมโครเครเดนเชียล|Hakuna kazi, hakuna cheti.
+The host cannot open it. Turn on sharing.|호스트가 열 수 없어요. 공유를 켜세요.|ホストが開けません。共有をオンにしましょう。|老师打不开。请打开共享。|โฮสต์เปิดไม่ได้ ให้เปิดการแชร์|Mwalimu hawezi kukifungua. Washa kushiriki.
+Every check must be there.|확인 항목이 모두 있어야 해요.|チェックは全部必要です。|每一项都必须有。|ต้องครบทุกข้อ|Kila kigezo lazima kiwepo.
+This is work to be proud of.|자랑스러운 작품이에요.|ほこりに思える作品です。|这是值得骄傲的作品。|นี่คือผลงานที่น่าภูมิใจ|Hii ni kazi ya kujivunia.
+Warm-up|준비 운동|ウォームアップ|热身|วอร์มอัป|Maandalizi
+What is the right order?|올바른 순서는 무엇인가요?|正しい順番はどれですか。|正确的顺序是什么？|ลำดับที่ถูกต้องคืออะไร|Mfuatano sahihi ni upi?
+Tap the steps in order|순서대로 누르세요|順番にタップしましょう|按顺序点步骤|แตะขั้นตอนตามลำดับ|Gusa hatua kwa mfuatano
+Step {n}|{n}단계|ステップ{n}|第 {n} 步|ขั้นที่ {n}|Hatua ya {n}
+You decide|내가 결정해요|あなたが決める|你来决定|คุณตัดสินใจ|Wewe amua
+What would a pro do?|프로라면 어떻게 할까요?|プロならどうしますか。|专业人士会怎么做？|มืออาชีพจะทำอย่างไร|Mtaalamu angefanya nini?
+Helm · Daily Growth Log|Helm · 매일 성장 기록|Helm · 毎日の成長ログ|Helm · 每日成长日志|Helm · บันทึกการเติบโตรายวัน|Helm · Kumbukumbu ya Ukuaji ya kila siku
+Before you build|만들기 전에|作る前に|制作之前|ก่อนสร้าง|Kabla ya kutengeneza
+After you build|만든 후에|作った後に|制作之后|หลังสร้าง|Baada ya kutengeneza
+Growth Log, entry {n}. Where are you now?|성장 기록 {n}. 지금 어디까지 했나요?|成長ログ{n}。今どこまでできましたか。|成长日志第 {n} 篇。你现在做到哪里了？|บันทึกการเติบโต ครั้งที่ {n} ตอนนี้ถึงไหนแล้ว|Kumbukumbu ya Ukuaji, ingizo la {n}. Uko wapi sasa?
+Growth Log, entry {n}. What changed?|성장 기록 {n}. 무엇이 달라졌나요?|成長ログ{n}。何が変わりましたか。|成长日志第 {n} 篇。有什么变化？|บันทึกการเติบโต ครั้งที่ {n} มีอะไรเปลี่ยนไป|Kumbukumbu ya Ukuaji, ingizo la {n}. Nini kimebadilika?
+Start of entry {n}|기록 {n} 시작|ログ{n}の始め|第 {n} 篇：开始|เริ่มบันทึกครั้งที่ {n}|Mwanzo wa ingizo la {n}
+End of entry {n}|기록 {n} 끝|ログ{n}の終わり|第 {n} 篇：结束|จบบันทึกครั้งที่ {n}|Mwisho wa ingizo la {n}
+Finish entry {n}|기록 {n} 마치기|ログ{n}を終える|完成第 {n} 篇|ทำบันทึกครั้งที่ {n} ให้เสร็จ|Kamilisha ingizo la {n}
+What do you have now?|지금 무엇이 있나요?|今、何がありますか。|你现在有什么？|ตอนนี้มีอะไรแล้ว|Una nini sasa?
+My goal for today|오늘의 목표|今日の目標|今天的目标|เป้าหมายวันนี้|Lengo langu la leo
+My next goal|다음 목표|次の目標|下一个目标|เป้าหมายต่อไป|Lengo langu linalofuata
+Link to a photo|사진 링크|写真のリンク|照片链接|ลิงก์รูปภาพ|Kiungo cha picha
+How many minutes did you build?|몇 분 동안 만들었나요?|何分作りましたか。|你制作了多少分钟？|สร้างไปกี่นาที|Ulitengeneza kwa dakika ngapi?
+Which check did you work on?|어떤 확인 항목을 작업했나요?|どのチェックに取り組みましたか。|你做的是哪一项？|ทำข้อไหน|Ulifanyia kazi kigezo kipi?
+Something else|다른 것|ほかのこと|其他|อย่างอื่น|Kitu kingine
+How do you feel about it?|기분이 어때요?|どんな気持ちですか。|你感觉怎么样？|รู้สึกอย่างไร|Unajisikiaje kuhusu hilo?
+Do you use Helm?|Helm을 쓰나요?|Helmを使っていますか。|你用 Helm 吗？|คุณใช้ Helm ไหม|Je, unatumia Helm?
+Copy this entry. Paste it into your Helm Growth Log.|이 기록을 복사해서 Helm 성장 기록에 붙여 넣으세요.|このログをコピーして、Helmの成長ログに貼りましょう。|复制这篇日志，粘贴到你的 Helm 成长日志。|คัดลอกบันทึกนี้ไปวางใน Helm|Nakili ingizo hili. Libandike kwenye Kumbukumbu yako ya Helm.
+Copy my entry|기록 복사|ログをコピー|复制我的日志|คัดลอกบันทึก|Nakili ingizo langu
+Copy|복사|コピー|复制|คัดลอก|Nakili
+Copied!|복사했어요!|コピーしました！|已复制！|คัดลอกแล้ว!|Imenakiliwa!
+Press Ctrl + C|Ctrl + C를 누르세요|Ctrl + C を押しましょう|按 Ctrl + C|กด Ctrl + C|Bonyeza Ctrl + C
+Selected. Press Ctrl + C|선택했어요. Ctrl + C를 누르세요|選びました。Ctrl + C を押しましょう|已选中。按 Ctrl + C|เลือกแล้ว กด Ctrl + C|Imechaguliwa. Bonyeza Ctrl + C
+Copy did not work here. Type it into Helm.|복사가 안 됐어요. Helm에 직접 쓰세요.|コピーできませんでした。Helmに入力しましょう。|无法复制。请在 Helm 里输入。|คัดลอกไม่ได้ พิมพ์ลงใน Helm|Kunakili hakukufanya kazi. Iandike kwenye Helm.
+Open {0}|{0} 열기|{0}を開く|打开 {0}|เปิด {0}|Fungua {0}
+Open <b>{0}</b>.|<b>{0}</b>을(를) 여세요.|<b>{0}</b>を開きましょう。|打开 <b>{0}</b>。|เปิด <b>{0}</b>|Fungua <b>{0}</b>.
+Build one more time|한 번 더 만들기|もう一度作る|再制作一次|สร้างอีกครั้ง|Tengeneza mara moja zaidi
+Start. Build for 30 minutes. End.|시작. 30분 만들기. 끝.|始める。30分作る。終える。|开始。制作 30 分钟。结束。|เริ่ม สร้าง 30 นาที จบ|Anza. Tengeneza kwa dakika 30. Maliza.
+Do each step. Then tick it.|단계마다 한 다음 체크하세요.|1つずつやって、チェックしましょう。|完成每一步，然后打勾。|ทำทีละขั้น แล้วติ๊ก|Fanya kila hatua. Kisha weka alama.
+Your studio for this module.|이 모듈에서 쓰는 스튜디오예요.|このモジュールで使うスタジオです。|这个模块使用的工作室。|สตูดิโอสำหรับโมดูลนี้|Studio yako kwa moduli hii.
+Tap <b>Open Nexus Studio</b>.|<b>Nexus Studio 열기</b>를 누르세요.|<b>Nexus Studio を開く</b>をタップ。|点<b>打开 Nexus Studio</b>。|แตะ <b>เปิด Nexus Studio</b>|Gusa <b>Fungua Nexus Studio</b>.
+Sign in with your brand name or email, and your PIN.|브랜드 이름이나 이메일, 그리고 PIN으로 로그인하세요.|ブランド名かメールとPINでログインしましょう。|用品牌名或邮箱加 PIN 登录。|เข้าสู่ระบบด้วยชื่อแบรนด์หรืออีเมล และ PIN|Ingia kwa jina lako la brand au barua pepe, na PIN yako.
+Tap the picture to make it bigger.|사진을 누르면 커져요.|画像をタップすると大きくなります。|点图片可以放大。|แตะภาพเพื่อขยาย|Gusa picha ili kuikuza.
+Nexus Studio · Level up|Nexus Studio · 레벨 업|Nexus Studio · レベルアップ|Nexus Studio · 进阶|Nexus Studio · เลเวลอัป|Nexus Studio · Panda kiwango
+{0} · Level up|{0} · 레벨 업|{0} · レベルアップ|{0} · 进阶|{0} · เลเวลอัป|{0} · Panda kiwango
+Look at the bright part of the {0} window.|{0} 창의 밝은 부분을 보세요.|{0}の画面の明るい部分を見ましょう。|看 {0} 窗口中亮的部分。|ดูส่วนที่สว่างในหน้าต่าง {0}|Angalia sehemu yenye mwanga ya dirisha la {0}.
+Stuck? Watch a video.|어려운가요? 영상을 보세요.|こまったら動画を見ましょう。|卡住了？看一个视频。|ติดขัดไหม ดูวิดีโอ|Umekwama? Tazama video.
+Proof|증거|しょうこ|证明|หลักฐาน|Uthibitisho
+It does not need to be finished. We need to see it.|완성되지 않아도 돼요. 보여 주기만 하면 돼요.|完成していなくてもかまいません。見せてください。|不需要完成，但我们要看到它。|ไม่ต้องเสร็จ แต่เราต้องได้เห็น|Si lazima iwe imekamilika. Tunahitaji kuiona.
+Add your link. Then finish the page.|링크를 넣고 이 페이지를 마치세요.|リンクを入れて、このページを終えましょう。|添加链接，然后完成本页。|ใส่ลิงก์ แล้วทำหน้านี้ให้เสร็จ|Weka kiungo chako. Kisha kamilisha ukurasa.
+Link to your build so far|지금까지 만든 작품 링크|今までの作品のリンク|目前作品的链接|ลิงก์ผลงานจนถึงตอนนี้|Kiungo cha kazi yako hadi sasa
+the file, or a photo or screenshot of it|파일, 또는 사진이나 화면 캡처|ファイル、または写真やスクリーンショット|文件，或它的照片、截图|ไฟล์ หรือรูปถ่าย หรือภาพหน้าจอ|faili, au picha au picha ya skrini yake
+Open my link|내 링크 열기|リンクを開く|打开我的链接|เปิดลิงก์ของฉัน|Fungua kiungo changu
+I opened it in a new tab. I can see what I built.|새 탭에서 열었어요. 내가 만든 것이 보여요.|新しいタブで開きました。作ったものが見えます。|我在新标签页打开了，能看到我做的东西。|ฉันเปิดในแท็บใหม่แล้ว เห็นสิ่งที่ฉันสร้าง|Nimekifungua kwenye kichupo kipya. Ninaona nilichotengeneza.
+I opened it in a new tab. I can see my own work.|새 탭에서 열었어요. 내 작품이 보여요.|新しいタブで開きました。自分の作品が見えます。|我在新标签页打开了，能看到我自己的作品。|ฉันเปิดในแท็บใหม่แล้ว เห็นผลงานของฉันเอง|Nimekifungua kwenye kichupo kipya. Ninaona kazi yangu mwenyewe.
+I opened it in a new tab. I can hear my voice.|새 탭에서 열었어요. 내 목소리가 들려요.|新しいタブで開きました。自分の声が聞こえます。|我在新标签页打开了，能听到我的声音。|ฉันเปิดในแท็บใหม่แล้ว ได้ยินเสียงของฉัน|Nimekifungua kwenye kichupo kipya. Ninasikia sauti yangu.
+Which checks are done now?|지금 끝난 확인 항목은 무엇인가요?|今、どのチェックができましたか。|现在哪些项完成了？|ตอนนี้ข้อไหนเสร็จแล้ว|Vigezo vipi vimekamilika sasa?
+None yet|아직 없어요|まだありません|还没有|ยังไม่มี|Bado hakuna
+What will you finish next?|다음에 무엇을 끝낼 건가요?|次に何を仕上げますか。|你接下来要完成什么？|ต่อไปจะทำอะไรให้เสร็จ|Utakamilisha nini baadaye?
+Next, I will add…|다음에 추가할 것은…|次に足すのは…|接下来，我要添加……|ต่อไปฉันจะเพิ่ม…|Baadaye, nitaongeza…
+I still need…|아직 필요한 것은…|まだ必要なのは…|我还需要……|ฉันยังต้องการ…|Bado ninahitaji…
+How do I get a link?|링크는 어떻게 만드나요?|リンクはどうやって作りますか。|怎么获得链接？|จะเอาลิงก์มาได้อย่างไร|Ninapataje kiungo?
+Put your file in Google Drive.|파일을 Google Drive에 넣으세요.|ファイルをGoogle Driveに入れましょう。|把文件放进 Google Drive。|ใส่ไฟล์ใน Google Drive|Weka faili yako kwenye Google Drive.
+Right-click the file. Tap <b>Share</b>.|파일을 오른쪽 클릭하세요. <b>Share</b>를 누르세요.|ファイルを右クリックし、<b>Share</b>をタップ。|右键点击文件，点 <b>Share</b>。|คลิกขวาที่ไฟล์ แตะ <b>Share</b>|Bofya kulia kwenye faili. Gusa <b>Share</b>.
+Pick <b>Anyone with the link</b>. Tap <b>Copy link</b>.|<b>Anyone with the link</b>를 고르고 <b>Copy link</b>를 누르세요.|<b>Anyone with the link</b>を選び、<b>Copy link</b>をタップ。|选 <b>Anyone with the link</b>，点 <b>Copy link</b>。|เลือก <b>Anyone with the link</b> แตะ <b>Copy link</b>|Chagua <b>Anyone with the link</b>. Gusa <b>Copy link</b>.
+Paste the link here.|링크를 여기에 붙여 넣으세요.|リンクをここに貼りましょう。|把链接粘贴到这里。|วางลิงก์ที่นี่|Bandika kiungo hapa.
+Paste your link. It starts with https://|링크를 붙여 넣으세요. https:// 로 시작해요|リンクを貼りましょう。https:// で始まります|粘贴你的链接。它以 https:// 开头|วางลิงก์ของคุณ ขึ้นต้นด้วย https://|Bandika kiungo chako. Kinaanza na https://
+This link opens a lesson, not your work.|이 링크는 내 작품이 아니라 수업을 열어요.|このリンクはあなたの作品ではなく、レッスンを開きます。|这个链接打开的是课程，不是你的作品。|ลิงก์นี้เปิดบทเรียน ไม่ใช่ผลงานของคุณ|Kiungo hiki kinafungua somo, si kazi yako.
+Only you can open this link. Save your file. Put it in Google Drive. Then copy the link there.|이 링크는 나만 열 수 있어요. 파일을 저장해서 Google Drive에 넣고, 거기에서 링크를 복사하세요.|このリンクはあなたしか開けません。ファイルを保存してGoogle Driveに入れ、そこでリンクをコピーしましょう。|这个链接只有你能打开。保存文件，放进 Google Drive，再从那里复制链接。|มีแค่คุณที่เปิดลิงก์นี้ได้ บันทึกไฟล์ ใส่ใน Google Drive แล้วคัดลอกลิงก์จากที่นั่น|Wewe tu ndiye unaweza kufungua kiungo hiki. Hifadhi faili yako. Iweke kwenye Google Drive. Kisha nakili kiungo huko.
+This link opens a search page, not your work.|이 링크는 내 작품이 아니라 검색 페이지를 열어요.|このリンクはあなたの作品ではなく、検索ページを開きます。|这个链接打开的是搜索页，不是你的作品。|ลิงก์นี้เปิดหน้าค้นหา ไม่ใช่ผลงานของคุณ|Kiungo hiki kinafungua ukurasa wa utafutaji, si kazi yako.
+This link opens a home page, not your work.|이 링크는 내 작품이 아니라 홈페이지를 열어요.|このリンクはあなたの作品ではなく、トップページを開きます。|这个链接打开的是首页，不是你的作品。|ลิงก์นี้เปิดหน้าแรก ไม่ใช่ผลงานของคุณ|Kiungo hiki kinafungua ukurasa wa mwanzo, si kazi yako.
+This YouTube link does not open one video.|이 YouTube 링크는 영상 하나를 열지 않아요.|このYouTubeリンクは、1つの動画を開きません。|这个 YouTube 链接没有打开某一个视频。|ลิงก์ YouTube นี้ไม่ได้เปิดวิดีโอเดียว|Kiungo hiki cha YouTube hakifungui video moja.
+This is a lesson video. We need your own work.|이것은 수업 영상이에요. 내가 만든 작품이 필요해요.|これはレッスンの動画です。あなたの作品が必要です。|这是课程视频。我们需要你自己的作品。|นี่คือวิดีโอบทเรียน เราต้องการผลงานของคุณเอง|Hii ni video ya somo. Tunahitaji kazi yako mwenyewe.
+This link opens your Drive, not your file. Right-click the file. Tap Share. Tap Copy link.|이 링크는 파일이 아니라 드라이브를 열어요. 파일을 오른쪽 클릭하고 Share, Copy link를 누르세요.|このリンクはファイルではなくDriveを開きます。ファイルを右クリックし、Share、Copy linkをタップ。|这个链接打开的是你的云端硬盘，不是文件。右键点击文件，点 Share，再点 Copy link。|ลิงก์นี้เปิด Drive ไม่ใช่ไฟล์ คลิกขวาที่ไฟล์ แตะ Share แล้วแตะ Copy link|Kiungo hiki kinafungua Drive yako, si faili yako. Bofya kulia kwenye faili. Gusa Share. Gusa Copy link.
+This link does not open a video.|이 링크는 영상을 열지 않아요.|このリンクは動画を開きません。|这个链接打开的不是视频。|ลิงก์นี้ไม่ได้เปิดวิดีโอ|Kiungo hiki hakifungui video.
+This link does not open a sound or a video.|이 링크는 소리나 영상을 열지 않아요.|このリンクは音も動画も開きません。|这个链接打开的不是声音或视频。|ลิงก์นี้ไม่ได้เปิดเสียงหรือวิดีโอ|Kiungo hiki hakifungui sauti wala video.
+You used this link already. Each file needs its own link.|이미 쓴 링크예요. 파일마다 다른 링크가 필요해요.|このリンクはもう使いました。ファイルごとに別のリンクが必要です。|这个链接已经用过了。每个文件需要自己的链接。|ใช้ลิงก์นี้แล้ว แต่ละไฟล์ต้องมีลิงก์ของตัวเอง|Tayari umetumia kiungo hiki. Kila faili inahitaji kiungo chake.
+Open your link. Then tick the box.|링크를 열어 본 다음 칸에 체크하세요.|リンクを開いてから、チェックを入れましょう。|打开链接，然后打勾。|เปิดลิงก์ แล้วติ๊กช่อง|Fungua kiungo chako. Kisha weka alama.
+You know it in {0}. What is its name in {1}?|{0}에서는 알고 있죠? {1}에서는 이름이 뭘까요?|{0}では知っていますね。{1}では何という名前でしょう。|你在 {0} 里会用了。在 {1} 里叫什么？|คุณรู้จักใน {0} แล้ว ใน {1} ชื่ออะไร|Unaijua kwenye {0}. Inaitwaje kwenye {1}?
+In {0}: <b>{1}</b>|{0}에서는: <b>{1}</b>|{0}では: <b>{1}</b>|在 {0} 里：<b>{1}</b>|ใน {0}: <b>{1}</b>|Kwenye {0}: <b>{1}</b>
+Try a pro app|프로 앱 써 보기|プロのアプリを試す|试试专业软件|ลองแอปมืออาชีพ|Jaribu programu ya wataalamu
+You know Nexus Studio. Now see what the pros use.|이제 Nexus Studio를 알아요. 프로들이 쓰는 것을 보세요.|Nexus Studioは分かりました。プロが使うものを見ましょう。|你会用 Nexus Studio 了。看看专业人士用什么。|คุณรู้จัก Nexus Studio แล้ว มาดูว่ามืออาชีพใช้อะไร|Unaijua Nexus Studio. Sasa ona wataalamu wanatumia nini.
+Go further. Watch more, or try another app.|더 나아가요. 더 보거나 다른 앱을 써 보세요.|もっと進みましょう。もっと見るか、別のアプリを試しましょう。|再进一步。多看一些，或试试别的软件。|ไปให้ไกลกว่านี้ ดูเพิ่มหรือลองแอปอื่น|Songa mbele. Tazama zaidi, au jaribu programu nyingine.
+Your build guide. It asks questions. Then it makes a Build Map for you.|만들기 안내자예요. 질문을 하고 Build Map을 만들어 줘요.|作り方のガイドです。質問して、Build Mapを作ってくれます。|你的制作向导。它先提问，再为你做 Build Map。|ไกด์การสร้าง มันจะถามคำถาม แล้วทำ Build Map ให้|Mwongozo wako wa kutengeneza. Unauliza maswali. Kisha unakutengenezea Build Map.
+FeedForward · Test|FeedForward · 테스트|FeedForward · テスト|FeedForward · 测试|FeedForward · ทดสอบ|FeedForward · Jaribu
+Show it to {n} testers|테스터 {n}명에게 보여 주기|テスター{n}人に見せる|给 {n} 位测试者看|ให้ผู้ทดสอบ {n} คนดู|Waonyeshe wajaribu {n}
+Show it to a tester|테스터에게 보여 주기|テスターに見せる|给测试者看|ให้ผู้ทดสอบดู|Mwonyeshe mjaribu
+Let them try your {0}. Do not explain it. Then ask.|{0}을(를) 직접 보거나 써 보게 하세요. 설명하지 마세요. 그다음 물어보세요.|{0}を試してもらいましょう。説明はしません。その後で聞きましょう。|让他们试你的{0}。不要解释，之后再问。|ให้เขาลอง{0}ของคุณ อย่าอธิบาย แล้วค่อยถาม|Waache wajaribu {0} yako. Usiielezee. Kisha uliza.
+Fill in {n} Tester Cards|테스터 카드 {n}장 쓰기|テスターカードを{n}枚書く|填写 {n} 张测试卡|กรอกการ์ดผู้ทดสอบ {n} ใบ|Jaza Kadi {n} za Mjaribu
+Fill in 1 Tester Card|테스터 카드 1장 쓰기|テスターカードを1枚書く|填写 1 张测试卡|กรอกการ์ดผู้ทดสอบ 1 ใบ|Jaza Kadi 1 ya Mjaribu
+Tester {n}|테스터 {n}|テスター{n}|测试者 {n}|ผู้ทดสอบ {n}|Mjaribu {n}
+What works?|무엇이 좋은가요?|よいところは？|哪里好？|อะไรดีแล้ว|Nini kinafanya kazi?
+What is not clear?|무엇이 헷갈리나요?|分かりにくいところは？|哪里不清楚？|อะไรไม่ชัดเจน|Nini hakieleweki?
+What is missing?|무엇이 빠졌나요?|足りないものは？|缺少什么？|ขาดอะไร|Nini kinakosekana?
+Revision plan|고치기 계획|直す計画|修改计划|แผนแก้ไข|Mpango wa marekebisho
+Change one thing or more in {0}.|{0}에서 하나 이상 바꾸세요.|{0}で1つ以上変えましょう。|在 {0} 里修改一处或更多。|เปลี่ยนอย่างน้อย 1 อย่างใน {0}|Badilisha kitu kimoja au zaidi kwenye {0}.
+I changed…|나는 이것을 바꿨어요…|変えたのは…|我修改了……|ฉันเปลี่ยน…|Nilibadilisha…
+My tester said…|테스터가 말했어요…|テスターが言ったのは…|测试者说……|ผู้ทดสอบบอกว่า…|Mjaribu wangu alisema…
+It is better because…|더 좋아진 이유는…|よくなった理由は…|它更好了，因为……|มันดีขึ้นเพราะ…|Ni bora zaidi kwa sababu…
+Before, it…|전에는…|前は…|以前，它……|ก่อนหน้านี้ มัน…|Kabla, ilikuwa…
+Now, it…|지금은…|今は…|现在，它……|ตอนนี้ มัน…|Sasa, ni…
+Is it ready to share?|보여 줄 준비가 됐나요?|見せる準備はできましたか。|可以展示了吗？|พร้อมแบ่งปันหรือยัง|Je, iko tayari kushirikiwa?
+Tap each word. Ask yourself the question.|단어를 누르고 스스로 물어보세요.|言葉をタップして、自分に聞きましょう。|点每个词，问问自己。|แตะแต่ละคำ แล้วถามตัวเอง|Gusa kila neno. Jiulize swali.
+Immersive|몰입|引きこまれる|有沉浸感|ชวนให้ดื่มด่ำ|Inavutia ndani
+Do people feel they are inside it?|그 안에 있는 것처럼 느껴지나요?|中にいるように感じますか。|人们感觉身在其中吗？|คนรู้สึกเหมือนอยู่ในนั้นไหม|Je, watu wanahisi wako ndani yake?
+Innovative|새로움|新しい|有创新|แปลกใหม่|Bunifu
+Is there something new in it?|새로운 것이 있나요?|新しいものがありますか。|里面有新东西吗？|มีอะไรใหม่ไหม|Je, kuna kitu kipya ndani yake?
+Engaging|재미|もっと見たい|吸引人|น่าสนใจ|Inashirikisha
+Do people want to see more?|더 보고 싶어 하나요?|もっと見たくなりますか。|人们想看更多吗？|คนอยากดูต่อไหม|Je, watu wanataka kuona zaidi?
+Mindful|배려|思いやり|有关怀|ใส่ใจผู้อื่น|Inajali
+Is it kind and fair to people?|사람들에게 친절하고 공평한가요?|人にやさしく、公平ですか。|对人友善、公平吗？|ใจดีและยุติธรรมกับทุกคนไหม|Je, ni ya upole na haki kwa watu?
+Add each link. Then fill in every box.|링크를 모두 넣고 칸을 모두 채우세요.|リンクを全部入れて、箱を全部うめましょう。|添加每个链接，再填好每个框。|ใส่ทุกลิงก์ แล้วกรอกทุกช่อง|Weka kila kiungo. Kisha jaza kila kisanduku.
+Where can the host see each check?|호스트는 각 항목을 어디에서 볼 수 있나요?|ホストは、それぞれのチェックをどこで見られますか。|老师在哪里能看到每一项？|โฮสต์จะเห็นแต่ละข้อได้ตรงไหน|Mwalimu anaweza kuona kila kigezo wapi?
+Write the time, like 0:12. Or write a few words.|시간을 쓰세요. 예: 0:12. 아니면 몇 마디로 쓰세요.|時間を書きましょう（例 0:12）。または短い言葉で。|写时间，例如 0:12。或写几个词。|เขียนเวลา เช่น 0:12 หรือเขียนสั้น ๆ|Andika muda, kama 0:12. Au andika maneno machache.
+Write a few words, like “on the left wall” or “page 2”.|몇 마디로 쓰세요. 예: “왼쪽 벽”, “2쪽”.|短い言葉で書きましょう。例:「左のかべ」「2ページ」。|写几个词，例如“左边的墙上”或“第 2 页”。|เขียนสั้น ๆ เช่น “บนผนังซ้าย” หรือ “หน้า 2”|Andika maneno machache, kama “kwenye ukuta wa kushoto” au “ukurasa wa 2”.
+What will you say?|무엇을 말할까요?|何を話しますか。|你要说什么？|คุณจะพูดอะไร|Utasema nini?
+One line for each part. 3 minutes or less.|부분마다 한 줄. 3분 이내.|それぞれ1行。3分以内。|每部分一行。3 分钟以内。|ส่วนละ 1 บรรทัด ไม่เกิน 3 นาที|Mstari mmoja kwa kila sehemu. Dakika 3 au chini.
+Fill in all {n} lines|{n}줄 모두 쓰기|{n}行を全部書く|填好全部 {n} 行|กรอกให้ครบ {n} บรรทัด|Jaza mistari yote {n}
+Hook|관심 끌기|つかみ|开场|เปิดเรื่อง|Kivutio
+Get attention · {n} seconds|관심 끌기 · {n}초|注意を引く · {n}秒|吸引注意 · {n} 秒|ดึงความสนใจ · {n} วินาที|Vutia umakini · sekunde {n}
+My brand|나의 브랜드|私のブランド|我的品牌|แบรนด์ของฉัน|Brand yangu
+Who are you? · {n} seconds|나는 누구인가요? · {n}초|あなたはだれですか · {n}秒|你是谁？· {n} 秒|คุณคือใคร · {n} วินาที|Wewe ni nani? · sekunde {n}
+Who did you help? · {n} seconds|누구를 도왔나요? · {n}초|だれを助けましたか · {n}秒|你帮助了谁？· {n} 秒|คุณช่วยใคร · {n} วินาที|Ulimsaidia nani? · sekunde {n}
+My {0}|나의 {0}|私の{0}|我的{0}|{0}ของฉัน|{0} yangu
+Show how you made it · 1 minute|어떻게 만들었는지 보여 주기 · 1분|作り方を見せる · 1分|展示你怎么做的 · 1 分钟|แสดงวิธีทำ · 1 นาที|Onyesha ulivyoitengeneza · dakika 1
+What will you make next? · {n} seconds|다음에는 무엇을 만들까요? · {n}초|次に何を作りますか · {n}秒|接下来做什么？· {n} 秒|ต่อไปจะทำอะไร · {n} วินาที|Utatengeneza nini baadaye? · sekunde {n}
+Why me|왜 나인가요|なぜ私か|为什么是我|ทำไมต้องเป็นฉัน|Kwa nini mimi
+Why does this matter to you? · {n} seconds|나에게 왜 중요한가요? · {n}초|なぜ自分にとって大切ですか · {n}秒|这对你为什么重要？· {n} 秒|ทำไมเรื่องนี้สำคัญกับคุณ · {n} วินาที|Kwa nini hili ni muhimu kwako? · sekunde {n}
+Your work sample|나의 작품 샘플|あなたの作品サンプル|你的作品样本|ตัวอย่างผลงานของคุณ|Sampuli ya kazi yako
+Record and explain|녹화하고 설명하기|録画して説明する|录制并讲解|อัดและอธิบาย|Rekodi na ueleze
+Show your {0}. Tell us how you made it. 3 minutes or less.|{0}을(를) 보여 주세요. 어떻게 만들었는지 말해 주세요. 3분 이내.|{0}を見せて、作り方を話しましょう。3分以内。|展示你的{0}，讲讲怎么做的。3 分钟以内。|แสดง{0}ของคุณ เล่าว่าทำอย่างไร ไม่เกิน 3 นาที|Onyesha {0} yako. Tuambie ulivyoitengeneza. Dakika 3 au chini.
+Do all 4 steps. Then add your link.|4단계를 모두 하고 링크를 넣으세요.|4ステップを全部して、リンクを入れましょう。|完成 4 步，然后添加链接。|ทำครบ 4 ขั้น แล้วใส่ลิงก์|Fanya hatua zote 4. Kisha weka kiungo chako.
+Open your {0}. Turn on your microphone.|{0}을(를) 열고 마이크를 켜세요.|{0}を開き、マイクをオンにしましょう。|打开你的{0}，打开麦克风。|เปิด{0}ของคุณ เปิดไมโครโฟน|Fungua {0} yako. Washa maikrofoni yako.
+Record your screen while you talk.|말하면서 화면을 녹화하세요.|話しながら画面を録画しましょう。|边讲边录屏。|อัดหน้าจอขณะพูด|Rekodi skrini yako huku ukizungumza.
+Watch it. Can you hear your voice?|다시 보세요. 목소리가 들리나요?|見てみましょう。声が聞こえますか。|看一遍。能听到你的声音吗？|ดูอีกครั้ง ได้ยินเสียงคุณไหม|Itazame. Unaweza kusikia sauti yako?
+Put it in Google Drive or on YouTube (unlisted).|Google Drive나 YouTube(일부 공개)에 올리세요.|Google DriveかYouTube（限定公開）に入れましょう。|放进 Google Drive 或 YouTube（不公开列出）。|ใส่ใน Google Drive หรือ YouTube (ไม่เป็นสาธารณะ)|Iweke kwenye Google Drive au YouTube (unlisted).
+How to record your screen|화면 녹화 방법|画面の録画のしかた|怎么录屏|วิธีอัดหน้าจอ|Jinsi ya kurekodi skrini yako
+<b>Windows 11:</b> open Snipping Tool, tap Record|<b>Windows 11:</b> Snipping Tool을 열고 Record를 누르세요|<b>Windows 11:</b> Snipping Toolを開き、Recordをタップ|<b>Windows 11：</b>打开 Snipping Tool，点 Record|<b>Windows 11:</b> เปิด Snipping Tool แตะ Record|<b>Windows 11:</b> fungua Snipping Tool, gusa Record
+<b>iPad:</b> Control Center, hold Record, turn on the microphone|<b>iPad:</b> 제어 센터에서 Record를 길게 누르고 마이크를 켜세요|<b>iPad:</b> コントロールセンターでRecordを長押しし、マイクをオン|<b>iPad：</b>打开控制中心，长按 Record，打开麦克风|<b>iPad:</b> ศูนย์ควบคุม กด Record ค้าง เปิดไมโครโฟน|<b>iPad:</b> Control Center, shikilia Record, washa maikrofoni
+Show what you know|아는 것을 보여 주세요|知っていることを見せよう|展示你所学|แสดงสิ่งที่คุณรู้|Onyesha unachojua
+Score 7 or more out of 10|10점 중 7점 이상 받기|10問中7問以上正解する|10 题答对 7 题或更多|ได้ 7 คะแนนขึ้นไปจาก 10|Pata 7 au zaidi kati ya 10
+questions|문제|問|道题|ข้อ|maswali
+each|문제마다|1問|每题|ต่อข้อ|kila moja
+to pass|통과|合格|及格|เพื่อผ่าน|ili kufaulu
+Start quiz|퀴즈 시작|クイズをスタート|开始测验|เริ่มควิซ|Anza jaribio
+Question {a} of {b}|{b}문제 중 {a}번|{b}問中{a}問目|第 {a} 题，共 {b} 题|คำถาม {a} จาก {b}|Swali {a} kati ya {b}
+Correct!|정답!|正解！|答对了！|ถูกต้อง!|Sahihi!
+Time is up.|시간이 끝났어요.|時間切れです。|时间到。|หมดเวลา|Muda umeisha.
+Which word means: “{0}”?|이 뜻의 단어는 무엇인가요: “{0}”?|この意味の言葉はどれですか:「{0}」|哪个词的意思是：“{0}”？|คำไหนแปลว่า “{0}”|Neno gani linamaanisha: “{0}”?
+{n}% · You passed!|{n}% · 통과했어요!|{n}% · 合格です！|{n}% · 通过了！|{n}% · ผ่านแล้ว!|{n}% · Umefaulu!
+{n}% · Not yet. You need 7|{n}% · 아직이에요. 7개를 맞혀야 해요|{n}% · まだです。7問必要です|{n}% · 还没通过。需要答对 7 题|{n}% · ยังไม่ผ่าน ต้องได้ 7|{n}% · Bado. Unahitaji 7
+Great work. Tap Next.|잘했어요. 다음을 누르세요.|よくできました。「次へ」をタップ。|做得好。点“下一步”。|เก่งมาก แตะ ถัดไป|Kazi nzuri. Gusa Mbele.
+Do the lessons again. Then take the quiz again.|수업을 다시 한 다음 퀴즈를 다시 보세요.|レッスンをやり直して、もう一度クイズを受けましょう。|重新学习课程，然后再做测验。|เรียนบทเรียนอีกครั้ง แล้วทำควิซใหม่|Rudia masomo. Kisha fanya jaribio tena.
+Do the lessons again|수업 다시 하기|レッスンをやり直す|重新学习课程|เรียนบทเรียนอีกครั้ง|Rudia masomo
+Try again (optional)|다시 풀기 (선택)|もう一度（自由）|再试一次（选做）|ลองอีกครั้ง (ไม่บังคับ)|Jaribu tena (si lazima)
+Self-check|스스로 점검|自分でチェック|自我检查|ตรวจตัวเอง|Jikague
+How did you do?|어땠나요?|どうでしたか。|你做得怎么样？|ทำได้ดีแค่ไหน|Ulifanyaje?
+Your host looks for the same 4 things. 5 is the best.|호스트도 같은 4가지를 봐요. 5점이 가장 좋아요.|ホストも同じ4つを見ます。5が一番よいです。|老师也看这 4 点。5 分最好。|โฮสต์ดู 4 ข้อเดียวกัน 5 คือดีที่สุด|Mwalimu anaangalia mambo hayo hayo 4. 5 ndiyo bora zaidi.
+Rate all {n}|{n}개 모두 점수 주기|{n}つ全部に点をつける|给全部 {n} 项打分|ให้คะแนนครบ {n} ข้อ|Kadiria yote {n}
+In my video, I explain my work with my voice.|영상에서 내 목소리로 작품을 설명해요.|動画の中で、自分の声で作品を説明しています。|在视频里，我用自己的声音讲解作品。|ในวิดีโอ ฉันอธิบายผลงานด้วยเสียงของฉัน|Katika video yangu, ninaelezea kazi yangu kwa sauti yangu.
+My work is clear and finished.|내 작품은 알아보기 쉽고 완성됐어요.|作品は分かりやすく、完成しています。|我的作品清楚且完整。|ผลงานของฉันชัดเจนและเสร็จแล้ว|Kazi yangu iko wazi na imekamilika.
+Final submission|최종 제출|最終提出|最终提交|ส่งงานครั้งสุดท้าย|Uwasilishaji wa mwisho
+Still missing|아직 빠진 것|まだ足りないもの|还缺少|ยังขาด|Bado kinakosekana
+Your work is not ready. Finish the list first.|작품이 아직 준비되지 않았어요. 먼저 목록을 끝내세요.|作品はまだ準備できていません。先にリストを終えましょう。|作品还没准备好。先完成清单。|ผลงานยังไม่พร้อม ทำรายการให้ครบก่อน|Kazi yako haiko tayari. Kamilisha orodha kwanza.
+You can’t send it yet. See what is missing.|아직 보낼 수 없어요. 빠진 것을 확인하세요.|まだ送れません。足りないものを見ましょう。|还不能提交。看看缺什么。|ยังส่งไม่ได้ ดูว่าขาดอะไร|Bado huwezi kuituma. Angalia kinachokosekana.
+Sharing is on: “Anyone with the link can view”|공유가 켜져 있어요: “링크가 있는 모든 사용자”|共有オン:「リンクを知っている全員」が見られる|已打开共享：“知道链接的任何人都能查看”|เปิดการแชร์แล้ว: “ทุกคนที่มีลิงก์ดูได้”|Kushiriki kumewashwa: “Yeyote mwenye kiungo anaweza kuona”
+Turn on sharing. Then tick the box.|공유를 켠 다음 체크하세요.|共有をオンにしてから、チェックしましょう。|打开共享，然后打勾。|เปิดการแชร์ แล้วติ๊กช่อง|Washa kushiriki. Kisha weka alama.
+Add your name.|이름을 쓰세요.|名前を書きましょう。|写上你的名字。|ใส่ชื่อของคุณ|Weka jina lako.
+Write a little more. Two sentences or more.|조금 더 쓰세요. 두 문장 이상.|もう少し書きましょう。2文以上。|再多写一点。两句或更多。|เขียนเพิ่มอีกนิด อย่างน้อย 2 ประโยค|Andika zaidi kidogo. Sentensi mbili au zaidi.
+What did you learn? What will you do better next time?|무엇을 배웠나요? 다음에는 무엇을 더 잘할까요?|何を学びましたか。次は何をもっとよくしますか。|你学到了什么？下次怎样做得更好？|คุณเรียนรู้อะไร ครั้งหน้าจะทำอะไรให้ดีขึ้น|Umejifunza nini? Utafanya nini vizuri zaidi wakati ujao?
+I learned how to…|나는 이것을 배웠어요…|学んだことは…|我学会了……|ฉันได้เรียนรู้วิธี…|Nimejifunza jinsi ya…
+The hardest part was…|가장 어려웠던 것은…|一番むずかしかったのは…|最难的部分是……|ส่วนที่ยากที่สุดคือ…|Sehemu ngumu zaidi ilikuwa…
+Next time, I will…|다음에는…|次は…|下次，我会……|ครั้งหน้า ฉันจะ…|Wakati ujao, nita…
+Send to my host|호스트에게 보내기|ホストに送る|提交给老师|ส่งให้โฮสต์|Mtumie mwalimu
+Sent to your host|호스트에게 보냈어요|ホストに送りました|已提交给老师|ส่งให้โฮสต์แล้ว|Imetumwa kwa mwalimu
+You can send it again.|다시 보낼 수 있어요.|もう一度送れます。|你可以再次提交。|ส่งอีกครั้งได้|Unaweza kuituma tena.
+Work sent!|작품을 보냈어요!|作品を送りました！|作品已提交！|ส่งผลงานแล้ว!|Kazi imetumwa!
+Waiting for your host|호스트를 기다리는 중|ホストを待っています|等待老师|กำลังรอโฮสต์|Inasubiri mwalimu
+You get your XC and badge after a host says yes.|호스트가 승인하면 XC와 배지를 받아요.|ホストが「よし」と言ったら、XCとバッジがもらえます。|老师同意后，你会得到 XC 和徽章。|คุณจะได้ XC และแบดจ์เมื่อโฮสต์อนุมัติ|Utapata XC na beji baada ya mwalimu kukubali.
+You get this badge when a host says yes.|호스트가 승인하면 이 배지를 받아요.|ホストが「よし」と言ったら、このバッジがもらえます。|老师同意后，你会得到这个徽章。|คุณจะได้แบดจ์นี้เมื่อโฮสต์อนุมัติ|Utapata beji hii mwalimu akikubali.
+Your host said yes|호스트가 승인했어요|ホストが「よし」と言いました|老师同意了|โฮสต์อนุมัติแล้ว|Mwalimu amekubali
+Your host sent it back|호스트가 돌려보냈어요|ホストがもどしました|老师退回了作品|โฮสต์ส่งกลับมาแก้|Mwalimu ameirudisha
+Not sent to PFLX|PFLX로 보내지 않았어요|PFLXに送られていません|没有发送到 PFLX|ยังไม่ได้ส่งไป PFLX|Haijatumwa PFLX
+Saved on this device. Not sent.|이 기기에 저장했어요. 보내지는 않았어요.|この端末に保存しました。送られていません。|已保存在本设备，没有发送。|บันทึกในเครื่องนี้แล้ว ยังไม่ได้ส่ง|Imehifadhiwa kwenye kifaa hiki. Haijatumwa.
+Open this course inside Core Pathways to send your work.|작품을 보내려면 Core Pathways 안에서 이 코스를 여세요.|作品を送るには、Core Pathwaysの中でこのコースを開きましょう。|要提交作品，请在 Core Pathways 里打开本课程。|เปิดคอร์สนี้ใน Core Pathways เพื่อส่งผลงาน|Fungua kozi hii ndani ya Core Pathways ili kutuma kazi yako.
+For your portfolio|포트폴리오에 넣기|ポートフォリオ用|放进作品集|สำหรับแฟ้มผลงาน|Kwa portfolio yako
+Save your video, your file and this sentence:|영상, 파일, 그리고 이 문장을 저장하세요:|動画、ファイル、この文を保存しましょう:|保存视频、文件和这句话：|เก็บวิดีโอ ไฟล์ และประโยคนี้:|Hifadhi video yako, faili yako na sentensi hii:
+Work report for Google Classroom|Google Classroom용 작품 보고서|Google Classroom用の作品レポート|Google Classroom 作品报告|รายงานผลงานสำหรับ Google Classroom|Ripoti ya kazi kwa Google Classroom
+{0} · {1}|{0} · {1}|{0} · {1}|{0} · {1}|{0} · {1}|{0} · {1}
+Build it your way|내 방식대로 만들기|自分のやり方で作る|用你的方式制作|สร้างในแบบของคุณ|Itengeneze kwa njia yako
+No steps this time. Just the target.|이번에는 단계가 없어요. 목표만 있어요.|今回はステップがありません。目標だけです。|这次没有步骤，只有目标。|ครั้งนี้ไม่มีขั้นตอน มีแค่เป้าหมาย|Hakuna hatua safari hii. Lengo tu.
+Tick all {n} parts|{n}가지 모두 체크하기|{n}つ全部にチェック|勾选全部 {n} 项|ติ๊กให้ครบ {n} ข้อ|Weka alama kwa sehemu zote {n}
+Need a reminder? See the steps|기억이 안 나나요? 단계 보기|思い出したいときはステップを見る|需要提醒？查看步骤|อยากทบทวนไหม ดูขั้นตอน|Unahitaji ukumbusho? Ona hatua
+This computer has no voice for your language. Ask your host to add one.|이 컴퓨터에는 내 언어의 음성이 없어요. 호스트에게 추가해 달라고 하세요.|このパソコンには、あなたの言語の音声がありません。ホストに追加をたのみましょう。|这台电脑没有你语言的语音。请老师添加。|คอมพิวเตอร์นี้ไม่มีเสียงในภาษาของคุณ ขอให้โฮสต์เพิ่ม|Kompyuta hii haina sauti ya lugha yako. Mwombe mwalimu aiongeze.
+This module could not load. Check your internet. Then refresh.|모듈을 불러오지 못했어요. 인터넷을 확인하고 새로 고침하세요.|モジュールを読みこめませんでした。インターネットを確かめて、更新しましょう。|模块无法加载。检查网络后刷新。|โหลดโมดูลไม่ได้ ตรวจอินเทอร์เน็ตแล้วรีเฟรช|Moduli haikupakia. Angalia mtandao wako. Kisha onyesha upya.
+Content Creator|콘텐츠 크리에이터|コンテンツクリエイター|内容创作者|ผู้สร้างคอนเทนต์|Mbunifu wa Maudhui
+Game Designer|게임 디자이너|ゲームデザイナー|游戏设计师|นักออกแบบเกม|Mbunifu wa Michezo
+3D Modeler|3D 모델러|3Dモデラー|3D 建模师|นักสร้างโมเดล 3 มิติ|Mbunifu wa 3D
+Digital Artist|디지털 아티스트|デジタルアーティスト|数字艺术家|ศิลปินดิจิทัล|Msanii wa Kidijitali
+Professional Entrepreneur|프로 창업가|プロの起業家|专业创业者|ผู้ประกอบการมืออาชีพ|Mjasiriamali Mtaalamu
+Sound Designer|사운드 디자이너|サウンドデザイナー|声音设计师|นักออกแบบเสียง|Mbunifu wa Sauti
+Some parts of this course are still in English.|이 수업의 일부는 아직 영어예요.|このコースの一部は、まだ英語です。|这门课程有些部分还是英文。|บางส่วนของคอร์สนี้ยังเป็นภาษาอังกฤษ|Sehemu fulani za kozi hii bado ziko kwa Kiingereza.

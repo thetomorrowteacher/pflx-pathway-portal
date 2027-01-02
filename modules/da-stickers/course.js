@@ -2,6 +2,10 @@
 window.COURSE={
  "pw": "Digital Artist",
  "id": "da-stickers",
+ "kit": [
+  "laser",
+  "hand"
+ ],
  "t": "Stickers and Cut Files",
  "lead": "Design it on screen. Cut it in real life.",
  "ic": "sticker",
@@ -9,6 +13,27 @@ window.COURSE={
  "tab": "design",
  "save": "cut",
  "noun": "sticker set",
+ "must": {
+  "build": "You design a set of {n} or more stickers or signs. Then you cut 1 or more, and hold it in your hand.",
+  "files": [
+   [
+    "link",
+    "My cut file"
+   ],
+   [
+    "image",
+    "A photo of 1 real cut piece (laser, craft cutter or scissors)"
+   ]
+  ],
+  "pass": [
+   "{n} or more designs that belong together.",
+   "The cut lines are closed and thick enough.",
+   "You wrote the real size in millimeters.",
+   "The real piece is cut. Show it in your hand.",
+   "All the art is your own."
+  ],
+  "not": "You only have a picture on the screen. Nothing was cut."
+ },
  "make": "You design a set of {n} or more stickers or signs, ready for a cutter.",
  "eg": "Small sea animals for water bottles. Each one has 1 message.",
  "parts": {

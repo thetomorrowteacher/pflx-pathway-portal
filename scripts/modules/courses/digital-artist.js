@@ -18,7 +18,7 @@ module.exports={pw:'Digital Artist',m:[
  upq:[['A template is good when you…',['Change it and make it yours','Use it with no change','Say you drew it all']]],
  vid:'design',apps:['canva','photopea','inkscape'],test:'Show it for 3 seconds. Hide it. Ask: what do you remember?',crit:['People see the most important thing first.','My colors and fonts fit the message.']},
 
-{id:'da-digitize',t:'Digitize Art',lead:'Turn your paper drawing into clean digital art.',ic:'scan-line',badge:'Digital Tool Master',tab:'art',save:'art',noun:'artwork',xc:200,
+{id:'da-digitize',kit:['scan','pen'],t:'Digitize Art',lead:'Turn your paper drawing into clean digital art.',ic:'scan-line',badge:'Digital Tool Master',tab:'art',save:'art',noun:'artwork',xc:200,
  make:'You turn a paper drawing into digital art with {n} or more layers.',eg:'My drawing of the last reef, with glowing color.',
  parts:{n:'5 steps from paper to screen',i:[
   ['scan-line','Capture','Take a clear photo or scan','Where will you take the photo?',['Next to a window','On a flat table','With the school scanner']],
@@ -36,7 +36,7 @@ module.exports={pw:'Digital Artist',m:[
  upq:[['What does an adjustment layer do?',['It changes the look and keeps your art safe','It deletes your art','It adds a page']]],
  apps:['krita','photopea'],crit:['My lines are clean and my color stays inside.','My shading shows where the light is.']},
 
-{id:'da-flipbook',t:'Flipbook Animation',lead:'Draw a little, change a little. Make your drawing move.',ic:'book-open',badge:'Resilient Learner',tab:'art',save:'art',noun:'flipbook',xc:200,
+{id:'da-flipbook',kit:['pen'],t:'Flipbook Animation',lead:'Draw a little, change a little. Make your drawing move.',ic:'book-open',badge:'Resilient Learner',tab:'art',save:'art',noun:'flipbook',xc:200,
  make:'You draw a flipbook with {n} or more frames.',eg:'A small seed grows into a tree that covers the city.',
  parts:{n:'5 flipbook words',i:[
   ['image','Frame','One drawing','How many drawings will you make?',['12','24','36']],
@@ -73,7 +73,7 @@ module.exports={pw:'Digital Artist',m:[
  upq:[['A traced sketch becomes…',['Clean shapes that stay sharp','A photo','A song']]],
  vid:'brand',apps:['inkscape','canva'],test:'Show it for 3 seconds. Ask them to draw it from memory.',crit:['My logo is simple and easy to remember.','It works very small, very big and in black.']},
 
-{id:'da-photo',t:'Photo Art',lead:'Mix photos to make a picture that can’t be real.',ic:'image',badge:'Innovative Creator',tab:'art',save:'art',noun:'photo art',xc:200,
+{id:'da-photo',kit:['photo'],t:'Photo Art',lead:'Mix photos to make a picture that can’t be real.',ic:'image',badge:'Innovative Creator',tab:'art',save:'art',noun:'photo art',xc:200,
  make:'You mix {n} or more photos into one picture.',eg:'A city street with fish that swim past the windows.',
  parts:{n:'5 photo art tools',i:[
   ['scissors','Cutout','Take one thing out of a photo','What will you cut out?',['A person','A tree','A cup']],
@@ -92,7 +92,7 @@ module.exports={pw:'Digital Artist',m:[
  upq:[['You want to bend a friend’s face. First you…',['Ask them and use art, not people','Post it fast','Hide it']]],
  vid:'design',apps:['photopea','canva'],crit:['My photos look like one real place.','I may use every photo, and people said yes.']},
 
-{id:'da-digital-anim',t:'Digital Animation',lead:'Bring a character to life with the rules real animators use.',ic:'film',badge:'Resilient Learner',tab:'art',save:'art',noun:'animation',xc:200,
+{id:'da-digital-anim',kit:['pen'],t:'Digital Animation',lead:'Bring a character to life with the rules real animators use.',ic:'film',badge:'Resilient Learner',tab:'art',save:'art',noun:'animation',xc:200,
  make:'You animate a character with {n} or more frames.',eg:'A shy robot sees the sea for the first time and jumps.',
  parts:{n:'6 animation principles',i:[
   ['minimize-2','Squash and stretch','Soft things get flat and long','What gets flat or long?',['The body when it lands','The face','The tail']],
@@ -111,7 +111,7 @@ module.exports={pw:'Digital Artist',m:[
  upq:[['Which bones do you add first?',['Body and head','The fingers','The shoes']]],
  vid:'anim',apps:['krita','flipaclip','blender'],crit:['I used 3 or more animation principles.','We can see what my character thinks or feels.']},
 
-{id:'da-comic',t:'Comicbook Creator',lead:'Make your own comic, from the first idea to the cover.',ic:'book-image',badge:'Innovative Creator',tab:'design',save:'design',noun:'comic',xc:200,
+{id:'da-comic',kit:['pen'],t:'Comicbook Creator',lead:'Make your own comic, from the first idea to the cover.',ic:'book-image',badge:'Innovative Creator',tab:'design',save:'design',noun:'comic',xc:200,
  make:'You make a comic with {n} or more pages and a cover.',eg:'A girl who can hear trash talk helps a city listen.',
  parts:{n:'6 parts of a comic',i:[
   ['layout-grid','Panel','One box with one moment','How many panels on page 1?',['3','5','6']],
@@ -148,7 +148,7 @@ module.exports={pw:'Digital Artist',m:[
  upq:[['A seamless pattern has…',['No line where copies meet','A big red line','Only 1 copy']]],
  apps:['krita','canva'],crit:['My art follows a clear rule.','It feels like it goes on forever, with one surprise.']},
 
-{id:'da-animated-adv',t:'Animated Adventure',lead:'Use all of your skills. Make a short animated film.',ic:'clapperboard',badge:'Self Directed Player',tab:'art',save:'video',noun:'animated film',xc:200,
+{id:'da-animated-adv',kit:['pen'],t:'Animated Adventure',lead:'Use all of your skills. Make a short animated film.',ic:'clapperboard',badge:'Self Directed Player',tab:'art',save:'video',noun:'animated film',xc:200,
  make:'You make an animated film with {n} or more scenes.',eg:'A lost drone must cross a storm to bring one letter home.',
  parts:{n:'6 parts of an adventure',i:[
   ['user','Hero','The one we follow','Who is your hero?',['A lost drone','A brave ant','A girl with a map']],

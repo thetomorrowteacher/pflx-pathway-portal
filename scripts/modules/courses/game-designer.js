@@ -275,7 +275,7 @@ public class Collect : MonoBehaviour
  upq:[['In Unreal, a light, a rock and a camera are all…',['Actors','Songs','Maps']],['A material makes a surface look like…',['Stone, metal or wood','A sound','A score']]],
  vid:'model',apps:['unreal','blender','unity'],test:'Let them explore for 2 minutes. Then ask: what happened here?',crit:['My world has a clear mood and a focal point.','The place tells a story without words.']},
 
-{id:'gd-gimkit',t:'Gimkit Creative',lead:'Turn learning into a game that a whole class can play.',ic:'graduation-cap',badge:'Master Collaborator',tab:'3d',save:'world',noun:'learning game',xc:200,
+{id:'gd-gimkit',kit:['team'],t:'Gimkit Creative',lead:'Turn learning into a game that a whole class can play.',ic:'graduation-cap',badge:'Master Collaborator',tab:'3d',save:'world',noun:'learning game',xc:200,
  make:'You make a learning game with {n} or more questions.',eg:'Answer questions about the sea to open the gates and save the whale.',
  parts:{n:'5 parts of a learning game',i:[
   ['target','Learning goal','What players know at the end','What will players learn?',['5 facts about water','How to spot fake news','New words']],

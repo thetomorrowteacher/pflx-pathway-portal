@@ -77,7 +77,7 @@ module.exports={pw:'Professional Entrepreneur',m:[
  upq:[['A team board shows…',['Who does what, and what is done','Who is the best','Your grades']]],
  vid:'biz',apps:['sheets','slides'],test:'Show the plan to a team. Ask: is it clear who does what?',crit:['Every role fits a strength, and we have one shared goal.','Our rules and plan are clear and fair.']},
 
-{id:'pe-video-ad',t:'Brand Video Ad Dev',lead:'Make a short ad that people feel, not only see.',ic:'megaphone',badge:'Innovative Creator',tab:'video',save:'video',noun:'brand ad',xc:200,
+{id:'pe-video-ad',kit:['camera'],t:'Brand Video Ad Dev',lead:'Make a short ad that people feel, not only see.',ic:'megaphone',badge:'Innovative Creator',tab:'video',save:'video',noun:'brand ad',xc:200,
  make:'You make a 30-second ad with {n} or more shots.',eg:'One empty chair. Then a full table. “Bring them home.”',
  parts:{n:'6 parts of a strong ad',i:[
   ['zap','Hook','Stop people in 3 seconds','What do we see first?',['An empty chair','A loud sound','A face']],
@@ -96,7 +96,7 @@ module.exports={pw:'Professional Entrepreneur',m:[
  upq:[['Your ad needs to go on a phone and a website. You…',['Change the shape for each place','Use one size for all','Make no changes']]],
  vid:'edit',apps:['capcut','resolve','canva'],test:'Show it once. Ask: what did you feel? What is the brand?',crit:['My ad has one message and one clear feeling.','People remember the brand and know what to do.']},
 
-{id:'pe-exhibit',t:'Exhibit Design',lead:'Design a stand that pulls people in and tells your story.',ic:'gallery-horizontal-end',badge:'Master Collaborator',tab:'3d',save:'world',noun:'exhibition',xc:200,
+{id:'pe-exhibit',kit:['hand',['printer','A 3D printer or a laser cutter','You make 1 real piece for your stand. An adult runs the machine.','Build the piece by hand with card or wood. Or send your file to your host.',0,'pro']],t:'Exhibit Design',lead:'Design a stand that pulls people in and tells your story.',ic:'gallery-horizontal-end',badge:'Master Collaborator',tab:'3d',save:'world',noun:'exhibition',xc:200,
  make:'You design an exhibition in 3D with {n} or more pieces.',eg:'You walk through a dark hall. At the end there is one small light.',
  parts:{n:'5 pieces of your exhibition',i:[
   ['user','Character poster','Who is this story about?','Who is on the poster?',['My client','My hero','A person we help']],

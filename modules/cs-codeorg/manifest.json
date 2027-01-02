@@ -9,7 +9,39 @@
   "saveVersion": 1,
   "framework": "FLX",
   "description": "You learn with Code.org Express. Then you build your own program with 6/12/20 or more blocks in the right order.",
-  "estimatedMinutes": 90,
+  "needs": [
+    {
+      "name": "A computer or Chromebook",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "Code.org",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "Google Drive",
+      "must": true,
+      "main": false
+    },
+    {
+      "name": "A way to record your screen and your voice",
+      "must": true,
+      "main": false
+    },
+    {
+      "name": "Someone to test your work",
+      "must": true,
+      "main": false
+    },
+    {
+      "name": "Paper and a pencil",
+      "must": false,
+      "main": true
+    }
+  ],
+  "estimatedMinutes": 180,
   "capabilities": {
     "progress": true,
     "stats": true,
@@ -55,7 +87,7 @@
     "tiers": {
       "starter": {
         "name": "Starter",
-        "estimatedMinutes": 120,
+        "estimatedMinutes": 180,
         "suggestedReward": {
           "xc": 200,
           "badgeIds": [
@@ -65,7 +97,7 @@
       },
       "novice": {
         "name": "Novice",
-        "estimatedMinutes": 90,
+        "estimatedMinutes": 180,
         "suggestedReward": {
           "xc": 200,
           "badgeIds": [
@@ -75,7 +107,7 @@
       },
       "pro": {
         "name": "Pro",
-        "estimatedMinutes": 60,
+        "estimatedMinutes": 120,
         "suggestedReward": {
           "xc": 200,
           "badgeIds": [

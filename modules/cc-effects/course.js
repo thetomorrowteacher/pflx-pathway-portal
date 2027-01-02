@@ -2,6 +2,9 @@
 window.COURSE={
  "pw": "Content Creator",
  "id": "cc-effects",
+ "kit": [
+  "camera"
+ ],
  "t": "Green Screen and Effects",
  "lead": "Go to the Moon. Stop time. Make movie magic.",
  "ic": "wand-sparkles",

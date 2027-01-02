@@ -252,5 +252,11 @@ window.COURSE={
  "crit": [
   "My map has the right sizes, labels and landmarks.",
   "A new person can use it to find a place."
- ]
+ ],
+ "deck": {
+  "title": "",
+  "dept": "dk-3d-dept",
+  "deptName": "The Third Dimension",
+  "bg": "dk-3d-grid"
+ }
 };

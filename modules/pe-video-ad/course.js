@@ -2,6 +2,9 @@
 window.COURSE={
  "pw": "Professional Entrepreneur",
  "id": "pe-video-ad",
+ "kit": [
+  "camera"
+ ],
  "t": "Brand Video Ad Dev",
  "lead": "Make a short ad that people feel, not only see.",
  "ic": "megaphone",

@@ -2,6 +2,9 @@
 window.COURSE={
  "pw": "Game Designer",
  "id": "gd-feel",
+ "kit": [
+  "phones"
+ ],
  "t": "Game Sound and Feel",
  "lead": "Add music, sounds and sparkles. Make a game feel great.",
  "ic": "audio-waveform",

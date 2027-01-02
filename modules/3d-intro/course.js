@@ -270,5 +270,11 @@ window.COURSE={
  "crit": [
   "My model is built from clean, grouped parts.",
   "It looks right from every side and has a clear use."
- ]
+ ],
+ "deck": {
+  "title": "dk-3d-intro",
+  "dept": "dk-3d-dept",
+  "deptName": "The Third Dimension",
+  "bg": "dk-3d-grid"
+ }
 };

@@ -2,6 +2,9 @@
 window.COURSE={
  "pw": "3D Modeler",
  "id": "3d-3dprint",
+ "kit": [
+  "printer"
+ ],
  "t": "3D Printing",
  "lead": "Design a small object. Then get it ready for a real 3D printer.",
  "ic": "printer",
@@ -9,6 +12,27 @@ window.COURSE={
  "tab": "3d",
  "save": "world",
  "noun": "3D print",
+ "must": {
+  "build": "You design an object that solves a problem. It passes {n} print rules. Then it is printed on a 3D printer, and you hold it in your hand.",
+  "files": [
+   [
+    "link",
+    "My model in Tinkercad (share link)"
+   ],
+   [
+    "image",
+    "A photo of my real print (or my card model at the real size)"
+   ]
+  ],
+  "pass": [
+   "It solves a real problem for your client.",
+   "It passes all {n} print rules.",
+   "You write the real size in millimeters.",
+   "You sliced it. Show the Preview, the time and the grams.",
+   "The real object works. Show it in your hand."
+  ],
+  "not": "You only have a picture of the model on the screen."
+ },
  "make": "You design a print in Tinkercad. You check {n} print rules. Then you slice it in Flash Studio.",
  "eg": "A clip that holds a light on a bike.",
  "parts": {
@@ -431,5 +455,11 @@ window.COURSE={
  "crit": [
   "My model has a flat base, thick walls and no loose parts.",
   "I sliced it, and the file is ready for the printer."
- ]
+ ],
+ "deck": {
+  "title": "dk-3d-3dprint",
+  "dept": "dk-3d-dept",
+  "deptName": "The Third Dimension",
+  "bg": "dk-3d-grid"
+ }
 };

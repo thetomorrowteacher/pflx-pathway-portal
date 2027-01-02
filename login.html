@@ -4,6 +4,7 @@
 <!-- Reality Warp skins from PFLX (PFLX patch 313) -->
 <script src="https://thetomorrowteacher.github.io/tttps-hub/pflx-skin.js" data-app="pathways" async></script>
   <meta charset="UTF-8">
+<script src="/pflx-db-pass.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- ═══════════════════════════════════════════════════════════════════
        PFLX PLATFORM SSO — IMMEDIATE REDIRECT
@@ -11,8 +12,6 @@
        iframe URL with sso=pflx&brand=... params), build a minimal user
        record from the URL params, write it to localStorage, and redirect
        straight to preview.html. Fires BEFORE any DOM/CSS renders, so the
-       brand-select form never paints. Bypasses the existing attemptSSO()
-       function which fails when Neuroflux et al aren't in mockUsers.
   ═══════════════════════════════════════════════════════════════════ -->
   <script>
     // v295 -- shared PFLX server login (pflx-auth). Apps hold a signed
@@ -74,6 +73,7 @@
     const SUPABASE_URL = 'https://hyxiagexyptzvetqjmnj.supabase.co';
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh5eGlhZ2V4eXB0enZldHFqbW5qIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQwODM4MTYsImV4cCI6MjA4OTY1OTgxNn0.hqHVlRu775dZfJrKxSFMNEPhANu5EFm7gJpaJ3RnbnY';
     const _supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    if (window.pflxDbPass) window.pflxDbPass.bind(_supabase);
   </script>
   <style>
     :root {
@@ -181,19 +181,7 @@
     }
     .field-input.error { border-color: rgba(255,80,80,0.6); }
 
-    /* Select */
-    .field-select {
-      width: 100%; padding: 16px 18px;
-      font-family: 'Rajdhani'; font-weight: 500; font-size: 16px;
-      color: rgba(0,212,255,0.35); background: rgba(5,8,16,0.8);
-      border: 1.5px solid rgba(0,212,255,0.25); border-radius: 8px;
-      outline: none; appearance: none; -webkit-appearance: none;
-      cursor: pointer; transition: all 0.3s ease;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2300d4ff' stroke-width='1.5' fill='none' opacity='0.5'/%3E%3C/svg%3E");
-      background-repeat: no-repeat; background-position: right 18px center;
-    }
-    .field-select:focus { border-color: rgba(0,212,255,0.6); box-shadow: 0 0 15px rgba(0,212,255,0.15); }
-    .field-select option { background: #0a0e17; color: #e0e0e0; }
+    .field-group + .btn-primary { margin-top: 20px; }
 
     /* Checkbox */
     .checkbox-row { display: flex; align-items: center; gap: 10px; margin: 16px 0 24px 0; }
@@ -271,20 +259,11 @@
     .user-brand {
       font-family: 'Rajdhani'; font-weight: 700; font-size: 15px;
       color: #ffffff; letter-spacing: 0.02em;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
     .user-email {
       font-family: 'Rajdhani'; font-size: 12px;
       color: rgba(0,212,255,0.6); letter-spacing: 0.05em;
-    }
-    .user-role-tag {
-      font-family: 'Orbitron'; font-size: 9px; font-weight: 600;
-      padding: 3px 8px; border-radius: 4px; letter-spacing: 2px; text-transform: uppercase;
-    }
-    .user-role-tag.host {
-      background: rgba(0,212,255,0.12); color: var(--pflx-cyan); border: 1px solid rgba(0,212,255,0.3);
-    }
-    .user-role-tag.player {
-      background: rgba(139,92,246,0.12); color: #a78bfa; border: 1px solid rgba(139,92,246,0.3);
     }
     .change-btn {
       background: none; border: none; color: rgba(0,212,255,0.6);
@@ -523,15 +502,13 @@
     <!-- Form Card -->
     <div class="form-card">
 
-      <!-- ═══ STEP 1: Select Brand ═══ -->
+      <!-- ═══ STEP 1: Brand name or email ═══ -->
       <div class="step active" id="stepSelect">
-        <!-- Brand Select -->
         <div class="field-group">
-          <label class="field-label">Select Your Brand</label>
-          <select class="field-select" id="brandSelect">
-            <option value="" disabled selected>Choose your brand name...</option>
-          </select>
+          <label class="field-label" for="brandInput">Brand name or email</label>
+          <input class="field-input" id="brandInput" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="120">
         </div>
+        <button class="btn-primary btn-initialize" id="brandNextBtn">Next</button>
       </div>
 
       <!-- ═══ STEP 2: PIN Entry ═══ -->
@@ -543,7 +520,6 @@
             <div class="user-brand" id="userBrand"></div>
             <div class="user-email" id="userEmail"></div>
           </div>
-          <span class="user-role-tag" id="userRole"></span>
           <button class="change-btn" id="changeBtn">Change</button>
         </div>
 
@@ -577,79 +553,9 @@
   </div>
 
 <script>
-// ═══════════════════════════════════════════════════════════════════════════
-// SHARED USER DATA — loaded from Supabase (shared with X-Coin app)
-// Falls back to hardcoded defaults if Supabase is unavailable.
-// ═══════════════════════════════════════════════════════════════════════════
-let mockUsers = [
-  {
-    id: "admin-0", name: "PrototypeFLX", brandName: "PrototypeFLX",
-    role: "admin", avatar: "PF", cohort: "N/A", pathway: "Host",
-    email: "host@prototypeflx.com", pin: '', claimed: true, isHost: false,
-    digitalBadges: 0, xcoin: 0, totalXcoin: 0, level: 99, rank: 10,
-  },
-  {
-    id: "admin-1", name: "Mr. Johnson", brandName: "TheTomorrowTeacher",
-    role: "admin", avatar: "MJ", cohort: "N/A", pathway: "Host",
-    email: "ennisjohnsonjr@thetomorrowteacher.org", pin: '', claimed: true, isHost: false,
-    digitalBadges: 0, xcoin: 0, totalXcoin: 0, level: 99, rank: 10,
-  },
-  {
-    id: "player-1", name: "Alex Rivera", brandName: "PixelProphet",
-    role: "player", avatar: "AR", cohort: "Cohort 2", pathway: "Digital Design",
-    email: "alex.rivera@school.edu", pin: '', claimed: true, isHost: false,
-    digitalBadges: 28, xcoin: 1850, totalXcoin: 8500, level: 9, rank: 3,
-  },
-  {
-    id: "player-2", name: "Jordan Lee", brandName: "MotionMaster",
-    role: "player", avatar: "JL", cohort: "Cohort 3", pathway: "Content Creator",
-    email: "jordan.lee@school.edu", pin: '', claimed: false, isHost: false,
-    digitalBadges: 42, xcoin: 2900, totalXcoin: 12500, level: 13, rank: 4,
-  },
-  {
-    id: "player-3", name: "Sam Chen", brandName: "CodeCrafter",
-    role: "player", avatar: "SC", cohort: "Cohort 2", pathway: "Web Dev",
-    email: "sam.chen@school.edu", pin: '', claimed: false, isHost: false,
-    digitalBadges: 15, xcoin: 450, totalXcoin: 2100, level: 4, rank: 2,
-  },
-];
-
+// The list of players is never loaded before sign-in. The server checks the brand and PIN,
+// then this page reads only the signed-in player's own record.
 function isHostUser(u) { return u.role === "admin" || u.isHost === true; }
-
-// ═══════════════════════════════════════════════════════════════════════════
-// LOAD USERS FROM SUPABASE (X-Coin shared backend)
-// Pulls profile pictures, stats, badges, and any new players
-// ═══════════════════════════════════════════════════════════════════════════
-let _supabaseUsersLoaded = false;
-async function loadUsersFromSupabase() {
-  try {
-    const { data, error } = await _supabase
-      .from('app_data')
-      .select('data')
-      .eq('key', 'users')
-      .single();
-    if (!error && data && data.data && Array.isArray(data.data) && data.data.length > 0) {
-      mockUsers = data.data;
-      _supabaseUsersLoaded = true;
-      // Re-populate the brand dropdown with fresh data
-      brandSelect.innerHTML = '<option value="" disabled selected>Choose your brand…</option>';
-      populateBrands();
-      // Update the selected user preview if one was already selected
-      if (selectedUser) {
-        const fresh = mockUsers.find(u => u.id === selectedUser.id);
-        if (fresh) {
-          selectedUser = fresh;
-          selectUser(fresh);
-        }
-      }
-      console.log('[PFLX] Loaded ' + mockUsers.length + ' users from Supabase');
-      // Retry SSO check with fresh Supabase users
-      attemptSSO();
-    }
-  } catch(e) { console.warn('[PFLX] Supabase user load failed, using defaults:', e); }
-}
-// Fire immediately — will update the dropdown when ready
-loadUsersFromSupabase();
 
 // ═══════════════════════════════════════════════════════════════════════════
 // STATE
@@ -661,7 +567,8 @@ let keepSignedIn = false;
 // ═══════════════════════════════════════════════════════════════════════════
 // DOM REFS
 // ═══════════════════════════════════════════════════════════════════════════
-const brandSelect = document.getElementById('brandSelect');
+const brandInput = document.getElementById('brandInput');
+const brandNextBtn = document.getElementById('brandNextBtn');
 const stepSelect = document.getElementById('stepSelect');
 const stepPin = document.getElementById('stepPin');
 const pinInput = document.getElementById('pinInput');
@@ -669,76 +576,14 @@ const pinError = document.getElementById('pinError');
 const pinSubmitBtn = document.getElementById('pinSubmitBtn');
 const keepCheck = document.getElementById('keepCheck');
 
-// ═══════════════════════════════════════════════════════════════════════════
-// POPULATE BRAND DROPDOWN — same structure as X-Coin
-// ═══════════════════════════════════════════════════════════════════════════
-function populateBrands() {
-  const hosts = mockUsers.filter(u => isHostUser(u));
-  const players = mockUsers.filter(u => u.role === "player" && !u.isHost);
-
-  // Host group
-  const hostGroup = document.createElement('optgroup');
-  hostGroup.label = '── Host ──';
-  hosts.forEach(h => {
-    const opt = document.createElement('option');
-    opt.value = h.id;
-    opt.textContent = '🛡 ' + (h.brandName || h.name);
-    opt.style.background = '#0a1218';
-    opt.style.color = '#fff';
-    hostGroup.appendChild(opt);
-  });
-  brandSelect.appendChild(hostGroup);
-
-  // Player group — privacy: brand-only, never expose another player's real name.
-  const playerGroup = document.createElement('optgroup');
-  playerGroup.label = '── Players ──';
-  players.forEach(p => {
-    const opt = document.createElement('option');
-    opt.value = p.id;
-    opt.textContent = p.brandName || 'Player';
-    opt.style.background = '#0a1218';
-    opt.style.color = '#fff';
-    playerGroup.appendChild(opt);
-  });
-  brandSelect.appendChild(playerGroup);
-}
-populateBrands();
-
-// ═══════════════════════════════════════════════════════════════════════════
-// STEP 1 HANDLER — Brand select goes straight to PIN
-// ═══════════════════════════════════════════════════════════════════════════
-brandSelect.addEventListener('change', () => {
-  const id = brandSelect.value;
-  if (!id) return;
-  const match = mockUsers.find(u => u.id === id);
-  if (match) {
-    selectUser(match);
-  }
-});
-
-// ═══════════════════════════════════════════════════════════════════════════
-// TRANSITION TO PIN STEP
-// ═══════════════════════════════════════════════════════════════════════════
-function selectUser(user) {
-  selectedUser = user;
-  // Populate preview
-  const avatarEl = document.getElementById('userAvatar');
-  if (user.image) {
-    avatarEl.innerHTML = `<img src="${user.image}" alt="">`;
-  } else {
-    avatarEl.textContent = user.avatar;
-  }
-  document.getElementById('userBrand').textContent = user.brandName || user.name;
-  document.getElementById('userEmail').textContent = user.cohort ? user.cohort : (user.pathway || '');
-
-  const roleTag = document.getElementById('userRole');
-  if (isHostUser(user)) {
-    roleTag.textContent = 'HOST';
-    roleTag.className = 'user-role-tag host';
-  } else {
-    roleTag.textContent = 'PLAYER';
-    roleTag.className = 'user-role-tag player';
-  }
+// STEP 1: brand name or email
+function goToPin() {
+  const who = brandInput.value.trim();
+  if (!who) { brandInput.focus(); return; }
+  selectedUser = { who: who };
+  document.getElementById('userAvatar').textContent = who.slice(0, 2).toUpperCase();
+  document.getElementById('userBrand').textContent = who;
+  document.getElementById('userEmail').textContent = '';
 
   // Switch steps
   stepSelect.classList.remove('active');
@@ -748,6 +593,23 @@ function selectUser(user) {
   pinInput.classList.remove('error');
   pinSubmitBtn.classList.remove('active');
   setTimeout(() => pinInput.focus(), 100);
+}
+brandInput.addEventListener('input', () => brandNextBtn.classList.toggle('active', !!brandInput.value.trim()));
+brandInput.addEventListener('keydown', e => { if (e.key === 'Enter') goToPin(); });
+brandNextBtn.addEventListener('click', goToPin);
+
+// The signed-in player's own record: pathway, cohort, picture and stats.
+async function ownRecord(p) {
+  const isHost = /^(admin|host|master|instructor|teacher)$/i.test(String(p.role || ''));
+  const base = { id: p.id, name: p.name || p.brand, brandName: p.brand, brand: p.brand, role: isHost ? 'admin' : 'player', isHost: isHost,
+    cohort: 'PlayerPool', email: '', pin: '', xcoin: 0, totalXcoin: 0, digitalBadges: 0, level: 1, rank: 1, claimed: true };
+  try {
+    const read = _supabase.from('app_data').select('data').eq('key', 'users').single();
+    const res = await Promise.race([read, new Promise(r => setTimeout(() => r(null), 5000))]);
+    const list = res && res.data && res.data.data;
+    const mine = Array.isArray(list) ? list.find(u => String(u.id) === String(p.id)) : null;
+    return mine ? Object.assign({}, base, mine, { id: p.id, role: base.role, pin: '' }) : base;
+  } catch (e) { return base; }
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -767,11 +629,20 @@ pinInput.addEventListener('keydown', e => {
 pinSubmitBtn.addEventListener('click', handlePinSubmit);
 
 function handlePinSubmit() {
-  if (!selectedUser || pinInput.value.length < 4) return;
+  if (!selectedUser || pinInput.value.length < 4 || pinSubmitBtn.disabled) return;
+  const label = pinSubmitBtn.innerHTML;
+  const busy = on => { pinSubmitBtn.disabled = pinInput.disabled = document.getElementById('changeBtn').disabled = on; pinSubmitBtn.innerHTML = on ? 'Signing in...' : label; };
+  busy(true);
 
   // v295: PIN checked by the server; no default-PIN fallback.
   const __pinVal = pinInput.value;
-  window.pflxAuth.login(selectedUser.id || selectedUser.brandName || '', __pinVal).then(function (r) { __afterPin(!!(r && r.ok), r && r.error); });
+  window.pflxAuth.login(selectedUser.who, __pinVal).then(async function (r) {
+    const ok = !!(r && r.ok && r.player);
+    if (ok) selectedUser = await ownRecord(r.player);
+    if (!ok) busy(false);
+    __afterPin(ok, r && r.error);
+    if (!ok) pinInput.focus();
+  });
 }
 function __afterPin(ok, err) {
   if (ok) {
@@ -782,7 +653,7 @@ function __afterPin(ok, err) {
     // Navigate to portal
     window.location.href = 'preview.html';
   } else {
-    pinError.textContent = err === 'too_many_attempts' ? 'Too many tries — wait 15 minutes.' : 'Incorrect PIN. Contact your instructor.';
+    pinError.textContent = err === 'too_many_attempts' ? 'Too many tries — wait 15 minutes.' : err === 'offline' ? 'No connection. Check your internet and try again.' : 'Name, email or PIN not recognized. Check both, or ask your instructor.';
     pinError.style.display = 'block';
     pinInput.classList.add('error');
     pinInput.value = '';
@@ -796,7 +667,7 @@ document.getElementById('changeBtn').addEventListener('click', () => {
   stepPin.classList.remove('active');
   stepSelect.classList.add('active');
   pinInput.value = '';
-  brandSelect.value = '';
+  setTimeout(() => brandInput.focus(), 100);
 });
 
 // PIN toggle visibility
@@ -817,36 +688,6 @@ keepCheck.addEventListener('click', () => {
 document.getElementById('resetPinBtn').addEventListener('click', () => {
   alert('Contact your instructor to reset your PIN.');
 });
-
-// ═══════════════════════════════════════════════════════════════════════════
-// PFLX SSO AUTO-LOGIN — bypass login when embedded in PFLX Overlay
-// Tries immediately with hardcoded users, retries after Supabase loads
-// ═══════════════════════════════════════════════════════════════════════════
-let _ssoHandled = false;
-function attemptSSO() {
-  return; // v295: links are verified by the head script (pflx-auth); no URL/PIN trust
-  if (_ssoHandled) return;
-  const params = new URLSearchParams(window.location.search);
-  const sso = params.get('sso');
-  const brand = params.get('brand');
-  const ssoPin = params.get('pin');
-  if (sso === 'pflx' && brand) {
-    const allUsers = typeof mockUsers !== 'undefined' ? mockUsers : [];
-    const user = allUsers.find(u => (u.brandName || '').toLowerCase() === brand.toLowerCase());
-    if (user) {
-      const correctPin = user.pin || (user.role === 'admin' ? '0000' : '1234');
-      if (!ssoPin || ssoPin === correctPin) {
-        _ssoHandled = true;
-        console.log('[PFLX] SSO auto-login for:', user.brandName || user.name);
-        localStorage.setItem('pflx_pathway_user', JSON.stringify(user));
-        localStorage.setItem('pflx_pathway_keep_signed_in', 'true');
-        window.location.href = 'preview.html';
-        return;
-      }
-    }
-  }
-}
-attemptSSO();
 
 // ═══════════════════════════════════════════════════════════════════════════
 // AUTO-LOGIN CHECK

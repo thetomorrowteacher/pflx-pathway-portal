@@ -232,7 +232,7 @@ for i in range(12):
  upq:[['In Python, range(4) repeats…',['4 times','1 time','40 times']],['def draw_shape(size): What is size?',['A value you give the function','A color','A mistake']]],
  vid:'think',apps:['codehs','python'],test:'Show the art. Ask: what repeats? What changes?',crit:['My code uses a loop and a variable.','I can explain my function, line by line.']},
 
-{id:'cs-video-ad',node:'cs-new-mpobgg8k',t:'CS/AI Brand Video Ad',lead:'Make a short ad for an app or a bot that solves a real problem.',ic:'monitor-play',badge:'Entrepreneurial Spirit',tab:'video',save:'video',noun:'video ad',xc:300,
+{id:'cs-video-ad',kit:['camera'],node:'cs-new-mpobgg8k',t:'CS/AI Brand Video Ad',lead:'Make a short ad for an app or a bot that solves a real problem.',ic:'monitor-play',badge:'Entrepreneurial Spirit',tab:'video',save:'video',noun:'video ad',xc:300,
  make:'You make a 30 to 60 second ad with {n} or more shots.',eg:'An ad for a bot that helps new students find a friend at lunch.',
  parts:{n:'6 parts of a tech ad',i:[
   ['frown','Problem','What is hard today?','What is hard for people?',['They get lost','They wait too long','They feel alone']],

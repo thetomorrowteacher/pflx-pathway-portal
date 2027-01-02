@@ -2,6 +2,9 @@
 window.COURSE={
  "pw": "Game Designer",
  "id": "gd-gimkit",
+ "kit": [
+  "team"
+ ],
  "t": "Gimkit Creative",
  "lead": "Turn learning into a game that a whole class can play.",
  "ic": "graduation-cap",

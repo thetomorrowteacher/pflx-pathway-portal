@@ -2,6 +2,9 @@
 window.COURSE={
  "pw": "Content Creator",
  "id": "cc-media-capture",
+ "kit": [
+  "photo"
+ ],
  "t": "Media Capture Techniques",
  "lead": "Take photos and clips that look like a pro made them.",
  "ic": "camera",

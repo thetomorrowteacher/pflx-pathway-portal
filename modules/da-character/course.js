@@ -2,6 +2,9 @@
 window.COURSE={
  "pw": "Digital Artist",
  "id": "da-character",
+ "kit": [
+  "pen"
+ ],
  "t": "Character Design",
  "lead": "Draw a person, animal or robot people will remember.",
  "ic": "person-standing",

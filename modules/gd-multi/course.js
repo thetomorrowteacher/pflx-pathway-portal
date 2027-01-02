@@ -2,6 +2,9 @@
 window.COURSE={
  "pw": "Game Designer",
  "id": "gd-multi",
+ "kit": [
+  "team"
+ ],
  "t": "Multiplayer Games",
  "lead": "Make a game for friends to play together.",
  "ic": "users",

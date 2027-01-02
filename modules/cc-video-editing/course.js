@@ -2,6 +2,10 @@
 window.COURSE={
  "pw": "Content Creator",
  "id": "cc-video-editing",
+ "kit": [
+  "camera",
+  "phones"
+ ],
  "t": "Video Editing",
  "lead": "Cut your clips into a video people want to finish.",
  "ic": "scissors",
@@ -11,6 +15,23 @@ window.COURSE={
  "noun": "video",
  "make": "You edit a 60-second video with {n} or more cuts.",
  "eg": "A 60-second video that shows how trash turns into money.",
+ "must": {
+  "build": "You film or collect your own clips. You edit them into 1 finished 60-second video with {n} or more cuts.",
+  "files": [
+   [
+    "video",
+    "My finished video (not my timeline)"
+   ]
+  ],
+  "pass": [
+   "It is 45 to 75 seconds long.",
+   "It has {n} or more cuts.",
+   "B-roll plays over a voice in 1 place or more.",
+   "1 J-cut, montage or match cut, on purpose.",
+   "A title, captions, and music that is quieter than the voice."
+  ],
+  "not": "You watched the videos and passed the quiz, but you did not export a video."
+ },
  "parts": {
   "n": "6 editing words",
   "i": [
@@ -263,7 +284,10 @@ window.COURSE={
    ]
   ]
  ],
- "vid": "cuts",
+ "vid": [
+  "edit",
+  "cuts"
+ ],
  "apps": [
   "capcut",
   "resolve",
@@ -272,5 +296,12 @@ window.COURSE={
  "crit": [
   "My cuts are smooth and every clip has a job.",
   "My sound is clear, with titles and captions."
+ ],
+ "i18n": [
+  "ko",
+  "ja",
+  "zh",
+  "th",
+  "sw"
  ]
 };

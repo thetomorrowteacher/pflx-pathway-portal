@@ -2,6 +2,11 @@
 window.COURSE={
  "pw": "Sound Designer",
  "id": "sd-podcasting",
+ "kit": [
+  "micro",
+  "talk",
+  "phones"
+ ],
  "t": "Podcasting",
  "lead": "Plan, record and share a podcast people want to hear again.",
  "ic": "podcast",

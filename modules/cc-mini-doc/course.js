@@ -2,6 +2,11 @@
 window.COURSE={
  "pw": "Content Creator",
  "id": "cc-mini-doc",
+ "kit": [
+  "camera",
+  "cast",
+  "talk"
+ ],
  "t": "Mini Documentary",
  "lead": "Tell one true story about a real person. 1 to 3 minutes.",
  "ic": "clapperboard",

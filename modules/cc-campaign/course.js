@@ -2,6 +2,9 @@
 window.COURSE={
  "pw": "Content Creator",
  "id": "cc-campaign",
+ "kit": [
+  "camera"
+ ],
  "t": "Social Campaign",
  "lead": "One message. Many posts. Make people do something good.",
  "ic": "megaphone",

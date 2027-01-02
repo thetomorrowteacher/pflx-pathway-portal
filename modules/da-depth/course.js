@@ -2,6 +2,9 @@
 window.COURSE={
  "pw": "Digital Artist",
  "id": "da-depth",
+ "kit": [
+  "pen"
+ ],
  "t": "Depth Scenes",
  "lead": "Make flat art feel deep, like you can walk in.",
  "ic": "layers",
