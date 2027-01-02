@@ -2743,6 +2743,14 @@ body:has(#welcomePanel:not(.hidden):not([style*="display: none"])) .hud-bars-con
 /* host Edit Mode sat on top of the title: drop it just under the top bar, centred on the map */
 .edit-toggle { top: 76px !important; }
 .edit-indicator { top: 116px !important; }
+/* Project X button: under the top bar, centred, where the host's Edit Mode button sits for hosts */
+#projectXBtn { position: absolute; top: 76px; left: 50%; transform: translateX(-50%); z-index: 100; min-height: 44px; padding: 8px 18px;
+  border: 1px solid rgba(245,200,66,0.55); border-radius: 10px; background: rgba(6,10,18,0.9); color: #f5c842; font: 700 14px Rajdhani, sans-serif; letter-spacing: 0.04em; white-space: nowrap; cursor: pointer; }
+#projectXBtn:hover { background: #2a230d; }
+#projectXBtn:focus-visible { outline: 2px solid #00d4ff; outline-offset: 2px; }
+#projectXBtn[hidden] { display: none; }
+/* phones: the briefing and player cards fill the top, so it sits above the Overview and Cargo row */
+@media (max-width: 768px) { #projectXBtn { position: fixed; top: auto; bottom: 276px; left: auto; right: 20px; transform: none; } }
 /* discovery counter hid under the briefing: sit beside it, or in its place once it is closed */
 .discovery-hud { position: absolute !important; top: 76px !important; left: 356px !important; }
 body:has(#welcomePanel[style*="display: none"]) .discovery-hud { left: 20px !important; }
@@ -3261,6 +3269,9 @@ body:has(#welcomePanel[style*="display: none"]) .discovery-hud { left: 20px !imp
     <div class="bbar-label">PFLX Skill Tree v1.0</div>
     <div class="bbar-segment"></div>
   </div>
+
+  <!-- PLAYER: make your own project. PFLX opens the form, so the button only shows inside PFLX. -->
+  <button id="projectXBtn" type="button" hidden>🚀 Make your own project</button>
 
   <!-- HOST: Edit Mode Toggle + Settings -->
   <div class="edit-toggle" id="editToggle">
@@ -5960,6 +5971,7 @@ function showDetail(n) {
   const statusNames = { locked: 'LOCKED', unlocked: 'READY TO BEGIN', in_progress: 'IN PROGRESS', completed: 'COMPLETED' };
   document.getElementById('detailStatus').textContent = n.comingSoon ? 'COMING SOON' : statusNames[n.status];
   document.getElementById('detailDesc').textContent = n.desc || '';
+  document.getElementById('detailDesc').style.whiteSpace = n.isProjectX ? 'pre-line' : '';
 
   // Title graphic (16:9)
   const tgEl = document.getElementById('detailTitleGraphic');
@@ -5971,7 +5983,7 @@ function showDetail(n) {
     bgEl.style.backgroundImage = `url(${n.titleGraphic})`;
     bgEl.style.opacity = '0.12';
   } else {
-    tgEl.innerHTML = `<span class="dtg-placeholder">Course Preview</span>${uploadBtnHTML}`;
+    tgEl.innerHTML = (n.isProjectX && n.image ? `<img src="${n.image}" alt="" style="object-fit:cover">` : `<span class="dtg-placeholder">Course Preview</span>`) + uploadBtnHTML;
     bgEl.style.backgroundImage = '';
     bgEl.style.opacity = '0';
   }
@@ -6161,8 +6173,8 @@ function showDetail(n) {
   }
   // Add pitched-node info (XC value, creator credit, entry fee, NFT value, sponsor)
   if (n.isPitchedNode) {
-    reqHTML += (reqHTML ? '<br>' : '') + '💡 <span style="color:#f59e0b;font-weight:700;">Player-Pitched Course</span>';
-    if (n.xcValue) {
+    reqHTML += (reqHTML ? '<br>' : '') + (n.isProjectX ? '🚀 <span style="color:#f59e0b;font-weight:700;">Project X, made by ' + (n.creatorName || 'a player') + '</span>' : '💡 <span style="color:#f59e0b;font-weight:700;">Player-Pitched Course</span>');
+    if (n.xcValue && !n.isProjectX) {   // Project X already shows its XC on the line above
       reqHTML += '<br>XC Reward: <span style="color:#a78bfa;font-weight:700;">⚡ ' + n.xcValue + ' XC</span>';
     }
     // Entry Fee
@@ -6204,7 +6216,8 @@ function showDetail(n) {
   const subSection = document.getElementById('detailSubmission');
   const sub = n.submission || {};
   const hasSubmission = sub.link || sub.screenshot || sub.html || sub.description;
-  const hasStarted = n.status === 'in_progress' || n.status === 'completed';
+  // A Project X stop is someone's own app or site, so nothing tells us it was started. The form shows from the beginning.
+  const hasStarted = n.status === 'in_progress' || n.status === 'completed' || (n.isProjectX && n.status === 'unlocked');
   if (hasSubmission && !n.coursePackage && !editMode && !(n.status === 'completed' && n._shared !== undefined) && n.status !== 'locked' && !n.comingSoon && (hasStarted || editMode)) {
     subSection.style.display = 'block';
     document.getElementById('subLinkField').style.display = sub.link ? 'block' : 'none';
@@ -6262,7 +6275,7 @@ function showDetail(n) {
       var submissionData = {
         nodeId: n.id,
         nodeTitle: n.title,
-        pathwayId: pathway.id || currentPathway,
+        pathwayId: pathway.id || pathwaySlug,   // this said currentPathway, which does not exist, so sending work stopped here
         timestamp: new Date().toISOString(),
         status: 'pending'
       };
@@ -6273,7 +6286,7 @@ function showDetail(n) {
       // Store submission on node
       if (!n.submissions) n.submissions = [];
       n.submissions.push(submissionData);
-      savePathwayEdits();
+      if (!n.isProjectX) savePathwayEdits();   // a player's answer never rewrites the shared map for a Project X stop
       // ── Send to the shared approvals queue ──
       // The old pflxSyncBus.emit was a dead pipe (pflxSyncBus was never
       // defined anywhere) — node submissions silently went nowhere. Now we
@@ -7513,6 +7526,7 @@ var _pflxDeletedNodeIds = new Set();
           pathway.nodes = pathway.nodes.filter(function (n) {
             return savedIds.indexOf(n.id) >= 0 || n.isPitchedNode;
           });
+          pflxProjectX.apply();
           try { localStorage.setItem(SAVE_KEY, JSON.stringify(saved)); } catch (e) {}
           rebuildNodes();
           console.log('[PFLX] ← realtime pathway update applied:', saved.length, 'nodes');
@@ -7592,7 +7606,8 @@ async function savePathwayEdits() {
         taggedBadges: n.taggedBadges || [],
         imageFit: n.imageFit || 'contain',
       };
-      if (n.image) {
+      // A Project X picture is a web address the browser will not let us shrink, and its record already keeps it.
+      if (n.image && !n.isProjectX) {
         obj.image = await compressImage(n.image, 256, 256);
         obj.imageFit = n.imageFit || 'contain';
       }
@@ -7727,6 +7742,44 @@ async function processResidualPayment(node) {
   }
 }
 
+// ─── PROJECT X: projects players made and a host approved ──────
+// PFLX (pflx-platform, public/project-x) writes one projectPitches record per
+// project when a host approves it. The map only reads them. The record is the
+// truth: a host may move the stop, but its words, link and XC always come from
+// the record, and a stop whose record is not live leaves the map.
+var pflxProjectX = (function () {
+  var live = null;   // null until the cloud has answered once
+  // These words come from players and the map prints titles as HTML, so nothing that could be code gets in.
+  function plain(v, max) { return String(v == null ? '' : v).replace(/[<>`]/g, '').replace(/"/g, '”').slice(0, max); }
+  function link(v) { try { var u = new URL(String(v || '')); return u.protocol === 'https:' && !u.username && !u.password ? u.href.replace(/['"<>`\\]/g, encodeURIComponent) : ''; } catch (e) { return ''; } }
+  function desc(p) {
+    var steps = plain(p.steps, 900).split('\n').filter(function (x) { return x.trim(); }).map(function (x, i) { return (i + 1) + '. ' + x.replace(/^\s*(\d+[.)]|[-•*])\s*/, ''); });
+    return plain(p.description, 600) + (steps.length ? '\n\nWhat you do:\n' + steps.join('\n') : '') + (p.learn ? '\n\nWhat you learn: ' + plain(p.learn, 400) : '');
+  }
+  // First free spot in rows of three under the lowest stop, so nothing lands on top of anything.
+  function spot(nodes) {
+    var low = nodes.reduce(function (m, n) { return Math.max(m, Number(n.y) || 0); }, 0), base = nodes.filter(function (n) { return !n.isProjectX; }).reduce(function (m, n) { return Math.max(m, Number(n.y) || 0); }, 0);
+    for (var y = base + 16; y <= low + 32; y += 16) for (var c = 0; c < 3; c++) {
+      var x = [50, 25, 75][c];
+      if (!nodes.some(function (n) { return Math.abs(n.x - x) < 14 && Math.abs(n.y - y) < 12; })) return { x: x, y: y };
+    }
+    return { x: 50, y: low + 16 };
+  }
+  function set(list) { live = list.filter(function (p) { return p && p.projectX && p.status === 'live' && p.pathway === pathwaySlug && p.pathwayNodeId && link(p.courseUrl); }); }
+  function apply() {
+    if (!live) return;
+    pathway.nodes = pathway.nodes.filter(function (n) { return !/^px-/.test(n.id) || live.some(function (p) { return p.pathwayNodeId === n.id; }); });
+    live.forEach(function (p) {
+      var n = pathway.nodes.find(function (x) { return x.id === p.pathwayNodeId; }), url = link(p.courseUrl), image = link(p.image);
+      if (!n) { n = Object.assign({ id: p.pathwayNodeId, status: 'unlocked', requires: [], comingSoon: false, emoji: '🚀' }, spot(pathway.nodes)); pathway.nodes.push(n); }
+      Object.assign(n, { title: plain(p.title, 60), desc: desc(p), url: p.openIn === 'tab' ? url : '', contentUrl: p.openIn === 'tab' ? '' : url, coursePackage: '',
+        isPitchedNode: true, isProjectX: true, pitchId: p.id, creatorId: plain(p.creatorId, 80), creatorName: plain(p.creatorName, 60), xcValue: Math.max(0, Number(p.xcValue) || 0), xcReward: Math.max(0, Number(p.xcValue) || 0), submission: { link: true, description: true } });
+      if (image) { n.image = image; n.imageFit = 'cover'; } else { delete n.image; }
+    });
+  }
+  return { set: set, apply: apply };
+})();
+
 // ─── INJECT APPROVED / LIVE PROJECT PITCHES AS NODES ──────────
 async function injectPitchedNodes() {
   try {
@@ -7736,7 +7789,10 @@ async function injectPitchedNodes() {
       .eq('key', 'projectPitches')
       .single();
     if (!pitchErr && pitchRow && pitchRow.data && Array.isArray(pitchRow.data)) {
+      pflxProjectX.set(pitchRow.data);
+      pflxProjectX.apply();
       const pitches = pitchRow.data.filter(p =>
+        !p.projectX &&
         (p.status === 'approved' || p.status === 'live') &&
         p.pathway === pathwaySlug &&
         p.pathwayNodeId
@@ -7744,7 +7800,8 @@ async function injectPitchedNodes() {
       if (pitches.length > 0) {
         console.log('[PFLX] Injecting', pitches.length, 'pitched nodes for', pathwaySlug);
         // Update any "approved" pitches to "live" since they're now visible on the Portal
-        const needsStatusUpdate = pitches.some(p => p.status === 'approved');
+        // Only a host's screen may change the shared list; a player's map just shows the stops.
+        const needsStatusUpdate = isHostViewActive() && pitches.some(p => p.status === 'approved');
         if (needsStatusUpdate) {
           const allPitches = pitchRow.data;
           allPitches.forEach(p => {
@@ -7819,6 +7876,12 @@ async function injectPitchedNodes() {
     console.warn('[PFLX] Failed to load project pitches:', pitchLoadErr);
   }
 }
+
+(function () {
+  var b = document.getElementById('projectXBtn'); if (!b || window.parent === window) return;
+  b.hidden = isHostViewActive();
+  b.onclick = function () { window.parent.postMessage({ type: 'pflx_open_projectx', pathway: pathwaySlug }, '*'); };
+})();
 
 async function loadPathwayEdits() {
   let saved = null;
@@ -7925,7 +7988,7 @@ function rebuildNodes() {
     const typeTagHTML = n.nodeType ? `<div class="node-type-tag" data-type="${n.nodeType}">${nodeTypeLabels[n.nodeType] || n.nodeType.toUpperCase()}</div>` : '';
     const xcRewardHTML = n.xcReward ? `<div class="node-xc-badge reward">${Number(n.xcReward).toLocaleString()} XC</div>` : '';
     const xcCostHTML = n.xcCost ? `<div class="node-xc-badge cost" style="bottom:-18px;">${Number(n.xcCost).toLocaleString()} XC FEE</div>` : '';
-    let pitchTagHTML = isPitched ? `<div style="position:absolute;top:-8px;right:-8px;background:linear-gradient(135deg,#f59e0b,#f97316);color:#000;font-size:11px;font-weight:900;padding:2px 6px;border-radius:8px;letter-spacing:0.08em;z-index:5;white-space:nowrap;box-shadow:0 0 10px rgba(245,158,11,0.4);">PLAYER PITCH</div>` : '';
+    let pitchTagHTML = isPitched ? `<div style="position:absolute;top:-8px;right:-8px;background:linear-gradient(135deg,#f59e0b,#f97316);color:#000;font-size:11px;font-weight:900;padding:2px 6px;border-radius:8px;letter-spacing:0.08em;z-index:5;white-space:nowrap;box-shadow:0 0 10px rgba(245,158,11,0.4);">${n.isProjectX ? 'PROJECT X' : 'PLAYER PITCH'}</div>` : '';
     // Entry fee tag
     if (n.entryFeeXC && n.entryFeeXC > 0) {
       pitchTagHTML += `<div style="position:absolute;bottom:-8px;right:-8px;background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;font-size:11px;font-weight:900;padding:2px 6px;border-radius:8px;letter-spacing:0.05em;z-index:5;white-space:nowrap;box-shadow:0 0 8px rgba(34,197,94,0.3);">🎟️ ${n.entryFeeXC} XC</div>`;
