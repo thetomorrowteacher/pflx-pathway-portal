@@ -20058,3 +20058,14 @@ The Archive token set is now available locally alongside the Evo tokens: eight e
 - KEPT: two `module_saves` rows under player_id `Explorer` (da-storyboard, starter Aug 8 2026 and novice Sep 12 2026). Owner unknown, old module format. Nothing reads or writes them now.
 - Verified: scripts/tests/player-saves.test.js and my-path.test.js all PASS; all 61 module nodes open. NOT tested: a real student sign-in, submission, approval and payout.
 - NOT CHANGED, still reads `pflxUser`: entry fee, entry gate, the "player entered this node" message to Mission Control, the level-change message, and cluster building at rank 5+. No live node uses a fee or gate.
+
+## PATCH PLATFORM v1.333 — SIGN-IN: every PFLX app keeps a signed-in session with the server (Jan 2 2027, Ennis)
+- WHAT PLAYERS SEE: sign-in screens ask for a brand name or email, then the PIN. The list of names to pick from is gone. Everything else works as before.
+- HOW: `pflx-db-pass.js` swaps the 30-day PFLX sign-in for a one-hour session and adds it to the page's own database calls. It renews itself. While the server side is not switched on, the apps carry on as they did.
+- APPS: pflx-platform, pflx-pathway-portal, x-live, pflx-battle-arena, pflx-xcoin-app, pflx-darkcampus (their own PRs, same branch name).
+- CLAIM AND REGISTER: the server looks up a name or email and only answers whether it is new, open or claimed.
+- HOSTS: the Console loads player emails from their accounts (`pflxSyncEmails`). Discord and Slack posts go through the `pflx-relay` function; the old relay files in the portal are retired.
+- EDGE FUNCTIONS: sources in pflx-platform `docs/edge-functions`. Live copies import a pinned commit, so a change needs a commit and then a deploy. Email and role come from the account record.
+- CORE PATHWAYS: a player is matched by email only when there is one.
+- Verified: syntax gate; sign-in, wrong PIN, claim, register, phone keyboard and sign-out flows in a browser for each app; account checks in `docs/edge-functions/test`. NOT tested: a real Discord or Slack post from the new path.
+- UNDO: revert the merge in each repo. The server answers old pages too.
