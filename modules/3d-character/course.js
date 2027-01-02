@@ -313,5 +313,11 @@ window.COURSE={
  "crit": [
   "We know who my character is from the shape, costume and prop.",
   "The parts are clean and move together."
- ]
+ ],
+ "deck": {
+  "title": "dk-3d-character",
+  "dept": "dk-3d-dept",
+  "deptName": "The Third Dimension",
+  "bg": "dk-3d-grid"
+ }
 };

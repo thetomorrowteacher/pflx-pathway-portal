@@ -4,6 +4,7 @@
 <!-- Reality Warp skins from PFLX (PFLX patch 313) -->
 <script src="https://thetomorrowteacher.github.io/tttps-hub/pflx-skin.js" data-app="pathways" async></script>
   <meta charset="UTF-8">
+<script src="/pflx-db-pass.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PFLX Pathway — Skill Tree</title>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -35,6 +36,7 @@
     const SUPABASE_URL = 'https://hyxiagexyptzvetqjmnj.supabase.co';
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh5eGlhZ2V4eXB0enZldHFqbW5qIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQwODM4MTYsImV4cCI6MjA4OTY1OTgxNn0.hqHVlRu775dZfJrKxSFMNEPhANu5EFm7gJpaJ3RnbnY';
     const _supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    if (window.pflxDbPass) window.pflxDbPass.bind(_supabase);
     // Expose on window — subsystems (cargo cloud mirror, crew presence)
     // check window._supabase; a bare top-level const never lands there.
     window._supabase = _supabase;
@@ -7005,7 +7007,7 @@ function getNextRank(totalXcoin) {
       const { data, error } = await _supabase
         .from('app_data').select('data').eq('key', 'users').single();
       if (!error && data && data.data) {
-        const xcUser = data.data.find(u => u.id === user.id || u.email === user.email);
+        const xcUser = data.data.find(u => u.id === user.id || (user.email && u.email === user.email));
         if (xcUser) {
           // Overwrite stats with authoritative X-Coin values
           if (xcUser.xcoin !== undefined) user.xcoin = xcUser.xcoin;
@@ -7410,7 +7412,7 @@ function renderDetailMCData(node) {
   var stored = localStorage.getItem('pflx_pathway_user');
   var currentPlayer = null;
   if (stored) { try { currentPlayer = JSON.parse(stored); } catch(e) {} }
-  var xcUser = currentPlayer ? pflxData.users.find(function(u) { return u.id === currentPlayer.id || u.email === currentPlayer.email; }) : null;
+  var xcUser = currentPlayer ? pflxData.users.find(function(u) { return u.id === currentPlayer.id || (currentPlayer.email && u.email === currentPlayer.email); }) : null;
 
   // ─── Season & Checkpoint Context: intentionally removed ───
   // The node panel no longer shows a "Current Season / Checkpoint" block.

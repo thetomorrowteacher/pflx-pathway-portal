@@ -237,3 +237,13 @@ body[data-size="1"] #stage,body[data-size="1"] .drawer{zoom:1.15}body[data-size=
 .ndr .chips{margin-top:12px}.ndr .alt{margin:12px 0 0;padding:10px 12px;border-left:4px solid #ffd21e;background:rgba(255,210,30,.1)}
 .ndl{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin:8px 0 0;text-align:left}@media(max-width:600px){.ndl{flex-direction:column}}
 .ndr .chip.picked{border-color:#ffd21e;color:#ffd21e;background:rgba(255,210,30,.14)}.ndl>span{display:inline-flex;gap:7px;align-items:center}.ndl svg{width:20px;height:20px;flex:none}
+/* modules that wear their own slide deck */
+body.deck{background-image:linear-gradient(180deg,rgba(4,10,24,.12),rgba(4,10,24,.42)),var(--pagebg)}
+.deck main{background:rgba(5,8,24,.84)}
+.dkt{display:block;width:auto;height:auto;max-width:min(100%,600px);max-height:clamp(120px,26vh,230px);margin:6px auto 0;filter:drop-shadow(0 4px 10px rgba(0,0,0,.7))}
+.deck .dkr{display:flex;align-items:center;justify-content:center;gap:clamp(16px,4vw,36px);margin-bottom:10px}
+.dkd{width:clamp(110px,16vw,150px);height:auto}
+.dks .dkt{max-width:min(70%,300px);max-height:96px;margin-bottom:18px}
+.dktx{display:none}.foreign .dktx:has(.tr){display:block;font-size:.6em;margin-top:8px}
+[data-langs] .chips{justify-content:center}
+.fo{display:none;margin:-8px 0 20px}.foreign .fo{display:block}

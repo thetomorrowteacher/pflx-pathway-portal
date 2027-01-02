@@ -190,3 +190,5 @@ module.exports={pw:'3D Modeler',m:[
  upq:[['Trees look real when they are…',['Different in size and place','All the same','In one straight line']]],
  vid:'model',apps:['blender','sketchup','tinkercad'],test:'Let them walk around for 2 minutes. Then ask: where do you want to go back?',crit:['My place has clear zones, paths and one big icon.','People can walk it, rest and stay safe.']}
 ]};
+/* title art, department logo and background from the original Google Slides decks */
+module.exports.m.forEach(c=>{c.deck={title:c.id==='3d-map'?'':'dk-'+c.id,dept:'dk-3d-dept',deptName:'The Third Dimension',bg:'dk-3d-grid'}});

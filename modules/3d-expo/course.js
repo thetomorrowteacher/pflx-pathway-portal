@@ -253,5 +253,11 @@ window.COURSE={
  "crit": [
   "Each pavilion shows one problem and one solution.",
   "Visitors can walk around and try something."
- ]
+ ],
+ "deck": {
+  "title": "dk-3d-expo",
+  "dept": "dk-3d-dept",
+  "deptName": "The Third Dimension",
+  "bg": "dk-3d-grid"
+ }
 };
