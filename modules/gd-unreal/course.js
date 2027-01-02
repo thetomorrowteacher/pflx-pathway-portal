@@ -3,13 +3,13 @@ window.COURSE={
  "pw": "Game Designer",
  "id": "gd-unreal",
  "t": "Unreal Engine",
- "lead": "Build a world that looks like a movie. Then meet Unreal Engine.",
+ "lead": "Build a world that looks like a movie in Unreal Engine.",
  "ic": "mountain",
  "badge": "Innovative Creator",
  "tab": "3d",
  "save": "world",
  "noun": "game world",
- "make": "You build a game world with {n} or more places to discover.",
+ "make": "You build a game world in Unreal Engine with {n} or more places to discover.",
  "eg": "A quiet valley where the trees glow when you come close.",
  "parts": {
   "n": "6 parts of world building",
@@ -180,34 +180,130 @@ window.COURSE={
    ]
   ]
  ],
+ "own": [
+  {
+   "n": "Unreal Engine",
+   "btn": "Get Unreal Engine",
+   "url": "https://www.unrealengine.com/download",
+   "need": "It needs a strong computer with a good graphics card. It does not run on a Chromebook or an iPad. No computer? Ask your host.",
+   "tut": [
+    "unreal"
+   ],
+   "map": [
+    "1.9fr 1fr",
+    "\"bar bar\" \"view list\" \"view look\" \"files files\"",
+    {
+     "bar": "Toolbar: modes, add, Play",
+     "view": "Viewport",
+     "list": "Outliner",
+     "look": "Details",
+     "files": "Content Drawer"
+    }
+   ]
+  }
+ ],
+ "setup": [
+  "Put the Epic Games Launcher and Unreal Engine 5 on each computer. It is a very big download.",
+  "Epic recommends 32 GB of memory and a graphics card with 8 GB for Unreal Engine 5. Try one computer first.",
+  "Each student needs an Epic account. Check the age rules for accounts first.",
+  "Students can work in pairs if only some computers are strong enough."
+ ],
  "nx": [
-  "new3d",
-  "scene3d",
   [
-   "world",
+   "",
+   "Open Unreal Engine",
+   "You make your world here.",
+   [
+    "Open the <b>Epic Games Launcher</b>. Tap <b>Launch</b>.",
+    "Tap <b>Games</b>. Pick <b>Third Person</b>.",
+    "Write a name with no spaces. Tap <b>Create</b>. Wait. The first time is slow."
+   ]
+  ],
+  [
+   [
+    "view",
+    "bar"
+   ],
+   "Walk around",
+   "Play first. Then build.",
+   [
+    "Tap <b>Play</b>. Walk with W A S D. Jump with Space. Press Esc to stop.",
+    "Now fly: hold the right mouse button. Use W A S D.",
+    "Tap a wall. See its name in <b>Outliner</b>. See its settings in <b>Details</b>."
+   ]
+  ],
+  [
+   "view",
+   "Start your own world",
+   "A clean, empty place.",
+   [
+    "Open <b>File</b>. Tap <b>New Level</b>. Pick <b>Basic</b>.",
+    "Press Ctrl + S. Name it MyWorld.",
+    "Tap <b>Play</b>. Can you walk? If not, add a <b>Player Start</b> from the add button."
+   ]
+  ],
+  [
+   [
+    "bar",
+    "view"
+   ],
    "Shape the land",
    "Big shapes first.",
    [
-    "Open <b>Assets</b>. Tap <b>Nature</b>. Add <b>Rock</b> parts. Make them huge with <b>Scale</b>.",
-    "Add a <b>Pond</b> or a <b>Crater</b>.",
-    "Leave space for a path."
+    "Open the mode menu (it says <b>Selection</b>). Tap <b>Landscape</b>. Tap <b>Create</b>.",
+    "Pick <b>Sculpt</b>. Drag on the land to make hills. Hold Shift to go down.",
+    "Leave a flat path. Then go back to <b>Selection</b>."
    ]
   ],
   [
-   "world",
+   [
+    "bar",
+    "view"
+   ],
    "Add places to discover",
    "Each one has a small story.",
    [
-    "Build {n} or more places.",
-    "Use parts from <b>Props</b> and <b>Structure</b>.",
-    "Ask: what happened here?"
+    "Tap the add button (a box with +). Tap <b>Shapes</b>. Add cubes, cones and cylinders.",
+    "Press W to move, E to turn, R to change the size.",
+    "Build {n} or more places. Ask: what happened here?"
    ]
   ],
-  "mood3d",
-  "light3d",
-  "blocks",
-  "walk3d",
-  "view3d"
+  [
+   [
+    "list",
+    "look"
+   ],
+   "Set the light",
+   "Light tells the story.",
+   [
+    "Tap <b>DirectionalLight</b> in <b>Outliner</b>. This is the sun.",
+    "Press E. Turn it. Low sun makes long shadows.",
+    "In <b>Details</b>, change <b>Light Color</b> and <b>Intensity</b>."
+   ]
+  ],
+  [
+   [
+    "list",
+    "look"
+   ],
+   "Add fog",
+   "Fog makes a place feel deep.",
+   [
+    "Tap <b>ExponentialHeightFog</b> in <b>Outliner</b>. Not there? Add it from <b>Visual Effects</b>.",
+    "In <b>Details</b>, move <b>Fog Density</b> a little.",
+    "Tap <b>Volumetric Fog</b>. Look at the light now."
+   ]
+  ],
+  [
+   "files",
+   "Save your world",
+   "Keep it safe. You need it at the end.",
+   [
+    "Open <b>File</b>. Tap <b>Save All</b>.",
+    "Take a screenshot of your best view. Put it in your Google Drive.",
+    "Use the same computer next time. Your world is saved on it."
+   ]
+  ]
  ],
  "n": [
   2,
@@ -218,63 +314,49 @@ window.COURSE={
   "{n} or more places, each with a story.",
   "One focal point you can see from the start.",
   "Light and fog that fit the mood.",
-  "2 things that react when you come close.",
-  "2 materials you made in the Material Lab.",
-  "You also watch the Unreal tutorial and write 3 new words."
+  "2 materials you made.",
+  "A Blueprint: something reacts when you come close.",
+  "You can say what each box in your Blueprint does."
  ],
  "up": [
-  "mlab",
-  "door",
-  "objb"
- ],
- "bridge": [
-  "Unreal Engine",
   [
+   "files",
+   "Make a material",
+   "Stone, metal, glass: you choose.",
    [
-    "box",
-    "Object",
-    "Actor",
-    "Everything in the world is one."
-   ],
+    "Open <b>Content Drawer</b>. Tap the right mouse button. Tap <b>Material</b>. Name it. Open it.",
+    "Hold 3 and tap the empty space. Pick a color. Connect it to <b>Base Color</b>.",
+    "Tap <b>Save</b>. Drag your material onto an object."
+   ]
+  ],
+  [
+   "files",
+   "A light that wakes up: make it",
+   "Your first Blueprint.",
    [
-    "list-tree",
-    "Scene list",
-    "Outliner",
-    "A list of everything in the world."
-   ],
+    "In <b>Content Drawer</b>, tap the right mouse button. <b>Blueprint Class</b>. <b>Actor</b>. Name it WakeLight. Open it.",
+    "Tap <b>Add</b>. Add a <b>Point Light</b>. Add a <b>Box Collision</b>. Make the box big.",
+    "Tap <b>Point Light</b>. In <b>Details</b>, turn off <b>Visible</b>."
+   ]
+  ],
+  [
+   "look",
+   "A light that wakes up: code it",
+   "Connect the boxes.",
    [
-    "sliders-horizontal",
-    "Inspector",
-    "Details",
-    "You change the settings here."
-   ],
-   [
-    "blocks",
-    "Blocks",
-    "Blueprint",
-    "You connect boxes to make code."
-   ],
-   [
-    "palette",
-    "Material Lab",
-    "Material Editor",
-    "You connect boxes to make a surface."
-   ],
-   [
-    "sun",
-    "Sun",
-    "Directional Light",
-    "Light from far away, like the sun."
+    "Tap <b>Box</b>. In <b>Details</b>, find <b>On Component Begin Overlap</b>. Tap +.",
+    "Drag <b>Point Light</b> into the graph. Pull a line from it. Write <b>Set Visibility</b>. Tick <b>New Visibility</b>.",
+    "Connect the white arrows. Tap <b>Compile</b>. Save. Drag WakeLight into your world. Tap <b>Play</b>."
    ]
   ]
  ],
  "upq": [
   [
-   "In Unreal, Blueprints are like…",
+   "In Unreal, a light, a rock and a camera are all…",
    [
-    "Blocks",
-    "Trees",
-    "Photos"
+    "Actors",
+    "Songs",
+    "Maps"
    ]
   ],
   [

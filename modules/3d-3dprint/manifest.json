@@ -3,12 +3,12 @@
   "moduleId": "3d-3dprint",
   "moduleType": "course",
   "name": "3D Printing",
-  "subtitle": "Design a small object that a 3D printer can really make.",
+  "subtitle": "Design a small object. Then get it ready for a real 3D printer.",
   "version": "1.0.0",
   "protocolVersion": 1,
   "saveVersion": 1,
   "framework": "FLX",
-  "description": "You design a print. You check 4/6/6 print rules.",
+  "description": "You design a print in Tinkercad. You check 4/6/6 print rules. Then you slice it in Flash Studio.",
   "estimatedMinutes": 90,
   "capabilities": {
     "progress": true,
@@ -34,7 +34,7 @@
     },
     {
       "id": "tc2",
-      "label": "I exported a file that a 3D printer can use.",
+      "label": "I sliced it, and the file is ready for the printer.",
       "scale": "1-5",
       "required": true
     },

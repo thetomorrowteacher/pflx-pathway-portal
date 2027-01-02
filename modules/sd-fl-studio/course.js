@@ -3,20 +3,20 @@ window.COURSE={
  "pw": "Sound Designer",
  "id": "sd-fl-studio",
  "t": "FL Studio",
- "lead": "Learn the beat-maker way of work. Then use it in FL Studio.",
+ "lead": "Make a beat in FL Studio, the app many hip-hop and pop makers use.",
  "ic": "sliders-vertical",
  "badge": "Digital Tool Master",
  "tab": "sound",
  "save": "sound",
  "noun": "beat",
- "make": "You make a beat with {n} or more patterns.",
+ "make": "You make a beat in FL Studio with {n} or more patterns.",
  "eg": "A dark beat with a clock sound, for a story about lost time.",
  "parts": {
   "n": "6 parts of a music studio app",
   "i": [
    [
     "grid-3x3",
-    "Step sequencer",
+    "Channel Rack",
     "Squares that make drums play",
     "What is your main drum?",
     [
@@ -184,31 +184,129 @@ window.COURSE={
    ]
   ]
  ],
+ "own": [
+  {
+   "n": "FL Studio",
+   "btn": "Get FL Studio",
+   "url": "https://www.image-line.com/fl-studio-download/",
+   "need": "It needs a Windows or Mac computer. The free trial can export your song. But it can’t open a saved project again. So export before you close it!",
+   "tut": [
+    "fl",
+    "fl2"
+   ],
+   "map": [
+    "1fr 1.3fr 1.5fr",
+    "\"bar bar bar\" \"files rack list\" \"files notes mix\"",
+    {
+     "bar": "Play, PAT or SONG, tempo, pattern",
+     "files": "Browser",
+     "rack": "Channel Rack · F6",
+     "list": "Playlist · F5",
+     "notes": "Piano roll · F7",
+     "mix": "Mixer · F9"
+    }
+   ]
+  }
+ ],
+ "setup": [
+  "Put FL Studio on each Windows or Mac computer.",
+  "The free trial can save and export, but it can’t open a saved project again until you buy a license. With the trial, students must export before they close it, and plan to finish a pattern in one class.",
+  "FL Studio Web is a browser version in beta. Ask Image-Line if your school can use it before you plan for Chromebooks.",
+  "Students need headphones."
+ ],
  "nx": [
-  "beat",
   [
-   "steps",
+   "",
+   "Open FL Studio",
+   "You make your beat here.",
+   [
+    "Put on headphones.",
+    "Open <b>FL Studio</b>.",
+    "Trial version? Export your beat each day before you close it."
+   ]
+  ],
+  [
+   "rack",
+   "Make the drums",
+   "16 squares. 1 bar.",
+   [
+    "Press F6 to see the <b>Channel Rack</b>. Check that <b>PAT</b> is on.",
+    "Kick: squares 1, 5, 9 and 13. Snare or clap: 5 and 13.",
+    "Hat: every second square. Press Space to listen."
+   ]
+  ],
+  [
+   "rack",
    "Make it groove",
    "Small changes feel human.",
    [
-    "Make some hits softer.",
     "Move <b>Swing</b> a little.",
-    "Open <b>Drum kit</b>. Pick the best one."
+    "Open the <b>Graph editor</b> in the Channel Rack. Make some hats softer.",
+    "Change the tempo at the top. Keep the one that makes you move."
    ]
   ],
-  "bass",
-  "melody",
   [
-   "sound",
-   "Make more patterns",
-   "A song needs change.",
    [
-    "Tap <b>Copy to next</b>. Now change it.",
-    "Make {n} or more patterns.",
-    "Put them in order on the tracks."
+    "rack",
+    "notes"
+   ],
+   "Add the bass",
+   "Low notes that follow the kick.",
+   [
+    "Tap + at the bottom of the Channel Rack. Add <b>FLEX</b>. Pick a bass sound.",
+    "Tap the name with the right mouse button. Tap <b>Piano roll</b>.",
+    "Draw low, long notes. Start some with the kick."
    ]
   ],
-  "mix"
+  [
+   [
+    "bar",
+    "notes"
+   ],
+   "Write a melody",
+   "Leave some space.",
+   [
+    "Tap + next to the pattern name. This is a new pattern.",
+    "Add <b>FLEX</b> again. Pick a melody sound. Open the <b>Piano roll</b>.",
+    "Draw 4 to 8 notes. Listen. Move one note. Is it better?"
+   ]
+  ],
+  [
+   [
+    "bar",
+    "list"
+   ],
+   "Put it in order",
+   "Now it is a song.",
+   [
+    "Make {n} or more patterns. Press F5 to see the <b>Playlist</b>.",
+    "Pick a pattern. Tap in the Playlist to paint it.",
+    "Change <b>PAT</b> to <b>SONG</b>. Press Space."
+   ]
+  ],
+  [
+   [
+    "mix",
+    "rack"
+   ],
+   "Mix it",
+   "Each sound needs its own space.",
+   [
+    "Press F9 to see the <b>Mixer</b>. Tap a sound in the Channel Rack. Press Ctrl + L. Now it has its own track.",
+    "Move the sliders. Kick and snare first. Then the others.",
+    "Tap an empty slot. Add <b>Fruity Reeverb 2</b> to the snare. Use a little."
+   ]
+  ],
+  [
+   "bar",
+   "Save and export",
+   "Keep it safe. You need it at the end.",
+   [
+    "Press Ctrl + S to save the project.",
+    "Open <b>File</b>. Tap <b>Export</b>. Tap <b>MP3 file</b>. Tap <b>Start</b>.",
+    "Listen to the file. Put it in your Google Drive."
+   ]
+  ]
  ],
  "n": [
   2,
@@ -218,46 +316,43 @@ window.COURSE={
  "pro": [
   "{n} or more patterns in order.",
   "A drop: something stops, then it hits.",
-  "Your own melody and bass.",
-  "You also build it, or a new beat, in FL Studio.",
-  "Stems you can open in FL Studio."
+  "Your own melody and bass in the piano roll.",
+  "Each sound has its own mixer track.",
+  "One sound you recorded.",
+  "Stems: one file for each mixer track."
  ],
  "up": [
-  "sbus",
-  "stems"
- ],
- "bridge": [
-  "FL Studio",
+  [
+   "list",
+   "Build a drop",
+   "Less, then more.",
+   [
+    "Find the biggest moment in your <b>Playlist</b>.",
+    "Take the drums away for 1 bar just before it.",
+    "Play it. Does the drop feel bigger now?"
+   ]
+  ],
   [
    [
-    "hash",
-    "Step Sequencer",
-    "Channel Rack",
-    "Tap squares to make a beat."
+    "files",
+    "rack"
    ],
+   "Use your own sound",
+   "Nobody else has it.",
    [
-    "music",
-    "Piano Roll",
-    "Piano Roll",
-    "Draw notes, high and low. Same name!"
-   ],
+    "Record a clap, a door or a key with your phone. Put the file on your computer.",
+    "Drag the file into the <b>Channel Rack</b>.",
+    "Use it in a pattern. Change its pitch."
+   ]
+  ],
+  [
+   "mix",
+   "Export your stems",
+   "Each part is its own file.",
    [
-    "layers",
-    "Tracks",
-    "Playlist",
-    "Put your patterns in order."
-   ],
-   [
-    "sliders-horizontal",
-    "Mixer",
-    "Mixer",
-    "Make each sound loud or quiet. Same name!"
-   ],
-   [
-    "download",
-    "Stems",
-    "Split mixer tracks",
-    "Each part is its own file."
+    "Check that each sound has its own mixer track.",
+    "Open <b>File</b>. Tap <b>Export</b>. Tap <b>Wave file</b>.",
+    "Tick <b>Split mixer tracks</b>. Tap <b>Start</b>."
    ]
   ]
  ],
@@ -268,6 +363,14 @@ window.COURSE={
     "Each part of a song as its own file",
     "Song words",
     "Cover pictures"
+   ]
+  ],
+  [
+   "You want to hear the whole song. Pick…",
+   [
+    "SONG",
+    "PAT",
+    "Mute"
    ]
   ]
  ],

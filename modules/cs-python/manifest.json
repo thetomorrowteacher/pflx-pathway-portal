@@ -3,12 +3,12 @@
   "moduleId": "cs-python",
   "moduleType": "course",
   "name": "Intro to Python with Tracy",
-  "subtitle": "Write real Python. Make a turtle draw your art.",
+  "subtitle": "Write real Python in CodeHS. Make a turtle draw your art.",
   "version": "1.0.0",
   "protocolVersion": 1,
   "saveVersion": 1,
   "framework": "FLX",
-  "description": "You learn with Tracy in CodeHS. Then you build code art with 8/24/60 or more shapes.",
+  "description": "You learn with Tracy in CodeHS. Then you write your own Python art with 8/24/60 or more shapes.",
   "estimatedMinutes": 90,
   "capabilities": {
     "progress": true,
@@ -34,7 +34,7 @@
     },
     {
       "id": "tc2",
-      "label": "I can explain the same idea in Python and in Nexus Studio.",
+      "label": "I can explain my function, line by line.",
       "scale": "1-5",
       "required": true
     },

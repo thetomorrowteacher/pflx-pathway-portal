@@ -118,6 +118,7 @@ snd:{id:'sgiZb8jJgF8',title:'Sound production (CrashCourse)',ch:[['Sound basics'
 /* ---------- pro apps: name, one line, help videos, link ---------- */
 const APPS={
 tinkercad:['Tinkercad','Free 3D shapes in your browser.',['tinker'],'https://www.tinkercad.com/'],
+slicer:['Flash Studio','Turns a 3D model into layers for a Flashforge printer. Its old name is Orca-Flashforge.',[],'https://wiki.flashforge.com/en/Flash-Studio/Desktop/quick-start-guide'],
 blender:['Blender','Free. Used for films and games.',['blender'],'https://www.blender.org/'],
 sketchup:['SketchUp Free','Draw houses and rooms in 3D.',['skp'],'https://www.sketchup.com/'],
 scratch:['Scratch','Code with blocks.',['scratch','scratch2'],'https://scratch.mit.edu/'],

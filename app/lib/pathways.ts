@@ -105,7 +105,7 @@ export const pathways: Pathway[] = [
       { id: '3d-earthship', title: 'Earthship Colony', position: { x: 22, y: 60 }, status: 'locked', unlockRequires: ['3d-mazes'] },
       { id: '3d-3dprint', title: '3D Printing', position: { x: 70, y: 65 }, status: 'locked', unlockRequires: ['3d-intro'] },
       { id: '3d-character', title: 'Character Creator', position: { x: 68, y: 50 }, status: 'locked', unlockRequires: ['3d-3dprint'] },
-      { id: '3d-asd-map', title: 'ASD 3D Map', position: { x: 50, y: 50 }, status: 'locked', unlockRequires: ['3d-earthship'] },
+      { id: '3d-asd-map', title: '3D Map Project', position: { x: 50, y: 50 }, status: 'locked', unlockRequires: ['3d-earthship'] },
       { id: '3d-expo', title: 'Expo 4020 Dubai UAE', position: { x: 20, y: 42 }, status: 'locked', unlockRequires: ['3d-earthship'] },
       { id: '3d-home', title: 'Home Designer', position: { x: 50, y: 35 }, status: 'locked', unlockRequires: ['3d-asd-map'] },
       { id: '3d-park', title: 'Park of Tomorrow', position: { x: 30, y: 25 }, status: 'locked', unlockRequires: ['3d-expo'] },

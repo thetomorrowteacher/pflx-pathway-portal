@@ -1,14 +1,14 @@
 {
   "schemaVersion": 3,
-  "moduleId": "3d-asd-map",
+  "moduleId": "3d-map",
   "moduleType": "course",
-  "name": "ASD 3D Map",
-  "subtitle": "Build your school in 3D so new students never get lost.",
+  "name": "3D Map Project",
+  "subtitle": "Pick any place. Build a 3D map that helps people find their way.",
   "version": "1.0.0",
   "protocolVersion": 1,
   "saveVersion": 1,
   "framework": "FLX",
-  "description": "You build a 3D map of your school with 5/10/18 or more labeled places.",
+  "description": "You pick a place and build a 3D map of it with 5/10/18 or more labeled places.",
   "estimatedMinutes": 90,
   "capabilities": {
     "progress": true,

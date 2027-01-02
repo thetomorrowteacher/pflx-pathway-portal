@@ -37,7 +37,10 @@ const fill=t=>String(t).replace(/\{n\}/g,num());
 const Cap=s=>s[0].toUpperCase()+s.slice(1);
 const kick=(ic,t)=>`<div class="kick">${I(ic)}${t}</div>`;
 const v=k=>esc(D(k)||'');
-const nexBtn=()=>shell?`<span data-nxs>${nexIn()}</span>`:`<a class="btn pri" href="${NEX}" target="_blank" rel="noopener" style="text-decoration:none">${I('external-link')}Open Nexus Studio</a>`;
+/* A course can name its own program (course.js: own). Then it teaches and finishes there, and Nexus Studio never shows. */
+const OWN=C.own||null,TOOL=OWN?OWN.map(o=>o.n).join(' and '):'Nexus Studio';
+const ownBtn=o=>`<a class="btn pri" href="${o.url}" target="_blank" rel="noopener" style="text-decoration:none">${I('external-link')}${o.btn}</a>`;
+const nexBtn=()=>OWN?`<span class="chips">${OWN.map(ownBtn).join('')}</span>`:shell?`<span data-nxs>${nexIn()}</span>`:`<a class="btn pri" href="${NEX}" target="_blank" rel="noopener" style="text-decoration:none">${I('external-link')}Open Nexus Studio</a>`;
 const nexIn=()=>studio.open&&studio.wide?`<span class="chip nxon">${I('circle-check')}Nexus Studio is open</span>`:`<button class="btn pri" data-nxo>${I('panel-left-open')}${studio.open?'Go to':'Open'} Nexus Studio</button>`;
 /* a page of short writing boxes. Next opens when every box has a few words. */
 function fieldsPage(id,defs){return defs.map(f=>`<label class="l" for="f_${f.k}">${f.l}</label>${f.rows?`<textarea id="f_${f.k}" data-f="${f.k}" rows="${f.rows}" maxlength="600" placeholder="${esc(f.ph||'')}">${v(f.k)}</textarea>`:`<input type="text" id="f_${f.k}" data-f="${f.k}" maxlength="160" autocomplete="off" placeholder="${esc(f.ph||'')}" value="${v(f.k)}">`}${f.pick?`<div class="picks">${f.pick.map(o=>`<button class="pick" data-fill="${f.k}">${esc(o)}</button>`).join('')}</div>`:''}`).join('')}
@@ -60,11 +63,16 @@ const best=()=>D('best')||D('line')||'My best idea';
 
 /* ---------- Nexus Studio steps for this module: open, build, save ---------- */
 const TAB={'3d':['world','3D &amp; Games'],design:['design','Design'],art:['art','Art'],sound:['sound','Sound'],video:['video','Video'],pre:['plan','Pre-Production'],post:['post','Post-Production']};
-const NX=[[TAB[C.tab][0],'Open Nexus Studio','Your studio for this module.',['Tap <b>Open Nexus Studio</b>.','Sign in with your brand name or email, and your PIN.',`Tap <b>${TAB[C.tab][1]}</b> at the top.`]]].concat(C.nx.map(x=>typeof x==='string'?LIB.R[x]:x),[LIB.SAVE[C.save]]);
+const NX=OWN?C.nx:[[TAB[C.tab][0],'Open Nexus Studio','Your studio for this module.',['Tap <b>Open Nexus Studio</b>.','Sign in with your brand name or email, and your PIN.',`Tap <b>${TAB[C.tab][1]}</b> at the top.`]]].concat(C.nx.map(x=>typeof x==='string'?LIB.R[x]:x),[LIB.SAVE[C.save]]);
 const UP=(C.up||[]).map(x=>typeof x==='string'?LIB.R[x]:x); /* Level up lessons: newer tools. Novice does them. Starter and Pro may skip them. */
 const SIG=C.sig||[]; /* Signature badges: [name, how to get it]. Nothing shows until a course has one. */
 const sigBox=()=>SIG.length?`<div class="card" style="margin-top:16px"><b>${I('award')} Signature ${SIG.length>1?'badges':'badge'}</b>${SIG.map(b=>`<p style="margin:8px 0 0"><b>${b[0]}</b><br>${b[1]}</p>`).join('')}</div>`:'';
 const zoomFig=(shot,al)=>`<figure class="shot"><button class="zoom" data-z="${shot}" aria-label="Make the picture bigger: ${esc(al)}"><img src="${A}n_${shot}.jpg" alt="Nexus Studio: ${esc(al)}" loading="lazy">${I('zoom-in')}</button>`;
+
+/* own program: a small map of its window shows where to look. Code comes with a Copy button. */
+const mapFig=x=>{const o=OWN[x[5]||0],on=[].concat(x[0]||[]);return `<figure class="shot">${on.length?`<div class="wmap" role="img" aria-label="${esc(o.n)} window. Look here: ${on.map(k=>o.map[2][k]).join(', ')}" style="grid-template-columns:${o.map[0]};grid-template-areas:${o.map[1].replace(/"/g,"'")}">${Object.keys(o.map[2]).map(k=>`<span class="${on.includes(k)?'on':''}" style="grid-area:${k}">${o.map[2][k]}</span>`).join('')}</div><figcaption>Look at the bright part of the ${o.n} window.</figcaption>`:`<div class="card wneed">${I(C.ic)}<b class="big">${o.n}</b><p>${o.need}</p></div>`}${x[4]?`<div class="codeb"><div><b>${x[4][0]}</b><button class="btn" data-cp>${I('copy')}<span>Copy</span></button></div><pre tabindex="0">${esc(fill(x[4][1]))}</pre></div>`:''}`};
+const bindCopy=el=>el.querySelectorAll('[data-cp]').forEach(b=>b.onclick=async()=>{const pre=b.closest('.codeb').querySelector('pre'),l=b.querySelector('span');try{await navigator.clipboard.writeText(pre.textContent);l.textContent='Copied!'}catch(e){const g=document.createRange();g.selectNodeContents(pre);const q=getSelection();q.removeAllRanges();q.addRange(g);l.textContent='Press Ctrl + C'}});
+const ownHelp=x=>{const t=OWN[x[5]||0].tut||[];return t.length?`<p class="mut" style="margin:16px 0 6px">Stuck? Watch a video.</p><div class="chips">${t.map(k=>vbtn(k,0)).join('')}</div>`:''};
 
 /* ---------- quiz: 4 from the module, up to 4 made from its key words, then shared ones ---------- */
 const PT=C.parts.i,MT=PT.slice(0,C.match||PT.length);
@@ -173,21 +181,21 @@ const ALL=[
  html(){return `${kick('sprout','Helm · Daily Growth Log')}<h2>Before you build</h2><p class="lead">Growth Log, entry 1. Where are you now?</p>${task('Fill in both boxes',done('log1'))}${logStart(0)}`},
  mount(el){mountLogStart(el,0,()=>finishLive('log1'))}},
 
-...(()=>{const pg=(x,id,k,o)=>({...o,id,u:2,t:k+': '+plain(x[1]),
+...(()=>{const pg=(x,id,k,o)=>({...o,id,u:2,t:(OWN&&k==='Nexus'?'Build':k)+': '+plain(x[1]),
  get say(){return plain(fill(x[1]))+'. '+plain(fill(x[2]))+' '+x[3].map((s,j)=>'Step '+(j+1)+'. '+plain(fill(s))).join(' ')},
- html(){return `${kick(k==='Nexus'?'box':'trending-up',k==='Nexus'?'Nexus Studio':'Nexus Studio · Level up')}<h2>${fill(x[1])}</h2><p class="lead">${fill(x[2])}</p>${task('Do each step. Then tick it.',done(id))}
- <div class="nxg"><div>${ticks(id,x[3].map(fill))}<p style="margin:16px 0 0">${nexBtn()}</p></div>
- ${zoomFig(x[0],plain(x[1]))}<figcaption>Tap the picture to make it bigger.</figcaption></figure></div>`},
- mount(el){mountTicks(el,id,x[3].length);bindZoom(el)}});
- const nx=NX.map((x,i)=>pg(x,'nx'+i,'Nexus',{on:i?'starter novice':'starter novice pro',cp:i===NX.length-1?['beta','Beta: first build done']:null}));
+ html(){return `${kick(k==='Nexus'?'box':'trending-up',(OWN?OWN[x[5]||0].n:'Nexus Studio')+(k==='Nexus'?'':' · Level up'))}<h2>${fill(x[1])}</h2><p class="lead">${fill(x[2])}</p>${task('Do each step. Then tick it.',done(id))}
+ <div class="nxg"><div>${ticks(id,x[3].map(fill))}<p style="margin:16px 0 0">${OWN?ownBtn(OWN[x[5]||0]):nexBtn()}</p>${OWN?ownHelp(x):''}</div>
+ ${OWN?mapFig(x)+'</figure>':zoomFig(x[0],plain(x[1]))+'<figcaption>Tap the picture to make it bigger.</figcaption></figure>'}</div>`},
+ mount(el){mountTicks(el,id,x[3].length);OWN?(bindCopy(el),bindVbtn(el)):bindZoom(el)}});
+ const nx=NX.map((x,i)=>pg(x,(OWN?'ow':'nx')+i,'Nexus',{on:i?'starter novice':'starter novice pro',cp:i===NX.length-1?['beta','Beta: first build done']:null}));
  const at=C.nx[C.nx.length-1]==='arcade'?-2:-1; /* the Arcade and the save come after the new lessons */
- return [...nx.slice(0,at),...UP.map((x,i)=>pg(x,'up'+i,'Level up',{on:'starter novice pro',opt:'starter pro'})),...nx.slice(at)]})(),
+ return [...nx.slice(0,at),...UP.map((x,i)=>pg(x,(OWN?'ou':'up')+i,'Level up',{on:'starter novice pro',opt:'starter pro'})),...nx.slice(at)]})(),
 
-{id:'nxbrief',u:2,on:'pro',t:'Pro brief',cp:['beta','Beta: first build done'],say:'Your pro brief. Build it your way in Nexus Studio. Tick each part when it is done.',
+{id:'nxbrief',u:2,on:'pro',t:'Pro brief',cp:['beta','Beta: first build done'],say:'Your pro brief. Build it your way in '+TOOL+'. Tick each part when it is done.',
  html(){return `${kick('crown','Pro brief')}<h2>Build it your way</h2><p class="lead">No steps this time. Just the target.</p>${task(`Tick all ${C.pro.length} parts`,done('nxbrief'))}
  ${ticks('nxbrief',C.pro.map(fill))}<p style="margin:16px 0 0">${nexBtn()}</p>
- <details class="more"><summary>${I('image')}Need a reminder? See the steps</summary><div class="grid" style="padding:8px 0 14px">${NX.slice(1,-1).concat(UP,NX.slice(-1)).map(x=>`${zoomFig(x[0],plain(x[1]))}<figcaption><b>${fill(x[1])}</b><br>${x[3].map(fill).join(' ')}</figcaption></figure>`).join('')}</div></details>`},
- mount(el){mountTicks(el,'nxbrief',C.pro.length);bindZoom(el)}},
+ <details class="more"><summary>${I('image')}Need a reminder? See the steps</summary><div class="${OWN?'':'grid'}" style="padding:8px 0 14px">${OWN?NX.slice(1,-1).concat(UP,NX.slice(-1)).map(x=>`<div style="margin-bottom:22px"><b class="big">${fill(x[1])}</b><ol>${x[3].map(t=>`<li>${fill(t)}</li>`).join('')}</ol>${mapFig(x)}</figure></div>`).join(''):NX.slice(1,-1).concat(UP,NX.slice(-1)).map(x=>`${zoomFig(x[0],plain(x[1]))}<figcaption><b>${fill(x[1])}</b><br>${x[3].map(fill).join(' ')}</figcaption></figure>`).join('')}</div></details>`},
+ mount(el){mountTicks(el,'nxbrief',C.pro.length);bindZoom(el);bindCopy(el)}},
 
 {id:'log2',u:2,t:'Growth Log: end',say:'Finish your Growth Log. Write what you have now, your minutes, and your next goal.',
  html(){return `${kick('sprout','Helm · Daily Growth Log')}<h2>After you build</h2><p class="lead">Growth Log, entry 1. What changed?</p>${task('Fill in the boxes. Build for 30 minutes or more.',done('log2'))}${logEnd(0)}${helmBox(0)}`},
@@ -204,7 +212,7 @@ const ALL=[
  mount(el){reveal('bridge',C.bridge[1].map((_,i)=>String(i)),el)}}]:[]),
 
 {id:'dev',u:2,opt:'starter novice pro',t:'Developer’s Workshop',say:'The Developer’s Workshop. This page is optional. Try a pro app. Watch only the part you need.',
- html(){return `${kick('wrench','Developer’s Workshop · optional')}<h2>Try a pro app</h2><p class="lead">You know Nexus Studio. Now see what the pros use.</p>${task('',true)}
+ html(){return `${kick('wrench','Developer’s Workshop · optional')}<h2>Try a pro app</h2><p class="lead">${OWN?'Go further. Watch more, or try another app.':'You know Nexus Studio. Now see what the pros use.'}</p>${task('',true)}
  <div class="grid">
  <div class="card"><b class="big">ProtoDev</b><p>Your build guide. It asks questions. Then it makes a Build Map for you.</p><a class="btn" href="https://gemini.google.com/gem/13hACoHOicvsImpHROFAjDKWCJTNYTqs-" target="_blank" rel="noopener" style="text-decoration:none">${I('external-link')}Open ProtoDev</a></div>
  ${C.apps.map(k=>{const x=LIB.APPS[k];return `<div class="card"><b class="big">${x[0]}</b><p>${x[1]}</p><div class="chips">${x[2].map(t=>TUTS[t].ch.map((c,i)=>vbtn(t,i)).join('')).join('')}${x[3]?`<a class="btn" href="${x[3]}" target="_blank" rel="noopener" style="text-decoration:none">${I('external-link')}Open ${x[0]}</a>`:''}</div></div>`}).join('')}</div>`},
@@ -215,8 +223,8 @@ const ALL=[
  ${Array.from({length:n},(_,i)=>`<div class="card" style="margin-bottom:14px"><b class="big">Tester ${i+1}</b>${fieldsPage('test',[{k:'t'+i+'w',l:'What works?'},{k:'t'+i+'c',l:'What is not clear?'},{k:'t'+i+'m',l:'What is missing?'}])}</div>`).join('')}`},
  mount(el){mountFields(el,'test',[...el.querySelectorAll('[data-f]')].map(i=>i.dataset.f))}},
 
-{id:'revise',u:2,t:'Make it better',cp:['gamma','Gamma: tested and improved'],say:'Pick one thing to change. Change it in Nexus Studio. Then tell us why it is better.',
- html(){return `${kick('refresh-cw','Revision plan')}<h2>Make it better</h2><p class="lead">Change one thing or more in Nexus Studio.</p>${task('Fill in both boxes',done('revise'))}
+{id:'revise',u:2,t:'Make it better',cp:['gamma','Gamma: tested and improved'],say:'Pick one thing to change. Change it in '+TOOL+'. Then tell us why it is better.',
+ html(){return `${kick('refresh-cw','Revision plan')}<h2>Make it better</h2><p class="lead">Change one thing or more in ${TOOL}.</p>${task('Fill in both boxes',done('revise'))}
  ${fieldsPage('revise',[{k:'chg',l:'I changed…',rows:2},{k:'chgw',l:'It is better because…',rows:2}])}<p style="margin:16px 0 0">${nexBtn()}</p>`},
  mount(el){mountFields(el,'revise',['chg','chgw'])}},
 
@@ -274,8 +282,8 @@ const ALL=[
 Object.values(VIDS).forEach(V=>V.segs.forEach(g=>g.qs.forEach(q=>{const r=q.o[q.a];q.o=shuffle(q.o);q.a=q.o.indexOf(r)})));
 
 /* ---------- phases ---------- */
-const UNITS=[{name:'Start'},{name:'Empathy, Define, Ideate',ic:'lightbulb',blurb:(self?'Know yourself':'Know your client')+'. Find your idea.'},{name:'Prototype and Test',ic:'pen-tool',blurb:'Build it in Nexus Studio. Then test it.'},{name:'Exhibition',ic:'gallery-horizontal-end',blurb:'Share it. Submit it.'}];
-const BG=['studio-greenscreen','studio-greenscreen','bg-'+C.tab,'studio-room'];
+const UNITS=[{name:'Start'},{name:'Empathy, Define, Ideate',ic:'lightbulb',blurb:(self?'Know yourself':'Know your client')+'. Find your idea.'},{name:'Prototype and Test',ic:'pen-tool',blurb:'Build it in '+TOOL+'. Then test it.'},{name:'Exhibition',ic:'gallery-horizontal-end',blurb:'Share it. Submit it.'}];
+const BG=['studio-greenscreen','studio-greenscreen',OWN?'studio-room':'bg-'+C.tab,'studio-room'];
 const phasePage=n=>({id:'u'+n,u:n,auto:1,t:'Phase '+n,say:'Phase '+n+'. '+UNITS[n].name+'. '+UNITS[n].blurb,
  html(){const U=UNITS[n],pg=P.filter(p=>p.u===n&&p.id!=='u'+n);return `<div style="text-align:center;padding:16px 0"><div class="kick" style="justify-content:center;display:flex;font-size:18px">PHASE ${n} OF 3</div>
  <div style="width:84px;height:84px;margin:6px auto 12px;border-radius:18px;display:grid;place-items:center;border:2px solid var(--frame);box-shadow:0 0 18px rgba(63,240,255,.45);color:var(--frame)">${I(U.ic)}</div>

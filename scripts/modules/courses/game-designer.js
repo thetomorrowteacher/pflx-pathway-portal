@@ -1,3 +1,4 @@
+const PRG=require('../programs.js');
 module.exports={pw:'Game Designer',m:[
 {id:'gd-intro',t:'Intro to Game Design',lead:'Learn why games are fun. Design a board game people can play today.',ic:'dices',badge:'Critical Thinker',tab:'design',save:'design',noun:'board game',xc:200,
  make:'You design a digital board game with {n} or more spaces.',eg:'Players share clean water and race to save the reef.',
@@ -76,8 +77,8 @@ module.exports={pw:'Game Designer',m:[
  upq:[['A hero made of pixels is called a…',['Sprite','Score','Simulator']]],
  vid:'game',apps:['makecode','scratch'],test:'Let them play 3 times. Did the score go up?',crit:['My game has my own pixel art, points and lives.','It is easy to learn and fun to play again.']},
 
-{id:'gd-godot',t:'Godot',lead:'Build a platformer. Then learn how the pros do it in Godot.',ic:'footprints',badge:'Resilient Learner',tab:'3d',save:'world',noun:'platformer',xc:200,
- make:'You build a platformer with {n} or more levels.',eg:'Climb the last tower to turn the lights back on.',
+{id:'gd-godot',t:'Godot',lead:'Build a jumping game in Godot, a free game engine.',ic:'footprints',badge:'Resilient Learner',tab:'3d',save:'world',noun:'platformer',xc:200,
+ make:'You build a platformer in Godot with {n} or more levels.',eg:'Climb the last tower to turn the lights back on.',
  parts:{n:'6 parts of a platformer',i:[
   ['arrow-up','Jump','How high, how far, how fast','How does your jump feel?',['Light, like the moon','Fast and short','Big and heavy']],
   ['minus','Platform','A place to stand','What are your platforms?',['Clouds','Roofs','Leaves']],
@@ -89,15 +90,64 @@ module.exports={pw:'Game Designer',m:[
  order:['Teach the player a new trap',[['eye','Show it in a safe place'],['footprints','Let them try it'],['trending-up','Make it harder'],['shuffle','Mix it with another trap'],['flag','Give them a checkpoint']]],
  spot:[['The player jumps and lands on a trap they could not see.',['Show the trap first','Add another one','Make it smaller']],['The hero falls through the floor.',['Fix the collision','Change the color','Jump higher']],['After you lose, you walk for 2 minutes to try again.',['Add a checkpoint','Add more road','Take the enemy away']],['The gap is wider than the jump.',['Make the gap smaller','Add spikes','Leave it']]],
  quiz:[['Collision tells the game…',['When two things touch','Which song to play','Who won']],['A good trap is…',['Fair. You can see it','Hidden','Everywhere']],['In Godot, a game is made of…',['Nodes and scenes','Pages','Slides']],['A checkpoint…',['Saves your place','Ends the game','Gives a coin']]],
- nx:['rgame','g2new','g2ground',['game2d','Add enemies','Learn the pattern. Then beat it.',['Tap <b>Walker</b>. Put it on a long floor.','Tap <b>Flyer</b>. Put it in the air.','Play it. Can you pass both?']],['game2d','Add a key and a door','Now players must explore.',['Tap <b>Key</b>. Put it in a hard place.','Tap <b>Locked door</b>. Put it before the goal.','Add a <b>Checkpoint</b>.']],['game2d','Build {n} levels','Each one teaches 1 new thing.',['Tap <b>Add level</b>. Or tap <b>Duplicate</b>.','Open <b>Level settings</b>. Change the look.','Play them all in order.']],'arcade'],n:[1,3,5],
- pro:['{n} or more levels. Each one teaches something new.','2 kinds of enemies.','A key, a door and checkpoints.','A moving background and a Game Map.','You also open Godot and finish the first tutorial.'],
- up:['par','gmap','gcut'],
- bridge:['Godot',[['layers','Level','Scene','Godot builds a game from many scenes.'],['box','Object','Node','A small part that has one job.'],['layout-grid','Tiles','TileMapLayer','You paint the level with squares.'],['sliders-horizontal','Inspector','Inspector','You change the settings here. Same name!'],['mountain','Parallax layers','Parallax2D','The background moves at a different speed.'],['code','JavaScript','GDScript','The code language in Godot.']]],
- upq:[['In Godot, one small part with one job is a…',['Node','Note','Coin']],['GDScript is…',['The code language in Godot','A drawing tool','A level']]],
- vid:'game',apps:['godot','makecode'],test:'Let them play. Say nothing. Mark each place where they fail.',crit:['My jumps, enemies and checkpoints feel fair.','Each level teaches one new thing.']},
+ own:[PRG.godot],setup:['Put Godot 4 (the standard version) on each computer. It is free and small, and it needs no account.','It does not run well on a phone, a tablet or a Chromebook. Use a Windows, Mac or Linux computer.'],
+ nx:[
+  ['','Open Godot','You make your game here.',['Open <b>Godot</b>.','Tap <b>Create</b>. Write a name. Make the project.','At the top, tap <b>2D</b>.']],
+  [['tree','look'],'Make the ground','Godot builds all things from nodes.',['In <b>Scene</b>, tap <b>2D Scene</b>. Name it Level. Press Ctrl + S. Save it as level_1.','Tap + (Add Child Node). Add a <b>StaticBody2D</b>. Name it Ground. Tap + again. Add a <b>CollisionShape2D</b>.','In <b>Inspector</b>, tap <b>Shape</b>. Pick <b>New RectangleShape2D</b>. Drag the dots to make it long.']],
+  [['tree','view'],'Show the ground','A collision is invisible. Give it color.',['Tap Ground. Add a <b>ColorRect</b>.','Drag it. Make it cover the blue shape.','Pick a <b>Color</b> in <b>Inspector</b>.']],
+  [['tree','files'],'Make the player','A body that can jump.',['Tap Level. Add a <b>CharacterBody2D</b>. Name it Player.','Add a <b>Sprite2D</b> to it. Drag <b>icon.svg</b> from <b>FileSystem</b> to <b>Texture</b>. Make it smaller.','Add a <b>CollisionShape2D</b> to Player. Make it the same size as the picture. Move Player above the ground.']],
+  [['tree','play'],'Move and jump','Godot gives you the first code.',['Tap Player with the right mouse button. Tap <b>Attach Script</b>.','Check that <b>Template</b> says <b>CharacterBody2D: Basic Movement</b>. Tap <b>Create</b>.','Press F5. Tap <b>Select Current</b>. Use the arrow keys and Space.']],
+  ['view','Feel the jump','Small numbers change a lot.',['In the script, find <b>JUMP_VELOCITY</b>. Try -500. Then try -300.','Change <b>SPEED</b> too.','Press F5 each time. Keep the jump that feels best.']],
+  ['view','Add platforms','Make each jump possible.',['Tap <b>2D</b>. Tap Ground. Press Ctrl + D to copy it.','Move the copy up. Make 5 or more.','Add a <b>Camera2D</b> to Player. Press F5. Can you reach them all?']],
+  [['tree','look'],'Add danger','Fair danger. Players can see it.',['Add an <b>Area2D</b> to Level. Name it Danger. Add a <b>CollisionShape2D</b> and a red <b>ColorRect</b>.','Tap Danger. <b>Attach Script</b>. Delete all of it. Paste this code. Save.','Press F5. Touch it. Does the level start again?'],['danger.gd',`extends Area2D
 
-{id:'gd-unity',t:'Unity',lead:'Build a small 3D game. Then see how it works in Unity.',ic:'box',badge:'Resilient Learner',tab:'3d',save:'world',noun:'3D game',xc:200,
- make:'You build a 3D game where players collect {n} or more things.',eg:'Find 5 seeds in a burned forest and bring the green back.',
+func _ready():
+\tbody_entered.connect(_on_touch)
+
+func _on_touch(body):
+\tif body is CharacterBody2D:
+\t\tget_tree().call_deferred("reload_current_scene")`]],
+  [['tree','look'],'Add a goal','It opens the next level.',['Add an <b>Area2D</b>. Name it Goal. Add a shape and a green <b>ColorRect</b>. Attach a script. Paste this code.','Open the <b>Scene</b> menu. Tap <b>Save Scene As</b>. Save level_2. Change the level. Make {n} or more levels.','In each level, tap Goal. In <b>Inspector</b>, pick the <b>Next Level</b>. Leave the last one empty.'],['goal.gd',`extends Area2D
+
+@export_file("*.tscn") var next_level: String
+
+func _ready():
+\tbody_entered.connect(_on_touch)
+
+func _on_touch(body):
+\tif body is CharacterBody2D:
+\t\tif next_level:
+\t\t\tget_tree().call_deferred("change_scene_to_file", next_level)
+\t\telse:
+\t\t\tprint("You win!")`]],
+  ['tree','Save your game','Keep it safe. You need it at the end.',['Open the <b>Scene</b> menu. Tap <b>Save All Scenes</b>.','Find your project folder. Copy it to your Google Drive.','Close Godot. Open it again. Is your game there?']]],n:[1,3,5],
+ pro:['{n} or more levels. Each one teaches something new.','2 kinds of danger. One moves.','Short levels, so nobody walks far to try again.','A background made with tiles.','You change SPEED and JUMP_VELOCITY and can say why.','An exported game your testers can open.'],
+ up:[
+  [['tree','look'],'Make the danger move','Learn the pattern. Then beat it.',['Open danger.gd. Paste this new code. Save.','Tap Danger. In <b>Inspector</b>, change <b>Distance</b> and <b>Speed</b>.','Press F5. Can you pass it? Is it fair?'],['danger.gd',`extends Area2D
+
+@export var distance = 150.0
+@export var speed = 2.0
+var start_x = 0.0
+var time = 0.0
+
+func _ready():
+\tstart_x = position.x
+\tbody_entered.connect(_on_touch)
+
+func _process(delta):
+\ttime += delta
+\tposition.x = start_x + sin(time * speed) * distance
+
+func _on_touch(body):
+\tif body is CharacterBody2D:
+\t\tget_tree().call_deferred("reload_current_scene")`]],
+  ['low','Paint with tiles','Paint a background with small squares.',['Add a <b>TileMapLayer</b>. In <b>Inspector</b>, tap <b>Tile Set</b>. Pick <b>New TileSet</b>.','Drag a tile picture into the <b>TileSet</b> panel. Say <b>Yes</b>.','Open the <b>TileMap</b> panel. Pick a tile. Paint. Drag this node to the top of the list, so it is behind.']],
+  ['top','Export your game','Testers can play without Godot.',['Open <b>Project</b>. Tap <b>Export</b>. Tap <b>Add</b>. Pick your kind of computer.','Red words? Tap the link to get the export templates.','Tap <b>Export Project</b>. Pick a new folder. Open your game.']]],
+ upq:[['In Godot, one small part with one job is a…',['Node','Note','Coin']],['GDScript is…',['The code language in Godot','A drawing tool','A level']]],
+ vid:'game',apps:['godot','makecode'],test:'Let them play. Say nothing. Mark each place where they fail.',crit:['My jumps and my dangers feel fair.','Each level teaches one new thing.']},
+
+{id:'gd-unity',t:'Unity',lead:'Build a small 3D game in Unity, the app many game makers use.',ic:'box',badge:'Resilient Learner',tab:'3d',save:'world',noun:'3D game',xc:200,
+ make:'You build a 3D game in Unity. Players collect {n} or more things.',eg:'Find 5 seeds in a burned forest and bring the green back.',
  parts:{n:'6 words of a game engine',i:[
   ['box','Game object','Everything in the game is one','What are your main objects?',['Player, coins, walls','A robot, doors, keys','A car, a road']],
   ['puzzle','Component','A skill you give to an object','What skill does your object need?',['It can move','It is solid','It makes a sound']],
@@ -109,15 +159,71 @@ module.exports={pw:'Game Designer',m:[
  order:['Make a coin work',[['box','Add the coin'],['zap','Make it a trigger'],['circle-help','Did the player touch it?'],['hash','Add 1 to the score'],['trash-2','Remove the coin']]],
  spot:[['You need 50 trees that look the same.',['Make one prefab. Copy it','Draw 50 trees','Use 1 tree']],['The player walks through the wall.',['Make the wall solid','Paint the wall','Add a second wall']],['The door must open when you come near.',['Use a trigger','Use a poster','Use a light']],['The game feels empty and too big.',['Make the level smaller','Add more floor','Run slower']]],
  quiz:[['A prefab is…',['A copy you can use many times','A bug','The first level']],['A trigger starts something when…',['The player goes in','The game is off','You save']],['A component gives an object…',['A skill','A name','A price']],['Unity scripts are written in…',['C#','English','HTML']]],
- nx:['rgame','new3d',['world','Build your level','Small and full is better than big and empty.',['Open <b>Assets</b>. Add parts from <b>Structure</b> and <b>Nature</b>.','Tap <b>Player</b>. Put it at the start.','Tap <b>Run</b>. Walk around.']],['world','Add things to collect','Now there is a goal.',['Open <b>Assets</b>. Tap <b>Game</b>. Add a <b>Power Gem</b> or an <b>Energy Coin</b>.','Use <b>Duplicate</b>. Make {n} or more.','Add a <b>Goal Flag</b>.']],['world','Add danger','A game needs a little risk.',['Open <b>Assets</b>. Tap <b>Game</b>.','Add a <b>Laser Hazard</b> or a <b>Spike Strip</b>.','Add a <b>Checkpoint Ring</b>.']],'blocks','js','arcade'],n:[5,10,15],
- pro:['{n} or more things to collect.','A trigger that opens or starts something.','Danger, checkpoints and a way to win.','You read the JavaScript and change one number.','A prefab with 5 or more copies.','Something falls or rolls with physics.','You also open Unity and finish the first tutorial.'],
- up:['prefab','phys','chase','door'],
- bridge:['Unity',[['box','Object','GameObject','Everything in the game is one.'],['list-tree','Scene list','Hierarchy','A list of all the objects.'],['sliders-horizontal','Inspector','Inspector','You change the settings here. Same name!'],['copy','Prefab','Prefab','Build it once. Use it many times. Same name!'],['circle','Physics','Rigidbody','It lets a thing fall and roll.'],['code','JavaScript','C#','The code language in Unity. Say: C sharp.']]],
- upq:[['You change one coin. Now all coins must change. Use a…',['Prefab','Title screen','Sky']],['In Unity, a Rigidbody lets a thing…',['Fall and roll','Talk','Change its name']]],
+ own:[PRG.unity],setup:['Put Unity Hub and one Unity 6 Editor on each computer. It is a big download, so do it before class.','Each student needs a Unity account. Check the age rules for accounts first.','No computer that can run Unity? Students can work in pairs on one that can.'],
+ nx:[
+  ['','Open Unity','You make your game here.',['Open <b>Unity Hub</b>. Sign in.','Tap <b>New project</b>. Pick <b>Universal 3D</b>.','Write a name. Tap <b>Create project</b>. Wait. The first time is slow.']],
+  [['view','look'],'Look around','Learn the window first.',['Hold the right mouse button in <b>Scene</b>. Use W A S D to fly.','Tap <b>Main Camera</b> in <b>Hierarchy</b>. Its settings are in <b>Inspector</b>.','Press <b>Play</b>. Press it again to stop. Changes you make in Play are lost!']],
+  [['tree','look'],'Build your level','Small and full is better than big and empty.',['Open the <b>GameObject</b> menu. Tap <b>3D Object</b>. Tap <b>Plane</b>. This is your floor.','In <b>Inspector</b>, set <b>Scale</b> to 3, 1, 3.','Add 4 <b>Cube</b> objects. Make them long. Put them on the edges as walls.']],
+  ['look','Make the player','A ball that can roll.',['<b>GameObject</b>, <b>3D Object</b>, <b>Sphere</b>. Name it Player.','Set <b>Position</b> to 0, 1, 0.','Tap <b>Add Component</b>. Write <b>Rigidbody</b>. Tap it.']],
+  ['look','Move the player','Your first C# script.',['Tap Player. Tap <b>Add Component</b>. Write PlayerMove. Tap <b>New script</b>. Tap <b>Create and Add</b>.','Tap the script 2 times to open it. Delete all of it. Paste this code. Save.','Press <b>Play</b>. Tap the game. Roll with W A S D.'],['PlayerMove',`using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class PlayerMove : MonoBehaviour
+{
+    public float speed = 10f;
+    Rigidbody body;
+
+    void Start()
+    {
+        body = GetComponent<Rigidbody>();
+    }
+
+    void FixedUpdate()
+    {
+        var keys = Keyboard.current;
+        if (keys == null) return;
+        float x = keys.dKey.ReadValue() - keys.aKey.ReadValue();
+        float z = keys.wKey.ReadValue() - keys.sKey.ReadValue();
+        body.AddForce(new Vector3(x, 0, z) * speed);
+    }
+}`]],
+  [['tree','look'],'Set the camera','Players must see the level.',['Tap <b>Main Camera</b>.','Set <b>Position</b> to 0, 18, -18. Set <b>Rotation</b> to 45, 0, 0.','Press <b>Play</b>. Can you see it all?']],
+  [['files','tree'],'Make a prefab','Build one gem. Use it many times.',['Add a <b>Cube</b>. Name it Gem. Set <b>Scale</b> to 0.5, 0.5, 0.5.','In <b>Box Collider</b>, tick <b>Is Trigger</b>. Now the player can go through it.','Drag Gem from <b>Hierarchy</b> to <b>Project</b>. Then drag {n} or more gems into your level.']],
+  [['look','files'],'Collect the gems','Now there is a goal.',['Tap Player. Add a new script. Name it Collect. Paste this code. Save.','Press <b>Play</b>. Touch a gem.','Open the <b>Console</b> tab. Do you see your score?'],['Collect',`using UnityEngine;
+
+public class Collect : MonoBehaviour
+{
+    public int goal = {n};
+    int score = 0;
+
+    void OnTriggerEnter(Collider other)
+    {
+        if (other.name.StartsWith("Gem"))
+        {
+            Destroy(other.gameObject);
+            score++;
+            Debug.Log("Score: " + score);
+            if (score == goal) Debug.Log("You win!");
+        }
+        if (other.name.StartsWith("Danger"))
+        {
+            transform.position = new Vector3(0, 1, 0);
+            Debug.Log("Ouch! Back to the start.");
+        }
+    }
+}`]],
+  ['files','Save your game','Keep it safe. You need it at the end.',['Press Ctrl + S. On a Mac, press Command + S.','Close Unity. Open it again from <b>Unity Hub</b>. Is your game there?','Use the same computer next time. Your game is saved on it.']]],n:[5,10,15],
+ pro:['{n} or more gems, all from one prefab.','A danger that sends you back to the start.','A goal you can win. The Console says so.','Something falls or rolls with a Rigidbody.','You change 2 numbers in your C# and can say what they do.','A build your testers can open.'],
+ up:[
+  ['look','Add danger','A game needs a little risk.',['Add a <b>Cube</b>. Name it Danger. Tick <b>Is Trigger</b>.','Put it near the gems. Use <b>Duplicate</b> (Ctrl + D) for more.','Press <b>Play</b>. Touch it. Do you go back to the start?']],
+  ['files','Give it color','A material is the skin of an object.',['In <b>Project</b>, tap the right mouse button. Tap <b>Create</b>, then <b>Material</b>.','Pick a color in <b>Base Map</b>.','Drag it onto an object. Make one for gems and one for danger.']],
+  ['look','Make things fall','Physics makes it feel real.',['Stack 5 cubes in the way.','Pick them all. <b>Add Component</b>, <b>Rigidbody</b>.','Press <b>Play</b>. Push them. Change <b>Mass</b>. What is different?']],
+  ['play','Make a file to share','Testers can play without Unity.',['Open <b>File</b>. Tap <b>Build Profiles</b>.','Tap <b>Add Open Scenes</b> if you see it.','Tap <b>Build</b>. Pick a new folder. Open your game.']]],
+ upq:[['You change one gem. Now all gems must change. Use a…',['Prefab','Camera','Floor']],['In Unity, a Rigidbody lets a thing…',['Fall and roll','Talk','Change its name']]],
  vid:'game',apps:['unity','godot'],test:'Let them play. Do not help. Did they find the goal?',crit:['My game has a goal, danger and things to collect.','I can explain objects, triggers and scripts.']},
 
-{id:'gd-unreal',t:'Unreal Engine',lead:'Build a world that looks like a movie. Then meet Unreal Engine.',ic:'mountain',badge:'Innovative Creator',tab:'3d',save:'world',noun:'game world',xc:200,
- make:'You build a game world with {n} or more places to discover.',eg:'A quiet valley where the trees glow when you come close.',
+{id:'gd-unreal',t:'Unreal Engine',lead:'Build a world that looks like a movie in Unreal Engine.',ic:'mountain',badge:'Innovative Creator',tab:'3d',save:'world',noun:'game world',xc:200,
+ make:'You build a game world in Unreal Engine with {n} or more places to discover.',eg:'A quiet valley where the trees glow when you come close.',
  parts:{n:'6 parts of world building',i:[
   ['mountain','Landscape','The shape of the land','What is the land like?',['High mountains','Flat ice','Deep valleys']],
   ['sun','Lighting','Light that tells a story','What time is it?',['Sunrise','Night','A storm']],
@@ -129,11 +235,22 @@ module.exports={pw:'Game Designer',m:[
  order:['Build a world',[['mountain','Shape the land'],['landmark','Place the focal point'],['route','Make a path to it'],['sun','Set the light'],['book-open','Add small story things']]],
  spot:[['The world is pretty. Players do not know where to go.',['Add a focal point and a path','Add more rocks','Make it darker']],['You want to tell us a family lived here.',['Put toys and cups in the house','Write a long text','Add music only']],['Everything is bright. It is a horror story.',['Turn down the light. Add fog','Add flowers','Make it bigger']],['It runs very slowly.',['Use fewer parts','Add more light','Add more trees']]],
  quiz:[['A focal point is…',['Where the eye goes first','The end of the map','A camera button']],['Fog can make a place feel…',['Deep and mysterious','Smaller and flat','Loud']],['In Unreal, Blueprints are…',['Code with boxes and lines','Blue paper','Houses']],['Environment story means…',['The place tells us what happened','A person tells us','There is no story']]],
- nx:['new3d','scene3d',['world','Shape the land','Big shapes first.',['Open <b>Assets</b>. Tap <b>Nature</b>. Add <b>Rock</b> parts. Make them huge with <b>Scale</b>.','Add a <b>Pond</b> or a <b>Crater</b>.','Leave space for a path.']],['world','Add places to discover','Each one has a small story.',['Build {n} or more places.','Use parts from <b>Props</b> and <b>Structure</b>.','Ask: what happened here?']],'mood3d','light3d','blocks','walk3d',"view3d"],n:[2,4,6],
- pro:['{n} or more places, each with a story.','One focal point you can see from the start.','Light and fog that fit the mood.','2 things that react when you come close.','2 materials you made in the Material Lab.','You also watch the Unreal tutorial and write 3 new words.'],
- up:['mlab','door','objb'],
- bridge:['Unreal Engine',[['box','Object','Actor','Everything in the world is one.'],['list-tree','Scene list','Outliner','A list of everything in the world.'],['sliders-horizontal','Inspector','Details','You change the settings here.'],['blocks','Blocks','Blueprint','You connect boxes to make code.'],['palette','Material Lab','Material Editor','You connect boxes to make a surface.'],['sun','Sun','Directional Light','Light from far away, like the sun.']]],
- upq:[['In Unreal, Blueprints are like…',['Blocks','Trees','Photos']],['A material makes a surface look like…',['Stone, metal or wood','A sound','A score']]],
+ own:[PRG.unreal],setup:['Put the Epic Games Launcher and Unreal Engine 5 on each computer. It is a very big download.','Epic recommends 32 GB of memory and a graphics card with 8 GB for Unreal Engine 5. Try one computer first.','Each student needs an Epic account. Check the age rules for accounts first.','Students can work in pairs if only some computers are strong enough.'],
+ nx:[
+  ['','Open Unreal Engine','You make your world here.',['Open the <b>Epic Games Launcher</b>. Tap <b>Launch</b>.','Tap <b>Games</b>. Pick <b>Third Person</b>.','Write a name with no spaces. Tap <b>Create</b>. Wait. The first time is slow.']],
+  [['view','bar'],'Walk around','Play first. Then build.',['Tap <b>Play</b>. Walk with W A S D. Jump with Space. Press Esc to stop.','Now fly: hold the right mouse button. Use W A S D.','Tap a wall. See its name in <b>Outliner</b>. See its settings in <b>Details</b>.']],
+  ['view','Start your own world','A clean, empty place.',['Open <b>File</b>. Tap <b>New Level</b>. Pick <b>Basic</b>.','Press Ctrl + S. Name it MyWorld.','Tap <b>Play</b>. Can you walk? If not, add a <b>Player Start</b> from the add button.']],
+  [['bar','view'],'Shape the land','Big shapes first.',['Open the mode menu (it says <b>Selection</b>). Tap <b>Landscape</b>. Tap <b>Create</b>.','Pick <b>Sculpt</b>. Drag on the land to make hills. Hold Shift to go down.','Leave a flat path. Then go back to <b>Selection</b>.']],
+  [['bar','view'],'Add places to discover','Each one has a small story.',['Tap the add button (a box with +). Tap <b>Shapes</b>. Add cubes, cones and cylinders.','Press W to move, E to turn, R to change the size.','Build {n} or more places. Ask: what happened here?']],
+  [['list','look'],'Set the light','Light tells the story.',['Tap <b>DirectionalLight</b> in <b>Outliner</b>. This is the sun.','Press E. Turn it. Low sun makes long shadows.','In <b>Details</b>, change <b>Light Color</b> and <b>Intensity</b>.']],
+  [['list','look'],'Add fog','Fog makes a place feel deep.',['Tap <b>ExponentialHeightFog</b> in <b>Outliner</b>. Not there? Add it from <b>Visual Effects</b>.','In <b>Details</b>, move <b>Fog Density</b> a little.','Tap <b>Volumetric Fog</b>. Look at the light now.']],
+  ['files','Save your world','Keep it safe. You need it at the end.',['Open <b>File</b>. Tap <b>Save All</b>.','Take a screenshot of your best view. Put it in your Google Drive.','Use the same computer next time. Your world is saved on it.']]],n:[2,4,6],
+ pro:['{n} or more places, each with a story.','One focal point you can see from the start.','Light and fog that fit the mood.','2 materials you made.','A Blueprint: something reacts when you come close.','You can say what each box in your Blueprint does.'],
+ up:[
+  ['files','Make a material','Stone, metal, glass: you choose.',['Open <b>Content Drawer</b>. Tap the right mouse button. Tap <b>Material</b>. Name it. Open it.','Hold 3 and tap the empty space. Pick a color. Connect it to <b>Base Color</b>.','Tap <b>Save</b>. Drag your material onto an object.']],
+  ['files','A light that wakes up: make it','Your first Blueprint.',['In <b>Content Drawer</b>, tap the right mouse button. <b>Blueprint Class</b>. <b>Actor</b>. Name it WakeLight. Open it.','Tap <b>Add</b>. Add a <b>Point Light</b>. Add a <b>Box Collision</b>. Make the box big.','Tap <b>Point Light</b>. In <b>Details</b>, turn off <b>Visible</b>.']],
+  ['look','A light that wakes up: code it','Connect the boxes.',['Tap <b>Box</b>. In <b>Details</b>, find <b>On Component Begin Overlap</b>. Tap +.','Drag <b>Point Light</b> into the graph. Pull a line from it. Write <b>Set Visibility</b>. Tick <b>New Visibility</b>.','Connect the white arrows. Tap <b>Compile</b>. Save. Drag WakeLight into your world. Tap <b>Play</b>.']]],
+ upq:[['In Unreal, a light, a rock and a camera are all…',['Actors','Songs','Maps']],['A material makes a surface look like…',['Stone, metal or wood','A sound','A score']]],
  vid:'model',apps:['unreal','blender','unity'],test:'Let them explore for 2 minutes. Then ask: what happened here?',crit:['My world has a clear mood and a focal point.','The place tells a story without words.']},
 
 {id:'gd-gimkit',t:'Gimkit Creative',lead:'Turn learning into a game that a whole class can play.',ic:'graduation-cap',badge:'Master Collaborator',tab:'3d',save:'world',noun:'learning game',xc:200,

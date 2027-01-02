@@ -185,3 +185,13 @@ h2+.task{margin-top:18px}
 .wt{font-size:clamp(34px,7vw,66px)}
 .shot figcaption b{color:var(--ink)}
 .mem button{overflow-wrap:anywhere}
+
+/* courses that use their own program: window map and code */
+.wmap{display:grid;gap:6px;padding:8px;border:2px solid var(--frame);border-radius:10px;background:rgba(5,11,25,.88);grid-auto-rows:minmax(56px,auto)}
+.wmap span{display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 6px;border:1.5px solid var(--line);border-radius:6px;color:var(--mute);font-size:15px;line-height:1.2;overflow-wrap:anywhere}
+.wmap .on{border-color:var(--yel);color:var(--ink);font-weight:700;background:rgba(255,225,77,.16)}
+.wneed{text-align:center;padding:26px 20px}.wneed svg{width:56px;height:56px;color:var(--frame);display:block;margin:0 auto 10px}.wneed p{margin:8px 0 0}
+.codeb{margin-top:14px;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:#050b19}
+.codeb>div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 14px;border-bottom:1.5px solid var(--line)}
+.codeb pre{margin:0;padding:14px;overflow:auto;max-height:420px;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;tab-size:4}
+.codeb pre:focus-visible{outline:3px solid var(--yel);outline-offset:-3px}

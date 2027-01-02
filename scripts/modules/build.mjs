@@ -15,13 +15,17 @@ const page=(c,host)=>`<!DOCTYPE html>
 <body><script src="course.js"></script><script src="../core/boot.js"${host?' data-mode="host"':''}></script></body>
 </html>
 `;
-for(const c of all){const d=path.join(M,c.id);fs.mkdirSync(d,{recursive:true});const {xc,node,...course}=c;
+for(const c of all){const d=path.join(M,c.id);fs.mkdirSync(d,{recursive:true});const {xc,node,was,...course}=c;
  fs.writeFileSync(path.join(d,'course.js'),'/* Made by scripts/modules/build.mjs. Edit scripts/modules/courses instead. */\nwindow.COURSE='+JSON.stringify({...course,t:esc(c.t)},null,1)+';\n');
  fs.writeFileSync(path.join(d,'viewer.html'),page(c));fs.writeFileSync(path.join(d,'host.html'),page(c,1));
  const r={xc,badgeIds:[c.badge,...(c.sig||[]).map(b=>b[0])]};
  fs.writeFileSync(path.join(d,'manifest.json'),JSON.stringify({schemaVersion:3,moduleId:c.id,moduleType:'course',name:c.t,subtitle:c.lead,version:'1.0.0',protocolVersion:1,saveVersion:1,framework:'FLX',description:c.make.replace('{n}',c.n.join('/')),estimatedMinutes:90,capabilities:{progress:true,stats:true,checkpoints:true,coop:false,submission:true,hostDashboard:true},mcLink:null,suggestedReward:r,
   taskCriteria:[...c.crit,`In my video, I explain my work with my voice.`,'My work is clear and finished.'].map((label,i)=>({id:'tc'+(i+1),label,scale:'1-5',required:true})),
   structure:{tiers:{starter:{name:'Starter',estimatedMinutes:120,suggestedReward:r},novice:{name:'Novice',estimatedMinutes:90,suggestedReward:r},pro:{name:'Pro',estimatedMinutes:60,suggestedReward:r}},phases:[{id:'phase-1',title:'Empathy, Define, Ideate',checkpoint:'alpha'},{id:'phase-2',title:'Prototype and Test',checkpoints:['beta','gamma']},{id:'phase-3',title:'Exhibition',checkpoint:'delta'}]}},null,2)+'\n')}
+/* a course that got a new name: the old address opens the new one, until the map points at it */
+for(const c of all.filter(c=>c.was)){const d=path.join(M,c.was);fs.mkdirSync(d,{recursive:true});fs.rmSync(path.join(d,'course.js'),{force:true});
+ for(const f of ['viewer.html','host.html'])fs.writeFileSync(path.join(d,f),`<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>${esc(c.t)}</title></head><body><script>location.replace('../${c.id}/${f}'+location.search+location.hash)</script></body></html>\n`);
+ fs.copyFileSync(path.join(M,c.id,'manifest.json'),path.join(d,'manifest.json'))}
 if(process.argv[2]){const dir=process.argv[2],names=new Set(fs.readdirSync(dir).filter(f=>f.endsWith('.svg')).map(f=>f.slice(0,-4)));
  const text=['engine.js','boot.js','lib.js'].map(f=>fs.readFileSync(path.join(M,'core',f),'utf8')).join('\n')+JSON.stringify(all);
  const used=[...new Set([...text.matchAll(/['"]([a-z0-9]+(?:-[a-z0-9]+)*)['"]/g)].map(m=>m[1]))].filter(n=>names.has(n)).sort();

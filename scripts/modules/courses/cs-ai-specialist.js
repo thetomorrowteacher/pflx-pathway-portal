@@ -1,3 +1,4 @@
+const PRG=require('../programs.js');
 module.exports={pw:'CS/AI Specialist',m:[
 {id:'cs-intro',t:'Intro to CS/AI',lead:'See how machines learn. Build a small helper with your own rules.',ic:'brain-circuit',badge:'Critical Thinker',tab:'3d',save:'world',noun:'helper bot',xc:200,
  make:'You build a helper bot with {n} or more rules.',eg:'A robot that tells people if the water is safe to drink.',
@@ -75,8 +76,8 @@ module.exports={pw:'CS/AI Specialist',m:[
  upq:[['Each object can have…',['Its own blocks','Only 1 color','No name']]],
  vid:'think',apps:['codeorg','scratch'],test:'Read your steps to them. Can they act it out?',crit:['My program runs and does what I planned.','I use a loop, a condition and can explain them.']},
 
-{id:'cs-karel',t:'Intro to Programming with Karel',lead:'Teach a dog to solve puzzles with code.',ic:'dog',badge:'Critical Thinker',tab:'3d',save:'world',noun:'puzzle',xc:200,
- make:'You learn with Karel in CodeHS. Then you build your own puzzle with {n} or more steps.',eg:'A robot dog puts a light on every step so nobody falls.',
+{id:'cs-karel',t:'Intro to Programming with Karel',lead:'Teach a dog to solve puzzles with code in CodeHS.',ic:'dog',badge:'Critical Thinker',tab:'3d',save:'world',noun:'Karel program',xc:200,
+ make:'You learn with Karel in CodeHS. Then you write your own program. Karel takes {n} or more steps.',eg:'A robot dog puts a light on every step so nobody falls.',
  parts:{n:'6 Karel ideas',i:[
   ['terminal','Command','One word that makes Karel act','What can your dog do?',['Move','Turn left','Put a ball']],
   ['package','Function','Teach Karel a new word','What new word will you teach?',['turnRight','climbStep','makeRow']],
@@ -88,11 +89,53 @@ module.exports={pw:'CS/AI Specialist',m:[
  order:['Karel turns right',[['play','Start'],['rotate-ccw','turnLeft()'],['rotate-ccw','turnLeft() again'],['rotate-ccw','turnLeft() one more time'],['check','Now Karel faces right']]],
  spot:[['Karel can’t turn right. What do you do?',['Turn left 3 times','Move back','Ask for a cat']],['Karel hits a wall and the program stops.',['Check if the front is clear','Move faster','Take the wall away']],['The row can be 5 or 50 long.',['Use a while loop','Write move 50 times','Use an if one time']],['You use the same 4 lines in 6 places.',['Make a function','Copy it 6 times','Delete 5']]],
  quiz:[['A function is…',['A new word you teach the computer','A wall','A ball']],['A for loop repeats…',['A set number of times','Never','Forever']],['A while loop repeats…',['While something is true','2 times','Only on Monday']],['move() makes Karel…',['Go 1 step','Jump','Turn']]],
- nx:[['world','Practice in CodeHS first','Karel lives there.',['Open CodeHS from your class.','Finish the Karel lessons your level asks for.','Come back here with 1 idea for your own puzzle.']],'new3d',['world','Build your grid','This is your puzzle.',['Use <b>Floor Panel</b> to make a path.','Open <b>Assets</b>. Tap <b>Characters</b>. Add <b>Robo Dog</b>.','Add walls and a goal.']],['blocks','Code your dog','Same ideas. New place.',['Tap the dog. Open <b>Code</b>. Tap <b>Blocks</b>.','Use <b>Motion</b> to move and turn.','Use <b>Control</b> to repeat. Write {n} or more steps.']],'js','fix'],n:[6,12,20],
- pro:['Finish the Karel challenges in CodeHS.','{n} or more steps in your own puzzle.','A loop, an if and a part you use 2 times.','A friend can solve your puzzle.','A puzzle with a switch that opens the way.'],
- up:['hspy','kswitch'],
- upq:[['The door needs a switch. Karel must…',['Go to the switch first','Go to the door first','Stop']]],
- vid:'think',apps:['codehs','scratch'],test:'Show the puzzle. Ask them to write the steps on paper.',crit:['My dog solves the puzzle every time.','I use loops and an if, and I can explain them.']},
+ own:[PRG.codehs],setup:['Make a class in CodeHS and give it the Karel course.','Students build their own program in the CodeHS Sandbox. Check that they can open it and that sharing is on.','Want students to draw their own Karel worlds? Add a creative Karel exercise to your class.','The code here is JavaScript Karel. If your class uses Python Karel, the commands look a little different.'],
+ nx:[
+  ['','Open CodeHS','Karel lives here.',['Open <b>CodeHS</b>. Sign in.','Go to your class. Finish the Karel lessons your level asks for.','Write 1 idea for your own Karel program.']],
+  ['bar','Start your own program','This one is all yours.',['Open the <b>Sandbox</b>. Tap <b>Create Program</b>.','Write a name. Pick <b>JavaScript</b> and a <b>Karel</b> type.','Tap <b>Create Program</b>.']],
+  [['code','world'],'First steps','One command on each line.',['Paste this code.','Tap <b>Run</b>. Watch Karel.','Change it. Make Karel put 3 balls.'],['Your program',`move();
+putBall();
+move();
+putBall();
+turnLeft();
+move();`]],
+  ['code','Teach Karel a new word','A function keeps code short.',['Karel can’t turn right. Teach it!','Paste this code. Tap <b>Run</b>.','Write 1 more function of your own. Give it a clear name.'],['Your program',`move();
+turnRight();
+move();
+
+function turnRight() {
+    turnLeft();
+    turnLeft();
+    turnLeft();
+}`]],
+  ['code','Repeat and check','Karel must not hit a wall.',['Paste this code. What does the <b>for</b> do? What does the <b>while</b> do?','Change the 3 to 5. Tap <b>Run</b>.','Add an <b>if</b>. Use it before a move.'],['Your program',`for (var i = 0; i < 3; i++) {
+    putBall();
+}
+
+while (frontIsClear()) {
+    move();
+    if (noBallsPresent()) {
+        putBall();
+    }
+}`]],
+  [['code','world'],'Build your program','Your idea. Your code.',['Write the big steps first. Make each one a function.','Write the code. Karel takes {n} or more steps.','Tap <b>Run</b> after each small change.']],
+  ['code','Fix it','All coders do this.',['Run it 3 times. Does it work every time?','Karel hits a wall? Use <b>frontIsClear()</b>.','Add 1 comment before each function. Start it with //']],
+  ['bar','Save and share','Keep it safe. You need it at the end.',['Tap <b>Save</b>.','Tap <b>Share</b>. Copy the link. Can’t share? Ask your host.','Put the link in your notes. Give it to your testers.']]],n:[6,12,20],
+ pro:['Finish the Karel challenges in CodeHS.','Karel takes {n} or more steps in your own program.','3 or more functions. The big steps come first.','A for loop, a while loop and an if.','A comment before each function.','A friend can read your code and say what Karel will do.'],
+ up:[
+  ['code','If and else','Karel can choose.',['Paste this code. Tap <b>Run</b>.','Put a ball in front of Karel first. What is different?','Use if and else in your own program.'],['Your program',`if (ballsPresent()) {
+    takeBall();
+} else {
+    putBall();
+}
+move();`]],
+  [['world','code'],'Paint with Ultra Karel','Make a picture with code.',['Make a new Sandbox program. Pick <b>UltraKarel</b>.','Paste this code. Tap <b>Run</b>.','Change the color. Paint a small picture.'],['Ultra Karel',`while (frontIsClear()) {
+    paint(Color.blue);
+    move();
+}
+paint(Color.red);`]]],
+ upq:[['You want Karel to take a ball only if there is one. Use…',['An if','A longer name','A new color']]],
+ vid:'think',apps:['codehs','codeorg'],test:'Run your program. Ask them to write the steps on paper.',crit:['Karel does the job every time.','I use loops and an if, and I can explain them.']},
 
 {id:'cs-webdev',t:'Web Dev',lead:'Design and build a web page that works on every screen.',ic:'app-window',badge:'Digital Tool Master',tab:'design',save:'design',noun:'web page',xc:200,
  make:'You build a web page with {n} or more sections.',eg:'One page that shows people the safe way home tonight.',
@@ -114,8 +157,8 @@ module.exports={pw:'CS/AI Specialist',m:[
  upq:[['Which tag makes the biggest heading?',['h1','p','img']]],
  vid:'web',apps:['codehs','sites'],test:'Give them one thing to find. Say nothing. Count the clicks.',crit:['Visitors find the main thing fast.','My page works on a phone and is easy to read.']},
 
-{id:'cs-python',t:'Intro to Python with Tracy',lead:'Write real Python. Make a turtle draw your art.',ic:'turtle',badge:'Resilient Learner',tab:'3d',save:'world',noun:'code art',xc:200,
- make:'You learn with Tracy in CodeHS. Then you build code art with {n} or more shapes.',eg:'A pattern of waves that gets bigger each time.',
+{id:'cs-python',t:'Intro to Python with Tracy',lead:'Write real Python in CodeHS. Make a turtle draw your art.',ic:'turtle',badge:'Resilient Learner',tab:'3d',save:'world',noun:'code art',xc:200,
+ make:'You learn with Tracy in CodeHS. Then you write your own Python art with {n} or more shapes.',eg:'A pattern of waves that gets bigger each time.',
  parts:{n:'6 Python ideas',i:[
   ['turtle','Command','Tell the turtle what to do','What does the turtle draw first?',['A square','A star','A circle']],
   ['move','Coordinates','Two numbers that say where','Where do you start?',['In the middle (0, 0)','At the top left','At the bottom']],
@@ -127,12 +170,56 @@ module.exports={pw:'CS/AI Specialist',m:[
  order:['Draw a square',[['repeat','for i in range(4):'],['arrow-up','forward(100)'],['corner-up-right','left(90)'],['refresh-cw','It repeats 4 times'],['square','You see a square']]],
  spot:[['Your square is open. It has 3 sides.',['Use range(4)','Use range(3)','Use a new color']],['Python says: IndentationError.',['Fix the spaces at the start of the line','Turn off the computer','Add more code']],['A triangle needs a turn of…',['120','90','60 and a jump']],['You want to change the size in 1 place.',['Use a variable','Change 40 numbers','Draw it again']]],
  quiz:[['range(4) repeats…',['4 times','40 times','Never']],['A variable is…',['A name for a value','A turtle','A mistake']],['In Python, indents…',['Show what is inside','Are only pretty','Are wrong']],['A full circle is…',['360 degrees','100 degrees','90 degrees']]],
- nx:[['code','Practice in CodeHS first','Tracy lives there.',['Open CodeHS from your class.','Finish the Tracy lessons your level asks for.','Come back with 1 shape you like.']],'new3d',['world','Make one shape','One part of your pattern.',['Use <b>Cube</b>, <b>Sphere</b> or <b>Cylinder</b>.','Think: what would the turtle draw?','Give it a name.']],['blocks','Repeat it with code','Same idea as range().',['Open <b>Code</b>. Tap <b>Blocks</b>.','Use a repeat block from <b>Control</b>.','Move and turn a little each time. Make {n} or more shapes.']],['code','Compare the code','Two languages. One idea.',['Tap <b>JavaScript</b>. Find the loop.','Look at your Python loop.','Write 1 thing that is the same and 1 that is different.']],'fix'],n:[8,24,60],
- pro:['Finish the Tracy challenges in CodeHS.','{n} or more shapes, made with a loop.','A variable that changes the size or color.','Your own function in Python.','A picture of your Python art next to your Nexus Studio work.','The same loop in Python and in blocks.'],
- up:['hspy','objb'],
- bridge:['Python',[['repeat','Repeat block','for i in range(4):','Do it again and again.'],['hash','Variable','size = 10','A box that keeps a number.'],['git-branch','If block','if size > 50:','Do it only when it is true.'],['box','My own block','def draw_star():','One name for many steps.'],['play','Run','Run','It starts the code. Same name!']]],
- upq:[['In Python, range(4) repeats…',['4 times','1 time','40 times']]],
- vid:'think',apps:['codehs','python'],test:'Show the art. Ask: what repeats? What changes?',crit:['My code uses a loop and a variable.','I can explain the same idea in Python and in Nexus Studio.']},
+ own:[{...PRG.codehs,tut:['py']}],setup:['Make a class in CodeHS and give it the Python with Tracy the Turtle course.','Students build their own art in the CodeHS Sandbox. Check that they can open it and that sharing is on.'],
+ nx:[
+  ['','Open CodeHS','Tracy lives here.',['Open <b>CodeHS</b>. Sign in.','Go to your class. Finish the Tracy lessons your level asks for.','Write down 1 shape you like.']],
+  ['bar','Start your own program','This one is all yours.',['Open the <b>Sandbox</b>. Tap <b>Create Program</b>.','Write a name. Pick <b>Python (turtle)</b>.','Tap <b>Create Program</b>.']],
+  [['code','world'],'Draw one shape','One part of your pattern.',['Paste this code. Tap <b>Run</b>.','Change 4 to 3, and 90 to 120. What do you see?','Draw the shape from your sketch.'],['main.py',`speed(0)
+
+for i in range(4):
+    forward(60)
+    left(90)`]],
+  ['code','Use a variable','Change the size in 1 place.',['Put <b>size = 60</b> at the top.','Write <b>forward(size)</b> in your loop.','Change the number. Tap <b>Run</b>. Try 20. Then try 100.']],
+  [['code','world'],'Repeat the shape','Now it is art.',['Paste this code. Tap <b>Run</b>. It draws {n} shapes.','Put your own shape in the function.','Change a number. Then run it again.'],['main.py',`speed(0)
+size = 60
+shapes = {n}
+
+def draw_shape():
+    for i in range(4):
+        forward(size)
+        left(90)
+
+for i in range(shapes):
+    draw_shape()
+    left(360 / shapes)`]],
+  [['code','world'],'Add color','Color gives it a mood.',['Write <b>color("blue")</b> before your loop. Try more colors.','Write <b>pensize(3)</b>. The line gets thicker.','Pick colors that fit your client.']],
+  ['code','Fix it','All coders do this.',['Read the red words. They tell you the line.','Check the spaces at the start of each line.','Add 1 comment before each part. Start it with #']],
+  ['bar','Save and share','Keep it safe. You need it at the end.',['Tap <b>Save</b>.','Tap <b>Share</b>. Copy the link. Can’t share? Ask your host.','Take a screenshot of your art. Put it in your Google Drive.']]],n:[8,24,60],
+ pro:['Finish the Tracy challenges in CodeHS.','{n} or more shapes, made with a loop.','A variable that changes the size or color.','2 functions of your own. One has a parameter.','Something changes each time it repeats.','A comment before each part.'],
+ up:[
+  [['code','world'],'Make it grow','Each shape is a little bigger.',['Paste this code. Tap <b>Run</b>.','Find the line that makes it grow. Change the 3.','Use this idea in your art.'],['main.py',`speed(0)
+
+def draw_shape(size):
+    for i in range(4):
+        forward(size)
+        left(90)
+
+size = 10
+for i in range(36):
+    draw_shape(size)
+    left(10)
+    size = size + 3`]],
+  [['code','world'],'Pick a surprise color','It is new every time.',['Paste this code. Tap <b>Run</b> 3 times.','Change the list of colors.','Use it in your art.'],['main.py',`import random
+
+speed(0)
+colors = ["red", "blue", "orange", "purple"]
+
+for i in range(12):
+    color(random.choice(colors))
+    circle(50)
+    left(30)`]]],
+ upq:[['In Python, range(4) repeats…',['4 times','1 time','40 times']],['def draw_shape(size): What is size?',['A value you give the function','A color','A mistake']]],
+ vid:'think',apps:['codehs','python'],test:'Show the art. Ask: what repeats? What changes?',crit:['My code uses a loop and a variable.','I can explain my function, line by line.']},
 
 {id:'cs-video-ad',node:'cs-new-mpobgg8k',t:'CS/AI Brand Video Ad',lead:'Make a short ad for an app or a bot that solves a real problem.',ic:'monitor-play',badge:'Entrepreneurial Spirit',tab:'video',save:'video',noun:'video ad',xc:300,
  make:'You make a 30 to 60 second ad with {n} or more shots.',eg:'An ad for a bot that helps new students find a friend at lunch.',
