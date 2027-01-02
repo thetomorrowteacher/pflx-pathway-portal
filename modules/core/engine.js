@@ -648,7 +648,7 @@ document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target
 if(shell){document.addEventListener('click',e=>{if(e.target.closest('[data-nxo]'))openStudio()});
  window.addEventListener('message',e=>{if(e.source!==window.parent||e.origin!==location.origin)return;const m=e.data;if(m&&m.v===1&&m.type==='studio_state'){studio=m.payload;document.querySelectorAll('[data-nxs]').forEach(x=>x.innerHTML=nexIn())}})}
 
-if(C.flow)F=window.PFLX_FLOW({pid:()=>PID,review:()=>review,C,LIB,ALL,UNITS,LV,D,I,S:()=>S,isS,isMe,cname,needs,who,kick,task,done,v,esc,plain,fill,ticks,mountTicks,fieldsPage,mountFields,nexBtn,zoomFig,bindZoom,bindHelm,finishLive,finish,render,save,reveal,tapCard,logOk,logStart,logEnd,mountLogStart,mountLogEnd,helmBox,projNote,at:()=>(P[S.cur]||{}).id});
+if(C.flow)F=window.PFLX_FLOW({pid:()=>PID,review:()=>review,C,LIB,ALL,UNITS,LV,D,I,S:()=>S,isS,isMe,cname,needs,who,kick,task,done,v,esc,plain,fill,ticks,mountTicks,fieldsPage,mountFields,nexBtn,zoomFig,bindZoom,bindHelm,finishLive,finish,render,save,reveal,tapCard,logOk,logStart,logEnd,mountLogStart,mountLogEnd,helmBox,projNote,level:()=>L().n,at:()=>(P[S.cur]||{}).id});
 
 /* ---------- Core Pathways connection ---------- */
 HP.init({words:PT.map(p=>[p[1],p[2]]),safe:C.safe,save:h=>{S.d.help=Object.assign({},h);save()}});

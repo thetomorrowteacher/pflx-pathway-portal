@@ -8,11 +8,13 @@ const GUIDE={links:{portfolio:'https://www.canva.com/design/DAHRff57HDw/11Zx6zoA
   thinktable:{n:'ThinkTable',ic:'lightbulb',d:'It helps your team make bad ideas good.',u:'thinktable',gem:1,in:['sparklab']},
   protodev:{n:'ProtoDev',ic:'wrench',d:'Your build coach. It makes your Build Map.',u:'protodev',gem:1,in:['workshop','feedforward','exhibit']},
   feedforward:{n:'FeedForward',ic:'users',d:'It helps you ask testers good questions. Put the file in your AI chat.',u:'feedforward',b:'Get the FeedForward file',in:['feedforward']}},
- /* The official PFLX season template: pflx-platform public/activity-guide/map.json. One letter is one week. This is not the ASBGV class guide, and its numbers are not used here.
+ /* The official PFLX season template: pflx-platform public/activity-guide/map.json. One letter is one two-week checkpoint. Five letters make a season, and there are four seasons. This is not the ASBGV class guide, and its numbers are not used here.
     seasons: letters and projects, for the map page. cps: one row for each turn-in. id: short name used in guide.js. t: the template's turn-in id. l: its letter.
     No Mission Control ids here: each season that starts gets new ones, and something has to look them up by t when a module opens. Not built yet. */
- seasons:[['Season 1',[['Alpha','Beta','The Alter Ego'],['Gamma','Epsilon','The Digital Citizen'],['Zeta','','BrandBuilder'],['Theta','Iota','SparkLab'],['Kappa','Lambda','Pitch Stage']]],
-  ['Season 2',[['Nu','Pi','Developer’s Workshop 1'],['Rho','','FeedForward'],['Sigma','Chi','Developer’s Workshop 2'],['Xi','Omega','Creator’s Showdown'],['Omega','','Final Reload']]]],
+ seasons:[['Season 1',[['Alpha','Beta','The Alter Ego'],['Gamma','Epsilon','The Digital Citizen']]],
+  ['Season 2',[['Zeta','','BrandBuilder'],['Theta','Iota','SparkLab'],['Kappa','Lambda','Pitch Stage']]],
+  ['Season 3',[['Nu','Pi','Developer’s Workshop 1'],['Rho','','FeedForward'],['Sigma','','Developer’s Workshop 2, Part 1']]],
+  ['Season 4',[['Tau','Chi','Developer’s Workshop 2, Part 2'],['Xi','Omega','Creator’s Showdown'],['Omega','','Final Reload']]]],
  cps:[
   {id:'T1',t:'alter-ego.t1',l:'Alpha',p:'The Alter Ego',n:'Character'},
   {id:'T2',t:'alter-ego.t2',l:'Beta',p:'The Alter Ego',n:'Brand Board'},
@@ -63,7 +65,7 @@ const FEEDFORWARD=P({id:'pe-feedforward',kit:MAKE,part:'feedforward',t:'FeedForw
  about:'Students test with 4 people, write a Revision Plan, keep a Growth Log, and submit it for your approval.',learn:'You learn to ask good questions and use the answers.',make:'You make your build better with help from 4 testers.',apps:['canva'],
  crit:['4 people tested my build.','I can show what I changed after a test.','My Growth Log shows what changed each time.','My work is clear and finished.']});
 /* not pe-exhibit: that is the live Exhibit Design course, where students build the space in 3D. This one holds the season turn-in. */
-const EXHIBIT=P({id:'pe-developers-workshop-2',kit:['computer','nexus','drive',CANVA,'record','people','hand','paper'],part:'exhibit',t:'Developer’s Workshop 2',lead:'Finish your build. Plan how people will see it.',ic:'gallery-horizontal-end',badge:'Innovative Creator',mins:420,guide:g('developers-workshop-2','T10','T11','T12'),
+const EXHIBIT=P({id:'pe-developers-workshop-2',kit:['computer','nexus','drive',CANVA,'record','people','hand','paper'],part:'exhibit',t:'Developer’s Workshop 2',lead:'Finish your build. Plan how people will see it.',ic:'gallery-horizontal-end',badge:'Innovative Creator',mins:420,guide:{...g('developers-workshop-2','T10','T11','T12'),pause:'T10'},
  about:'Students improve their build, plan an exhibit, make 3 posters, record a 3-minute talk, and submit it for your approval.',learn:'You learn to show your work so people want to try it.',make:'You make an exhibit with 3 posters and a 3-minute talk.',brings:0,
  pro:['It solves my client’s problem. I can say how.','It uses 2 or more studios in Nexus Studio.','My logo, colors and font are on it.','I used the 3 changes in my Revision Plan.','It works from start to end with no help.'],
  vid:'exhibit',apps:['canva','tinkercad','scratch','capcut'],crit:['My project helps my client. I can say how.','I tested it, and I can show what I changed.']});

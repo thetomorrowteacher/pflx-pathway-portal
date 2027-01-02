@@ -121,7 +121,12 @@ window.COURSE={
       "Gamma",
       "Epsilon",
       "The Digital Citizen"
-     ],
+     ]
+    ]
+   ],
+   [
+    "Season 2",
+    [
      [
       "Zeta",
       "",
@@ -140,7 +145,7 @@ window.COURSE={
     ]
    ],
    [
-    "Season 2",
+    "Season 3",
     [
      [
       "Nu",
@@ -154,8 +159,18 @@ window.COURSE={
      ],
      [
       "Sigma",
+      "",
+      "Developer’s Workshop 2, Part 1"
+     ]
+    ]
+   ],
+   [
+    "Season 4",
+    [
+     [
+      "Tau",
       "Chi",
-      "Developer’s Workshop 2"
+      "Developer’s Workshop 2, Part 2"
      ],
      [
       "Xi",
@@ -262,7 +277,8 @@ window.COURSE={
     "n": "Exhibit Ready",
     "s": 1
    }
-  ]
+  ],
+  "pause": "T10"
  },
  "make": "You make an exhibit with 3 posters and a 3-minute talk.",
  "eg": "A quiet game that helps new students make friends.",

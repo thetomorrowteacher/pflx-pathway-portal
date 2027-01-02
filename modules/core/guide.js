@@ -54,8 +54,10 @@ const turnIn=(id,what)=>soft('ti'+id,[`Get these ready: ${what}.`,toMC(id)]);
 const buildPage=(id,h,lead)=>{const c=CP[id],pid='cp'+NUM(id);
  return Object.assign(Object.defineProperties({},Object.getOwnPropertyDescriptors(cpOf(id))),{id:pid,g:id,u:2,t:h,
  say:`Checkpoint ${LT(id)}. ${h}. ${lead} Build for ${c.s} session${c.s>1?'s':''}. Each session is thirty minutes or more. Fill in your Growth Log. Then turn it in.`});};
+/* this course runs across two seasons (course.guide.pause): say so at the break. Saved work is kept by level. */
+const pauseNote=()=>`<div class="warn" style="max-width:none;margin:18px 0 0">${I('calendar-check')}<div><b>Season 3 ends after this checkpoint.</b><br>Your work is saved. Come back in Season 4 for ${LT('T11')}.<br>Pick the same level: <b>${E.level()}</b>.</div></div>`;
 const addBuild=(id,h,lead,what,lines)=>{const c=CP[id],T=RETEST[id],p=buildPage(id,h,lead),pid=p.id,K='R'+NUM(id);
- p.html=()=>`${head('wrench',REF(id),h,lead)}${shut(id)?shutNote(id):`${task(`${c.s} session${c.s>1?'s':''}${T?', 1 Tester Card':''} and turn in`,done(pid))}${lines?`<ul>${lines.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}<p style="margin:0 0 4px" class="chips">${nexBtn()}</p>${sessHtml(c)}<div style="margin-top:18px"></div>${T?testCard(K,T[0],T[1]):''}${aiCard('protodev')}<div style="margin-top:18px">${turnIn(id,what)}</div>${done(pid)?'':shutBox(id)}`}`;
+ p.html=()=>`${head('wrench',REF(id),h,lead)}${shut(id)?shutNote(id):`${task(`${c.s} session${c.s>1?'s':''}${T?', 1 Tester Card':''} and turn in`,done(pid))}${lines?`<ul>${lines.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}<p style="margin:0 0 4px" class="chips">${nexBtn()}</p>${sessHtml(c)}<div style="margin-top:18px"></div>${T?testCard(K,T[0],T[1]):''}${aiCard('protodev')}<div style="margin-top:18px">${turnIn(id,what)}</div>${G.pause===id?pauseNote():''}${done(pid)?'':shutBox(id)}`}`;
  p.mount=el=>{bindShut(el,id,pid);if(shut(id))return;sessMount(el);mountSoft(el,'ti'+id);if(T)fieldsSoft(el,tk(K));
   watch(el,pid,()=>sessOk(c)&&ticked('ti'+id,2)&&(!T||tk(K).every(ok)))};
  return p};
@@ -84,14 +86,14 @@ const sentence=l=>`<div class="card" style="margin-top:18px;border-color:var(--y
 const fieldPage=(id,g,u,t,say,ic,tag,lead,defs,extra,after)=>({id,g,u,t,say,html(){return `${head(ic,tag,t,typeof lead==='function'?lead():lead)}${task(`Fill in all ${defs().length} boxes`,done(id))}${fieldsPage(id,defs())}${extra?extra():''}`},mount(el){mountFields(el,id,defs().map(d=>d.k));after&&after(el)}});
 const tickPage=(id,g,u,t,say,ic,tag,lead,arr,extra,after,more)=>Object.assign({id,g,u,t,say,html(){return `${head(ic,tag,t,lead)}${task(`Do all ${arr.length} steps`,done(id))}${ticks(id,arr)}${extra?extra():''}`},mount(el){mountTicks(el,id,arr.length);after&&after(el)}},more||{});
 const turnPage=(g,arr,label,txt)=>{const id='t'+NUM(g),p=tickPage(id,g,g==='T2'?2:1,`Turn in your ${{T1:'character',T2:'brand',T3:'client work'}[g]||'idea'}`,`Checkpoint ${LT(g)}. Turn in your work. `+arr.map(plain).join(' '),'send',REF(g),label?'Add your work to Canva. Then turn it in.':'Check your slides. Then turn them in.',arr,label?()=>copyBox(label):null,label?el=>bindCopy(el,txt):null);return Object.defineProperties(p,Object.getOwnPropertyDescriptors(cpOf(g)))};
-const span=x=>x[1]?(x[0]==='Alpha'||x[0]==='Theta'||x[0]==='Kappa'?x[0]+' and '+x[1]:x[0]+' to '+x[1]):x[0];
+const span=x=>x[1]?(['Alpha','Theta','Kappa','Tau'].includes(x[0])?x[0]+' and '+x[1]:x[0]+' to '+x[1]):x[0];
 
 /* ---------- answers that go from module to module ---------- */
 const PK=()=>'pflx-guide-pack-'+(E.pid()||'solo'),KEEP=['client','ownname','need','why','line','chg'];
 const pack=()=>{try{return JSON.parse(localStorage.getItem(PK()))||{}}catch(e){return {}}};
 const entries=()=>(+D('lastno')||0)+(D('log')||[]).filter((_,i)=>E.logOk(i)).length;
 const keepPack=()=>{if(E.review())return;const p=pack();let n=0;KEEP.forEach(k=>{const x=D(k);if(x&&x!==p[k]){p[k]=x;n=1}});const c=entries();if(c>(p.lastno||0)){p.lastno=c;n=1}if(n)try{localStorage.setItem(PK(),JSON.stringify(p))}catch(e){}};
-/* ---------- the student's project: saved with every module of the two seasons, under one id ---------- */
+/* ---------- the student's project: saved with every module of the four seasons, under one id ---------- */
 const PROJID='bb',EMK=LIB.EM.map(e=>'em_'+e[0]),PKEY=['ownname','need','why'].concat(EMK,['line','chg','lastno']);
 const base=()=>D('bb')||{};
 const project=()=>{if(AE)return null;const b=base(),d=E.S().d,o={id:PROJID,title:'My BrandBuilder project',camp:BB?D('camp')===1:!!b.camp};
@@ -132,10 +134,10 @@ const goals={id:'goals',u:0,t:'Your goals',say:'Your goals. Tap each card.',
  html(){const g=D('goals')||[];return `${head('target','Mission goals','What will you do?','Tap each card.')}${task('Open all 3 cards',done('goals'))}<div class="grid">${E.tapCard('a','book-open','Learn',C.learn,g.includes('a'))}${E.tapCard('b',C.ic,'Make',plain(C.make),g.includes('b'))}${E.tapCard('c','award','Share','Turn it in. A host checks it in PFLX.',g.includes('c'))}</div>`},
  mount(el){E.reveal('goals',['a','b','c'],el)}};
 const MINE=AE?[]:[bring,story,goals,
-{id:'cpmap',g:'',u:0,t:'Your 2 seasons',say:'Your two seasons. One letter is one week. '+G.seasons.map(x=>x[0]+'. '+x[1].map(r=>span(r)+', '+r[2]+'.').join(' ')).join(' '),
- html(){const g=D('cpmap')||[];return `${head('map','Your map','Your 2 seasons','One letter is one week.')}${task('Open both cards',done('cpmap'))}
- <div class="grid">${G.seasons.map((x,i)=>E.tapCard('p'+i,['flag','rocket'][i],x[0],`<ul class="cpl">${x[1].map(r=>`<li><b>${span(r)}</b><br>${r[2]}</li>`).join('')}</ul>`,g.includes('p'+i))).join('')}</div>`},
- mount(el){E.reveal('cpmap',['p0','p1'],el)}},
+{id:'cpmap',g:'',u:0,t:'Your 4 seasons',say:'Your four seasons. One letter is one checkpoint. It lasts two weeks. '+G.seasons.map(x=>x[0]+'. '+x[1].map(r=>span(r)+', '+r[2]+'.').join(' ')).join(' '),
+ html(){const g=D('cpmap')||[];return `${head('map','Your map','Your 4 seasons','One letter is 1 checkpoint. It lasts 2 weeks.')}${task('Open all 4 cards',done('cpmap'))}
+ <div class="grid">${G.seasons.map((x,i)=>E.tapCard('p'+i,['flag','rocket','hammer','trophy'][i],x[0],`<ul class="cpl">${x[1].map(r=>`<li><b>${span(r)}</b><br>${r[2]}</li>`).join('')}</ul>`,g.includes('p'+i))).join('')}</div>`},
+ mount(el){E.reveal('cpmap',G.seasons.map((x,i)=>'p'+i),el)}},
 /* T3 */
 fieldPage('cprof','T3',1,'Client Profile','Make your Client Profile. Talk to your client. Write what you learn.','user','Empathy',()=>isMe()?'Ask yourself. Write short answers.':`Talk to ${esc(cname())}. Write what you learn.`,
  ()=>[{k:'cp_prob',l:'What is the problem?',pick:isS()&&LIB.CL[D('client')]?[plain(LIB.CL[D('client')][3])]:null},{k:'cp_want',l:isMe()?'What do you want?':'What do they want?'},{k:'cp_stop',l:isMe()?'What stops you?':'What stops them?'}],
@@ -195,7 +197,7 @@ tickPage('posters','T11',2,'Make 3 posters','Make three posters in Nexus Studio.
  mount(el){const k=['ex_im','ex_in','ex_en','ex_mi','ex_need'];mountSoft(el,'exsk');fieldsSoft(el,k);watch(el,'explan',()=>ticked('exsk',2)&&k.every(ok))}},
 tickPage('stand','T12',3,'Build your exhibit','Build your exhibit. Make a model in 3D, or build it for real.','box',REF('T12'),'Make it in 3D, or build it for real.',['Build your space. Use your Exhibit Plan.','Put up your 3 posters.','Add 1 thing people can touch or try.','Let 1 person walk through it. Say nothing. Where do they stop?'],()=>`<p style="margin:16px 0 0">${nexBtn()}</p>`),
 tickPage('folio','T12',3,'Update your portfolio','Update your Canva portfolio.','presentation','Portfolio','Add these to your Canva portfolio.',['My latest build','My 3 posters','A photo of my exhibit','My vision and my Client Card'],()=>piecesBox()+copyBox('Copy my answers for Canva'),el=>bindCopy(el,()=>`VISION\n${vision()}\n\nCLIENT CARD\n${cname()}\nNeed: ${D('cc_need')||''}\nFeeling: ${D('cc_feel')||''}\nHow I help: ${D('cc_help')||''}\n\nEXHIBIT PLAN\nImmersive: ${D('ex_im')||''}\nInnovative: ${D('ex_in')||''}\nEngaging: ${D('ex_en')||''}\nMindful: ${D('ex_mi')||''}\nI need: ${D('ex_need')||''}`+(PIECES.length?'\n\nCOURSE WORK\n'+PIECES.map(x=>x.title+(x.link?': '+x.link:'')).join('\n'):''))),
-fieldPage('pitch','T12',3,'Your 3-minute talk','Plan your three minute talk. Start with your pitch from Season 1. Key words only. Practice it out loud two times.','mic','Your pitch','Start with your 1-minute pitch. Key words only. Practice it out loud 2 times.',
+fieldPage('pitch','T12',3,'Your 3-minute talk','Plan your three minute talk. Start with your pitch from Season 2. Key words only. Practice it out loud two times.','mic','Your pitch','Start with your 1-minute pitch. Key words only. Practice it out loud 2 times.',
  ()=>[{k:'p_hook',l:'Hook <span class="mut">0:00 to 0:20</span>'},{k:'p_me',l:'My brand <span class="mut">0:20 to 0:50</span>'},{k:'p_cl',l:(isMe()?'Why me':'My client')+' <span class="mut">0:50 to 1:20</span>'},{k:'p_sol',l:'My solution <span class="mut">1:20 to 2:20</span>'},{k:'p_ex',l:'My exhibit <span class="mut">2:20 to 2:50</span>'},{k:'p_next',l:'Next <span class="mut">2:50 to 3:00</span>'}])
 ];
 
