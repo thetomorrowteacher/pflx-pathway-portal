@@ -49,7 +49,7 @@ Already covered: VEX IQ, VEX AIM, LEGO SPIKE and EV3, Makey Makey. VEX 123 is le
 
 ## What you need
 
-Every course has a `kit` list in `scripts/modules/id-kits.js`: each thing, why, and what to do without it. A 3D printer or laser cutter is named only where the build can use one, with the file to make and "an adult runs the machine". The page that shows it comes with the shared code in `claude/courses-refresh`.
+Every course has a `kit` list in `scripts/modules/id-kits.js`: each thing, why, and what to do without it. A 3D printer or laser cutter is named only where the build can use one, with the file to make and "an adult runs the machine". Students see it on the second page, "What you need" (`needsOf` in `modules/core/lib.js`).
 
 ## Looks
 
