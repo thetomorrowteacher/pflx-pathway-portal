@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 3,
+  "moduleId": "id-materials",
+  "moduleType": "course",
+  "name": "Invent a New Material",
+  "subtitle": "Cook a plastic from seaweed. Test it. Design something that the earth can eat.",
+  "version": "1.0.0",
+  "protocolVersion": 1,
+  "saveVersion": 1,
+  "framework": "FLX",
+  "description": "You make 2/3/5 new materials. You test them and design a product.",
+  "estimatedMinutes": 90,
+  "capabilities": {
+    "progress": true,
+    "stats": true,
+    "checkpoints": true,
+    "coop": false,
+    "submission": true,
+    "hostDashboard": true
+  },
+  "mcLink": null,
+  "suggestedReward": {
+    "xc": 200,
+    "badgeIds": [
+      "Critical Thinker"
+    ]
+  },
+  "taskCriteria": [
+    {
+      "id": "tc1",
+      "label": "I tested my samples in a fair way and wrote the numbers.",
+      "scale": "1-5",
+      "required": true
+    },
+    {
+      "id": "tc2",
+      "label": "My product fits my material and has a good end of life.",
+      "scale": "1-5",
+      "required": true
+    },
+    {
+      "id": "tc3",
+      "label": "In my video, I explain my work with my voice.",
+      "scale": "1-5",
+      "required": true
+    },
+    {
+      "id": "tc4",
+      "label": "My work is clear and finished.",
+      "scale": "1-5",
+      "required": true
+    }
+  ],
+  "structure": {
+    "tiers": {
+      "starter": {
+        "name": "Starter",
+        "estimatedMinutes": 120,
+        "suggestedReward": {
+          "xc": 200,
+          "badgeIds": [
+            "Critical Thinker"
+          ]
+        }
+      },
+      "novice": {
+        "name": "Novice",
+        "estimatedMinutes": 90,
+        "suggestedReward": {
+          "xc": 200,
+          "badgeIds": [
+            "Critical Thinker"
+          ]
+        }
+      },
+      "pro": {
+        "name": "Pro",
+        "estimatedMinutes": 60,
+        "suggestedReward": {
+          "xc": 200,
+          "badgeIds": [
+            "Critical Thinker"
+          ]
+        }
+      }
+    },
+    "phases": [
+      {
+        "id": "phase-1",
+        "title": "Empathy, Define, Ideate",
+        "checkpoint": "alpha"
+      },
+      {
+        "id": "phase-2",
+        "title": "Prototype and Test",
+        "checkpoints": [
+          "beta",
+          "gamma"
+        ]
+      },
+      {
+        "id": "phase-3",
+        "title": "Exhibition",
+        "checkpoint": "delta"
+      }
+    ]
+  }
+}

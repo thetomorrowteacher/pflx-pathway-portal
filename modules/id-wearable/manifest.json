@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 3,
+  "moduleId": "id-wearable",
+  "moduleType": "course",
+  "name": "Wearable Tech: Clothes That Glow",
+  "subtitle": "Sew a circuit with metal thread. Make clothes that shine.",
+  "version": "1.0.0",
+  "protocolVersion": 1,
+  "saveVersion": 1,
+  "framework": "FLX",
+  "description": "You sew a circuit into cloth. It lights 1/3/5 LEDs.",
+  "estimatedMinutes": 90,
+  "capabilities": {
+    "progress": true,
+    "stats": true,
+    "checkpoints": true,
+    "coop": false,
+    "submission": true,
+    "hostDashboard": true
+  },
+  "mcLink": null,
+  "suggestedReward": {
+    "xc": 200,
+    "badgeIds": [
+      "Problem Solver"
+    ]
+  },
+  "taskCriteria": [
+    {
+      "id": "tc1",
+      "label": "My lights turn on and stay on when I move it.",
+      "scale": "1-5",
+      "required": true
+    },
+    {
+      "id": "tc2",
+      "label": "Plus and minus never touch, and I can show it on my map.",
+      "scale": "1-5",
+      "required": true
+    },
+    {
+      "id": "tc3",
+      "label": "In my video, I explain my work with my voice.",
+      "scale": "1-5",
+      "required": true
+    },
+    {
+      "id": "tc4",
+      "label": "My work is clear and finished.",
+      "scale": "1-5",
+      "required": true
+    }
+  ],
+  "structure": {
+    "tiers": {
+      "starter": {
+        "name": "Starter",
+        "estimatedMinutes": 120,
+        "suggestedReward": {
+          "xc": 200,
+          "badgeIds": [
+            "Problem Solver"
+          ]
+        }
+      },
+      "novice": {
+        "name": "Novice",
+        "estimatedMinutes": 90,
+        "suggestedReward": {
+          "xc": 200,
+          "badgeIds": [
+            "Problem Solver"
+          ]
+        }
+      },
+      "pro": {
+        "name": "Pro",
+        "estimatedMinutes": 60,
+        "suggestedReward": {
+          "xc": 200,
+          "badgeIds": [
+            "Problem Solver"
+          ]
+        }
+      }
+    },
+    "phases": [
+      {
+        "id": "phase-1",
+        "title": "Empathy, Define, Ideate",
+        "checkpoint": "alpha"
+      },
+      {
+        "id": "phase-2",
+        "title": "Prototype and Test",
+        "checkpoints": [
+          "beta",
+          "gamma"
+        ]
+      },
+      {
+        "id": "phase-3",
+        "title": "Exhibition",
+        "checkpoint": "delta"
+      }
+    ]
+  }
+}

@@ -341,5 +341,30 @@ pver:['prompt','Make version 2','Good prompts are not made in 1 try.',['Test you
 realweb:['post2','Save a real web page','Open the file. Read your own HTML.',['Tap <b>Post-Production</b>. Pick your design.','Tap <b>Website (HTML)</b>. Tap <b>Download</b>.','Open the file in a browser. View the page source. Find your own words.']],
 kswitch:['beh','Add a switch to your puzzle','Now the robot must think.',['Add a <b>Cube</b>. Name it <b>Switch</b> in <b>Inspector</b>.','Tap a wall that is in the way. Open <b>Animate</b>. Tap <b>Door / switch</b>.','Tap <b>Run</b>. Which steps must come first?']],
 hspy:['code','Do 1 more in CodeHS','Practice makes code easy.',['Open CodeHS from your class. Do 1 more challenge.','Try it with no help for 10 minutes.','Write 1 thing you learned in your Growth Log.']]});
+/* Industrial Designer: help videos and apps (found on YouTube, 2 January 2027; watch each one before class) */
+Object.assign(TUTS,{
+viq:T('f4_RDVkx1Ok','VEXcode IQ: your first program'),viq2:T('eK2ifnhfNDg','VEX IQ: the Distance Sensor'),vaim:T('GGPpGqXrDQU','VEX AIM: the robot’s menus'),
+spike:T('YmIiRlD0mRI','LEGO SPIKE Prime: start coding'),spike2:T('fulg2fzzPDY','LEGO SPIKE Prime: make it drive'),ev3:T('PKop2YMry4k','LEGO EV3 Classroom: make a turn'),
+solder:T('VPwmW9pzz1s','Your first solder joint'),solder2:T('pUCHd3NYS9Q','How to solder through-hole parts'),night:T('icJfJphBySc','Build a night light circuit'),
+createai:T('atSuPhD5MwY','CreateAI, part 1: train it'),createai2:T('95ZS9xBeio0','CreateAI, part 2: use it'),tm:T('UgNqt_8Gnmc','Teachable Machine in 5 minutes','5 min'),tm2:T('dO8fjPvI8dU','Train your own image model'),
+saw:T('SIx6zd0djN0','How to use a hand saw'),wood:T('mr2f99ek_nw','A phone stand with hand tools'),
+bio:T('TKx947wCY6g','Make bioplastic with agar'),bio2:T('Us9XAzjRNzE','Agar or gelatin?'),
+stitch:T('Y862UI8fPhM','The running stitch'),back:T('apOLVoIbjYc','The backstitch'),croquis:T('XWkqMb69L78','Draw a fashion figure'),tote:T('qfiC297gEO0','A T-shirt tote with no sewing'),mend:T('dxfYVt0OqiI','Fix jeans with sashiko stitches'),
+ct:T('XT5ygUt8Cbk','Conductive thread: 10 tips'),ct2:T('jcjjyY6rQwU','Sew an LED circuit'),auto:T('4W1dTyUrfZc','Your first cardboard automata'),auto2:T('xhN49I0cu9A','Make cardboard automata')});
+Object.assign(APPS,{
+vexiq:['VEXcode IQ','Code a VEX IQ robot with blocks or Python.',['viq','viq2'],'https://codeiq.vex.com/'],
+vexaim:['VEXcode AIM','Code a robot that can see.',['vaim'],'https://codeaim.vex.com/'],
+vexvr:['VEXcode VR','No robot today? Code one on your screen.',[],'https://vr.vex.com/'],
+spike:['LEGO SPIKE App','Code a LEGO SPIKE robot with blocks or Python.',['spike','spike2'],'https://spike.legoeducation.com/'],
+microbit:['MakeCode for micro:bit','Code a small computer you can wear.',['createai2'],'https://makecode.microbit.org/'],
+teach:['Teachable Machine','Train an AI with your own pictures.',['tm','tm2'],'https://teachablemachine.withgoogle.com/'],
+circuits:['Tinkercad Circuits','Test a circuit on your screen first.',['night'],'https://www.tinkercad.com/circuits'],
+solder:['Solder help','Watch how a good joint looks.',['solder','solder2']],
+woodhelp:['Wood shop help','See a saw and a stand in real life.',['saw','wood']],
+biohelp:['Bioplastic help','See it cook and dry.',['bio','bio2']],
+sewhelp:['Sewing help','Two stitches do almost everything.',['stitch','back']],
+fashion:['Fashion help','Draw, fix and change clothes.',['croquis','tote','mend']],
+etextile:['Sewn circuits help','Light that you can wear.',['ct','ct2']],
+automata:['Moving machines help','See cams and cranks turn.',['auto','auto2']]});
 window.PFLX_LIB={VIDS,TUTS,APPS,CL,EM,TECH,NEX,HELM,R,SAVE,QSHARED};
 })();

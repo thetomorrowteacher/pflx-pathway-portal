@@ -14,7 +14,7 @@ document.body.innerHTML='<main><h1>'+C.t+'</h1><p>Host guide · '+C.pw+'. '+C.le
 '<p>'+[['starter','Starter'],['novice','Novice'],['pro','Pro']].map(function(x){return '<a class="b" href="viewer.html?review=1&amp;tier='+x[0]+'">See '+x[1]+'</a>'}).join('')+'</p><p>These links open every page. Nothing you do there is sent to PFLX.</p>'+
 (C.own?'<h2>Before class</h2><ul>'+(C.setup||[]).map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul>':'')+
 '<h2>Levels</h2><div class="t"><table><tr><th></th><th>Starter</th><th>Novice</th><th>Pro</th></tr>'+
-'<tr><td>What they make</td>'+[0,1,2].map(function(i){return '<td>'+fill(C.make,i).replace(/^You (make|build|write|draw|design|record) (.)/,function(m,v,c){return v[0].toUpperCase()+v.slice(1)+' '+c})+'</td>'}).join('')+'</tr>'+
+'<tr><td>What they make</td>'+[0,1,2].map(function(i){return '<td>'+fill(C.make,i).replace(/^You (\w+) (.)/,function(m,v,c){return v[0].toUpperCase()+v.slice(1)+' '+c})+'</td>'}).join('')+'</tr>'+
 '<tr><td>Help</td><td>Idea buttons, step by step</td><td>Step by step</td><td>A short brief with targets</td></tr>'+
 '<tr><td>Client</td>'+(own?'<td colspan="3">'+own+'</td>':'<td>One of 8 Nexus Narratives clients</td><td colspan="2">Their own client, themselves, or a Nexus Narratives client</td>')+'</tr>'+
 '<tr><td>SparkLab idea races</td><td>1</td><td>2</td><td>2</td></tr></table></div>'+

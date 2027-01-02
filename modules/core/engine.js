@@ -39,7 +39,8 @@ const kick=(ic,t)=>`<div class="kick">${I(ic)}${t}</div>`;
 const v=k=>esc(D(k)||'');
 /* A course can name its own program (course.js: own). Then it teaches and finishes there, and Nexus Studio never shows. */
 const OWN=C.own||null,TOOL=OWN?OWN.map(o=>o.n).join(' and '):'Nexus Studio';
-const ownBtn=o=>`<a class="btn pri" href="${o.url}" target="_blank" rel="noopener" style="text-decoration:none">${I('external-link')}${o.btn}</a>`;
+const ownN=o=>o.n.replace(/^the /,'The '); /* “The Wood Shop” at the start of a line */
+const ownBtn=o=>!o.url?'':`<a class="btn pri" href="${o.url}" target="_blank" rel="noopener" style="text-decoration:none">${I('external-link')}${o.btn}</a>`;
 const nexBtn=()=>OWN?`<span class="chips">${OWN.map(ownBtn).join('')}</span>`:shell?`<span data-nxs>${nexIn()}</span>`:`<a class="btn pri" href="${NEX}" target="_blank" rel="noopener" style="text-decoration:none">${I('external-link')}Open Nexus Studio</a>`;
 const nexIn=()=>studio.open&&studio.wide?`<span class="chip nxon">${I('circle-check')}Nexus Studio is open</span>`:`<button class="btn pri" data-nxo>${I('panel-left-open')}${studio.open?'Go to':'Open'} Nexus Studio</button>`;
 /* a page of short writing boxes. Next opens when every box has a few words. */
@@ -70,7 +71,7 @@ const sigBox=()=>SIG.length?`<div class="card" style="margin-top:16px"><b>${I('a
 const zoomFig=(shot,al)=>`<figure class="shot"><button class="zoom" data-z="${shot}" aria-label="Make the picture bigger: ${esc(al)}"><img src="${A}n_${shot}.jpg" alt="Nexus Studio: ${esc(al)}" loading="lazy">${I('zoom-in')}</button>`;
 
 /* own program: a small map of its window shows where to look. Code comes with a Copy button. */
-const mapFig=x=>{const o=OWN[x[5]||0],on=[].concat(x[0]||[]);return `<figure class="shot">${on.length?`<div class="wmap" role="img" aria-label="${esc(o.n)} window. Look here: ${on.map(k=>o.map[2][k]).join(', ')}" style="grid-template-columns:${o.map[0]};grid-template-areas:${o.map[1].replace(/"/g,"'")}">${Object.keys(o.map[2]).map(k=>`<span class="${on.includes(k)?'on':''}" style="grid-area:${k}">${o.map[2][k]}</span>`).join('')}</div><figcaption>Look at the bright part of the ${o.n} window.</figcaption>`:`<div class="card wneed">${I(C.ic)}<b class="big">${o.n}</b><p>${o.need}</p></div>`}${x[4]?`<div class="codeb"><div><b>${x[4][0]}</b><button class="btn" data-cp>${I('copy')}<span>Copy</span></button></div><pre tabindex="0">${esc(fill(x[4][1]))}</pre></div>`:''}`};
+const mapFig=x=>{const o=OWN[x[5]||0],on=[].concat(x[0]||[]);return `<figure class="shot">${on.length?`<div class="wmap" role="img" aria-label="${esc(ownN(o))}${o.place?'':' window'}. Look here: ${on.map(k=>o.map[2][k]).join(', ')}" style="grid-template-columns:${o.map[0]};grid-template-areas:${o.map[1].replace(/"/g,"'")}">${Object.keys(o.map[2]).map(k=>`<span class="${on.includes(k)?'on':''}" style="grid-area:${k}">${o.map[2][k]}</span>`).join('')}</div><figcaption>${o.place?`Go to the bright part of ${o.n}.`:`Look at the bright part of ${/^the /.test(o.n)?'':'the '}${o.n} window.`}</figcaption>`:`<div class="card wneed">${I(C.ic)}<b class="big">${ownN(o)}</b><p>${o.need}</p></div>`}${x[4]?`<div class="codeb"><div><b>${x[4][0]}</b><button class="btn" data-cp>${I('copy')}<span>Copy</span></button></div><pre tabindex="0">${esc(fill(x[4][1]))}</pre></div>`:''}`};
 const bindCopy=el=>el.querySelectorAll('[data-cp]').forEach(b=>b.onclick=async()=>{const pre=b.closest('.codeb').querySelector('pre'),l=b.querySelector('span');try{await navigator.clipboard.writeText(pre.textContent);l.textContent='Copied!'}catch(e){const g=document.createRange();g.selectNodeContents(pre);const q=getSelection();q.removeAllRanges();q.addRange(g);l.textContent='Press Ctrl + C'}});
 const ownHelp=x=>{const t=OWN[x[5]||0].tut||[];return t.length?`<p class="mut" style="margin:16px 0 6px">Stuck? Watch a video.</p><div class="chips">${t.map(k=>vbtn(k,0)).join('')}</div>`:''};
 
@@ -183,7 +184,7 @@ const ALL=[
 
 ...(()=>{const pg=(x,id,k,o)=>({...o,id,u:2,t:(OWN&&k==='Nexus'?'Build':k)+': '+plain(x[1]),
  get say(){return plain(fill(x[1]))+'. '+plain(fill(x[2]))+' '+x[3].map((s,j)=>'Step '+(j+1)+'. '+plain(fill(s))).join(' ')},
- html(){return `${kick(k==='Nexus'?'box':'trending-up',(OWN?OWN[x[5]||0].n:'Nexus Studio')+(k==='Nexus'?'':' · Level up'))}<h2>${fill(x[1])}</h2><p class="lead">${fill(x[2])}</p>${task('Do each step. Then tick it.',done(id))}
+ html(){return `${kick(k==='Nexus'?'box':'trending-up',(OWN?ownN(OWN[x[5]||0]):'Nexus Studio')+(k==='Nexus'?'':' · Level up'))}<h2>${fill(x[1])}</h2><p class="lead">${fill(x[2])}</p>${task('Do each step. Then tick it.',done(id))}
  <div class="nxg"><div>${ticks(id,x[3].map(fill))}<p style="margin:16px 0 0">${OWN?ownBtn(OWN[x[5]||0]):nexBtn()}</p>${OWN?ownHelp(x):''}</div>
  ${OWN?mapFig(x)+'</figure>':zoomFig(x[0],plain(x[1]))+'<figcaption>Tap the picture to make it bigger.</figcaption></figure>'}</div>`},
  mount(el){mountTicks(el,id,x[3].length);OWN?(bindCopy(el),bindVbtn(el)):bindZoom(el)}});
@@ -239,10 +240,10 @@ const ALL=[
  ${fieldsPage('pitch',[{k:'p_hook',l:'Hook <span class="mut">Get attention · 20 seconds</span>'},{k:'p_me',l:'My brand <span class="mut">Who are you? · 30 seconds</span>'},{k:'p_cl',l:isMe()?'Why me <span class="mut">Why does this matter to you? · 30 seconds</span>':'My client <span class="mut">Who did you help? · 30 seconds</span>'},{k:'p_sol',l:`My ${C.noun} <span class="mut">Show how you made it · 1 minute</span>`},{k:'p_next',l:'Next <span class="mut">What will you make next? · 10 seconds</span>'}])}`},
  mount(el){mountFields(el,'pitch',['p_hook','p_me','p_cl','p_sol','p_next'])}},
 
-{id:'record',u:3,t:'Record your video',say:'Record your screen. Show your work and explain it with your voice. Three minutes or less.',
+{id:'record',u:3,t:'Record your video',say:C.film?'Film your work. Show it and explain it with your voice. Three minutes or less.':'Record your screen. Show your work and explain it with your voice. Three minutes or less.',
  html(){return `${kick('video','Your work sample')}<h2>Record and explain</h2><p class="lead">Show your ${C.noun}. Tell us how you made it. 3 minutes or less.</p>${task('Do all 4 steps',done('record'))}
- ${ticks('record',[`Open your ${C.noun}. Turn on your microphone.`,'Record your screen while you talk.','Watch it. Can you hear your voice?','Put it in Google Drive or on YouTube (unlisted).'])}
- <details class="more" open><summary>${I('monitor')}How to record your screen</summary><ul><li><b>Chromebook:</b> Ctrl + Shift + Show windows</li><li><b>Mac:</b> Shift + Command + 5</li><li><b>Windows 11:</b> open Snipping Tool, tap Record</li><li><b>iPad:</b> Control Center, hold Record, turn on the microphone</li></ul></details>`},
+ ${ticks('record',[C.film?`Put your ${C.noun} on a clean table with good light.`:`Open your ${C.noun}. Turn on your microphone.`,C.film?'Film it with a phone or tablet while you talk. Show it work. Show your hands, not faces.':'Record your screen while you talk.','Watch it. Can you hear your voice?','Put it in Google Drive or on YouTube (unlisted).'])}
+ <details class="more" ${C.film?'':'open'}><summary>${I('monitor')}How to record your screen</summary><ul><li><b>Chromebook:</b> Ctrl + Shift + Show windows</li><li><b>Mac:</b> Shift + Command + 5</li><li><b>Windows 11:</b> open Snipping Tool, tap Record</li><li><b>iPad:</b> Control Center, hold Record, turn on the microphone</li></ul></details>`},
  mount(el){mountTicks(el,'record',4)}},
 {id:'quiz',u:3,t:'Final quiz',say:'Final quiz. Ten questions. Thirty seconds for each one. You need seven right to pass.',
  html(){const log=D('quizLog')||[],best=log.length?Math.max(...log.map(x=>x.s)):null,ok=done('quiz');
