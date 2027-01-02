@@ -185,6 +185,7 @@ window.COURSE={
   ]
  ],
  "nx": [
+  "rgame",
   "g2new",
   "g2ground",
   "g2goal",
@@ -210,7 +211,31 @@ window.COURSE={
   "{n} or more levels that get harder.",
   "An enemy, a checkpoint and a key with a locked door.",
   "You play from start to end with no bugs.",
-  "It is in the Arcade with a clear “how to play”."
+  "It is in the Arcade with a clear “how to play”.",
+  "A Game Map with a title, a win screen and a lose screen."
+ ],
+ "up": [
+  "par",
+  "gmap",
+  "gtest"
+ ],
+ "upq": [
+  [
+   "Far mountains in a 2D game should move…",
+   [
+    "Slowly",
+    "Very fast",
+    "Up and down"
+   ]
+  ],
+  [
+   "A Game Map shows…",
+   [
+    "How the screens and levels connect",
+    "Where you live",
+    "The music"
+   ]
+  ]
  ],
  "vid": "game",
  "apps": [

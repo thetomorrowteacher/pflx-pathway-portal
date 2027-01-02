@@ -236,7 +236,22 @@ window.COURSE={
   "{n} or more rows, before and after.",
   "A chart that shows the change.",
   "3 rules you used for 5 days.",
-  "One claim you checked with 2 sources."
+  "One claim you checked with 2 sources.",
+  "A before and after chart."
+ ],
+ "up": [
+  "track",
+  "chart"
+ ],
+ "upq": [
+  [
+   "A fair chart has…",
+   [
+    "A title and a source",
+    "Only red bars",
+    "No numbers"
+   ]
+  ]
  ],
  "vid": "think",
  "apps": [

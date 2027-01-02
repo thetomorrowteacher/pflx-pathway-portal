@@ -1,6 +1,6 @@
 /* The PFLX season template as modules: one module for each project, and each turn-in in only one module.
    course.part: alterego, brandbuilder (Phase 1), sparklab, workshop, feedforward, exhibit. course.guide.own lists the turn-ins.
-   A few answers (client, problem, idea, last entry number) go from one module to the next through this browser. Students can also type them on the "Bring your work" page.
+   The student's project (client, problem, idea, last entry number) is saved with each module, in `project`. Core Pathways sends it to the next module and to every course (pflx_mod_project). This browser keeps a copy. Students can also type the answers on the "Bring your work" page.
    boot.js loads this before engine.js when a course has flow:'guide'. engine.js calls PFLX_FLOW once, before the first page.
    Letters, template ids, session counts and links: course.guide. They follow pflx-platform public/activity-guide/map.json, not the ASBGV class guide.
    T1, T2... are short names used only in this file. Core Pathways gets the template id, such as sparklab.t1. */
@@ -91,19 +91,47 @@ const PK=()=>'pflx-guide-pack-'+(E.pid()||'solo'),KEEP=['client','ownname','need
 const pack=()=>{try{return JSON.parse(localStorage.getItem(PK()))||{}}catch(e){return {}}};
 const entries=()=>(+D('lastno')||0)+(D('log')||[]).filter((_,i)=>E.logOk(i)).length;
 const keepPack=()=>{if(E.review())return;const p=pack();let n=0;KEEP.forEach(k=>{const x=D(k);if(x&&x!==p[k]){p[k]=x;n=1}});const c=entries();if(c>(p.lastno||0)){p.lastno=c;n=1}if(n)try{localStorage.setItem(PK(),JSON.stringify(p))}catch(e){}};
+/* ---------- the student's project: saved with every module of the two seasons, under one id ---------- */
+const PROJID='bb',EMK=LIB.EM.map(e=>'em_'+e[0]),PKEY=['ownname','need','why'].concat(EMK,['line','chg','lastno']);
+const base=()=>D('bb')||{};
+const project=()=>{if(AE)return null;const b=base(),d=E.S().d,o={id:PROJID,title:'My BrandBuilder project',camp:BB?D('camp')===1:!!b.camp};
+ PKEY.forEach(k=>{const x=k==='lastno'?String(Math.max(+b.lastno||0,entries())||''):typeof d[k]==='string'?d[k].trim():b[k];if(x)o[k]=x});
+ /* later modules ask only for a name. Keep the season client when the name is the same. */
+ o.client=!BB&&LIB.CL[b.client]&&(!d.ownname||d.ownname.trim()===LIB.CL[b.client][0])?b.client:d.client||b.client;if(!o.client)return null;
+ if(BB&&!E.S().done.client)return null;
+ if(o.client!=='own')delete o.ownname;else if(!o.ownname)return b.client?b:null; /* nothing to share yet */
+ const ks=['client','camp'].concat(PKEY);o.at=b.at&&ks.every(k=>(o[k]||'')===(b[k]||''))?b.at:!b.at&&packed(d)?1:Date.now(); /* 1: only this browser's copy, so a saved project wins */
+ if(o.at!==b.at)E.S().d.bb=o;return o};
+const packed=d=>{const g=d.packed;return !!g&&PKEY.every(k=>k==='lastno'||!d[k]||d[k]===g[k])};
+let PIECES=[];
+const nameOf=x=>x.client==='me'?'Me':x.client==='own'?x.ownname||'':(LIB.CL[x.client]||[''])[0];
+/* true: the page on the screen shows something new */
+const projects=(list,pieces)=>{const at=E.at();
+ PIECES=(Array.isArray(pieces)?pieces:[]).filter(x=>x&&x.project===PROJID&&typeof x.title==='string').slice(0,40).map(x=>({title:x.title.slice(0,120),status:String(x.status||'').slice(0,60),link:/^https:\/\//.test(x.link||'')?String(x.link).slice(0,600):''}));
+ const x=(Array.isArray(list)?list:[]).find(x=>x&&x.id===PROJID),b=base();let ch=0;
+ if(x&&!AE&&!BB&&(+x.at||0)>(b.at||0)&&(['own','me'].includes(x.client)||LIB.CL[x.client])){const o={id:PROJID,client:x.client,camp:!!x.camp,at:+x.at};PKEY.forEach(k=>{if(typeof x[k]==='string')o[k]=x[k].trim().slice(0,600)});o.ownname=nameOf(o);
+  /* fill what is empty, or what the student did not change here */
+  (BRING[PART]||[]).forEach(k=>{const now=D(k);if(o[k]&&(!now||now===(k==='ownname'?nameOf(b):b[k])||now===(D('packed')||{})[k])){D(k,o[k]);ch=1}});if(ch)D('client',o.client==='me'?'me':'own');
+  if(o.client!=='own')delete o.ownname;E.S().d.bb=o;E.save()}
+ return ch&&at==='bring'||at==='folio'&&PIECES.length>0};
+const piecesBox=()=>PIECES.length?`<div class="card" style="margin-top:18px"><b class="big">${I('folder-open')} Course work for this project</b><p style="margin:6px 0 0">Add these to your portfolio too.</p><ul>${PIECES.map(x=>`<li><b data-no-tr>${esc(x.title)}</b> <span class="mut">${esc(x.status)}</span>${x.link?`<br><a href="${esc(x.link)}" target="_blank" rel="noopener">Open this work</a>`:''}</li>`).join('')}</ul></div>`:'';
+const story={id:'path',u:1,g:'T3',t:'Pick your story',say:'Pick your story. Season story: your client comes from the Nexus Narratives. My own project: you pick your own client or subject.',
+ html(){const c=D('camp');return `${head('map','Your project','Pick your story','Who is your project for?')}${task('Pick 1',done('path'))}<div class="grid">${[[1,'book-open','Season story','Play the PFLX season. Your client comes from the Nexus Narratives.'],[0,'user-plus','My own project','Pick your own client or subject. It can be you.']].map(x=>`<button class="tap ${c===x[0]?'open':''}" data-camp="${x[0]}" aria-pressed="${c===x[0]}"><span class="ic">${I(x[1])}</span><span class="big">${x[2]}</span><span>${x[3]}</span></button>`).join('')}</div>
+ <p class="mut" style="margin:18px 0 0">You can use this project in your other courses. Your answers go with you.</p>`},
+ mount(el){el.querySelectorAll('[data-camp]').forEach(b=>b.onclick=()=>{const n=+b.dataset.camp,s=E.S(),y=scrollY;if(D('camp')!==n){D('camp',n);const c=s.d.client;if(c&&(n===1)!==!!LIB.CL[c]){delete s.d.client;s.d.emap={};EMK.forEach(k=>delete s.d[k]);['client','emap','define'].forEach(k=>delete s.done[k])}}E.finish('path');scrollTo(0,y)})}};
 const BRING={sparklab:['ownname','need','why'],workshop:['ownname','need','line'],feedforward:['ownname','need','line','lastno'],exhibit:['ownname','need','line','chg','lastno']};
 const BL={ownname:['Who is your client?','Aisha Malik'],need:['What do they need?','a safe way home'],why:['Why?','the trains stopped'],line:['Your big idea in one sentence',C.eg],chg:['One thing you changed after a test','The buttons are bigger'],lastno:['Your last Growth Log entry number','12']};
 const bring={id:'bring',g:'',t:'Bring your work',say:'Bring your work. Use your answers from the last project. Check them, or type them.',
- html(){const p=pack();(BRING[PART]||[]).forEach(k=>{if(D(k)===undefined){const x=k==='ownname'&&p.client&&p.client!=='own'?(p.client==='me'?'Me':(LIB.CL[p.client]||[''])[0]):p[k];if(x!==undefined&&x!=='')D(k,String(x))}});
+ html(){const p=pack();(BRING[PART]||[]).forEach(k=>{if(D(k)===undefined){const x=k==='ownname'&&p.client&&p.client!=='own'?(p.client==='me'?'Me':(LIB.CL[p.client]||[''])[0]):p[k];if(x!==undefined&&x!==''){D(k,String(x));const g=D('packed')||{};g[k]=String(x);D('packed',g)}}});
   if(!D('client'))D('client',p.client==='me'?'me':'own');
-  return `${head('folder-open','From your last project','Bring your work','Use your own answers. Check them, or type them.')}${task(`Fill in all ${BRING[PART].length} boxes`,done('bring'))}${fieldsPage('bring',BRING[PART].map(k=>({k,l:BL[k][0],ph:BL[k][1]})))}`},
+  return `${head('folder-open','From your last project','Bring your work','Use your own answers. Check them, or type them.')}${task(`Fill in all ${BRING[PART].length} boxes`,done('bring'))}${fieldsPage('bring',BRING[PART].map(k=>({k,l:BL[k][0],ph:BL[k][1]})))}<p class="mut" style="margin:12px 0 0">Do not write a full name, an email or a phone number.</p>`},
  mount(el){const ks=BRING[PART],n=el.querySelector('[data-f="lastno"]');if(n)n.inputMode='numeric';
   const chk=()=>{if(ks.every(k=>k==='lastno'?/^\d+$/.test((D(k)||'').trim()):ok(k)))finishLive('bring')};
   el.querySelectorAll('[data-f]').forEach(i=>i.oninput=()=>{D(i.dataset.f,i.value);if(i.dataset.f==='ownname')D('client',/^me$/i.test(i.value.trim())?'me':'own');chk()});chk()}};
 const goals={id:'goals',u:0,t:'Your goals',say:'Your goals. Tap each card.',
  html(){const g=D('goals')||[];return `${head('target','Mission goals','What will you do?','Tap each card.')}${task('Open all 3 cards',done('goals'))}<div class="grid">${E.tapCard('a','book-open','Learn',C.learn,g.includes('a'))}${E.tapCard('b',C.ic,'Make',plain(C.make),g.includes('b'))}${E.tapCard('c','award','Share','Turn it in. A host checks it in PFLX.',g.includes('c'))}</div>`},
  mount(el){E.reveal('goals',['a','b','c'],el)}};
-const MINE=AE?[]:[bring,goals,
+const MINE=AE?[]:[bring,story,goals,
 {id:'cpmap',g:'',u:0,t:'Your 2 seasons',say:'Your two seasons. One letter is one week. '+G.seasons.map(x=>x[0]+'. '+x[1].map(r=>span(r)+', '+r[2]+'.').join(' ')).join(' '),
  html(){const g=D('cpmap')||[];return `${head('map','Your map','Your 2 seasons','One letter is one week.')}${task('Open both cards',done('cpmap'))}
  <div class="grid">${G.seasons.map((x,i)=>E.tapCard('p'+i,['flag','rocket'][i],x[0],`<ul class="cpl">${x[1].map(r=>`<li><b>${span(r)}</b><br>${r[2]}</li>`).join('')}</ul>`,g.includes('p'+i))).join('')}</div>`},
@@ -166,7 +194,7 @@ tickPage('posters','T11',2,'Make 3 posters','Make three posters in Nexus Studio.
  ${fieldsPage('x',[{k:'ex_im',l:'Immersive <span class="mut">How will people feel they are inside it?</span>'},{k:'ex_in',l:'Innovative <span class="mut">What is new in it?</span>'},{k:'ex_en',l:'Engaging <span class="mut">What can people do?</span>'},{k:'ex_mi',l:'Mindful <span class="mut">How is it kind and fair?</span>'},{k:'ex_need',l:'I need… <span class="mut">Table, screen, print, power</span>'}])}<p class="mut" style="margin:16px 0 0">Want to build your space in 3D? Open Exhibit Design on your Core Pathways map.</p>`},
  mount(el){const k=['ex_im','ex_in','ex_en','ex_mi','ex_need'];mountSoft(el,'exsk');fieldsSoft(el,k);watch(el,'explan',()=>ticked('exsk',2)&&k.every(ok))}},
 tickPage('stand','T12',3,'Build your exhibit','Build your exhibit. Make a model in 3D, or build it for real.','box',REF('T12'),'Make it in 3D, or build it for real.',['Build your space. Use your Exhibit Plan.','Put up your 3 posters.','Add 1 thing people can touch or try.','Let 1 person walk through it. Say nothing. Where do they stop?'],()=>`<p style="margin:16px 0 0">${nexBtn()}</p>`),
-tickPage('folio','T12',3,'Update your portfolio','Update your Canva portfolio.','presentation','Portfolio','Add these to your Canva portfolio.',['My latest build','My 3 posters','A photo of my exhibit','My vision and my Client Card'],()=>copyBox('Copy my answers for Canva'),el=>bindCopy(el,()=>`VISION\n${vision()}\n\nCLIENT CARD\n${cname()}\nNeed: ${D('cc_need')||''}\nFeeling: ${D('cc_feel')||''}\nHow I help: ${D('cc_help')||''}\n\nEXHIBIT PLAN\nImmersive: ${D('ex_im')||''}\nInnovative: ${D('ex_in')||''}\nEngaging: ${D('ex_en')||''}\nMindful: ${D('ex_mi')||''}\nI need: ${D('ex_need')||''}`)),
+tickPage('folio','T12',3,'Update your portfolio','Update your Canva portfolio.','presentation','Portfolio','Add these to your Canva portfolio.',['My latest build','My 3 posters','A photo of my exhibit','My vision and my Client Card'],()=>piecesBox()+copyBox('Copy my answers for Canva'),el=>bindCopy(el,()=>`VISION\n${vision()}\n\nCLIENT CARD\n${cname()}\nNeed: ${D('cc_need')||''}\nFeeling: ${D('cc_feel')||''}\nHow I help: ${D('cc_help')||''}\n\nEXHIBIT PLAN\nImmersive: ${D('ex_im')||''}\nInnovative: ${D('ex_in')||''}\nEngaging: ${D('ex_en')||''}\nMindful: ${D('ex_mi')||''}\nI need: ${D('ex_need')||''}`+(PIECES.length?'\n\nCOURSE WORK\n'+PIECES.map(x=>x.title+(x.link?': '+x.link:'')).join('\n'):''))),
 fieldPage('pitch','T12',3,'Your 3-minute talk','Plan your three minute talk. Start with your pitch from Season 1. Key words only. Practice it out loud two times.','mic','Your pitch','Start with your 1-minute pitch. Key words only. Practice it out loud 2 times.',
  ()=>[{k:'p_hook',l:'Hook <span class="mut">0:00 to 0:20</span>'},{k:'p_me',l:'My brand <span class="mut">0:20 to 0:50</span>'},{k:'p_cl',l:(isMe()?'Why me':'My client')+' <span class="mut">0:50 to 1:20</span>'},{k:'p_sol',l:'My solution <span class="mut">1:20 to 2:20</span>'},{k:'p_ex',l:'My exhibit <span class="mut">2:20 to 2:50</span>'},{k:'p_next',l:'Next <span class="mut">2:50 to 3:00</span>'}])
 ];
@@ -190,11 +218,11 @@ A2=[
  return {part:PART,cpName:g=>'<span class="lvn">Checkpoint </span>'+LT(g),ref:g=>g?REF(g):'',no:i=>i+1,report:()=>['Checkpoints done: '+((D('cps')||[]).map(REF).join(', ')||'none')]}}
 
 /* ---------- the order of each module ---------- */
-const ORDERS={brandbuilder:{0:['welcome','goals','cpmap'],1:['T3','client','cprof','emap','define','t3','','order','self','submit','finish']},
-sparklab:{0:['welcome','goals'],1:['bring','T4','spark','worst','flip','sketch','t4','T5','merge','t5','','self','submit','finish']},
-workshop:{0:['welcome','goals'],2:['bring','T6','story','match','plan','studio','st0','st1','st2','st3','st4','cp6','T7','cp7','dev','T8','cp8','','self','submit','finish']},
-feedforward:{0:['welcome','goals'],2:['bring','T9','ff','tp1','tp2','tp3','tp4','selfev','revplan','cp9','','self','submit','finish']},
-exhibit:{0:['welcome','goals'],2:['bring','spot','T10','v1','vision','ccard','explan','cp10','T11','posters','cp11'],3:['T12','stand','pitch','record','quiz','folio','cp12','','self','submit','finish']}};
+const ORDERS={brandbuilder:{0:['welcome','need','goals','brief','cpmap'],1:['T3','path','client','cprof','emap','define','t3','','order','self','submit','finish']},
+sparklab:{0:['welcome','need','goals','brief'],1:['bring','T4','spark','worst','flip','sketch','t4','T5','merge','t5','','self','submit','finish']},
+workshop:{0:['welcome','need','goals','brief'],2:['bring','T6','story','match','plan','studio','st0','st1','st2','st3','st4','cp6','T7','cp7','dev','T8','cp8','','self','submit','finish']},
+feedforward:{0:['welcome','need','goals','brief'],2:['bring','T9','ff','tp1','tp2','tp3','tp4','selfev','revplan','cp9','','self','submit','finish']},
+exhibit:{0:['welcome','need','goals','brief'],2:['bring','spot','T10','v1','vision','ccard','explan','cp10','T11','posters','cp11'],3:['T12','stand','folio','files','pitch','record','quiz','cp12','','self','submit','finish']}};
 const ORDER=ORDERS[PART];
 const pool={};ALL.concat(MINE).forEach(p=>pool[p.id]=p); /* ours replace the engine's pages with the same id */
 if(BB)['cprof','emap'].forEach(k=>withAi(pool[k],'clientcall',()=>!isMe()));
@@ -206,7 +234,7 @@ ALL.splice(0,ALL.length,...next);
 pool.plan.t='Your Build Map';pool.dev.t='Try a pro app';pool.spark.opt='starter';pool.spark.t='SparkLab: warm-up race';
 const nm={brandbuilder:[['Empathy and Define','Know your client.']],sparklab:[['Ideate','Turn bad ideas into one good idea.']],workshop:[0,['Prototype','Build it in Nexus Studio.']],feedforward:[0,['Test','Let people try it. Make it better.']],exhibit:[0,['Improve and plan','Make it better. Plan your exhibit.'],['Exhibition','Share it. Submit it.']]}[PART];
 nm.forEach((x,i)=>{if(x){UNITS[i+1].name=x[0];UNITS[i+1].blurb=x[1]}});
-return {part:PART,logs:LOGS,keep:keepPack,cpName:g=>'<span class="lvn">Checkpoint </span>'+LT(g),ref:g=>g?REF(g):'',
+return {part:PART,logs:LOGS,keep:keepPack,project,projects,...(BB?{camp:()=>{const c=D('camp');return c===undefined?null:c}}:{}),cpName:g=>'<span class="lvn">Checkpoint </span>'+LT(g),ref:g=>g?REF(g):'',
  no:i=>{const l=D('log')||[];let n=1+(+D('lastno')||0);for(let k=0;k<i;k++)if(l[k]&&(l[k].now||'').trim())n++;return n},
  report:()=>{const d=D('cps')||[],x=D('closed')||[];return ['Checkpoints done: '+(d.map(REF).join(', ')||'none'),...(x.length?['Checkpoints skipped (closed): '+x.map(REF).join(', ')]:[]),...(EX?['Vision: '+vision()]:[])]}};
 };

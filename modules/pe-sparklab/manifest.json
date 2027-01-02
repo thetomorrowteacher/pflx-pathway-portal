@@ -9,6 +9,28 @@
   "saveVersion": 1,
   "framework": "FLX",
   "description": "You make 1 big idea with 4 pictures.",
+  "needs": [
+    {
+      "name": "A computer or Chromebook",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "Google Drive",
+      "must": true,
+      "main": false
+    },
+    {
+      "name": "Canva",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "Paper and a pencil",
+      "must": false,
+      "main": true
+    }
+  ],
   "estimatedMinutes": 120,
   "capabilities": {
     "progress": true,

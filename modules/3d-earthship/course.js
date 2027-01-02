@@ -236,7 +236,23 @@ window.COURSE={
   "The design fits one real place and its weather.",
   "{n} or more labels.",
   "2 rooms or more that people can walk in.",
-  "A system that moves, like a wind turbine."
+  "A system that moves, like a wind turbine.",
+  "Hills or ground that protect the home."
+ ],
+ "up": [
+  "land",
+  "scatter",
+  "mlab"
+ ],
+ "upq": [
+  [
+   "Why put a home partly under a hill?",
+   [
+    "The ground keeps it warm or cool",
+    "It looks angry",
+    "It makes it louder"
+   ]
+  ]
  ],
  "vid": "model",
  "apps": [
@@ -247,5 +263,11 @@ window.COURSE={
  "crit": [
   "My home shows how it gets power, water and food.",
   "My design fits a real place and its weather."
- ]
+ ],
+ "deck": {
+  "title": "dk-3d-earthship",
+  "dept": "dk-3d-dept",
+  "deptName": "The Third Dimension",
+  "bg": "dk-3d-grid"
+ }
 };

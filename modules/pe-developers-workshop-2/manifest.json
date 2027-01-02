@@ -9,6 +9,48 @@
   "saveVersion": 1,
   "framework": "FLX",
   "description": "You make an exhibit with 3 posters and a 3-minute talk.",
+  "needs": [
+    {
+      "name": "A computer or Chromebook",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "Nexus Studio",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "Google Drive",
+      "must": true,
+      "main": false
+    },
+    {
+      "name": "Canva",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "A way to record your screen and your voice",
+      "must": true,
+      "main": false
+    },
+    {
+      "name": "Someone to test your work",
+      "must": true,
+      "main": false
+    },
+    {
+      "name": "Cardboard, paper, tape and scissors",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "Paper and a pencil",
+      "must": false,
+      "main": true
+    }
+  ],
   "estimatedMinutes": 420,
   "capabilities": {
     "progress": true,

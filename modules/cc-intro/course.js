@@ -2,6 +2,9 @@
 window.COURSE={
  "pw": "Content Creator",
  "id": "cc-intro",
+ "kit": [
+  "camera"
+ ],
  "t": "Intro to Media Production",
  "lead": "Plan, film and finish a 30-second video.",
  "ic": "clapperboard",
@@ -195,7 +198,22 @@ window.COURSE={
   "A shot list with {n} or more shots.",
   "{n} or more clips, cut to 30 seconds.",
   "A <b>Title card</b> and captions.",
-  "Clean voice. Quiet music."
+  "Clean voice. Quiet music.",
+  "Smart titles in your own colors."
+ ],
+ "up": [
+  "vsmart",
+  "vtpl"
+ ],
+ "upq": [
+  [
+   "A lower third shows…",
+   [
+    "Who is talking",
+    "The price",
+    "The weather"
+   ]
+  ]
  ],
  "vid": "edit",
  "apps": [

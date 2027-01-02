@@ -214,7 +214,31 @@ window.COURSE={
   "Use all 5 parts of a great game.",
   "A real choice on every turn.",
   "Rules that fit on one page.",
-  "You played it 2 times and changed it."
+  "You played it 2 times and changed it.",
+  "A small screen version with a title screen."
+ ],
+ "up": [
+  [
+   "game2d",
+   "Try it as a screen game",
+   "Same goal. New form.",
+   [
+    "Tap <b>3D &amp; Games</b>. Tap the menu button with 3 lines. Tap <b>File</b>. Tap <b>New 2D game</b>.",
+    "Paint 1 level about your board game.",
+    "Tap <b>Run</b>. Is it still the same goal?"
+   ]
+  ],
+  "gmap"
+ ],
+ "upq": [
+  [
+   "A title screen…",
+   [
+    "Is the first thing players see",
+    "Is the last level",
+    "Is a board game card"
+   ]
+  ]
  ],
  "vid": "game",
  "apps": [

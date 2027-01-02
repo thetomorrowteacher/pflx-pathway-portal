@@ -243,7 +243,22 @@ window.COURSE={
   "What, why, how and what I learned for each.",
   "A before and after.",
   "Badges with proof.",
-  "It is ready to share. A teacher said yes."
+  "It is ready to share. A teacher said yes.",
+  "A page that works on a phone."
+ ],
+ "up": [
+  "websec",
+  "phone"
+ ],
+ "upq": [
+  [
+   "Most people open links on…",
+   [
+    "A phone",
+    "A TV",
+    "A watch"
+   ]
+  ]
  ],
  "vid": "brand",
  "apps": [

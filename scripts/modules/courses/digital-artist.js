@@ -13,10 +13,12 @@ module.exports={pw:'Digital Artist',m:[
  spot:[['Light gray words on a white page.',['Add contrast','Add more words','Make the page bigger']],['Every word is the same size.',['Make the title much bigger','Make them all small','Add a frame']],['The page is full. There is no empty space.',['Take things away','Add a border','Use more colors']],['You used 6 fonts.',['Keep 2','Add 1','Make them all red']]],
  quiz:[['Hierarchy tells people…',['What to look at first','Who made it','The price']],['Which is easiest to read?',['White on dark blue','Yellow on white','Red on green']],['How many fonts are enough?',['2','8','1 for each word']],['White space is…',['Good. It lets the eye rest','A mistake','Always white paint']]],
  nx:['dsize','dwords','dcolor','dshape','dpic','dpresent'],n:[2,3,4],
- pro:['{n} different versions of one poster.','People can read it from 3 meters away.','2 fonts. 3 colors or fewer.','Use hierarchy and white space on purpose.'],
+ pro:['{n} different versions of one poster.','People can read it from 3 meters away.','2 fonts. 3 colors or fewer.','Use hierarchy and white space on purpose.','A page that started from a template but looks like you made it.'],
+ up:['tpl','bkit'],
+ upq:[['A template is good when you…',['Change it and make it yours','Use it with no change','Say you drew it all']]],
  vid:'design',apps:['canva','photopea','inkscape'],test:'Show it for 3 seconds. Hide it. Ask: what do you remember?',crit:['People see the most important thing first.','My colors and fonts fit the message.']},
 
-{id:'da-digitize',t:'Digitize Art',lead:'Turn your paper drawing into clean digital art.',ic:'scan-line',badge:'Digital Tool Master',tab:'art',save:'art',noun:'artwork',xc:200,
+{id:'da-digitize',kit:['scan','pen'],t:'Digitize Art',lead:'Turn your paper drawing into clean digital art.',ic:'scan-line',badge:'Digital Tool Master',tab:'art',save:'art',noun:'artwork',xc:200,
  make:'You turn a paper drawing into digital art with {n} or more layers.',eg:'My drawing of the last reef, with glowing color.',
  parts:{n:'5 steps from paper to screen',i:[
   ['scan-line','Capture','Take a clear photo or scan','Where will you take the photo?',['Next to a window','On a flat table','With the school scanner']],
@@ -29,10 +31,12 @@ module.exports={pw:'Digital Artist',m:[
  spot:[['Your photo has a dark shadow on it.',['Take it again in soft light','Draw over the shadow','Use it anyway']],['You painted over your lines by mistake.',['Use a new layer for color','Start again on paper','Use a bigger brush']],['The drawing looks flat.',['Add shading','Add a title','Make it small']],['The light is on the left. Where is the shadow?',['On the right','On the left','There is no shadow']]],
  quiz:[['Why put lines and color on different layers?',['You can change one and keep the other','It looks bigger','It saves paper']],['The best photo of a drawing is…',['Flat, bright and straight','Dark and from the side','Blurry']],['Flat color means…',['One color in each shape','No color','A flat screen']],['Shading makes a drawing look…',['Round and real','Smaller','Older']]],
  nx:['anew','aphoto',['artc','Clean the paper','White paper. Dark lines.',['Open <b>Adjust</b>. Make it brighter.','Add more contrast.','Lower the layer’s <b>Opacity</b>. Now it is a guide.']],'alayer','acolor',['artc','Add shading','Pick one place for the light.',['Add a new layer on top. Set <b>Blend</b> to <b>Multiply</b>.','Paint soft gray where there is no light.','Lower the <b>Opacity</b> until it looks right.']]],n:[3,5,8],
- pro:['Start from your own paper drawing.','{n} or more layers with clear names.','Clean line art, flat color and shading.','One clear light source.'],
+ pro:['Start from your own paper drawing.','{n} or more layers with clear names.','Clean line art, flat color and shading.','One clear light source.','A scan with no shadows and straight edges.'],
+ up:['scan','adj'],
+ upq:[['What does an adjustment layer do?',['It changes the look and keeps your art safe','It deletes your art','It adds a page']]],
  apps:['krita','photopea'],crit:['My lines are clean and my color stays inside.','My shading shows where the light is.']},
 
-{id:'da-flipbook',t:'Flipbook Animation',lead:'Draw a little, change a little. Make your drawing move.',ic:'book-open',badge:'Resilient Learner',tab:'art',save:'art',noun:'flipbook',xc:200,
+{id:'da-flipbook',kit:['pen'],t:'Flipbook Animation',lead:'Draw a little, change a little. Make your drawing move.',ic:'book-open',badge:'Resilient Learner',tab:'art',save:'art',noun:'flipbook',xc:200,
  make:'You draw a flipbook with {n} or more frames.',eg:'A small seed grows into a tree that covers the city.',
  parts:{n:'5 flipbook words',i:[
   ['image','Frame','One drawing','How many drawings will you make?',['12','24','36']],
@@ -45,7 +49,9 @@ module.exports={pw:'Digital Artist',m:[
  spot:[['The movement is too jumpy.',['Draw smaller changes','Draw bigger changes','Use fewer frames']],['You want it to move slowly.',['Add more frames','Take frames away','Use red']],['The ground shakes in every frame.',['Copy the frame, then change one part','Draw it all again','Turn it around']],['The ball feels hard. You want it soft.',['Make it go flat when it lands','Make it black','Make it smaller']]],
  quiz:[['One drawing in an animation is a…',['Frame','Film','Page number']],['Onion skin lets you see…',['The last drawing','The client','The sound']],['More frames for one move makes it…',['Slower and smoother','Faster','Louder']],['In a loop, the last frame…',['Leads to the first frame','Is black','Is missing']]],
  nx:['anew',['artc','Draw your first frame','Keep it very simple.',['Use one color and a small brush.','Draw a ball, a seed or a stick figure.','Draw the ground line.']],'aframes','aspeed',['artc','Add color','Color each frame in the same way.',['Pick 2 or 3 colors.','Color frame 1. Use the same colors in every frame.','Tap <b>Play</b>. Watch for jumps.']]],n:[12,24,36],
- pro:['{n} or more frames.','3 clear key poses.','Something goes flat or stretches.','It loops, with no jump.'],
+ pro:['{n} or more frames.','3 clear key poses.','Something goes flat or stretches.','It loops, with no jump.','A camera move or a hero with bones.'],
+ up:['bones','cam'],
+ upq:[['Why give a drawing bones?',['To move it without drawing it again','To make it scary','To print it']]],
  vid:'anim',apps:['flipaclip','krita'],crit:['My movement is smooth and easy to understand.','My drawings stay the same size and in the same place.']},
 
 {id:'da-vector',t:'Vector Graphics',lead:'Draw a logo that is sharp at any size.',ic:'pen-tool',badge:'Digital Tool Master',tab:'art',save:'art',noun:'logo',xc:200,
@@ -61,10 +67,13 @@ module.exports={pw:'Digital Artist',m:[
  spot:[['The logo has 14 tiny details. On a phone it is a blob.',['Take details away','Add a border','Make it only for big walls']],['It only works in color.',['Make it work in black first','Add more color','Leave it']],['It looks like a famous logo.',['Change the idea','Flip it','Use a new color']],['You need it on a building.',['Use a vector file','Use a small photo','Take a screenshot']]],
  quiz:[['You make a vector very big. It stays…',['Sharp','Blurry','Small']],['A photo is made of…',['Pixels','Paths','Sound']],['A good logo is…',['Simple','Full of details','Very long']],['The color inside a shape is the…',['Fill','Stroke','Anchor']]],
  nx:[['art','Start a vector drawing','Vectors stay sharp.',['Tap <b>New drawing</b>. Choose a square page.','Tap <b>Create</b>.','Tap <b>Vector</b> at the top.']],['artv','Build with shapes','Most logos are simple shapes.',['Pick the shape tool. Draw 3 to 5 shapes.','Use the arrow tool to move them.','Try {n} different ideas.']],['artv','Draw a curve','Use few dots.',['Pick the pen tool.','Tap to add dots. Drag to make a curve.','Close the shape.']],['artv','Make it black','Black shows if the shape works.',['Make every shape black.','Make it very small. Can you still see it?','Fix what you can’t see. Then add 1 or 2 colors.']],['artv','Save a sharp file','SVG is a vector file.',['Open <b>Send or save…</b>','Tap <b>Save SVG</b>.','Keep it. You can use it at any size.']]],n:[2,4,6],
- pro:['{n} ideas, then one finished logo.','It works in black and white.','You can read it at 1 cm.','An SVG file and a PNG file.'],
+ pro:['{n} ideas, then one finished logo.','It works in black and white.','You can read it at 1 cm.','An SVG file and a PNG file.','One traced sketch, cleaned by hand.'],
+ up:['trace','symb'],
+ bridge:['Illustrator',[['pencil','Pen','Pen Tool','Draw with dots and curves.'],['wand','Trace to vector','Image Trace','A picture becomes clean shapes.'],['copy','Make symbol','Symbols','Change one. All copies change.'],['palette','Brand kit','Swatches','Your saved colors.'],['download','Save SVG','Save As SVG','A sharp file at every size.']]],
+ upq:[['A traced sketch becomes…',['Clean shapes that stay sharp','A photo','A song']]],
  vid:'brand',apps:['inkscape','canva'],test:'Show it for 3 seconds. Ask them to draw it from memory.',crit:['My logo is simple and easy to remember.','It works very small, very big and in black.']},
 
-{id:'da-photo',t:'Photo Art',lead:'Mix photos to make a picture that can’t be real.',ic:'image',badge:'Innovative Creator',tab:'art',save:'art',noun:'photo art',xc:200,
+{id:'da-photo',kit:['photo'],t:'Photo Art',lead:'Mix photos to make a picture that can’t be real.',ic:'image',badge:'Innovative Creator',tab:'art',save:'art',noun:'photo art',xc:200,
  make:'You mix {n} or more photos into one picture.',eg:'A city street with fish that swim past the windows.',
  parts:{n:'5 photo art tools',i:[
   ['scissors','Cutout','Take one thing out of a photo','What will you cut out?',['A person','A tree','A cup']],
@@ -77,10 +86,13 @@ module.exports={pw:'Digital Artist',m:[
  spot:[['The person’s light is on the left. The street’s light is on the right.',['Flip the person','Make it bigger','Add text']],['You found a photo online. There is no name on it.',['Don’t use it. Find a free one','Use it','Say it is yours']],['You want to put a friend in a funny place.',['Ask your friend first','Just post it','Hide it from them']],['The cutout has a hard white edge.',['Use a mask with a soft brush','Add a frame','Make it brighter']]],
  quiz:[['A mask…',['Hides a part without deleting it','Deletes the photo','Adds sound']],['Why match the light?',['So it looks like one place','To make it bigger','To save the file']],['Before you use a person’s photo, you…',['Ask them','Post it','Crop the name']],['The best photos to use are…',['Your own, or free to use','Any photo online','Only black ones']]],
  nx:['anew','aphoto',['artc','Cut out your subject','Take away the background.',['Tap the photo layer.','Open <b>Image</b>. Tap <b>Remove background…</b>','Fix the edges with a small eraser.']],['artc','Hide with a mask','A mask is safe. You can undo it.',['Add {n} or more photo layers.','Tap a layer. Tap <b>Add mask</b>.','Paint with a soft brush to hide the edges.']],['artc','Give it one mood','Now it is one picture.',['Open <b>Presets…</b>','Try <b>Cool night</b>, <b>Golden hour</b> or <b>Noir</b>.','Use the same one on every layer.']]],n:[2,3,5],
- pro:['{n} or more photos that you may use.','Clean cutouts with masks.','One light source.','One color mood.'],
+ pro:['{n} or more photos that you may use.','Clean cutouts with masks.','One light source.','One color mood.','One live effect you can turn off.'],
+ up:['adj','liq'],
+ bridge:['Photoshop',[['layers','Layers','Layers','Clear sheets, one on top of another. Same name!'],['eye','Add mask','Layer Mask','Hide a part. Do not delete it.'],['palette','Adjustment layer','Adjustment Layer','Change color and light. The photo stays safe.'],['wand','Magic wand','Magic Wand','It picks parts with the same color.'],['pencil','Liquify','Liquify','Push and bend the picture. Same name!']]],
+ upq:[['You want to bend a friend’s face. First you…',['Ask them and use art, not people','Post it fast','Hide it']]],
  vid:'design',apps:['photopea','canva'],crit:['My photos look like one real place.','I may use every photo, and people said yes.']},
 
-{id:'da-digital-anim',t:'Digital Animation',lead:'Bring a character to life with the rules real animators use.',ic:'film',badge:'Resilient Learner',tab:'art',save:'art',noun:'animation',xc:200,
+{id:'da-digital-anim',kit:['pen'],t:'Digital Animation',lead:'Bring a character to life with the rules real animators use.',ic:'film',badge:'Resilient Learner',tab:'art',save:'art',noun:'animation',xc:200,
  make:'You animate a character with {n} or more frames.',eg:'A shy robot sees the sea for the first time and jumps.',
  parts:{n:'6 animation principles',i:[
   ['minimize-2','Squash and stretch','Soft things get flat and long','What gets flat or long?',['The body when it lands','The face','The tail']],
@@ -94,10 +106,12 @@ module.exports={pw:'Digital Artist',m:[
  spot:[['The jump starts with no warning.',['Add anticipation','Add color','Make it shorter']],['The arm moves like a robot. It is not a robot.',['Move it in an arc','Make it straight','Make it faster']],['It lands like a stone. It is a frog.',['Add squash','Add a sound','Take frames away']],['The move feels heavy and slow. You want it quick.',['Use fewer frames','Use more frames','Change the color']]],
  quiz:[['Anticipation comes…',['Before the big move','After the end','Only in sad films']],['More frames make a move…',['Slower','Faster','Louder']],['When a ball gets wide, it must get…',['Flatter','Taller','Heavier']],['Exaggeration makes a feeling…',['Easier to see','Smaller','Wrong']]],
  nx:['anew',['artc','Draw your key poses','Start with the 3 biggest drawings.',['Draw pose 1.','Tap <b>+ Frame</b>. Draw pose 2. Then pose 3.','Tap <b>Play</b>. Can you see the idea?']],['artc','Fill in the middle','Now add frames in between.',['Tap a pose. Tap <b>+ Frame</b>.','Draw it between the two poses, on a curve.','Make {n} or more frames.']],'aspeed',['artc','Send it to Video','Add a title and a sound.',['Open <b>Send or save…</b>','Pick <b>Video</b>.','Add a <b>Title card</b>.']]],n:[16,30,48],
- pro:['{n} or more frames.','Use 4 of the 6 principles.','We can see what the character feels.','A title and one sound.'],
+ pro:['{n} or more frames.','Use 4 of the 6 principles.','We can see what the character feels.','A title and one sound.','A hero with bones and 3 saved poses.'],
+ up:['bones','cam'],
+ upq:[['Which bones do you add first?',['Body and head','The fingers','The shoes']]],
  vid:'anim',apps:['krita','flipaclip','blender'],crit:['I used 3 or more animation principles.','We can see what my character thinks or feels.']},
 
-{id:'da-comic',t:'Comicbook Creator',lead:'Make your own comic, from the first idea to the cover.',ic:'book-image',badge:'Innovative Creator',tab:'design',save:'design',noun:'comic',xc:200,
+{id:'da-comic',kit:['pen'],t:'Comicbook Creator',lead:'Make your own comic, from the first idea to the cover.',ic:'book-image',badge:'Innovative Creator',tab:'design',save:'design',noun:'comic',xc:200,
  make:'You make a comic with {n} or more pages and a cover.',eg:'A girl who can hear trash talk helps a city listen.',
  parts:{n:'6 parts of a comic',i:[
   ['layout-grid','Panel','One box with one moment','How many panels on page 1?',['3','5','6']],
@@ -111,7 +125,9 @@ module.exports={pw:'Digital Artist',m:[
  spot:[['One balloon has 40 words.',['Cut it to 10 words','Make the font tiny','Add more balloons on top']],['The words cover the hero’s face.',['Move the balloon','Leave it','Remove the hero']],['The most exciting moment is in a tiny panel.',['Make that panel big','Make all panels tiny','Add a caption']],['We don’t know which balloon to read first.',['Put the first one at the top left','Use 3 colors','Number the pages']]],
  quiz:[['The space between panels is the…',['Gutter','Caption','Cover']],['Who talks in a caption box?',['The person who tells the story','The hero, out loud','The printer']],['A big panel shows…',['An important moment','A mistake','Nothing']],['Which one is a sound effect?',['BOOM','“Hello.”','Chapter 1']]],
  nx:[['script','Write your story','Short words. Big moments.',['Tap <b>Pre-Production</b>. Tap <b>Script</b>.','Write 1 line for each panel.','Write what they say.']],['art','Draw your pictures','One drawing for each big moment.',['Tap <b>Art</b>. Tap <b>New drawing</b>.','Draw your hero and your place.','Save each one with <b>Save PNG</b>.']],['design','Make your panels','Boxes that tell a story.',['Tap <b>Design</b>. Draw boxes with <b>Rectangle</b>.','Put your art in with <b>Picture from file</b>.','Make the big moment the biggest box.']],['design','Add balloons and sounds','Few words are best.',['Use <b>Circle</b> for a balloon.','Put <b>Text</b> on top of it.','Use a big <b>Heading</b> for BOOM or CRACK.']],'dpages',['design','Make your cover','People do pick a book by its cover.',['Add a page. Make it page 1.','Add a big picture and a big title.','Add your brand name.']]],n:[2,4,6],
- pro:['{n} or more pages and a cover.','Balloons, captions and sound effects.','One panel that fills half a page.','A credits line with every helper.'],
+ pro:['{n} or more pages and a cover.','Balloons, captions and sound effects.','One panel that fills half a page.','A credits line with every helper.','A Story Loop that makes people turn the page.'],
+ up:['loop','rpage'],
+ upq:[['In a Story Loop, the Rehook is…',['A new question right after the reveal','The cover','The credits']]],
  vid:'design',apps:['canva','photopea','krita'],test:'Let them read it. Watch their eyes. Do not help.',crit:['We can follow the story from panel to panel.','My art, words and cover fit together.']},
 
 {id:'da-infinity',t:'Infinity Art',lead:'Use simple rules to make art that never ends.',ic:'infinity',badge:'Critical Thinker',tab:'art',save:'art',noun:'infinity art',xc:200,
@@ -127,10 +143,12 @@ module.exports={pw:'Digital Artist',m:[
  spot:[['The pattern is perfect, but boring.',['Add one surprise','Add more of the same','Start again']],['The tiles do not join at the edges.',['Make the edges match','Hide the edges','Use a darker color']],['A kaleidoscope uses…',['Mirrors','Music','Maps']],['You want it to feel like it goes on forever.',['Make shapes smaller and smaller to the middle','Put a frame on it','Write “forever”']]],
  quiz:[['Generative art starts with…',['A rule','A price','A photo of you']],['A mirror pattern has…',['Two sides that match','No lines','Only one color']],['A tile that joins on every side is called…',['Seamless','Broken','Heavy']],['Where can you see patterns in nature?',['Shells and flowers','Only in books','Nowhere']]],
  nx:['anew',['artc','Draw with a mirror','Draw once. Get two.',['Tick <b>Mirror</b> at the top.','Draw from the middle to the side.','Use 2 or 3 colors.']],['design','Repeat it','Now make many.',['Save your art with <b>Save PNG</b>. Tap <b>Design</b>.','Bring it in with <b>Picture from file</b>.','Tap <b>Repeat grid</b>. Make {n} or more.']],['design','Add a surprise','Break your rule, one time.',['Pick one shape.','Change its color, size or turn.','Look away. Look back. Do you see it?']],['artc','Make it move forever','Draw the change, frame by frame.',['Tap <b>Art</b>. Tap <b>+ Frame</b>.','Turn or grow the shape a little each time.','Make the last frame lead to the first. Tap <b>Play</b>.']]],n:[9,16,36],
- pro:['{n} or more repeats.','Use 3 rules or more.','One surprise.','A loop with no jump.'],
+ pro:['{n} or more repeats.','Use 3 rules or more.','One surprise.','A loop with no jump.','A pattern with no edge you can see.'],
+ up:['seam','art3d'],
+ upq:[['A seamless pattern has…',['No line where copies meet','A big red line','Only 1 copy']]],
  apps:['krita','canva'],crit:['My art follows a clear rule.','It feels like it goes on forever, with one surprise.']},
 
-{id:'da-animated-adv',t:'Animated Adventure',lead:'Use all of your skills. Make a short animated film.',ic:'clapperboard',badge:'Self Directed Player',tab:'art',save:'video',noun:'animated film',xc:200,
+{id:'da-animated-adv',kit:['pen'],t:'Animated Adventure',lead:'Use all of your skills. Make a short animated film.',ic:'clapperboard',badge:'Self Directed Player',tab:'art',save:'video',noun:'animated film',xc:200,
  make:'You make an animated film with {n} or more scenes.',eg:'A lost drone must cross a storm to bring one letter home.',
  parts:{n:'6 parts of an adventure',i:[
   ['user','Hero','The one we follow','Who is your hero?',['A lost drone','A brave ant','A girl with a map']],
@@ -144,6 +162,8 @@ module.exports={pw:'Digital Artist',m:[
  spot:[['The hero looks different in each scene.',['Use one character sheet','Change the name','Add a hat']],['Nothing stops the hero. It is too easy.',['Add a danger','Add a song','Make it shorter']],['You have 2 days and 20 scenes.',['Do 4 scenes well','Do 20 fast ones','Give up']],['We don’t know what the hero wants.',['Show the quest at the start','Tell us at the end','Leave it out']]],
  quiz:[['A quest is…',['What the hero must do','The end song','A frame']],['A character sheet helps you…',['Draw the hero the same way each time','Sell the film','Write music']],['The big moment is the…',['Most exciting part','First frame','Credits']],['At the end, a good hero has…',['Changed','A new phone','No story']]],
  nx:[['chars','Design your hero','Now you can draw them the same way.',['Tap <b>Pre-Production</b>. Tap <b>Characters and world</b>.','Tap <b>Character Design</b>. Tap <b>Design my first character</b>.','Draw the front and the side.']],['board','Draw your storyboard','One box is one shot.',['Tap <b>Storyboard</b>.','Draw {n} or more panels.','Tap <b>Play animatic</b>. Fix the timing.']],['artc','Animate your scenes','Do one scene at a time.',['Tap <b>Art</b>. Draw the place on one layer.','Draw the hero on a new layer.','Tap <b>+ Frame</b>. Move the hero a little.']],['video','Put it together','Now it is a film.',['Open <b>Send or save…</b> Pick <b>Video</b>.','Do this for every scene.','Put them in order on the <b>Main</b> track.']],'vtext','vaudio'],n:[3,5,8],
- pro:['{n} or more scenes. 30 seconds or more.','A character sheet and a storyboard.','Use 3 or more animation principles.','Titles, sound and credits.'],
+ pro:['{n} or more scenes. 30 seconds or more.','A character sheet and a storyboard.','Use 3 or more animation principles.','Titles, sound and credits.','One clip that follows a path.'],
+ up:['art3d','vpath','cam'],
+ upq:[['A motion path tells a clip…',['Where to travel','What to say','When to end the film']]],
  vid:'anim',apps:['krita','blender','flipaclip'],crit:['My film has a hero, a quest and a big moment.','My animation is smooth, and my hero always looks the same.']}
 ]};

@@ -230,7 +230,57 @@ window.COURSE={
   "{n} ideas, then one finished logo.",
   "It works in black and white.",
   "You can read it at 1 cm.",
-  "An SVG file and a PNG file."
+  "An SVG file and a PNG file.",
+  "One traced sketch, cleaned by hand."
+ ],
+ "up": [
+  "trace",
+  "symb"
+ ],
+ "bridge": [
+  "Illustrator",
+  [
+   [
+    "pencil",
+    "Pen",
+    "Pen Tool",
+    "Draw with dots and curves."
+   ],
+   [
+    "wand",
+    "Trace to vector",
+    "Image Trace",
+    "A picture becomes clean shapes."
+   ],
+   [
+    "copy",
+    "Make symbol",
+    "Symbols",
+    "Change one. All copies change."
+   ],
+   [
+    "palette",
+    "Brand kit",
+    "Swatches",
+    "Your saved colors."
+   ],
+   [
+    "download",
+    "Save SVG",
+    "Save As SVG",
+    "A sharp file at every size."
+   ]
+  ]
+ ],
+ "upq": [
+  [
+   "A traced sketch becomes…",
+   [
+    "Clean shapes that stay sharp",
+    "A photo",
+    "A song"
+   ]
+  ]
  ],
  "vid": "brand",
  "apps": [

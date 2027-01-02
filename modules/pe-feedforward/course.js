@@ -3,6 +3,20 @@ window.COURSE={
  "pw": "Professional Entrepreneur",
  "id": "pe-feedforward",
  "flow": "guide",
+ "kitOnly": 1,
+ "kit": [
+  "computer",
+  "nexus",
+  "drive",
+  [
+   "presentation",
+   "Canva",
+   "Your portfolio is in Canva. Sign in with your school account.",
+   "No account? Ask your host."
+  ],
+  "people",
+  "paper"
+ ],
  "part": "feedforward",
  "t": "FeedForward",
  "lead": "Let 4 people try your build. Make it better each time.",

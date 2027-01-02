@@ -221,7 +221,22 @@ window.COURSE={
   "{n} or more repeats.",
   "Use 3 rules or more.",
   "One surprise.",
-  "A loop with no jump."
+  "A loop with no jump.",
+  "A pattern with no edge you can see."
+ ],
+ "up": [
+  "seam",
+  "art3d"
+ ],
+ "upq": [
+  [
+   "A seamless pattern has…",
+   [
+    "No line where copies meet",
+    "A big red line",
+    "Only 1 copy"
+   ]
+  ]
  ],
  "apps": [
   "krita",

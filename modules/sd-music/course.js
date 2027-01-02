@@ -2,6 +2,9 @@
 window.COURSE={
  "pw": "Sound Designer",
  "id": "sd-music",
+ "kit": [
+  "phones"
+ ],
  "t": "Music Production",
  "lead": "Make a full track: drums, bass, chords and melody.",
  "ic": "music",
@@ -211,7 +214,23 @@ window.COURSE={
   "{n} or more layers.",
   "60 to 90 seconds, with a start, a big part and an end.",
   "An A part and a B part.",
-  "A clean mix. Nothing is too loud."
+  "A clean mix. Nothing is too loud.",
+  "Your own parts on top of any loop."
+ ],
+ "up": [
+  "sloop",
+  "splayer",
+  "master"
+ ],
+ "upq": [
+  [
+   "You use a ready loop. You should…",
+   [
+    "Say it is a loop and add your own parts",
+    "Say you made it",
+    "Use only the loop"
+   ]
+  ]
  ],
  "apps": [
   "bandlab",

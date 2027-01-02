@@ -2,6 +2,9 @@
 window.COURSE={
  "pw": "Digital Artist",
  "id": "da-comic",
+ "kit": [
+  "pen"
+ ],
  "t": "Comicbook Creator",
  "lead": "Make your own comic, from the first idea to the cover.",
  "ic": "book-image",
@@ -246,7 +249,22 @@ window.COURSE={
   "{n} or more pages and a cover.",
   "Balloons, captions and sound effects.",
   "One panel that fills half a page.",
-  "A credits line with every helper."
+  "A credits line with every helper.",
+  "A Story Loop that makes people turn the page."
+ ],
+ "up": [
+  "loop",
+  "rpage"
+ ],
+ "upq": [
+  [
+   "In a Story Loop, the Rehook is…",
+   [
+    "A new question right after the reveal",
+    "The cover",
+    "The credits"
+   ]
+  ]
  ],
  "vid": "design",
  "apps": [

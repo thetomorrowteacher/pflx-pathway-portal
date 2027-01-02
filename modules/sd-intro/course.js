@@ -2,6 +2,9 @@
 window.COURSE={
  "pw": "Sound Designer",
  "id": "sd-intro",
+ "kit": [
+  "phones"
+ ],
  "t": "Intro to Sound Design",
  "lead": "Learn how sound tells a story. Make a sound logo people remember.",
  "ic": "audio-lines",
@@ -213,7 +216,22 @@ window.COURSE={
   "{n} ideas, then one finished sound logo.",
   "3 to 5 seconds long.",
   "People can sing it back after 2 listens.",
-  "It fits the client’s 3 words."
+  "It fits the client’s 3 words.",
+  "You tried 5 instruments and can say why you picked 1."
+ ],
+ "up": [
+  "slib",
+  "vsfx"
+ ],
+ "upq": [
+  [
+   "The same notes on a new instrument…",
+   [
+    "Feel different",
+    "Are always louder",
+    "Cannot play"
+   ]
+  ]
  ],
  "vid": "fsound",
  "apps": [

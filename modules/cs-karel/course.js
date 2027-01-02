@@ -3,13 +3,13 @@ window.COURSE={
  "pw": "CS/AI Specialist",
  "id": "cs-karel",
  "t": "Intro to Programming with Karel",
- "lead": "Teach a dog to solve puzzles with code.",
+ "lead": "Teach a dog to solve puzzles with code in CodeHS.",
  "ic": "dog",
  "badge": "Critical Thinker",
  "tab": "3d",
  "save": "world",
- "noun": "puzzle",
- "make": "You learn with Karel in CodeHS. Then you build your own puzzle with {n} or more steps.",
+ "noun": "Karel program",
+ "make": "You learn with Karel in CodeHS. Then you write your own program. Karel takes {n} or more steps.",
  "eg": "A robot dog puts a light on every step so nobody falls.",
  "parts": {
   "n": "6 Karel ideas",
@@ -180,40 +180,130 @@ window.COURSE={
    ]
   ]
  ],
+ "own": [
+  {
+   "n": "CodeHS",
+   "btn": "Open CodeHS",
+   "url": "https://codehs.com/sandbox",
+   "need": "It runs in your browser. Sign in with your class account. No account? Ask your host.",
+   "tut": [],
+   "map": [
+    "1.2fr 1fr",
+    "\"bar run\" \"code world\"",
+    {
+     "bar": "Program name and Share",
+     "run": "Run and Docs",
+     "code": "Your code",
+     "world": "What your code does"
+    }
+   ]
+  }
+ ],
+ "setup": [
+  "Make a class in CodeHS and give it the Karel course.",
+  "Students build their own program in the CodeHS Sandbox. Check that they can open it and that sharing is on.",
+  "Want students to draw their own Karel worlds? Add a creative Karel exercise to your class.",
+  "The code here is JavaScript Karel. If your class uses Python Karel, the commands look a little different."
+ ],
  "nx": [
   [
-   "world",
-   "Practice in CodeHS first",
-   "Karel lives there.",
+   "",
+   "Open CodeHS",
+   "Karel lives here.",
    [
-    "Open CodeHS from your class.",
-    "Finish the Karel lessons your level asks for.",
-    "Come back here with 1 idea for your own puzzle."
-   ]
-  ],
-  "new3d",
-  [
-   "world",
-   "Build your grid",
-   "This is your puzzle.",
-   [
-    "Use <b>Floor Panel</b> to make a path.",
-    "Open <b>Assets</b>. Tap <b>Characters</b>. Add <b>Robo Dog</b>.",
-    "Add walls and a goal."
+    "Open <b>CodeHS</b>. Sign in.",
+    "Go to your class. Finish the Karel lessons your level asks for.",
+    "Write 1 idea for your own Karel program."
    ]
   ],
   [
-   "blocks",
-   "Code your dog",
-   "Same ideas. New place.",
+   "bar",
+   "Start your own program",
+   "This one is all yours.",
    [
-    "Tap the dog. Open <b>Code</b>. Tap <b>Blocks</b>.",
-    "Use <b>Motion</b> to move and turn.",
-    "Use <b>Control</b> to repeat. Write {n} or more steps."
+    "Open the <b>Sandbox</b>. Tap <b>Create Program</b>.",
+    "Write a name. Pick <b>JavaScript</b> and a <b>Karel</b> type.",
+    "Tap <b>Create Program</b>."
    ]
   ],
-  "js",
-  "fix"
+  [
+   [
+    "code",
+    "world"
+   ],
+   "First steps",
+   "One command on each line.",
+   [
+    "Paste this code.",
+    "Tap <b>Run</b>. Watch Karel.",
+    "Change it. Make Karel put 3 balls."
+   ],
+   [
+    "Your program",
+    "move();\nputBall();\nmove();\nputBall();\nturnLeft();\nmove();"
+   ]
+  ],
+  [
+   "code",
+   "Teach Karel a new word",
+   "A function keeps code short.",
+   [
+    "Karel can’t turn right. Teach it!",
+    "Paste this code. Tap <b>Run</b>.",
+    "Write 1 more function of your own. Give it a clear name."
+   ],
+   [
+    "Your program",
+    "move();\nturnRight();\nmove();\n\nfunction turnRight() {\n    turnLeft();\n    turnLeft();\n    turnLeft();\n}"
+   ]
+  ],
+  [
+   "code",
+   "Repeat and check",
+   "Karel must not hit a wall.",
+   [
+    "Paste this code. What does the <b>for</b> do? What does the <b>while</b> do?",
+    "Change the 3 to 5. Tap <b>Run</b>.",
+    "Add an <b>if</b>. Use it before a move."
+   ],
+   [
+    "Your program",
+    "for (var i = 0; i < 3; i++) {\n    putBall();\n}\n\nwhile (frontIsClear()) {\n    move();\n    if (noBallsPresent()) {\n        putBall();\n    }\n}"
+   ]
+  ],
+  [
+   [
+    "code",
+    "world"
+   ],
+   "Build your program",
+   "Your idea. Your code.",
+   [
+    "Write the big steps first. Make each one a function.",
+    "Write the code. Karel takes {n} or more steps.",
+    "Tap <b>Run</b> after each small change."
+   ]
+  ],
+  [
+   "code",
+   "Fix it",
+   "All coders do this.",
+   [
+    "Run it 3 times. Does it work every time?",
+    "Karel hits a wall? Use <b>frontIsClear()</b>.",
+    "Add 1 comment before each function. Start it with //"
+   ]
+  ],
+  [
+   "bar",
+   "Save and share",
+   "Keep it safe. You need it at the end.",
+   [
+    "Tap <b>Save</b>.",
+    "Tap <b>Share</b>. Copy the link. Can’t share? Ask your host.",
+    "Put the link in your notes. Give it to your testers."
+   ]
+  ]
  ],
  "n": [
   6,
@@ -222,18 +312,63 @@ window.COURSE={
  ],
  "pro": [
   "Finish the Karel challenges in CodeHS.",
-  "{n} or more steps in your own puzzle.",
-  "A loop, an if and a part you use 2 times.",
-  "A friend can solve your puzzle."
+  "Karel takes {n} or more steps in your own program.",
+  "3 or more functions. The big steps come first.",
+  "A for loop, a while loop and an if.",
+  "A comment before each function.",
+  "A friend can read your code and say what Karel will do."
+ ],
+ "up": [
+  [
+   "code",
+   "If and else",
+   "Karel can choose.",
+   [
+    "Paste this code. Tap <b>Run</b>.",
+    "Put a ball in front of Karel first. What is different?",
+    "Use if and else in your own program."
+   ],
+   [
+    "Your program",
+    "if (ballsPresent()) {\n    takeBall();\n} else {\n    putBall();\n}\nmove();"
+   ]
+  ],
+  [
+   [
+    "world",
+    "code"
+   ],
+   "Paint with Ultra Karel",
+   "Make a picture with code.",
+   [
+    "Make a new Sandbox program. Pick <b>UltraKarel</b>.",
+    "Paste this code. Tap <b>Run</b>.",
+    "Change the color. Paint a small picture."
+   ],
+   [
+    "Ultra Karel",
+    "while (frontIsClear()) {\n    paint(Color.blue);\n    move();\n}\npaint(Color.red);"
+   ]
+  ]
+ ],
+ "upq": [
+  [
+   "You want Karel to take a ball only if there is one. Use…",
+   [
+    "An if",
+    "A longer name",
+    "A new color"
+   ]
+  ]
  ],
  "vid": "think",
  "apps": [
   "codehs",
-  "scratch"
+  "codeorg"
  ],
- "test": "Show the puzzle. Ask them to write the steps on paper.",
+ "test": "Run your program. Ask them to write the steps on paper.",
  "crit": [
-  "My dog solves the puzzle every time.",
+  "Karel does the job every time.",
   "I use loops and an if, and I can explain them."
  ]
 };

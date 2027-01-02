@@ -3,6 +3,18 @@ window.COURSE={
  "pw": "Professional Entrepreneur",
  "id": "pe-brandbuilder",
  "flow": "guide",
+ "kitOnly": 1,
+ "kit": [
+  "computer",
+  "drive",
+  [
+   "presentation",
+   "Canva",
+   "Your portfolio is in Canva. Sign in with your school account.",
+   "No account? Ask your host."
+  ],
+  "paper"
+ ],
  "part": "brandbuilder",
  "t": "BrandBuilder",
  "lead": "Meet a client. Find out what they need.",

@@ -225,7 +225,23 @@ window.COURSE={
   "{n} or more pavilions, one for each big problem.",
   "A center plaza, paths and a park.",
   "2 or more exhibits that react.",
-  "A guided tour with 4 or more saved views."
+  "A guided tour with 4 or more saved views.",
+  "One pavilion with small details that fit its story."
+ ],
+ "up": [
+  "kitb",
+  "array",
+  "together"
+ ],
+ "upq": [
+  [
+   "What comes first in a kit?",
+   [
+    "The big shapes",
+    "The tiny details",
+    "The sign"
+   ]
+  ]
  ],
  "vid": "model",
  "apps": [
@@ -237,5 +253,11 @@ window.COURSE={
  "crit": [
   "Each pavilion shows one problem and one solution.",
   "Visitors can walk around and try something."
- ]
+ ],
+ "deck": {
+  "title": "dk-3d-expo",
+  "dept": "dk-3d-dept",
+  "deptName": "The Third Dimension",
+  "bg": "dk-3d-grid"
+ }
 };

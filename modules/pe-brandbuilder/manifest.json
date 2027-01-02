@@ -9,6 +9,28 @@
   "saveVersion": 1,
   "framework": "FLX",
   "description": "You make a Client Profile and an Empathy Map.",
+  "needs": [
+    {
+      "name": "A computer or Chromebook",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "Google Drive",
+      "must": true,
+      "main": false
+    },
+    {
+      "name": "Canva",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "Paper and a pencil",
+      "must": false,
+      "main": true
+    }
+  ],
   "estimatedMinutes": 120,
   "capabilities": {
     "progress": true,

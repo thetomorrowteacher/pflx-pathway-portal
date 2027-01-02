@@ -2,6 +2,10 @@
 window.COURSE={
  "pw": "Content Creator",
  "id": "cc-sound-design",
+ "kit": [
+  "micro",
+  "phones"
+ ],
  "t": "Sound Design",
  "lead": "Build the sound for a short scene: voice, sounds and music.",
  "ic": "volume-2",
@@ -203,7 +207,22 @@ window.COURSE={
   "30 seconds. {n} or more sounds.",
   "You recorded half of them yourself.",
   "Voice, ambience, foley, effects and music.",
-  "A clean mix. The voice is clear."
+  "A clean mix. The voice is clear.",
+  "A mix that is clear on a phone speaker."
+ ],
+ "up": [
+  "vsfx",
+  "master"
+ ],
+ "upq": [
+  [
+   "Why listen on a phone speaker?",
+   [
+    "Most people will hear it there",
+    "It is louder than all",
+    "It adds bass"
+   ]
+  ]
  ],
  "vid": "fsound",
  "apps": [

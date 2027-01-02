@@ -9,6 +9,38 @@
   "saveVersion": 1,
   "framework": "FLX",
   "description": "You make your build better with help from 4 testers.",
+  "needs": [
+    {
+      "name": "A computer or Chromebook",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "Nexus Studio",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "Google Drive",
+      "must": true,
+      "main": false
+    },
+    {
+      "name": "Canva",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "Someone to test your work",
+      "must": true,
+      "main": false
+    },
+    {
+      "name": "Paper and a pencil",
+      "must": false,
+      "main": true
+    }
+  ],
   "estimatedMinutes": 150,
   "capabilities": {
     "progress": true,

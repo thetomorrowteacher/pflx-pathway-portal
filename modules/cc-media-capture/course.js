@@ -2,6 +2,9 @@
 window.COURSE={
  "pw": "Content Creator",
  "id": "cc-media-capture",
+ "kit": [
+  "photo"
+ ],
  "t": "Media Capture Techniques",
  "lead": "Take photos and clips that look like a pro made them.",
  "ic": "camera",
@@ -215,7 +218,22 @@ window.COURSE={
   "{n} or more photos, all yours.",
   "Use 4 or more camera skills.",
   "One look for the whole set.",
-  "A page with a title and 1 line for each photo."
+  "A page with a title and 1 line for each photo.",
+  "A photo set in matching frames."
+ ],
+ "up": [
+  "pframe",
+  "vlook"
+ ],
+ "upq": [
+  [
+   "Why use the same look on every clip?",
+   [
+    "They feel like one story",
+    "It makes them longer",
+    "It makes them loud"
+   ]
+  ]
  ],
  "vid": "design",
  "apps": [

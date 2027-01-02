@@ -3,6 +3,22 @@ window.COURSE={
  "pw": "Professional Entrepreneur",
  "id": "pe-developers-workshop-2",
  "flow": "guide",
+ "kitOnly": 1,
+ "kit": [
+  "computer",
+  "nexus",
+  "drive",
+  [
+   "presentation",
+   "Canva",
+   "Your portfolio is in Canva. Sign in with your school account.",
+   "No account? Ask your host."
+  ],
+  "record",
+  "people",
+  "hand",
+  "paper"
+ ],
  "part": "exhibit",
  "t": "Developer’s Workshop 2",
  "lead": "Finish your build. Plan how people will see it.",

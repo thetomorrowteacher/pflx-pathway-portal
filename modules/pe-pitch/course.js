@@ -221,7 +221,22 @@ window.COURSE={
   "{n} or more slides with few words.",
   "You do not read from the slides.",
   "One true number or fact with a source.",
-  "You answer 2 questions from listeners."
+  "You answer 2 questions from listeners.",
+  "One chart with a true source."
+ ],
+ "up": [
+  "chart",
+  "liveshow"
+ ],
+ "upq": [
+  [
+   "Your speaker notes are for…",
+   [
+    "You",
+    "Everyone to read",
+    "The printer"
+   ]
+  ]
  ],
  "vid": "pitch",
  "apps": [
