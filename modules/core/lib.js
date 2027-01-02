@@ -350,7 +350,8 @@ createai:T('atSuPhD5MwY','CreateAI, part 1: train it'),createai2:T('95ZS9xBeio0'
 saw:T('SIx6zd0djN0','How to use a hand saw'),wood:T('mr2f99ek_nw','A phone stand with hand tools'),
 bio:T('TKx947wCY6g','Make bioplastic with agar'),bio2:T('Us9XAzjRNzE','Agar or gelatin?'),
 stitch:T('Y862UI8fPhM','The running stitch'),back:T('apOLVoIbjYc','The backstitch'),croquis:T('XWkqMb69L78','Draw a fashion figure'),tote:T('qfiC297gEO0','A T-shirt tote with no sewing'),mend:T('dxfYVt0OqiI','Fix jeans with sashiko stitches'),
-ct:T('XT5ygUt8Cbk','Conductive thread: 10 tips'),ct2:T('jcjjyY6rQwU','Sew an LED circuit'),auto:T('4W1dTyUrfZc','Your first cardboard automata'),auto2:T('xhN49I0cu9A','Make cardboard automata')});
+ct:T('XT5ygUt8Cbk','Conductive thread: 10 tips'),ct2:T('jcjjyY6rQwU','Sew an LED circuit'),auto:T('4W1dTyUrfZc','Your first cardboard automata'),auto2:T('xhN49I0cu9A','Make cardboard automata'),
+mksafe:T('iO-nN4mbE4s','Makerspace safety'),hacksaw:T('VnGJlEah8Zc','How to use a junior hacksaw'),mfile:T('TLjUVgOnvUU','How to file metal'),mbend:T('wU_nb2rZP2w','Bend a flat aluminum bar'),makey:T('brwJxf_O-_0','Makey Makey and Scratch: start'),slot:T('XQe7tVEUzOg','Cardboard slots'),card11:T('GKvntV6HC-0','11 ways to join cardboard'),toys:T('Dl0W2kF5L5M','Inside a room where toys are made')});
 Object.assign(APPS,{
 vexiq:['VEXcode IQ','Code a VEX IQ robot with blocks or Python.',['viq','viq2'],'https://codeiq.vex.com/'],
 vexaim:['VEXcode AIM','Code a robot that can see.',['vaim'],'https://codeaim.vex.com/'],
@@ -365,6 +366,11 @@ biohelp:['Bioplastic help','See it cook and dry.',['bio','bio2']],
 sewhelp:['Sewing help','Two stitches do almost everything.',['stitch','back']],
 fashion:['Fashion help','Draw, fix and change clothes.',['croquis','tote','mend']],
 etextile:['Sewn circuits help','Light that you can wear.',['ct','ct2']],
-automata:['Moving machines help','See cams and cranks turn.',['auto','auto2']]});
+automata:['Moving machines help','See cams and cranks turn.',['auto','auto2']],
+toolhelp:['Makerspace help','See how makers stay safe.',['mksafe']],
+metalhelp:['Metal shop help','Saw, file and bend metal.',['hacksaw','mfile','mbend']],
+makeyhelp:['Makey Makey help','Turn foil and fruit into buttons.',['makey'],'https://makeymakey.com/blogs/how-to-instructions/getting-started-with-scratch'],
+toyhelp:['Toy help','See how a toy model is made.',['toys','card11']],
+cardhelp:['Cardboard help','Join big parts with no glue.',['slot','card11']]});
 window.PFLX_LIB={VIDS,TUTS,APPS,CL,EM,TECH,NEX,HELM,R,SAVE,QSHARED};
 })();
