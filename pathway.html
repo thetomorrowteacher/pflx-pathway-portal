@@ -676,6 +676,8 @@
     .skill-node[data-status="in_progress"] .node-badge {
       background: rgba(255,200,0,0.1); color: #ffc800; border: 1px solid rgba(255,200,0,0.4);
     }
+    .node-progress { display: block; width: 84px; height: 6px; margin-top: 4px; background: rgba(5,8,16,0.8); border: 1px solid rgba(255,200,0,0.4); border-radius: 3px; overflow: hidden; }
+    .node-progress i { display: block; height: 100%; background: #ffc800; }
     .coming-soon-tag {
       background: rgba(139,92,246,0.15); color: #a78bfa; border: 1px solid rgba(139,92,246,0.3);
     }
@@ -3167,11 +3169,8 @@ body:has(#welcomePanel[style*="display: none"]) .discovery-hud { left: 20px !imp
         <div class="detail-requires" id="detailRequires"></div>
         <div id="detailMCData"></div>
         <!--
-          Live module progress bar — listens for pflx_mod_progress events
-          posted by the module while the player is inside, falls back to
-          the player's last cloud module_saves percent when the module is
-          not currently posting. Hidden by default; revealed once a saved
-          percent > 0 is found OR the player has started this node.
+          This player's progress on this node, for the level picked below.
+          Hidden until there is some. Numbers come from pflxMyPath.
         -->
         <div id="detailModuleProgress" style="display:none;margin:12px 0;padding:10px 12px;background:rgba(0,212,255,0.04);border:1px solid rgba(0,212,255,0.2);border-radius:8px;">
           <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;">
@@ -5884,37 +5883,15 @@ function _pflxNormalizeEntryVideo(raw) {
 // in-memory map first, then fall back to a one-shot cloud lookup of
 // module_saves.save_state.progressPct / .percent. Updates while the
 // player is inside the iframe too.
-var _pflxModProgressMap = window._pflxModProgressMap || {};
-window._pflxModProgressMap = _pflxModProgressMap;
-
-function _pflxPaintModuleProgress(percent, source) {
-  var box   = document.getElementById('detailModuleProgress');
-  var bar   = document.getElementById('detailModuleProgressBar');
-  var pctEl = document.getElementById('detailModuleProgressPct');
-  var srcEl = document.getElementById('detailModuleProgressSource');
-  if (!box || !bar || !pctEl) return;
-  var p = Math.max(0, Math.min(100, Math.round(percent || 0)));
-  bar.style.width = p + '%';
-  pctEl.textContent = p + '%';
-  if (srcEl) srcEl.textContent = source || '';
-  box.style.display = (p > 0 || source === 'awaiting') ? 'block' : 'none';
+function _pflxPaintModuleProgress(n) {
+  var tier = 'novice';
+  try { tier = new URLSearchParams(window.location.search).get('tier') || localStorage.getItem('pflx_player_tier') || tier; } catch (e) {}
+  var p = pflxMyPath.pct(n.id, tier);
+  document.getElementById('detailModuleProgressBar').style.width = p + '%';
+  document.getElementById('detailModuleProgressPct').textContent = p + '%';
+  document.getElementById('detailModuleProgressSource').textContent = 'Your saved work, ' + tier.charAt(0).toUpperCase() + tier.slice(1) + ' level';
+  document.getElementById('detailModuleProgress').style.display = p > 0 ? 'block' : 'none';
 }
-
-// Listen for module progress events posted by the running module. We
-// stash the percent by node id (when known) and live-paint the bar if
-// the detail panel is open for the same node.
-window.addEventListener('message', function (ev) {
-  try {
-    var d = typeof ev.data === 'string' ? JSON.parse(ev.data) : ev.data;
-    if (!d || d.type !== 'pflx_mod_progress') return;
-    var pct = parseFloat((d.payload && d.payload.percent) || d.percent || 0) || 0;
-    var nid = (d.payload && d.payload.nodeId) || d.nodeId || (window.selectedNode && selectedNode.id) || '';
-    if (nid) _pflxModProgressMap[nid] = pct;
-    if (window.selectedNode && selectedNode.id === nid) {
-      _pflxPaintModuleProgress(pct, 'live from module');
-    }
-  } catch (e) {}
-});
 
 // ── Deep-link handler ──
 // The parent shell (or a task-detail launch button) posts this event to
@@ -6107,6 +6084,7 @@ function showDetail(n) {
         current = picked;
         try { localStorage.setItem('pflx_player_tier', picked); } catch (e) {}
         paint(picked);
+        _pflxPaintModuleProgress(n);
         // Announce to MC so tierHistory + badge chips update everywhere.
         try {
           window.parent && window.parent.postMessage({
@@ -6141,50 +6119,8 @@ function showDetail(n) {
     });
   })();
 
-  // ── Module progress: live first, fall back to cloud ──
-  // Reset the bar, then either paint from the in-memory live map (if
-  // the module has been streaming progress this session) or fire an
-  // async Supabase fetch of module_saves.save_state. We do not block
-  // panel render on the fetch — it just patches the bar when it lands.
-  (function () {
-    _pflxPaintModuleProgress(0, '');
-    var live = _pflxModProgressMap[n.id];
-    if (typeof live === 'number' && live > 0) {
-      _pflxPaintModuleProgress(live, 'live from module');
-      return;
-    }
-    // Cloud fallback — only when the cloud client is available. Reads
-    // both legacy and per-tier rows.
-    if (!window._supabase) return;
-    try {
-      _pflxPaintModuleProgress(0, 'fetching last saved…');
-      var tier = (window.CLOUD_SAVE_CTX && CLOUD_SAVE_CTX.tier) ||
-                 (function () { try { var s = localStorage.getItem('pflx_player_tier'); return s || 'novice'; } catch (e) { return 'novice'; } })();
-      var pid  = (window.CLOUD_SAVE_CTX && CLOUD_SAVE_CTX.player_id) ||
-                 (function () { try { var u = JSON.parse(localStorage.getItem('pflxUser') || '{}'); return u.id || u.brand || ''; } catch (e) { return ''; } })();
-      if (!pid) {
-        _pflxPaintModuleProgress(0, 'sign in to track progress');
-        return;
-      }
-      window._supabase.from('module_saves')
-        .select('save_state, updated_at')
-        .eq('player_id', pid)
-        .eq('node_id', n.id)
-        .eq('tier', tier)
-        .maybeSingle()
-        .then(function (res) {
-          if (!res || res.error || !res.data) {
-            _pflxPaintModuleProgress(0, n.status === 'in_progress' ? 'in progress — module hasn\'t reported a percent yet' : '');
-            return;
-          }
-          var st = res.data.save_state || {};
-          var cloudPct = (typeof st.progressPct === 'number') ? st.progressPct
-                       : (typeof st.percent === 'number')     ? st.percent
-                       : 0;
-          _pflxPaintModuleProgress(cloudPct, 'last saved ' + (res.data.updated_at ? new Date(res.data.updated_at).toLocaleDateString() : ''));
-        });
-    } catch (e) { _pflxPaintModuleProgress(0, ''); }
-  })();
+  // ── Module progress for the level picked above ──
+  _pflxPaintModuleProgress(n);
 
   // Requirements
   const reqEl = document.getElementById('detailRequires');
@@ -6254,25 +6190,6 @@ function showDetail(n) {
   reqEl.innerHTML = reqHTML;
   reqEl.style.display = reqHTML ? 'block' : 'none';
 
-  // ── YOUR PROGRESS — the Node reads the player's saved Module
-  // progress (cartridge read-out) and shows it before launch ──
-  (function () {
-    var pct = pflxNodePlayerProgress(n.id);
-    var old = document.getElementById('detailModProgress');
-    if (old) old.remove();
-    if (pct === null) return;
-    var wrap = document.createElement('div');
-    wrap.id = 'detailModProgress';
-    wrap.style.cssText = 'margin:10px 0 4px;padding:10px 12px;border:1px solid rgba(0,212,255,0.2);border-radius:8px;background:rgba(0,212,255,0.04);';
-    wrap.innerHTML =
-      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">' +
-        '<span style="font-family:Orbitron;font-size:11px;letter-spacing:2px;color:rgba(0,212,255,0.6);text-transform:uppercase;">Your Saved Progress</span>' +
-        '<span style="font-family:Orbitron;font-size:12px;font-weight:700;color:#7df9ff;">' + pct + '%</span></div>' +
-      '<div style="height:7px;background:rgba(255,255,255,0.06);border:1px solid rgba(0,212,255,0.15);border-radius:4px;overflow:hidden;">' +
-        '<div style="height:100%;width:' + pct + '%;background:linear-gradient(90deg,#00d4ff,#7c3aed);border-radius:4px;"></div></div>';
-    reqEl.parentNode.insertBefore(wrap, reqEl.nextSibling);
-  })();
-
   // Render MC + X-Coin data section
   renderDetailMCData(n);
 
@@ -6286,7 +6203,7 @@ function showDetail(n) {
   const sub = n.submission || {};
   const hasSubmission = sub.link || sub.screenshot || sub.html || sub.description;
   const hasStarted = n.status === 'in_progress' || n.status === 'completed';
-  if (hasSubmission && !editMode && n.status !== 'locked' && !n.comingSoon && (hasStarted || editMode)) {
+  if (hasSubmission && !n.coursePackage && !editMode && !(n.status === 'completed' && n._shared !== undefined) && n.status !== 'locked' && !n.comingSoon && (hasStarted || editMode)) {
     subSection.style.display = 'block';
     document.getElementById('subLinkField').style.display = sub.link ? 'block' : 'none';
     document.getElementById('subScreenshotField').style.display = sub.screenshot ? 'block' : 'none';
@@ -6365,7 +6282,7 @@ function showDetail(n) {
       // node record only — the queue carries the link + description.
       try {
         var pu = {};
-        try { pu = JSON.parse(localStorage.getItem('pflxUser') || '{}') || {}; } catch (e) {}
+        pu = pflxPlayer();
         var subRec = {
           id: 'sub-node-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
           playerId: pu.id || '',
@@ -6432,6 +6349,15 @@ function showDetail(n) {
   } else if (n.status === 'completed') {
     btn.className = 'launch-btn completed-btn';
     btn.textContent = 'MISSION COMPLETE ✓';
+    // Finished modules can be opened again, to look back or try a harder level.
+    if (n.coursePackage) {
+      btn.textContent = 'COMPLETE ✓ OPEN AGAIN';
+      btn.onclick = () => {
+        detailOverlay.classList.remove('active');
+        detailOverlay.style.display = 'none';
+        showLaunchOverlay(n);
+      };
+    }
   } else {
     btn.className = 'launch-btn ready';
     if (hasEntryFee) {
@@ -6560,20 +6486,25 @@ function showDetail(n) {
 // any device can approve it, and the answer comes back to the player.
 // The row is one shared list with no locking, so each write is read back and
 // put in again if another write landed on top of it.
+// Who is signed in (v1.332). login.html and the PFLX shell save the player here.
+// The old code read `pflxUser`, which nothing ever saved, so everyone was "Explorer".
+function pflxPlayer() {
+  function at(k) { try { var u = JSON.parse(localStorage.getItem(k) || 'null'); return u && typeof u === 'object' ? u : null; } catch (e) { return null; } }
+  var u = at('pflx_pathway_user') || at('pflx_user') || {}, q = new URLSearchParams(window.location.search);
+  var id = String(u.id || ''), brand = String(u.brand || u.brandName || '');
+  if (!id && !brand) { id = q.get('pid') || ''; brand = q.get('brand') || ''; }
+  return { id: id, brand: brand, avatar: String(u.image || ''), key: id || brand };
+}
+// Best-effort player context for the Module Connector (brand + avatar only —
+// never a real name, per the privacy rule in CONNECTOR_CONTRACT.md §7).
+function pflxModulePlayer() {
+  var w = pflxPlayer(), brand = w.brand || 'Explorer';
+  return { id: w.id, brand: brand, avatar: w.avatar, isHost: isHostViewActive(),
+    initials: brand.trim().split(/\s+/).map(function (x) { return x[0] || ''; }).join('').slice(0, 2).toUpperCase() };
+}
 var pflxModuleSubs = (function () {
   var timer = null, seen = '';
-  function who(p) {
-    var u = {};
-    try { u = JSON.parse(localStorage.getItem('pflxUser') || '{}') || {}; } catch (e) {}
-    p = p || {};
-    return { id: String(p.id || u.id || ''), brand: String((p.brand && p.brand !== 'Explorer' ? p.brand : '') || u.brand || u.brandName || '') };
-  }
-  function me() {
-    var s = null;
-    try { s = window.PFLX_SESSION; } catch (e) {}
-    var q = new URLSearchParams(window.location.search);
-    return who({ id: q.get('pid') || (s && (s.playerId || s.id)), brand: q.get('brand') || (s && (s.brand || s.displayName)) });
-  }
+  function me() { return pflxPlayer(); }
   function mine(r, nodeId, w) {
     return !!(r && r.module && r.nodeId === nodeId && (w.id ? r.playerId === w.id : (w.brand && r.brand === w.brand)));
   }
@@ -6588,7 +6519,7 @@ var pflxModuleSubs = (function () {
     var m = list.filter(function (r) { return mine(r, nodeId, w); });
     return m.length ? m[m.length - 1] : null;
   }
-  function key(nodeId) { return 'pflx_modsub_' + nodeId; }
+  function key(nodeId, w) { return 'pflx_modsub_' + nodeId + '_' + (w || me()).key; }
   function write(rec, tries) {
     return read().then(function (list) {
       var prev = last(list, rec.nodeId, { id: rec.playerId, brand: rec.brand });
@@ -6607,10 +6538,11 @@ var pflxModuleSubs = (function () {
     });
   }
   function push(rec) {
-    try { localStorage.setItem(key(rec.nodeId), JSON.stringify(rec)); } catch (e) {}
+    var held = key(rec.nodeId, { key: rec.playerId || rec.brand });
+    try { localStorage.setItem(held, JSON.stringify(rec)); } catch (e) {}
     if (!window._supabase) return;
     write(rec, 3).then(function (r) {
-      try { localStorage.removeItem(key(rec.nodeId)); } catch (e) {}
+      try { localStorage.removeItem(held); } catch (e) {}
       if (r.status === 'approved') seen = '';                         // show the player the approval they already have
       else if (window.parent !== window) {
         window.parent.postMessage(JSON.stringify({ type: 'pflx_node_submission', submission: rec }), '*');
@@ -6624,8 +6556,19 @@ var pflxModuleSubs = (function () {
     return { approved: r.status === 'approved', xcAwarded: r.status === 'approved' ? (rw.xc || 0) : 0, badges: rw.badgeIds || [], note: r.status === 'approved' ? '' : note };
   }
   return {
+    // Everything a host has approved for this player, modules and older nodes.
+    approved: function () {
+      var w = me();
+      if (!w.id && !w.brand) return Promise.resolve(null);
+      return read().then(function (list) {
+        return { who: w.id || w.brand, list: list.filter(function (r) {
+          return r && r.nodeId && r.status === 'approved' && (w.id && r.playerId ? r.playerId === w.id : (!!w.brand && r.brand === w.brand));
+        }) };
+      });
+    },
+    who: function () { var w = me(); return w.id || w.brand; },
     send: function (c) {
-      var w = who(c.player), sub = c.submission || {};
+      var w = me(), sub = c.submission || {};
       push({
         id: 'sub-mod-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
         module: true, playerId: w.id, brand: w.brand,
@@ -6660,22 +6603,122 @@ var pflxModuleSubs = (function () {
     stop: function () { if (timer) clearInterval(timer); timer = null; }
   };
 })();
-function pflxNodePlayerProgressKey(nodeId) {
-  var pid = 'local';
-  try {
-    var u = JSON.parse(localStorage.getItem('pflxUser') || localStorage.getItem('pflx_user') || '{}');
-    pid = u.id || u.brand || 'local';
-  } catch (e) {}
-  return 'pflx_modprog_' + nodeId + '_' + pid;
+// True when a host is looking. Read from the Platform shell's pflxRole.
+// Moved out of showLaunchOverlay in v1.332: other code already called it, but could not reach it there.
+function isHostViewActive() {
+  try { if (window.pflxRole === 'host') return true; } catch(e) {}
+  try { if (window.parent && window.parent.pflxRole === 'host') return true; } catch(e) {}
+  try { if (window.top && window.top.pflxRole === 'host') return true; } catch(e) {}
+  try { if (localStorage.getItem('pflx_role') === 'host') return true; } catch(e) {}
+  try { if (new URLSearchParams(window.location.search).get('role') === 'host') return true; } catch(e) {}
+  return false;
 }
-function pflxNodePlayerProgress(nodeId) {
-  try {
-    var v = localStorage.getItem(pflxNodePlayerProgressKey(nodeId));
-    if (v === null) return null;
-    return Math.min(100, Math.max(0, parseInt(v, 10) || 0));
-  } catch (e) { return null; }
-}
-
+// ── Your own path (v1.332) ──
+// node.status in the cloud is one lock for everybody. This lays one player's
+// progress on top of it, in this browser only: work a host approved shows as
+// COMPLETE, and a locked node opens when everything it requires is approved.
+// A node a host opened for everyone stays open. Hosts see the shared locks,
+// and the shared value is always what gets saved.
+var pflxMyPath = (function () {
+  var done = null, doneFor = '', work = {}, workFor = null;
+  function off() { return editMode || (typeof isHostViewActive === 'function' && isHostViewActive()); }
+  function mod(n) { return String(n.coursePackage || '').split('/').pop(); }
+  function cacheKey(w) { return 'pflx_mypath_' + w; }
+  function load() {
+    var w = pflxModuleSubs.who();
+    if (done && doneFor === w) return;
+    done = { nodes: [], mods: [] }; doneFor = w;
+    try { done = JSON.parse(localStorage.getItem(cacheKey(w)) || 'null') || done; } catch (e) {}
+  }
+  // How far this player is on each node, per level: { nodeId: { novice: 40 } }.
+  // Kept here for a fast first look; the cloud rows in module_saves are the record.
+  function loadWork() {
+    var w = pflxPlayer().key;
+    if (workFor === w) return;
+    workFor = w; work = {};
+    try { work = JSON.parse(localStorage.getItem('pflx_mywork_' + w) || 'null') || {}; } catch (e) {}
+  }
+  function keepWork() { try { localStorage.setItem('pflx_mywork_' + workFor, JSON.stringify(work)); } catch (e) {} }
+  // One level, or the furthest level when none is named.
+  function pct(nodeId, tier) {
+    loadWork();
+    var t = work[nodeId] || {};
+    return tier ? t[tier] || 0 : Object.keys(t).reduce(function (m, k) { return Math.max(m, t[k] || 0); }, 0);
+  }
+  function note(nodeId, tier, value) {
+    loadWork();
+    var v = Math.min(100, Math.max(0, Math.round(value) || 0));
+    (work[nodeId] = work[nodeId] || {})[tier] = v;
+    keepWork();
+  }
+  function readWork() {
+    var w = pflxPlayer().key;
+    if (!w || off() || !window._supabase) return Promise.resolve();
+    return window._supabase.from('module_saves').select('node_id, tier, pct:save_state->progressPct').eq('player_id', w.slice(0, 60)).then(function (res) {
+      if (!res || res.error || !Array.isArray(res.data) || pflxPlayer().key !== w) return;
+      loadWork();
+      var before = JSON.stringify(work);
+      res.data.forEach(function (x) {
+        if (typeof x.pct === 'number') note(x.node_id, x.tier, Math.max(x.pct, pct(x.node_id, x.tier)));
+      });
+      if (JSON.stringify(work) !== before) rebuildNodes();
+    }, function () {});
+  }
+  function shared(n) { return n._shared === undefined ? n.status : n._shared; }
+  function reset() {
+    pathway.nodes.forEach(function (n) {
+      if (n._shared === undefined) return;
+      n.status = n._shared; delete n._shared;
+    });
+  }
+  function apply() {
+    reset();
+    if (off()) return;
+    load();
+    // The same module can sit in two pathways. Approved once, it counts in both.
+    function met(id) {
+      var n = pathway.nodes.find(function (x) { return x.id === id; });
+      if (!n) return true;                                            // a rule about a node that is gone
+      return done.nodes.indexOf(id) >= 0 || shared(n) === 'completed' || (!!mod(n) && done.mods.indexOf(mod(n)) >= 0);
+    }
+    pathway.nodes.forEach(function (n) {
+      var next = null;
+      if (done.nodes.indexOf(n.id) >= 0) next = 'completed';
+      else if (shared(n) === 'locked' && !n.comingSoon && n.requires && n.requires.length && n.requires.every(met)) next = 'unlocked';
+      if (!next && n.status === 'unlocked' || next === 'unlocked') { if (n.coursePackage && pct(n.id) > 0) next = 'in_progress'; }
+      if (next && next !== n.status) { n._shared = n.status; n.status = next; }
+    });
+    // The welcome panel counted before the cloud answered. Count again.
+    function put(id, test) { var el = document.getElementById(id); if (el) el.textContent = pathway.nodes.filter(test).length; }
+    put('welcomeNodeCount', function () { return true; });
+    put('welcomeUnlocked', function (n) { return n.status === 'unlocked' || n.status === 'in_progress'; });
+    put('welcomeCompleted', function (n) { return n.status === 'completed'; });
+  }
+  function refresh() {
+    if (off() || !window._supabase) return;
+    readWork();
+    return pflxModuleSubs.approved().then(function (r) {
+      if (!r || off()) return;
+      load();
+      var next = { nodes: [], mods: [] };
+      r.list.forEach(function (x) {
+        if (next.nodes.indexOf(x.nodeId) < 0) next.nodes.push(x.nodeId);
+        if (x.module && x.moduleId && next.mods.indexOf(x.moduleId) < 0) next.mods.push(x.moduleId);
+      });
+      next.nodes.sort(); next.mods.sort();
+      if (r.who === doneFor && JSON.stringify(next) === JSON.stringify(done)) return;
+      var wasLocked = pathway.nodes.filter(function (n) { return n.status === 'locked'; });
+      done = next; doneFor = r.who;
+      try { localStorage.setItem(cacheKey(r.who), JSON.stringify(next)); } catch (e) {}
+      rebuildNodes();
+      var opened = wasLocked.filter(function (n) { return n.status === 'unlocked'; });
+      if (opened.length) showSaveToast('🔓 Now open: ' + opened.map(function (n) { return n.title; }).join(', '));
+    }).catch(function (e) { console.warn('[Pathways] could not check approved work, will try again', e); });
+  }
+  setInterval(function () { if (!document.hidden) refresh(); }, 120000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) refresh(); });
+  return { apply: apply, reset: reset, refresh: refresh, shared: shared, pct: pct, note: note };
+})();
 // ── Host entry gate check — returns a block message or null ──
 // Reads the freshest player snapshot (pflxUser localStorage, then live
 // pflxData.users). Checks the host-set minimum XC balance and required
@@ -6733,7 +6776,9 @@ function updateProgress() {
   const visibleNodes = pathway.nodes.filter(n => nodeElements[n.id]);
   const total = visibleNodes.filter(n => !n.comingSoon).length;
   const done = visibleNodes.filter(n => n.status === 'completed').length;
-  const pct = total > 0 ? (done / total * 100) : 0;
+  // The bar also moves with modules that are part done; the count is finished nodes only.
+  const part = visibleNodes.filter(n => !n.comingSoon && n.status === 'in_progress').reduce((t, n) => t + pflxMyPath.pct(n.id) / 100, 0);
+  const pct = total > 0 ? Math.min(100, (done + part) / total * 100) : 0;
   document.getElementById('progressFill').style.width = pct + '%';
   document.getElementById('progressText').textContent = `${done} / ${total} Nodes`;
 }
@@ -7038,6 +7083,7 @@ function getNextRank(totalXcoin) {
   } else {
     logoutBtn.addEventListener('click', function() {
       localStorage.removeItem('pflx_pathway_user');
+      localStorage.removeItem('pflx_user');
       localStorage.removeItem('pflx_pathway_keep_signed_in');
       window.location.href = 'login.html';
     });
@@ -7430,6 +7476,7 @@ var _pflxDeletedNodeIds = new Set();
   // Always load saved pathway edits (host edits affect all users)
   // MUST await so nodes are rebuilt with saved data before user interacts
   await loadPathwayEdits();
+  pflxMyPath.refresh();
   // centerView is handled by the window load handler at end of script
 })();
 
@@ -7452,6 +7499,7 @@ var _pflxDeletedNodeIds = new Set();
           var row = payload && (payload.new || payload.record);
           var saved = row && row.data;
           if (!Array.isArray(saved)) return;
+          pflxMyPath.reset();
           // Merge the cloud node list into the in-memory pathway.
           saved.forEach(function (sn) {
             var existing = pathway.nodes.find(function (n) { return n.id === sn.id; });
@@ -7522,7 +7570,7 @@ async function savePathwayEdits() {
     for (const n of pathway.nodes) {
       const obj = {
         id: n.id, title: n.title, emoji: n.emoji,
-        x: n.x, y: n.y, status: n.status,
+        x: n.x, y: n.y, status: pflxMyPath.shared(n),
         desc: n.desc, url: n.url || '',
         requiredBadge: n.requiredBadge || '',
         comingSoon: n.comingSoon || false,
@@ -7809,6 +7857,7 @@ async function loadPathwayEdits() {
     return;
   }
   try {
+    pflxMyPath.reset();
     // Merge saved data into pathway.nodes
     saved.forEach(sn => {
       const existing = pathway.nodes.find(n => n.id === sn.id);
@@ -7834,6 +7883,7 @@ async function loadPathwayEdits() {
 }
 
 function rebuildNodes() {
+  pflxMyPath.apply();
   // Clear existing nodes
   Object.values(nodeElements).forEach(ne => ne.el.remove());
   Object.keys(nodeElements).forEach(k => delete nodeElements[k]);
@@ -7894,7 +7944,8 @@ function rebuildNodes() {
         ${xcRewardHTML}${xcCostHTML}
       </div>
       <span class="node-label">${n.title}</span>
-      <span class="node-badge ${n.comingSoon ? 'coming-soon-tag' : ''}">${n.comingSoon ? 'COMING SOON' : statusLabels[n.status] || 'LOCKED'}</span>
+      <span class="node-badge ${n.comingSoon ? 'coming-soon-tag' : ''}">${n.comingSoon ? 'COMING SOON' : statusLabels[n.status] || 'LOCKED'}${n.status === 'in_progress' && n._shared !== undefined ? ' ' + pflxMyPath.pct(n.id) + '%' : ''}</span>
+      ${n.status === 'in_progress' && n._shared !== undefined ? `<span class="node-progress"><i style="width:${pflxMyPath.pct(n.id)}%"></i></span>` : ''}
       <div class="conn-handle" title="Drag to connect"></div>
     `;
 
@@ -9337,14 +9388,6 @@ function showLaunchOverlay(node) {
   // (viewer.html for players, host.html for hosts). HOST VIEW state is
   // read from the Platform shell's pflxRole. coursePackage takes priority
   // over legacy contentUrl.
-  function isHostViewActive() {
-    try { if (window.pflxRole === 'host') return true; } catch(e) {}
-    try { if (window.parent && window.parent.pflxRole === 'host') return true; } catch(e) {}
-    try { if (window.top && window.top.pflxRole === 'host') return true; } catch(e) {}
-    try { if (localStorage.getItem('pflx_role') === 'host') return true; } catch(e) {}
-    try { if (new URLSearchParams(window.location.search).get('role') === 'host') return true; } catch(e) {}
-    return false;
-  }
   function resolvedCourseUrl(n) {
     if (!n.coursePackage) return null;
     var viewFile = isHostViewActive() ? 'host.html' : 'viewer.html';
@@ -9357,29 +9400,6 @@ function showLaunchOverlay(node) {
     // A bare slug is a legacy course living in ./courses/.
     if (pkg.indexOf('/') !== -1) return './' + pkg + '/' + viewFile;
     return './courses/' + pkg + '/' + viewFile;
-  }
-  // Best-effort player context for the Module Connector (brand + avatar only —
-  // never a real name, per the privacy rule in CONNECTOR_CONTRACT.md §7).
-  function pflxModulePlayer() {
-    var p = { id: '', brand: 'Explorer', avatar: '', initials: 'EX', isHost: isHostViewActive() };
-    try {
-      var s = window.PFLX_SESSION;
-      if (s) {
-        p.id = s.playerId || s.id || p.id;
-        p.brand = s.brand || s.displayName || p.brand;
-        p.avatar = s.avatar || p.avatar;
-        p.initials = s.initials || p.initials;
-      }
-    } catch (e) {}
-    try {
-      var qp = new URLSearchParams(window.location.search);
-      p.brand = qp.get('brand') || p.brand;
-      p.id = qp.get('pid') || p.id;
-    } catch (e) {}
-    if (p.brand && (!p.initials || p.initials === 'EX')) {
-      p.initials = p.brand.trim().split(/\s+/).map(function (w) { return w[0] || ''; }).join('').slice(0, 2).toUpperCase();
-    }
-    return p;
   }
   var _resolvedCourseUrl = resolvedCourseUrl(node);
   if (_resolvedCourseUrl) node.contentUrl = _resolvedCourseUrl;  // runtime override, not persisted
@@ -9413,9 +9433,10 @@ function showLaunchOverlay(node) {
         var taskPanelOpen = false;
 
         // Load saved progress for this node+player
-        var savedKey = 'pflx_course_tasks_' + node.id;
-        var moduleSaveKey = 'pflx_modsave_' + node.id;   // phase-based Module Save Slot
-        try {
+        var _modPlayer = pflxModulePlayer();
+        var _slot = node.id + '_' + (pflxPlayer().key || 'guest');   // one slot per player, so a shared computer keeps work apart
+        var savedKey = 'pflx_course_tasks_' + _slot;
+                try {
           var saved = JSON.parse(localStorage.getItem(savedKey) || '[]');
           if (Array.isArray(saved) && saved.length > 0) courseTasks = saved;
         } catch(e) {}
@@ -9441,25 +9462,6 @@ function showLaunchOverlay(node) {
             return false;
           } catch (e) { return false; }
         })();
-        // After launch starts, refresh the global flag from Supabase in the
-        // background so this device picks up changes from other devices.
-        // The flag only affects FUTURE launches; the current session sticks
-        // with whatever was resolved above to avoid mid-session churn.
-        setTimeout(function () {
-          if (!window._supabase) return;
-          window._supabase.from('app_data')
-            .select('data')
-            .eq('key', 'pflx_cloud_saves_global')
-            .maybeSingle()
-            .then(function (res) {
-              if (res && res.error) return;
-              var on = !!(res && res.data && (res.data.data === true || res.data.data === 'true' || (res.data.data && res.data.data.enabled === true)));
-              try { localStorage.setItem('pflx_cloud_saves_global', on ? '1' : '0'); } catch (e) {}
-              _modLog('global flag refreshed from cloud → ' + (on ? 'ON' : 'OFF'));
-            });
-        }, 1200);
-        var _modPlayer = pflxModulePlayer();
-
         // Resolve the current tier from (in priority order):
         //   1. ?tier= URL param (explicit override)
         //   2. localStorage 'pflx_player_tier' (last sticky choice)
@@ -9480,11 +9482,12 @@ function showLaunchOverlay(node) {
         }
 
         var CLOUD_SAVE_CTX = {
-          player_id: _modPlayer.id || (_modPlayer.brand || 'anon-' + (location.hash || 'unknown')).slice(0, 60),
+          player_id: pflxPlayer().key.slice(0, 60),
           node_id:   node.id,
           module_id: node.moduleId || node.id,
           tier:      _resolveTier()
         };
+        var moduleSaveKey = 'pflx_modsave_' + _slot + '_' + CLOUD_SAVE_CTX.tier;   // phase-based Module Save Slot
 
         // Wire the launch-overlay tier picker. Highlights the current choice;
         // clicking a different tier persists it, updates CLOUD_SAVE_CTX so
@@ -9509,93 +9512,67 @@ function showLaunchOverlay(node) {
         function _modLog(msg, extra) {
           try { console.log('[module_saves]', msg, extra !== undefined ? extra : ''); } catch (e) {}
         }
-        if (CLOUD_SAVES_ENABLED) {
-          _modLog('cloud saves ENABLED for', CLOUD_SAVE_CTX);
+        // ── Cloud copy of this player's work (v1.332) ──
+        // The module never waits: it starts from this browser's copy. The cloud
+        // copy is read once, and nothing is written to the cloud before that, so
+        // a blank first page on a new computer cannot replace earlier work.
+        // Nobody signed in = no cloud, or visitors would share one row.
+        var _cloudInitDelivered = false, _cloudRead = '', _cloudNext = null;
+        function _localSave() { try { return JSON.parse(localStorage.getItem(moduleSaveKey) || '{}') || {}; } catch (e) { return {}; } }
+        var _stampAtLaunch = _localSave()._updatedAt || '';
+        // How much work a save holds: finished pages, or its size without the history.
+        function _saveWeight(st) {
+          if (st && st.done && typeof st.done === 'object') return Object.keys(st.done).length;
+          return JSON.stringify(Object.assign({}, st, { _history: 0, _updatedAt: 0 })).length;
         }
-
-        // Async cloud load — fires on launch alongside the synchronous
-        // localStorage read. Result is merged into moduleSaveKey only if
-        // the cloud copy is strictly newer (updated_at > local), and only
-        // if the iframe has not yet sent pflx_mod_ready — so we never race
-        // the init handshake.
-        var _cloudInitDelivered = false;
-        if (CLOUD_SAVES_ENABLED && window._supabase) {
-          var t0 = performance.now();
-          _supabase.from('module_saves')
+        function _cloudLoad() {
+          if (!CLOUD_SAVES_ENABLED || !window._supabase || !CLOUD_SAVE_CTX.player_id || _cloudRead) return;
+          _cloudRead = 'busy';
+          window._supabase.from('module_saves')
             .select('save_state, updated_at')
             .eq('player_id', CLOUD_SAVE_CTX.player_id)
             .eq('node_id',   CLOUD_SAVE_CTX.node_id)
             .eq('tier',      CLOUD_SAVE_CTX.tier)
             .maybeSingle()
             .then(function (res) {
-              var ms = (performance.now() - t0).toFixed(0);
-              if (res && res.error) {
-                _modLog('cloud load error after ' + ms + 'ms', res.error);
-                return;
+              if (!res || res.error) throw (res && res.error) || new Error('no answer');
+              _cloudRead = 'ok';
+              var row = res.data, local = _localSave();
+              var newer = row && row.save_state && new Date(row.updated_at || 0) > new Date(_stampAtLaunch || 0);
+              var touched = (local._updatedAt || '') !== _stampAtLaunch;
+              if (newer && (!touched || _saveWeight(row.save_state) > _saveWeight(local))) {
+                _cloudNext = null;
+                localStorage.setItem(moduleSaveKey, JSON.stringify(Object.assign({}, row.save_state, { _updatedAt: row.updated_at })));
+                _modLog('cloud copy is newer, using it');
+                // Module already open: hand it the newer work.
+                if (_cloudInitDelivered) courseFrame.contentWindow.postMessage({ v: 1, type: 'pflx_mod_init',
+                  payload: { save: row.save_state, context: { tier: CLOUD_SAVE_CTX.tier }, _source: 'cloud-late' } }, '*');
+              } else if (!_cloudNext && local._updatedAt && (!row || new Date(local._updatedAt) > new Date(row.updated_at || 0))) {
+                _cloudNext = local;   // work that only this browser has
               }
-              if (!res || !res.data) {
-                _modLog('cloud load: no row after ' + ms + 'ms');
-                return;
-              }
-              _modLog('cloud load OK after ' + ms + 'ms', { updated_at: res.data.updated_at });
-              try {
-                var local = {};
-                try { local = JSON.parse(localStorage.getItem(moduleSaveKey) || '{}'); } catch (e) {}
-                var localUpdated = local && local._updatedAt ? new Date(local._updatedAt).getTime() : 0;
-                var cloudUpdated = res.data.updated_at ? new Date(res.data.updated_at).getTime() : 0;
-                if (cloudUpdated > localUpdated) {
-                  var merged = Object.assign({}, res.data.save_state || {}, { _updatedAt: res.data.updated_at });
-                  localStorage.setItem(moduleSaveKey, JSON.stringify(merged));
-                  _modLog('cloud state was newer — wrote to localStorage');
-                  // If the iframe is already loaded and has acked init, push
-                  // a refresh. If init hasn't happened yet, the pflx_mod_ready
-                  // handler will pick up the new localStorage value naturally.
-                  if (_cloudInitDelivered) {
-                    try {
-                      courseFrame.contentWindow.postMessage({
-                        v: 1, type: 'pflx_mod_init',
-                        payload: { save: res.data.save_state || {}, _source: 'cloud-late' }
-                      }, '*');
-                      _modLog('posted late pflx_mod_init from cloud');
-                    } catch (e) {}
-                  }
-                } else {
-                  _modLog('local is newer or equal — keeping local copy');
-                }
-              } catch (e) {
-                _modLog('cloud load merge threw', e && e.message);
-              }
-            }, function (err) {
-              var ms = (performance.now() - t0).toFixed(0);
-              _modLog('cloud load promise rejected after ' + ms + 'ms', err);
-            });
+              if (_cloudNext) { var st = _cloudNext; _cloudNext = null; _cloudUpsertModuleSave(st); }
+            })
+            .catch(function (e) { if (_cloudRead !== 'ok') _cloudRead = ''; _modLog('cloud load failed, will try again at the next save', e); });
         }
-
-        // Async cloud upsert. Called from the pflx_mod_save handler. Best
-        // effort — never blocks the ack back to the iframe. Logs everything
-        // under [module_saves] so the iframe console shows the trail.
+        // Best effort, never blocks the ack back to the module.
         function _cloudUpsertModuleSave(state) {
-          if (!CLOUD_SAVES_ENABLED || !window._supabase) return;
-          var nowIso = new Date().toISOString();
-          var row = Object.assign({}, CLOUD_SAVE_CTX, {
-            save_state: state || {},
-            updated_at: nowIso
-          });
-          var t0 = performance.now();
-          _supabase.from('module_saves')
-            .upsert(row, { onConflict: 'player_id,node_id,tier' })
-            .then(function (res) {
-              var ms = (performance.now() - t0).toFixed(0);
-              if (res && res.error) {
-                _modLog('cloud upsert error after ' + ms + 'ms', res.error);
-              } else {
-                _modLog('cloud upsert OK after ' + ms + 'ms');
-              }
-            }, function (err) {
-              var ms = (performance.now() - t0).toFixed(0);
-              _modLog('cloud upsert promise rejected after ' + ms + 'ms', err);
-            });
+          if (!window._supabase || !CLOUD_SAVE_CTX.player_id) return;
+          if (!CLOUD_SAVES_ENABLED || _cloudRead !== 'ok') { _cloudNext = state; _cloudLoad(); return; }
+          window._supabase.from('module_saves')
+            .upsert(Object.assign({}, CLOUD_SAVE_CTX, { save_state: state || {}, updated_at: new Date().toISOString() }), { onConflict: 'player_id,node_id,tier' })
+            .then(function (res) { _modLog(res && res.error ? 'cloud save error' : 'cloud save OK', res && res.error); },
+                  function (e) { _modLog('cloud save failed', e); });
         }
+        _cloudLoad();
+        // A new computer has not seen the host's cloud switch yet. Ask now, and
+        // start saving as soon as the answer comes, not at the next visit.
+        if (window._supabase) window._supabase.from('app_data').select('data').eq('key', 'pflx_cloud_saves_global').maybeSingle()
+          .then(function (res) {
+            if (!res || res.error) return;
+            var v = res.data && res.data.data, on = v === true || v === 'true' || !!(v && v.enabled === true);
+            try { localStorage.setItem('pflx_cloud_saves_global', on ? '1' : '0'); } catch (e) {}
+            if (on && !CLOUD_SAVES_ENABLED && new URLSearchParams(window.location.search).get('cloudSaves') !== '0') { CLOUD_SAVES_ENABLED = true; _cloudLoad(); }
+          }, function () {});
 
         function updateTaskUI() {
           var total = courseTasks.length;
@@ -9769,7 +9746,7 @@ function showLaunchOverlay(node) {
                 pflxModuleSubs.watch(node.id, function (r) {
                   if (window._pflxCourseProgressHandler === null) return;
                   courseFrame.contentWindow.postMessage({ v: 1, type: 'pflx_mod_approval_result', payload: r }, '*');
-                  if (r.approved) document.getElementById('courseContentTitle').textContent = node.title + ' — APPROVED';
+                  if (r.approved) { document.getElementById('courseContentTitle').textContent = node.title + ' — APPROVED'; pflxMyPath.refresh(); }
                 });
                 _modLog('pflx_mod_init delivered (from local) — cloud load may still patch later');
               } catch(e3) {}
@@ -9781,9 +9758,8 @@ function showLaunchOverlay(node) {
                 document.getElementById('courseProgressLabel').textContent = mp + '%';
               }
               node._courseProgress = { total: 100, completed: mp, pct: mp };
-              // persist per (player, node) so the Detail Panel shows
-              // saved progress next time this player opens the node
-              try { localStorage.setItem(pflxNodePlayerProgressKey(node.id), String(mp)); } catch (eP) {}
+              // kept per player, node and level: the map and the node panel read it
+              if (!isHostViewActive()) pflxMyPath.note(node.id, CLOUD_SAVE_CTX.tier, mp);
               // co-op party: share live progress + keep the party bar fresh
               try {
                 if (window.pflxCoop && pflxCoop.activeFor(node.id)) { pflxCoop.reportProgress(mp); pflxCoop.renderBar(); }
@@ -9867,7 +9843,17 @@ function showLaunchOverlay(node) {
             if (d.type === 'pflx_mod_complete' && d.payload) {
               document.getElementById('courseProgressFill').style.width = '100%';
               document.getElementById('courseContentTitle').textContent = node.title + ' — SUBMITTED';
-              try { localStorage.setItem(moduleSaveKey, JSON.stringify(d.payload.finalState || {})); } catch(e2) {}
+              if (d.payload.finalState) {
+                var __final = Object.assign({}, _localSave(), d.payload.finalState, { _updatedAt: new Date().toISOString() });
+                try { localStorage.setItem(moduleSaveKey, JSON.stringify(__final)); } catch(e2) {}
+                _cloudUpsertModuleSave(__final);
+              }
+              if (!CLOUD_SAVE_CTX.player_id) {   // nobody signed in: a host could not reward this
+                document.getElementById('courseContentTitle').textContent = node.title;
+                courseFrame.contentWindow.postMessage({ v: 1, type: 'pflx_mod_approval_result',
+                  payload: { approved: false, xcAwarded: 0, badges: [], note: 'Sign in to PFLX first. Then send your work again.' } }, '*');
+                return;
+              }
               // Build the Completion Record ("credentials") and route it to the
               // Platform's unified Approvals Queue — no reward pays until a host approves.
               var completionRecord = {
@@ -9937,12 +9923,19 @@ function showLaunchOverlay(node) {
     var courseFrame = document.getElementById('courseContentFrame');
     var taskPanel = document.getElementById('courseTaskPanel');
     if (courseContainer) courseContainer.style.display = 'none';
-    if (courseFrame) { courseFrame.src = ''; courseFrame.style.width = '100%'; }
+    if (courseFrame) courseFrame.style.width = '100%';
     if (taskPanel) taskPanel.style.display = 'none';
     if (window._pflxCourseProgressHandler) {
-      window.removeEventListener('message', window._pflxCourseProgressHandler);
+      // Ask the module for its last save, and listen a moment longer so it arrives.
+      var lastHandler = window._pflxCourseProgressHandler;
       window._pflxCourseProgressHandler = null;
-    }
+      try { courseFrame.contentWindow.postMessage({ v: 1, type: 'pflx_mod_teardown' }, '*'); } catch (e) {}
+      setTimeout(function () {
+        window.removeEventListener('message', lastHandler);
+        if (!window._pflxCourseProgressHandler) courseFrame.src = '';
+        rebuildNodes();
+      }, 300);
+    } else if (courseFrame) courseFrame.src = '';
     pflxModuleSubs.stop();
     // Restore warp elements for next launch
     warpCanvas.style.display = '';
@@ -12901,22 +12894,9 @@ const pflxCrew = {
       // brand-name privacy rule display AND meant waves/invites (which are
       // addressed by player id) could never reach the intended player.
       this.me = { id: '', brand: '' };
-      try {
-        var s = window.PFLX_SESSION;
-        if (s) { this.me.id = s.playerId || s.id || ''; this.me.brand = s.brand || s.displayName || ''; }
-      } catch (e) {}
-      try {
-        var qp = new URLSearchParams(window.location.search);
-        this.me.id = qp.get('pid') || this.me.id;
-        this.me.brand = qp.get('brand') || this.me.brand;
-      } catch (e) {}
-      try {
-        if (!this.me.id || !this.me.brand) {
-          var pu = JSON.parse(localStorage.getItem('pflxUser') || '{}') || {};
-          this.me.id = this.me.id || pu.id || '';
-          this.me.brand = this.me.brand || pu.brand || pu.brandName || '';
-        }
-      } catch (e) {}
+      var signedIn = pflxPlayer();
+      this.me.id = signedIn.id;
+      this.me.brand = signedIn.brand;
       if (!this.me.brand) this.me.brand = 'Explorer';
       if (!this.me.id) this.me.id = (this.me.brand || 'explorer').replace(/\s+/g, '-').toLowerCase() + '-' + Math.random().toString(36).slice(2, 7);
       // PER-TAB presence key (July 12). Two players on the SAME device

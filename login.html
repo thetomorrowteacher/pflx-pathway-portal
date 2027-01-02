@@ -41,8 +41,14 @@
         var tok = p.get('token') || '';
         if (!tok) return;
         document.documentElement.style.visibility = 'hidden';
+        window.__pflxCheckingLink = true;   // the page below must not sign in the last player meanwhile
         window.pflxAuth.verify(tok).then(function (who) {
-          if (!who) { document.documentElement.style.visibility = ''; return; }
+          if (!who) {
+            // No answer: carry on only if the saved player is the one this link is for.
+            var was = {}; try { was = JSON.parse(localStorage.getItem('pflx_pathway_user') || '{}') || {}; } catch (e) {}
+            if (was.id && (was.brand || was.brandName) === p.get('brand')) { window.location.replace('/preview.html' + window.location.search); return; }
+            document.documentElement.style.visibility = ''; return;
+          }
           var isHost = /^(admin|host|master|instructor|teacher)$/i.test(String(who.role || ''));
           var user = {
             id: who.id, name: who.name || who.brand, brandName: who.brand, brand: who.brand,
@@ -771,6 +777,7 @@ function __afterPin(ok, err) {
   if (ok) {
     // Save session
     localStorage.setItem('pflx_pathway_user', JSON.stringify(selectedUser));
+    localStorage.removeItem('pflx_user');   // the last player on this computer
     if (keepSignedIn) localStorage.setItem('pflx_pathway_keep_signed_in', 'true');
     // Navigate to portal
     window.location.href = 'preview.html';
@@ -846,7 +853,7 @@ attemptSSO();
 // ═══════════════════════════════════════════════════════════════════════════
 const existingSession = localStorage.getItem('pflx_pathway_user');
 const staySignedIn = localStorage.getItem('pflx_pathway_keep_signed_in');
-if (existingSession && staySignedIn) {
+if (existingSession && staySignedIn && !window.__pflxCheckingLink) {
   // Auto-login
   window.location.href = 'preview.html';
 }
