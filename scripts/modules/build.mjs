@@ -19,7 +19,12 @@ const page=(c,host)=>`<!DOCTYPE html>
 <body><script src="course.js"></script><script src="../core/boot.js"${host?' data-mode="host"':''}></script></body>
 </html>
 `;
-const langsOf=id=>{const p=path.join(here,'i18n');return fs.existsSync(p)?fs.readdirSync(p).filter(l=>fs.existsSync(path.join(p,l,id+'.json'))):[]};
+/* translations: i18n/src/_*.txt is for every module, i18n/src/<course id>.txt for one course. One row: English|Korean|Japanese|Chinese (Simplified)|Thai|Swahili. {n} stands for any words or number; button names stay English in <b>. */
+const LANGS=['ko','ja','zh','th','sw'],SRC=path.join(here,'i18n/src'),WORDS={};
+for(const f of fs.existsSync(SRC)?fs.readdirSync(SRC).filter(f=>f.endsWith('.txt')).sort():[]){const id=f[0]==='_'?'_shared':f.slice(0,-4),T=WORDS[id]=WORDS[id]||{};
+ fs.readFileSync(path.join(SRC,f),'utf8').split('\n').forEach((l,n)=>{if(!l.trim()||l[0]==='#')return;const c=l.split('|').map(x=>x.trim()),bad=m=>{throw new Error(f+' line '+(n+1)+': '+m)},marks=x=>(x.match(/\{\w+\}|<\/?b>/g)||[]).sort().join();
+  if(c.length!==6||c.some(x=>!x))bad('needs 6 parts');c.slice(1).forEach((x,k)=>{if(marks(x)!==marks(c[0]))bad(LANGS[k]+' has other buttons or blanks than the English');(T[LANGS[k]]=T[LANGS[k]]||{})[c[0]]=x})})}
+const langsOf=id=>WORDS[id]?LANGS:[];
 for(const c of all){const d=path.join(M,c.id);fs.mkdirSync(d,{recursive:true});const {xc,node,was,...course}=c;
  fs.writeFileSync(path.join(d,'course.js'),'/* Made by scripts/modules/build.mjs. Edit scripts/modules/courses instead. */\nwindow.COURSE='+JSON.stringify({...course,t:esc(c.t),...(langsOf(c.id).length?{i18n:langsOf(c.id)}:{})},null,1)+';\n');
  fs.writeFileSync(path.join(d,'viewer.html'),page(c));fs.writeFileSync(path.join(d,'host.html'),page(c,1));
@@ -27,10 +32,8 @@ for(const c of all){const d=path.join(M,c.id);fs.mkdirSync(d,{recursive:true});c
  fs.writeFileSync(path.join(d,'manifest.json'),JSON.stringify({schemaVersion:3,moduleId:c.id,moduleType:'course',name:c.t,subtitle:c.lead,version:'1.0.0',protocolVersion:1,saveVersion:1,framework:'FLX',description:c.make.replace('{n}',c.n.join('/')),needs:LIBX.needsOf(c).map(x=>({name:x[1],must:!x[4],main:![LIBX.NEED.drive,LIBX.NEED.record,LIBX.NEED.people].includes(x),...(x[5]?{levels:x[5].split(' ')}:{})})),estimatedMinutes:180,capabilities:{progress:true,stats:true,checkpoints:true,coop:false,submission:true,hostDashboard:true},mcLink:null,suggestedReward:r,
   taskCriteria:[...c.crit,`In my video, I explain my work with my voice.`,'My work is clear and finished.'].map((label,i)=>({id:'tc'+(i+1),label,scale:'1-5',required:true})),
   structure:{tiers:{starter:{name:'Starter',estimatedMinutes:180,suggestedReward:r},novice:{name:'Novice',estimatedMinutes:180,suggestedReward:r},pro:{name:'Pro',estimatedMinutes:120,suggestedReward:r}},phases:[{id:'phase-1',title:'Empathy, Define, Ideate',checkpoint:'alpha'},{id:'phase-2',title:'Prototype and Test',checkpoints:['beta','gamma']},{id:'phase-3',title:'Exhibition',checkpoint:'delta'}]}},null,2)+'\n')}
-/* translations: i18n/<lang>/_shared.json is for every module, i18n/<lang>/<course id>.json for one course. Keys are the exact English text. */
-const TR=path.join(here,'i18n'),pack=(l,f)=>{const p=path.join(TR,l,f+'.json');return fs.existsSync(p)?JSON.parse(fs.readFileSync(p,'utf8')):null};
-if(fs.existsSync(TR))for(const l of fs.readdirSync(TR)){const put=(d,o)=>{fs.mkdirSync(path.join(d,'i18n'),{recursive:true});fs.writeFileSync(path.join(d,'i18n',l+'.js'),'/* Made by scripts/modules/build.mjs. */\nPFLX_I18N('+JSON.stringify(l)+','+JSON.stringify(o,null,0)+');\n')};
- const sh=pack(l,'_shared');if(sh)put(path.join(M,'core'),sh);for(const c of all){const o=pack(l,c.id);if(o)put(path.join(M,c.id),o)}}
+for(const id of Object.keys(WORDS)){const c=all.find(c=>c.id===id);if(id!=='_shared'&&!c)throw new Error('i18n: no course '+id);const d=path.join(M,c?id:'core','i18n');fs.mkdirSync(d,{recursive:true});
+ for(const l of LANGS)fs.writeFileSync(path.join(d,l+'.js'),'/* Made by scripts/modules/build.mjs. */\nPFLX_I18N('+JSON.stringify(l)+','+JSON.stringify(WORDS[id][l])+');\n')}
 /* a course that got a new name: the old address opens the new one, until the map points at it */
 for(const c of all.filter(c=>c.was)){const d=path.join(M,c.was);fs.mkdirSync(d,{recursive:true});fs.rmSync(path.join(d,'course.js'),{force:true});
  for(const f of ['viewer.html','host.html'])fs.writeFileSync(path.join(d,f),`<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>${esc(c.t)}</title></head><body><script>location.replace('../${c.id}/${f}'+location.search+location.hash)</script></body></html>\n`);

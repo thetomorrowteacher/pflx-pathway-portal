@@ -1,0 +1,167 @@
+# Video Editing
+Video Editing|영상 편집|動画編集|视频剪辑|ตัดต่อวิดีโอ|Uhariri wa Video
+Cut your clips into a video people want to finish.|클립을 잘라 사람들이 끝까지 보고 싶은 영상을 만들어요.|クリップを切って、最後まで見たくなる動画を作ります。|把你的片段剪成让人想看完的视频。|ตัดคลิปให้เป็นวิดีโอที่คนอยากดูจนจบ|Kata klipu zako ziwe video ambayo watu wanataka kuimaliza.
+You film or collect your own clips. You edit them into 1 finished 60-second video with {n} or more cuts.|직접 클립을 찍거나 모아요. 컷이 {n}개 이상인 60초짜리 완성 영상 1개로 편집해요.|自分でクリップをとるか集めます。カットが{n}こ以上ある60秒の完成動画を1本作ります。|你自己拍摄或收集片段。把它们剪成 1 个完整的 60 秒视频，至少有 {n} 个剪切点。|คุณถ่ายหรือรวบรวมคลิปของคุณเอง แล้วตัดต่อเป็นวิดีโอ 60 วินาทีที่เสร็จสมบูรณ์ 1 ชิ้น มีจุดตัด {n} จุดขึ้นไป|Unarekodi au kukusanya klipu zako. Unazihariri ziwe video 1 iliyokamilika ya sekunde 60 yenye mikato {n} au zaidi.
+You edit a 60-second video with {n} or more cuts.|컷이 {n}개 이상인 60초 영상을 편집해요.|カットが{n}こ以上ある60秒の動画を編集します。|你剪辑一个 60 秒的视频，至少有 {n} 个剪切点。|คุณตัดต่อวิดีโอ 60 วินาทีที่มีจุดตัด {n} จุดขึ้นไป|Unahariri video ya sekunde 60 yenye mikato {n} au zaidi.
+It has {n} or more cuts.|컷이 {n}개 이상이에요.|カットが{n}こ以上あります。|至少有 {n} 个剪切点。|มีจุดตัด {n} จุดขึ้นไป|Ina mikato {n} au zaidi.
+60 seconds. {n} or more cuts.|60초. 컷 {n}개 이상.|60秒。カットは{n}こ以上。|60 秒。{n} 个或更多剪切点。|60 วินาที จุดตัด {n} จุดขึ้นไป|Sekunde 60. Mikato {n} au zaidi.
+About 3 hours|약 3시간|約3時間|大约 3 小时|ประมาณ 3 ชั่วโมง|Takriban saa 3
+Cut|컷|カット|剪切|คัต (จุดตัด)|Mkato
+Go from one clip to the next|한 클립에서 다음 클립으로 넘어가기|1つのクリップから次へ移ること|从一个片段到下一个片段|เปลี่ยนจากคลิปหนึ่งไปอีกคลิป|Kutoka klipu moja hadi nyingine
+B-roll|B롤|Bロール|B-roll（辅助镜头）|บีโรล (B-roll)|B-roll
+Extra clips that show what you talk about|말하는 내용을 보여 주는 추가 클립|話の内容を見せる追加のクリップ|展示你所讲内容的额外片段|คลิปเสริมที่แสดงสิ่งที่คุณพูดถึง|Klipu za ziada zinazoonyesha unachozungumzia
+Extra clips that show the topic|주제를 보여 주는 추가 클립|テーマを見せる追加のクリップ|展示主题的额外片段|คลิปเสริมที่แสดงหัวข้อ|Klipu za ziada zinazoonyesha mada
+B-roll is…|B롤은…|Bロールとは…|B-roll 是……|บีโรลคือ…|B-roll ni…
+J-cut|J컷|Jカット|J 型剪切|เจคัต (J-cut)|J-cut
+A J-cut|J컷|Jカット|J 型剪切|เจคัต (J-cut)|J-cut
+You hear the next clip before you see it|다음 클립이 보이기 전에 소리가 먼저 들려요|次のクリップが見える前に音が聞こえる|先听到下一个片段，再看到画面|ได้ยินเสียงคลิปถัดไปก่อนเห็นภาพ|Unasikia klipu inayofuata kabla ya kuiona
+Montage|몽타주|モンタージュ|蒙太奇|มอนทาจ|Montaji
+A montage|몽타주|モンタージュ|蒙太奇|มอนทาจ|Montaji
+Many short clips that show time passing|시간이 지나는 것을 보여 주는 짧은 클립 여러 개|時間がたつことを見せる、たくさんの短いクリップ|用许多短片段表现时间流逝|คลิปสั้น ๆ หลายคลิปที่แสดงว่าเวลาผ่านไป|Klipu fupi nyingi zinazoonyesha muda ukipita
+Title|제목 글자|タイトル|标题|ไตเติล|Kichwa
+A title|제목 글자|タイトル|标题|ไตเติล|Kichwa
+Titles|제목 글자|タイトル|标题|ไตเติล|Vichwa
+Words on the screen|화면에 나오는 글자|画面に出る文字|屏幕上的文字|ข้อความบนหน้าจอ|Maneno kwenye skrini
+Continuity|연속성|つながり|连贯性|ความต่อเนื่อง|Mwendelezo
+Things match from shot to shot|장면이 바뀌어도 물건과 모습이 똑같아요|ショットが変わっても、物や様子が同じ|镜头之间的东西保持一致|สิ่งต่าง ๆ ตรงกันทุกช็อต|Vitu vinalingana kutoka shoti hadi shoti
+My finished video (not my timeline)|완성한 내 영상 (타임라인이 아니에요)|完成した動画（タイムラインではありません）|我完成的视频（不是时间线）|วิดีโอที่เสร็จแล้วของฉัน (ไม่ใช่ไทม์ไลน์)|Video yangu iliyokamilika (si ratiba ya kuhariri)
+It is 45 to 75 seconds long.|길이가 45초에서 75초예요.|長さは45秒から75秒です。|时长是 45 到 75 秒。|ความยาว 45 ถึง 75 วินาที|Ina urefu wa sekunde 45 hadi 75.
+B-roll plays over a voice in 1 place or more.|목소리 위로 B롤이 나오는 곳이 1곳 이상이에요.|声の上にBロールが流れるところが1か所以上あります。|至少有 1 处在人声上播放 B-roll。|มีบีโรลเล่นทับเสียงพูดอย่างน้อย 1 จุด|B-roll inacheza juu ya sauti ya mtu mahali 1 au zaidi.
+B-roll over a voice.|목소리 위에 B롤.|声の上にBロール。|人声上配 B-roll。|บีโรลทับเสียงพูด|B-roll juu ya sauti ya mtu.
+1 J-cut, montage or match cut, on purpose.|J컷, 몽타주, 매치 컷 중 1개를 일부러 썼어요.|Jカット、モンタージュ、マッチカットのどれか1つを、ねらって使います。|有意使用 1 个 J 型剪切、蒙太奇或匹配剪切。|ใช้เจคัต มอนทาจ หรือแมตช์คัต 1 แบบอย่างตั้งใจ|J-cut, montaji au match cut 1, kwa makusudi.
+One J-cut, montage or match cut, on purpose.|J컷, 몽타주, 매치 컷 중 1개를 일부러 썼어요.|Jカット、モンタージュ、マッチカットのどれか1つを、ねらって使います。|有意使用 1 个 J 型剪切、蒙太奇或匹配剪切。|ใช้เจคัต มอนทาจ หรือแมตช์คัต 1 แบบอย่างตั้งใจ|J-cut, montaji au match cut moja, kwa makusudi.
+A title, captions, and music that is quieter than the voice.|제목, 자막, 그리고 목소리보다 작은 음악.|タイトル、字幕、声より小さい音楽。|有标题、字幕，音乐比人声小。|มีไตเติล คำบรรยาย และเพลงที่เบากว่าเสียงพูด|Kichwa, manukuu, na muziki ulio chini kuliko sauti ya mtu.
+Titles, captions and a clean mix.|제목, 자막, 깨끗한 소리.|タイトル、字幕、聞きやすい音。|有标题、字幕和清晰的声音。|ไตเติล คำบรรยาย และเสียงที่ชัด|Vichwa, manukuu na sauti safi.
+One color look on every clip.|모든 클립에 같은 색감.|すべてのクリップが同じ色合い。|每个片段都用同一种色调。|ทุกคลิปใช้โทนสีเดียวกัน|Mwonekano mmoja wa rangi kwenye kila klipu.
+You watched the videos and passed the quiz, but you did not export a video.|영상을 보고 퀴즈를 통과했지만, 내 영상을 내보내지 않았어요.|動画を見てクイズに合格したけれど、自分の動画を書き出していません。|你看了视频，也通过了测验，但没有导出自己的视频。|คุณดูวิดีโอและผ่านควิซแล้ว แต่ยังไม่ได้ส่งออกวิดีโอของคุณ|Ulitazama video na kufaulu jaribio, lakini hukutoa video yako.
+Editing basics|편집 기초|編集の基本|剪辑基础|พื้นฐานการตัดต่อ|Misingi ya uhariri
+What is editing?|편집이 뭐예요?|編集とは？|什么是剪辑？|การตัดต่อคืออะไร|Uhariri ni nini?
+Good editing is…|좋은 편집은…|良い編集は…|好的剪辑是……|การตัดต่อที่ดีคือ…|Uhariri mzuri ni…
+The best editing is often…|가장 좋은 편집은 보통…|いちばん良い編集は、たいてい…|最好的剪辑往往……|การตัดต่อที่ดีที่สุดมักจะ…|Uhariri bora mara nyingi huwa…
+Easy to notice|쉽게 눈에 띄어요|すぐ気づく|很容易注意到|สังเกตเห็นได้ง่าย|Rahisi kuonekana
+Hard to notice|알아채기 어려워요|気づきにくい|很难注意到|สังเกตเห็นได้ยาก|Vigumu kuonekana
+Very loud|아주 시끄러워요|とてもうるさい|非常吵|เสียงดังมาก|Una kelele sana
+Almost invisible|거의 보이지 않아요|ほとんど見えない|几乎看不出来|แทบมองไม่เห็น|Karibu hauonekani
+Full of effects|효과가 가득해요|エフェクトがいっぱい|充满特效|เต็มไปด้วยเอฟเฟกต์|Umejaa madoido
+Screen direction|화면 방향|画面の向き|画面方向|ทิศทางบนจอ|Mwelekeo wa skrini
+He walks left to right. Then right to left. What is wrong?|그가 왼쪽에서 오른쪽으로 걸어요. 그다음 오른쪽에서 왼쪽으로 걸어요. 무엇이 잘못됐나요?|彼は左から右へ歩きます。次は右から左へ。何がおかしいですか？|他从左走到右。然后从右走到左。哪里不对？|เขาเดินจากซ้ายไปขวา แล้วจากขวาไปซ้าย อะไรผิดปกติ|Anatembea kushoto kwenda kulia. Kisha kulia kwenda kushoto. Kosa ni nini?
+The music is loud|음악이 커요|音楽が大きい|音乐太大声|เพลงเสียงดัง|Muziki una sauti kubwa
+The direction changed|방향이 바뀌었어요|向きが変わった|方向变了|ทิศทางเปลี่ยนไป|Mwelekeo ulibadilika
+It is too short|너무 짧아요|短すぎる|太短了|สั้นเกินไป|Ni fupi mno
+The ice in the glass changes. This is…|컵 속 얼음이 달라져요. 이것은…|グラスの氷が変わります。これは…|杯子里的冰变了。这是……|น้ำแข็งในแก้วเปลี่ยนไป นี่คือ…|Barafu kwenye glasi inabadilika. Hii ni…
+A continuity error|연속성 실수|つながりのミス|连贯性错误|ความต่อเนื่องผิดพลาด|Kosa la mwendelezo
+A continuity mistake|연속성 실수|つながりのミス|连贯性错误|ความต่อเนื่องผิดพลาด|Kosa la mwendelezo
+Not yet. Hint: Things should match between shots.|아직이에요. 힌트: 장면마다 물건이 똑같아야 해요.|まだです。ヒント：ショットの間で、物は同じでなければなりません。|还没对。提示：镜头之间的东西应该一致。|ยังไม่ใช่ คำใบ้: สิ่งต่าง ๆ ควรตรงกันทุกช็อต|Bado. Dokezo: Vitu vinapaswa kulingana kati ya shoti.
+Things should match between shots.|장면마다 물건이 똑같아야 해요.|ショットの間で、物は同じでなければなりません。|镜头之间的东西应该一致。|สิ่งต่าง ๆ ควรตรงกันทุกช็อต|Vitu vinapaswa kulingana kati ya shoti.
+6 editing words|편집 단어 6개|編集のことば6つ|6 个剪辑词语|คำศัพท์การตัดต่อ 6 คำ|Maneno 6 ya uhariri
+Draw a long line. This is your timeline.|긴 선을 그어요. 이것이 타임라인이에요.|長い線をかきます。これがタイムラインです。|画一条长线。这就是你的时间线。|ลากเส้นยาว ๆ นี่คือไทม์ไลน์ของคุณ|Chora mstari mrefu. Huu ndio ratiba yako.
+Write your clips on it, in order.|그 위에 클립을 순서대로 써요.|その上に、クリップを順番に書きます。|按顺序在上面写下你的片段。|เขียนคลิปของคุณลงไปตามลำดับ|Andika klipu zako juu yake, kwa mpangilio.
+Mark where music starts and stops.|음악이 시작하고 끝나는 곳을 표시해요.|音楽の始まりと終わりに印をつけます。|标出音乐开始和结束的地方。|ทำเครื่องหมายจุดที่เพลงเริ่มและหยุด|Weka alama muziki unapoanza na kuisha.
+Where is your first cut?|첫 번째 컷은 어디인가요?|最初のカットはどこですか？|你的第一个剪切点在哪里？|จุดตัดแรกของคุณอยู่ตรงไหน|Mkato wako wa kwanza uko wapi?
+When she stands up|그녀가 일어설 때|彼女が立ち上がるとき|她站起来的时候|ตอนที่เธอลุกขึ้น|Anaposimama
+When the door opens|문이 열릴 때|ドアが開くとき|门打开的时候|ตอนที่ประตูเปิด|Mlango unapofunguka
+On the beat|박자에 맞춰|リズムに合わせて|踩在节拍上|ตรงจังหวะเพลง|Kwenye mdundo
+What extra clips do you need?|어떤 추가 클립이 필요한가요?|どんな追加のクリップが必要ですか？|你需要哪些额外的片段？|คุณต้องการคลิปเสริมอะไรบ้าง|Unahitaji klipu gani za ziada?
+Hands at work|일하는 손|働く手|正在干活的手|มือที่กำลังทำงาน|Mikono ikifanya kazi
+The street|거리|通り|街道|ถนน|Mtaa
+A close-up|가까이 찍은 장면|アップ|特写|ภาพระยะใกล้|Picha ya karibu
+Where can the sound come first?|어디에서 소리가 먼저 나올 수 있나요?|どこで音を先に出せますか？|哪里可以让声音先出现？|ตรงไหนที่เสียงมาก่อนภาพได้|Sauti inaweza kutangulia wapi?
+The school bell|학교 종소리|学校のチャイム|学校的铃声|เสียงระฆังโรงเรียน|Kengele ya shule
+A voice|목소리|声|人声|เสียงคนพูด|Sauti ya mtu
+The sea|바다|海|大海|ทะเล|Bahari
+What takes a long time?|무엇이 오래 걸리나요?|時間がかかることは何ですか？|什么事需要很长时间？|อะไรใช้เวลานาน|Nini huchukua muda mrefu?
+Building it|만들기|作ること|把它做出来|การสร้างมัน|Kuijenga
+A long walk|긴 산책|長い散歩|走很长的路|การเดินไกล|Matembezi marefu
+Learning a skill|기술 배우기|技を覚えること|学一项技能|การเรียนรู้ทักษะ|Kujifunza ujuzi
+What does your title say?|제목에 뭐라고 쓰나요?|タイトルには何と書きますか？|你的标题写什么？|ไตเติลของคุณเขียนว่าอะไร|Kichwa chako kinasema nini?
+The Last Forest|마지막 숲|最後の森|最后的森林|ป่าสุดท้าย|Msitu wa Mwisho
+One Day in Lagos|라고스의 하루|ラゴスの一日|拉各斯的一天|หนึ่งวันในลากอส|Siku Moja Lagos
+How We Fixed It|우리가 고친 방법|わたしたちの直し方|我们怎样修好了它|เราแก้ไขมันอย่างไร|Jinsi Tulivyoirekebisha
+What must stay the same?|무엇이 똑같아야 하나요?|何を同じにしておきますか？|什么必须保持不变？|อะไรต้องเหมือนเดิม|Nini lazima kibaki vilevile?
+The clothes|옷|服|衣服|เสื้อผ้า|Nguo
+The light|빛|光|光线|แสง|Mwanga
+The cup on the table|탁자 위의 컵|テーブルの上のカップ|桌上的杯子|ถ้วยบนโต๊ะ|Kikombe mezani
+9 cuts to know|알아 둘 컷 9가지|知っておきたい9つのカット|要知道的 9 种剪切|9 แบบการตัดที่ควรรู้|Mikato 9 ya kujua
+Standard cut|기본 컷|ふつうのカット|标准剪切|การตัดธรรมดา|Mkato wa kawaida
+A standard cut is…|기본 컷은…|ふつうのカットとは…|标准剪切是……|การตัดธรรมดาคือ…|Mkato wa kawaida ni…
+Only music|음악만|音楽だけ|只有音乐|มีแต่เพลง|Muziki tu
+A big effect|큰 효과|大きなエフェクト|一个大特效|เอฟเฟกต์ใหญ่ ๆ|Doido kubwa
+Two clips together, no tricks|특별한 기술 없이 두 클립을 붙인 것|2つのクリップをつなぐだけ|两个片段直接相接，没有花招|สองคลิปต่อกัน ไม่มีลูกเล่น|Klipu mbili pamoja, bila ujanja
+Jump cut|점프 컷|ジャンプカット|跳切|จัมป์คัต|Jump cut
+A jump cut can show…|점프 컷이 보여 줄 수 있는 것은…|ジャンプカットで見せられるのは…|跳切可以表现……|จัมป์คัตแสดง…ได้|Jump cut inaweza kuonyesha…
+Where you are|지금 있는 곳|いる場所|你在哪里|คุณอยู่ที่ไหน|Ulipo
+Two people talking|두 사람이 이야기하는 것|2人が話すところ|两个人在说话|คนสองคนคุยกัน|Watu wawili wakiongea
+Time passing fast|시간이 빨리 지나는 것|時間が速く過ぎること|时间过得很快|เวลาผ่านไปเร็ว|Muda ukipita haraka
+In a J-cut, you hear the next scene…|J컷에서는 다음 장면의 소리가…|Jカットでは、次の場面の音が聞こえるのは…|在 J 型剪切中，你听到下一个场景是在……|ในเจคัต คุณได้ยินฉากถัดไป…|Katika J-cut, unasikia tukio linalofuata…
+After it ends|끝난 뒤에 들려요|終わったあと|它结束之后|หลังจากมันจบ|Baada ya kuisha
+Before you see it|보이기 전에 들려요|見える前|你看到它之前|ก่อนที่จะเห็นภาพ|Kabla ya kuliona
+Never|들리지 않아요|聞こえない|永远听不到|ไม่ได้ยินเลย|Kamwe
+L-cut|L컷|Lカット|L 型剪切|แอลคัต (L-cut)|L-cut
+L-cuts are great for…|L컷이 잘 어울리는 것은…|Lカットが合うのは…|L 型剪切很适合……|แอลคัตเหมาะกับ…|L-cut zinafaa sana kwa…
+Explosions|폭발|爆発|爆炸|ฉากระเบิด|Milipuko
+People talking|사람들의 대화|人が話すところ|人物对话|คนกำลังพูดคุย|Watu wakiongea
+Cut on action|동작에 맞춘 컷|動きに合わせたカット|动作剪切|ตัดตามการเคลื่อนไหว|Mkato kwenye tendo
+When do you cut?|언제 자르나요?|いつカットしますか？|什么时候剪？|ตัดตอนไหน|Unakata lini?
+At any time|아무 때나|いつでも|任何时候|ตอนไหนก็ได้|Wakati wowote
+When nothing happens|아무 일도 없을 때|何も起きないとき|什么都没发生的时候|ตอนที่ไม่มีอะไรเกิดขึ้น|Wakati hakuna kinachotokea
+When someone moves|누가 움직일 때|だれかが動くとき|有人在动的时候|ตอนที่มีคนเคลื่อนไหว|Mtu anaposogea
+Cross-cut|교차 편집|クロスカット|交叉剪辑|ครอสคัต|Cross-cut
+Cross-cutting shows…|교차 편집이 보여 주는 것은…|クロスカットで見せるのは…|交叉剪辑表现……|ครอสคัตแสดง…|Cross-cut huonyesha…
+One long shot|긴 장면 하나|1つの長いショット|一个长镜头|ช็อตยาวช็อตเดียว|Shoti moja ndefu
+The credits|만든 사람 이름|スタッフの名前|片尾名单|รายชื่อผู้สร้าง|Majina ya watengenezaji
+Two stories at the same time|같은 시간에 일어나는 두 이야기|同じ時間の2つの話|同时发生的两个故事|สองเรื่องในเวลาเดียวกัน|Hadithi mbili kwa wakati mmoja
+Cutaway|컷어웨이|カットアウェイ|切出镜头|คัตอะเวย์|Cutaway
+A cutaway shows…|컷어웨이가 보여 주는 것은…|カットアウェイで見せるのは…|切出镜头表现……|คัตอะเวย์แสดง…|Cutaway huonyesha…
+Your logo|내 로고|自分のロゴ|你的标志|โลโก้ของคุณ|Nembo yako
+The end|끝|おわり|结尾|ตอนจบ|Mwisho
+A montage shows…|몽타주가 보여 주는 것은…|モンタージュで見せるのは…|蒙太奇表现……|มอนทาจแสดง…|Montaji huonyesha…
+One quick moment|짧은 한 순간|短い一瞬|一个短暂的瞬间|ช่วงเวลาสั้น ๆ หนึ่งช่วง|Wakati mmoja mfupi
+Silence|침묵|静けさ|安静|ความเงียบ|Ukimya
+Change over time|시간에 따른 변화|時間とともに変わること|随时间发生的变化|การเปลี่ยนแปลงตามเวลา|Mabadiliko ya muda
+Match cut|매치 컷|マッチカット|匹配剪切|แมตช์คัต|Match cut
+A match cut joins two scenes with…|매치 컷이 두 장면을 이어 주는 것은…|マッチカットが2つの場面をつなぐのは…|匹配剪切用什么连接两个场景……|แมตช์คัตเชื่อมสองฉากด้วย…|Match cut huunganisha matukio mawili kwa…
+A loud noise|큰 소리|大きな音|一声巨响|เสียงดัง|Kelele kubwa
+A black screen|검은 화면|黒い画面|黑屏|จอดำ|Skrini nyeusi
+The same shape or action|같은 모양이나 동작|同じ形や動き|相同的形状或动作|รูปทรงหรือการกระทำเดียวกัน|Umbo au tendo lilelile
+Edit a video|영상 편집하기|動画を編集する|剪辑一个视频|ตัดต่อวิดีโอ|Hariri video
+Bring in the clips|클립 가져오기|クリップを取りこむ|导入片段|นำคลิปเข้ามา|Ingiza klipu
+Cut the bad parts|안 좋은 부분 자르기|よくない部分を切る|剪掉不好的部分|ตัดส่วนที่ไม่ดีออก|Kata sehemu mbaya
+Add titles|제목 넣기|タイトルを入れる|添加标题|ใส่ไตเติล|Ongeza vichwa
+Put them in order|순서대로 놓기|順番に並べる|按顺序排好|เรียงตามลำดับ|Ziweke kwa mpangilio
+Add sound|소리 넣기|音を入れる|添加声音|ใส่เสียง|Ongeza sauti
+She has a hat. In the next shot she has no hat.|그녀는 모자를 썼어요. 다음 장면에서는 모자가 없어요.|彼女はぼうしをかぶっています。次のショットではぼうしがありません。|她戴着帽子。下一个镜头里没有帽子。|เธอใส่หมวก ในช็อตถัดไปเธอไม่มีหมวก|Ana kofia. Katika shoti inayofuata hana kofia.
+He talks for 40 seconds. It is boring to look at.|그가 40초 동안 말해요. 보기에 지루해요.|彼は40秒話します。見ていてたいくつです。|他讲了 40 秒。看着很无聊。|เขาพูด 40 วินาที ดูแล้วน่าเบื่อ|Anaongea kwa sekunde 40. Inachosha kutazama.
+Put B-roll over his voice|목소리 위에 B롤 넣기|声の上にBロールを入れる|在他的声音上放 B-roll|ใส่บีโรลทับเสียงของเขา|Weka B-roll juu ya sauti yake
+Add 5 effects|효과 5개 넣기|エフェクトを5つ入れる|加 5 个特效|ใส่เอฟเฟกต์ 5 อย่าง|Ongeza madoido 5
+Make him bigger|그를 더 크게 하기|彼を大きくする|把他放大|ทำให้ตัวเขาใหญ่ขึ้น|Mfanye awe mkubwa
+You want to show 3 weeks of work in 10 seconds.|3주 동안 한 일을 10초에 보여 주고 싶어요.|3週間の作業を10秒で見せたいです。|你想用 10 秒展示 3 周的工作。|คุณอยากแสดงงาน 3 สัปดาห์ใน 10 วินาที|Unataka kuonyesha kazi ya wiki 3 kwa sekunde 10.
+You used 7 different transitions.|서로 다른 전환 효과를 7개 썼어요.|7種類の切り替え効果を使いました。|你用了 7 种不同的转场。|คุณใช้ทรานซิชัน 7 แบบ|Ulitumia mipito 7 tofauti.
+Use plain cuts. Keep 1|기본 컷을 써요. 1개만 남겨요|ふつうのカットを使う。1つだけ残す|用普通剪切。只留 1 个|ใช้การตัดธรรมดา เก็บไว้ 1 แบบ|Tumia mikato ya kawaida. Bakiza 1
+Add 1 more|1개 더 넣기|もう1つ入れる|再加 1 个|เพิ่มอีก 1 แบบ|Ongeza 1 zaidi
+Make them slower|더 느리게 하기|もっとゆっくりにする|让它们更慢|ทำให้ช้าลง|Zifanye polepole
+Add B-roll|B롤 넣기|Bロールを入れる|添加 B-roll|ใส่บีโรล|Ongeza B-roll
+Show it. Do not just say it.|말만 하지 말고 보여 줘요.|言うだけでなく、見せます。|展示出来。不要只是说。|แสดงให้เห็น อย่าแค่พูด|Ionyeshe. Usiseme tu.
+Find a part where someone only talks.|누가 말만 하는 부분을 찾아요.|だれかが話すだけの部分を見つけます。|找到只有人在说话的部分。|หาช่วงที่มีแต่คนพูด|Tafuta sehemu ambayo mtu anaongea tu.
+Put another clip on the <b>Overlay</b> track above it.|그 위의 <b>Overlay</b> 트랙에 다른 클립을 놓아요.|その上の<b>Overlay</b>トラックに別のクリップを置きます。|在它上面的 <b>Overlay</b> 轨道放另一个片段。|วางอีกคลิปบนแทร็ก <b>Overlay</b> ด้านบน|Weka klipu nyingine kwenye wimbo wa <b>Overlay</b> juu yake.
+Play it. Can you still hear the voice?|재생해요. 목소리가 아직 들리나요?|再生します。声はまだ聞こえますか？|播放一下。还能听到人声吗？|เล่นดู ยังได้ยินเสียงพูดไหม|Icheze. Bado unasikia sauti ya mtu?
+Overlay track|Overlay 트랙|Overlayトラック|Overlay 轨道|แทร็ก Overlay|Wimbo wa Overlay
+A clip that plays on top.|위에 겹쳐 나오는 클립이에요.|上に重なるクリップです。|叠在上面播放的片段。|คลิปที่เล่นซ้อนด้านบน|Klipu inayocheza juu.
+It cuts one clip into two.|클립 하나를 둘로 잘라요.|1つのクリップを2つに切ります。|把一个片段切成两个。|ตัดคลิปหนึ่งเป็นสองคลิป|Hukata klipu moja kuwa mbili.
+A name or title on the video.|영상 위의 이름이나 제목이에요.|動画の上に出る名前やタイトルです。|视频上的名字或标题。|ชื่อหรือไตเติลบนวิดีโอ|Jina au kichwa kwenye video.
+One color style for your film.|영화 전체에 쓰는 하나의 색 스타일이에요.|映画全体の色のスタイルです。|整部影片统一的色彩风格。|โทนสีเดียวสำหรับหนังของคุณ|Mtindo mmoja wa rangi kwa filamu yako.
+It makes the final file.|마지막 파일을 만들어요.|最後のファイルを作ります。|生成最终文件。|สร้างไฟล์สุดท้าย|Hutengeneza faili ya mwisho.
+My video|내 영상|わたしの動画|我的视频|วิดีโอของฉัน|Video yangu
+When is a good time to cut?|언제 자르는 것이 좋을까요?|いつカットするのが良いですか？|什么时候剪比较好？|ควรตัดตอนไหน|Ni wakati gani mzuri wa kukata?
+When it is quiet and still for no reason|이유 없이 조용하고 움직임이 없을 때|理由もなく静かで動きがないとき|没有原因地安静、不动的时候|ตอนที่เงียบและนิ่งโดยไม่มีเหตุผล|Wakati kuna ukimya na utulivu bila sababu
+At a random time|아무 때나|てきとうなとき|随便什么时候|ตอนไหนก็ได้แบบสุ่ม|Wakati wowote bila mpango
+Why add captions?|왜 자막을 넣나요?|なぜ字幕を入れるのですか？|为什么要加字幕？|ทำไมต้องใส่คำบรรยาย|Kwa nini uongeze manukuu?
+To hide mistakes|실수를 숨기려고|まちがいをかくすため|为了掩盖错误|เพื่อซ่อนข้อผิดพลาด|Kuficha makosa
+To fill space|빈 곳을 채우려고|すき間をうめるため|为了填满空间|เพื่อเติมที่ว่าง|Kujaza nafasi
+Many people watch with no sound|많은 사람이 소리 없이 봐서|音を出さずに見る人が多いから|很多人看视频不开声音|หลายคนดูโดยไม่เปิดเสียง|Watu wengi hutazama bila sauti
+The last cut|마지막 컷|最後のカット|最后一个剪切点|จุดตัดสุดท้าย|Mkato wa mwisho
+A kind of music|음악의 한 종류|音楽の種類|一种音乐|เพลงประเภทหนึ่ง|Aina ya muziki
+My cuts are smooth and every clip has a job.|컷이 자연스럽고 모든 클립에 역할이 있어요.|カットがなめらかで、どのクリップにも役わりがあります。|我的剪切很流畅，每个片段都有作用。|การตัดของฉันลื่นไหล และทุกคลิปมีหน้าที่|Mikato yangu ni laini na kila klipu ina kazi.
+My sound is clear, with titles and captions.|소리가 분명하고 제목과 자막이 있어요.|音がはっきりしていて、タイトルと字幕があります。|我的声音清晰，有标题和字幕。|เสียงของฉันชัดเจน มีไตเติลและคำบรรยาย|Sauti yangu ni wazi, ikiwa na vichwa na manukuu.
+A take is…|테이크는…|テイクとは…|镜次是……|เทกคือ…|Teki ni…
+One try at filming a moment|한 순간을 한 번 찍어 본 것|ある場面を1回とったもの|对一个时刻的一次拍摄|การถ่ายช่วงเวลาหนึ่ง หนึ่งครั้ง|Jaribio moja la kurekodi tukio
+video|영상|動画|视频|วิดีโอ|video

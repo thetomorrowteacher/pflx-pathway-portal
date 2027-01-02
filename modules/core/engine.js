@@ -191,9 +191,9 @@ const ALL=[
 
 {id:'define',u:1,t:'Define the problem',get say(){return 'Define the problem. Finish the sentence. What '+(isMe()?'do you':'does your client')+' need, and why?'},
  html(){return `${kick('crosshair','Define')}<h2>${isMe()?'What do you need?':'What do they need?'}</h2><p class="lead">Finish the sentence about ${esc(who())}.</p>${task('Fill in all 3 boxes',done('define'))}
- ${fieldsPage('define',[{k:'need',l:esc(kit())+'…',ph:self?C.need[0]:'people to listen'},{k:'why',l:'because…',ph:self?C.need[1]:'nobody sees the problem yet'},{k:'feel',l:`My ${C.noun} will make people feel…`,ph:'hopeful',pick:isS()?['Hopeful','Brave','Curious','Proud']:null}])}
+ ${fieldsPage('define',[{k:'need',l:esc(needs())+'…',ph:self?C.need[0]:'people to listen'},{k:'why',l:'because…',ph:self?C.need[1]:'nobody sees the problem yet'},{k:'feel',l:`My ${C.noun} will make people feel…`,ph:'hopeful',pick:isS()?['Hopeful','Brave','Curious','Proud']:null}])}
  <div class="card" style="margin-top:18px;border-color:var(--yel)"><span class="mut">Your problem sentence</span><p class="big" id="pvw" style="margin:4px 0 0"></p></div>`},
- mount(el){const w=()=>el.querySelector('#pvw').textContent=`${kit()} ${D('need')||'…'} because ${D('why')||'…'}`;mountFields(el,'define',['need','why','feel'],w)}},
+ mount(el){const w=()=>el.querySelector('#pvw').textContent=`${needs()} ${D('need')||'…'} because ${D('why')||'…'}`;mountFields(el,'define',['need','why','feel'],w)}},
 
 ...(VIDS.v1?[{id:'v1',u:1,t:'Video: '+VIDS.v1.short,say:'Watch the video. It stops and asks you a question. Answer it to keep watching.',html(){return videoPage('v1',VIDS.v1,'Learn')},mount(el){mountVideoPage(el,'v1')}}]:[]),
 
@@ -258,7 +258,7 @@ const ALL=[
  html(){return `${kick('sprout','Helm · Daily Growth Log')}<h2>Before you build</h2><p class="lead">Growth Log, entry 1. Where are you now?</p>${task('Fill in both boxes',done('log1'))}${logStart(0)}`},
  mount(el){mountLogStart(el,0,()=>finishLive('log1'))}},
 
-...(()=>{const pg=(x,id,k,o)=>({...o,id,u:2,t:(OWN&&k==='Nexus'?'Build':k)+': '+plain(x[1]),
+...(()=>{const pg=(x,id,k,o)=>({...o,id,u:2,get t(){return (OWN&&k==='Nexus'?'Build':k)+': '+plain(fill(x[1]))},
  get say(){return plain(fill(x[1]))+'. '+plain(fill(x[2]))+' '+x[3].map((s,j)=>'Step '+(j+1)+'. '+plain(fill(s))).join(' ')},
  html(){return `${kick(k==='Nexus'?'box':'trending-up',(OWN?ownN(OWN[x[5]||0]):'Nexus Studio')+(k==='Nexus'?'':' · Level up'))}<h2>${fill(x[1])}</h2><p class="lead">${fill(x[2])}</p>${task('Do each step. Then tick it.',done(id))}
  <div class="nxg"><div>${ticks(id,x[3].map(fill))}<p style="margin:16px 0 0">${OWN?ownBtn(OWN[x[5]||0]):nexBtn()}</p>${OWN?ownHelp(x):''}</div>
@@ -417,7 +417,7 @@ function mountSpark(el){const need=L().sp,draw=()=>{clearInterval(slT);const sp=
    const still=matchMedia('(prefers-reduced-motion:reduce)').matches;el.querySelector('#wh').style.transform=`rotate(${1440-(k+.5)*360/7}deg)`;setTimeout(()=>race(k),still?50:2600)}};
  const race=k=>{const t=TECH[k];let left=180;if(!el.isConnected)return;
   el.innerHTML=`<div class="card pop tq" style="--tc:${t[1]}"><div class="qtop"><span class="big">${t[0]}</span><span class="qsec" id="slc">3:00</span></div><p style="margin:4px 0 10px">${t[2]}</p><ol class="ol">${t[3].map(s=>`<li>${s}</li>`).join('')}</ol>
-  <p class="mut" style="margin:0 0 8px">Your problem: ${esc(kit())} ${v('need')||'…'}</p><p style="margin:0"><button class="btn pri" id="slg">${I('play')}Start 3 minutes</button></p>
+  <p class="mut" style="margin:0 0 8px">Your problem: ${esc(needs())} ${v('need')||'…'}</p><p style="margin:0"><button class="btn pri" id="slg">${I('play')}Start 3 minutes</button></p>
   <label class="l" for="sli">My ideas. One idea on each line.</label><textarea id="sli" rows="5" maxlength="1200"></textarea>
   <p style="margin:12px 0 0"><button class="btn pri" id="sls" disabled>${I('check')}Save my ideas</button> <span class="mut" id="sln">0 of 3 ideas</span></p></div>`;
   const ta=el.querySelector('#sli'),lines=()=>ta.value.split('\n').map(x=>x.trim()).filter(x=>x.length>2),c=el.querySelector('#slc');

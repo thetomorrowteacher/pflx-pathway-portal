@@ -296,5 +296,12 @@ window.COURSE={
  "crit": [
   "My cuts are smooth and every clip has a job.",
   "My sound is clear, with titles and captions."
+ ],
+ "i18n": [
+  "ko",
+  "ja",
+  "zh",
+  "th",
+  "sw"
  ]
 };
