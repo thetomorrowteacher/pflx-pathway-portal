@@ -455,5 +455,51 @@ window.COURSE={
   "Clean your place. Put every tool back. Wash your hands.",
   "Saw both sides. An adult helps you take out the middle.",
   "Give the file to your host. An adult runs the laser cutter."
+ ],
+ "kit": [
+  [
+   "user-check",
+   "An adult in the room",
+   "An adult shows each tool and stays in the shop.",
+   "Wait for your host. Do the plan and the drawing first."
+  ],
+  [
+   "glasses",
+   "Safety glasses",
+   "They protect your eyes the whole time.",
+   "Stop here. Do not start without them. Ask your host for a pair."
+  ],
+  [
+   "axe",
+   "Wood",
+   "Soft wood like pine, about 18 mm thick. Old wood is good too, with no nails and no paint.",
+   "Use thick cardboard in 5 glued layers. Ask your host if this is OK for your stand."
+  ],
+  [
+   "wrench",
+   "Hand saw, clamps and a square",
+   "You cut, hold and measure.",
+   "Share the tools. Or ask an adult to cut the parts that you marked."
+  ],
+  [
+   "layers",
+   "Sandpaper, wood glue and oil",
+   "Sandpaper 80, 120 and 220.",
+   "Use 2 kinds of sandpaper: rough, then fine."
+  ],
+  [
+   "shield",
+   "Dust mask",
+   "For sanding.",
+   "Sand outside, and ask your host."
+  ],
+  [
+   "zap",
+   "Laser cutter",
+   "It can burn your picture into the wood. You make an SVG cut file. An adult runs the machine.",
+   "Draw it by hand with a pen or with paint.",
+   1,
+   "pro"
+  ]
  ]
 };

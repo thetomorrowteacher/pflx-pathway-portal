@@ -434,5 +434,26 @@ window.COURSE={
  },
  "safe": [
   "Add the battery pack."
+ ],
+ "kit": [
+  "micro",
+  [
+   "battery",
+   "Battery pack with 2 AAA batteries",
+   "Now you can wear it.",
+   "Ask your host. Share one with a team."
+  ],
+  [
+   "cable",
+   "USB data cable",
+   "It sends your code. Some cables only charge.",
+   "Try another cable. Ask your host for one that sends data."
+  ],
+  [
+   "shirt",
+   "Soft cloth or an old sock",
+   "It holds the micro:bit on the body.",
+   "Use an elastic band and felt."
+  ]
  ]
 };

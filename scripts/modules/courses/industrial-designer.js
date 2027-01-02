@@ -3,6 +3,7 @@
 // film:1 = the student films the real object, not the screen. The first step of a workshop course is always Safety: every level sees it.
 // Ideas and sources for hosts: docs/INDUSTRIAL_DESIGNER_COURSES.md
 const PRG=require('../programs.js');
+const KIT=require('../id-kits.js'); /* the "What you need" list of each course */
 const NX=1; /* in workshop courses, Nexus Studio is program 1 */
 module.exports={pw:'Industrial Designer',m:[
 
@@ -623,7 +624,7 @@ module.exports={pw:'Industrial Designer',m:[
   [['tabs','page'],'Show the 5 letters','Explain it in 1 picture.',['Open <b>Design</b>. Put a photo of your product in the center.','Draw 5 lines. Write what S, T, E, A and M do.','Print it. Put it next to your product.'],0,NX]],
  upq:[['You want to use it with 1 hand. You…',['Put Earth next to each button','Hold your breath','Use a longer cable']]],
  vid:'design',apps:['makeyhelp','scratch','tinkercad'],test:'Say nothing. Can they find all the places to touch? Ask: what did you learn?',crit:['My product answers each time I touch it.','I can show the job of each letter: S, T, E, A and M.'],
- must:{build:'1 real product that answers to touch in {n} places, with 1 part printed in 3D.',
+ must:{build:'1 real product that answers to touch in {n} places, with 1 part that you designed in 3D.',
   files:[['video','Pitch video, 30 to 90 seconds: touch every place and explain S, T, E, A and M'],['file','Scratch project file'],['file','3D file of your part'],['sheet','Test table: each place 10 times, before and after a fix']],
   pass:['All {n} places work in the video.','Each place works 8 of 10 times (Pro: 9 of 10).','You say the job of each of the 5 letters.','Your 3D part is on the product and does a job.'],
   not:'It works only with the keyboard, or 1 of the 5 letters is missing.'},
@@ -663,4 +664,4 @@ module.exports={pw:'Industrial Designer',m:[
   pass:['It holds {n} kg of books for 1 minute (Pro: 5 minutes).','It uses slots. No glue and no tape.','It goes flat again.','It fits the client or the place that you measured.'],
   not:'You have only the small model, or there is no weight test.'},
  safe:['Clear a big place on the floor. Put the cutting mat under the cardboard.','An adult makes the long cuts with the sharp knife. Keep your hands and knees away.','Nobody sits or stands on the furniture. We test it with books.','Cut the short lines with scissors. An adult cuts the long lines.','Weigh your books. Put them on 1 kg at a time. Keep your feet away.']}
-]};
+].map(c=>({...c,kit:KIT[c.id]}))};

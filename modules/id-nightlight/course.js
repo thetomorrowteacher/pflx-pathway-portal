@@ -455,5 +455,56 @@ window.COURSE={
   "Ask an adult to check your place. Wait for “yes”.",
   "Take out the batteries. Solder the small parts first and the wires last.",
   "Test it. Then turn off the iron and wash your hands."
+ ],
+ "kit": [
+  [
+   "user-check",
+   "An adult in the room",
+   "You solder in this course. An adult stays at the table.",
+   "Wait for your host. Do the plan and the drawing first."
+  ],
+  [
+   "glasses",
+   "Safety glasses",
+   "They protect your eyes the whole time.",
+   "Stop here. Do not start without them. Ask your host for a pair."
+  ],
+  [
+   "flame",
+   "Solder iron, stand and fan",
+   "You join the real circuit with heat.",
+   "Build it on a breadboard, put it in a strong case, and solder it later. Ask your host first."
+  ],
+  [
+   "sun",
+   "Light sensor, transistor and resistors",
+   "1 LDR, 1 NPN transistor (2N2222 or 2N3904), resistors of 10,000 and 220 ohms.",
+   "Ask your host. Finish the circuit on the screen while you wait."
+  ],
+  [
+   "lightbulb",
+   "White LED and 3 AA batteries in a holder",
+   "The lamp and its power.",
+   "Use a red or green LED. Ask your host for the right resistor."
+  ],
+  [
+   "grid-3x3",
+   "Breadboard, solder board and wire",
+   "First test, then solder.",
+   "Borrow a breadboard. You need it for 1 class."
+  ],
+  [
+   "box",
+   "Paper, a bottle or a cup for the shade",
+   "It makes the light soft.",
+   "Use white paper in 2 layers."
+  ],
+  [
+   "printer",
+   "3D printer",
+   "It can make the case or the shade. You make an STL file. An adult runs the machine.",
+   "Make it from paper, cardboard or an old bottle.",
+   1
+  ]
  ]
 };

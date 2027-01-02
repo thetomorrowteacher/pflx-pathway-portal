@@ -453,5 +453,43 @@ window.COURSE={
   "Brush up the metal dust. Put every tool back. Wash your hands.",
   "Push the bar around the pipe with your hands. Wear gloves.",
   "An adult makes the hole with the drill press. Stand back."
+ ],
+ "kit": [
+  [
+   "user-check",
+   "An adult in the room",
+   "An adult shows each tool and stays in the shop.",
+   "Wait for your host. Do the plan and the drawing first."
+  ],
+  [
+   "glasses",
+   "Safety glasses",
+   "They protect your eyes the whole time.",
+   "Stop here. Do not start without them. Ask your host for a pair."
+  ],
+  [
+   "wrench",
+   "Flat aluminum bar",
+   "About 20 mm wide and 2 or 3 mm thick. 30 cm is enough.",
+   "Use thick wire or an old metal hanger. Test it with less weight."
+  ],
+  [
+   "axe",
+   "Vise, hacksaw, files and a soft hammer",
+   "You saw, file and bend cold metal.",
+   "Share the vise. No vise at school? Do “Wood Shop: Build a Stand”."
+  ],
+  [
+   "scale",
+   "Bags of books and a scale",
+   "They test your hook.",
+   "Use bottles of water. 1 liter is 1 kg."
+  ],
+  [
+   "shield",
+   "Work gloves and sandpaper",
+   "Gloves for sharp edges. Never use gloves near a machine that turns.",
+   "File each edge until it is smooth. Then touch it."
+  ]
  ]
 };

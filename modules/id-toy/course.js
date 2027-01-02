@@ -447,5 +447,34 @@ window.COURSE={
   "Make every corner round. Pull on each part. Nothing may come off.",
   "Put each part in the paper roll tube. Does it fit? Then it is too small.",
   "Ask an adult to check it. Wait for “yes”."
+ ],
+ "kit": [
+  "hand",
+  [
+   "user",
+   "A younger child and their parent’s “yes”",
+   "They test your toy.",
+   "Test it with a small brother, a cousin, or ask a teacher of young students to watch."
+  ],
+  [
+   "box",
+   "Wood, cloth or thick cardboard",
+   "Your toy must be strong. No small parts.",
+   "Use 3 glued layers of cardboard."
+  ],
+  [
+   "printer",
+   "3D printer",
+   "It can make a part of your toy. You make an STL file. An adult runs the machine.",
+   "Make it by hand in card, wood or cloth. Keep every part bigger than a toilet paper tube.",
+   1
+  ],
+  [
+   "zap",
+   "Laser cutter",
+   "It cuts clean shapes for puzzles and toys. You make an SVG cut file. An adult runs the machine.",
+   "Cut with scissors or a small saw, then sand.",
+   1
+  ]
  ]
 };

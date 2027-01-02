@@ -440,7 +440,7 @@ window.COURSE={
   "I can show the job of each letter: S, T, E, A and M."
  ],
  "must": {
-  "build": "1 real product that answers to touch in {n} places, with 1 part printed in 3D.",
+  "build": "1 real product that answers to touch in {n} places, with 1 part that you designed in 3D.",
   "files": [
    [
     "video",
@@ -471,5 +471,27 @@ window.COURSE={
   "Plug the Makey Makey only into the computer. Never into a wall plug.",
   "Write a table: yes or no. Keep water away from the computer.",
   "Cut your base. Measure where each button goes. Cut away from your fingers."
+ ],
+ "kit": [
+  "hand",
+  [
+   "cable",
+   "Makey Makey with its wires",
+   "It turns foil into a button.",
+   "Use a micro:bit, LEGO, VEX or Snap Circuits. Ask your host. Share a school kit with a team, and take turns."
+  ],
+  [
+   "square",
+   "Foil and paper clips",
+   "They carry electricity.",
+   "Use coins or pencil lead. Test them first."
+  ],
+  [
+   "printer",
+   "3D printer",
+   "You design 1 part that has a job. You make an STL file. An adult runs the machine.",
+   "Send the STL file to a school or a maker space. Or build the same part by hand in card or wood.",
+   0
+  ]
  ]
 };

@@ -433,5 +433,36 @@ window.COURSE={
   "Hot glue and sharp knives are for an adult.",
   "Cut off the top and the bottom. Keep the 4 sides.",
   "Draw an egg shape on thick cardboard. Cut it out."
+ ],
+ "kit": [
+  "hand",
+  [
+   "box",
+   "A strong small box",
+   "About 15 cm wide. It is the body of your machine.",
+   "Cut down a bigger box. Use a shoe box."
+  ],
+  [
+   "minus",
+   "2 wood sticks and 2 straws",
+   "The sticks turn inside the straws.",
+   "Roll paper very tight. Use a pencil as a stick."
+  ],
+  [
+   "printer",
+   "3D printer",
+   "It can make a cam or a gear. You make an STL file. An adult runs the machine.",
+   "Draw the cam with a cup or a compass. Glue 2 layers of cardboard and cut with care.",
+   1,
+   "pro"
+  ],
+  [
+   "zap",
+   "Laser cutter",
+   "It cuts round gears and cams. You make an SVG cut file. An adult runs the machine.",
+   "Cut them by hand from thick cardboard. Sand the edge.",
+   1,
+   "pro"
+  ]
  ]
 };

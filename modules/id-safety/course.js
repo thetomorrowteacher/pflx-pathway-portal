@@ -419,5 +419,26 @@ window.COURSE={
   "Ask an adult to check you. Wait for “yes”.",
   "Ask your host before you film. Power tools are off and not plugged in.",
   "Show what to do after a small cut or a spill."
+ ],
+ "kit": [
+  "phones",
+  [
+   "glasses",
+   "Safety glasses",
+   "They protect your eyes the whole time.",
+   "Stop here. Do not start without them. Ask your host for a pair."
+  ],
+  [
+   "map",
+   "A real makerspace or workshop",
+   "You learn its zones and tools.",
+   "Use your art room, science room or kitchen. Every one has dangers and rules."
+  ],
+  [
+   "user-check",
+   "An adult in the room",
+   "Your host shows the yellow and red tools.",
+   "Wait for your host. Do the plan and the drawing first."
+  ]
  ]
 };

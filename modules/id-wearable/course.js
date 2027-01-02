@@ -439,5 +439,37 @@ window.COURSE={
   "Put in the battery. The + side looks up.",
   "Turn it on. No light? Take out the battery. Look for a loose stitch or a short circuit.",
   "Count your needles. Show your host the battery."
+ ],
+ "kit": [
+  [
+   "lightbulb",
+   "LEDs that you can sew",
+   "Get 1 more than you need.",
+   "Use normal LEDs. Bend the legs into small circles. Ask your host for the resistor."
+  ],
+  [
+   "battery",
+   "Coin battery in a holder that you sew",
+   "Keep coin batteries away from small children.",
+   "Ask your host. Never put a coin battery on skin."
+  ],
+  [
+   "link-2",
+   "Conductive thread and a needle",
+   "Thread with metal. It carries electricity.",
+   "Use thin wire or copper tape on felt."
+  ],
+  [
+   "shirt",
+   "Felt or old clothes",
+   "Your circuit lives here.",
+   "Use thick paper for the first try. Then find cloth."
+  ],
+  [
+   "scissors",
+   "Scissors and glue",
+   "For shapes and for knots.",
+   "Share with a team."
+  ]
  ]
 };

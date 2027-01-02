@@ -424,5 +424,25 @@ window.COURSE={
    "You can show the code for each move."
   ],
   "not": "Each move is in a different video, or the box never moves."
- }
+ },
+ "kit": [
+  [
+   "blocks",
+   "LEGO SPIKE or EV3 kit",
+   "Hub, 3 motors, distance sensor, color sensor and bricks.",
+   "Ask your host. Share a school kit with a team, and take turns. You have the new LEGO AI kit? Do “LEGO AI: Move It with Your Body”."
+  ],
+  [
+   "square",
+   "Clear floor",
+   "About 2 meters by 2 meters, with tape for the lines.",
+   "Use a big table with a wall of books around it, or a hall."
+  ],
+  [
+   "minus",
+   "Black tape",
+   "The robot can follow this line.",
+   "Use a thick black marker on white paper."
+  ]
+ ]
 };

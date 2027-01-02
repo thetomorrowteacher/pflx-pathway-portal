@@ -449,5 +449,32 @@ window.COURSE={
   "Cut on the line. Keep every small piece. You may need it.",
   "Take out each pin as you go.",
   "Count your pins and needles again. Is the number the same?"
+ ],
+ "kit": [
+  [
+   "shirt",
+   "Old clean clothes",
+   "You give them a second life.",
+   "Ask your host for the clothes box. You don’t have to say why."
+  ],
+  [
+   "scissors",
+   "Fabric scissors, pins and chalk",
+   "For clean cuts.",
+   "Share the scissors. Use soap in place of chalk."
+  ],
+  [
+   "link-2",
+   "Needle and thread",
+   "2 stitches do almost everything.",
+   "Use safety pins, knots or fabric glue."
+  ],
+  [
+   "zap",
+   "Sewing machine",
+   "It is fast for long lines.",
+   "Sew by hand. Small stitches are strong.",
+   1
+  ]
  ]
 };

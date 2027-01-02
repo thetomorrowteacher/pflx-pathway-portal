@@ -441,5 +441,43 @@ window.COURSE={
   "Never eat or taste in the lab. Wait for “yes”.",
   "An adult heats it slowly. Stir until it bubbles and gets clear.",
   "An adult pours it in the mold. Make it thin. Write the name."
+ ],
+ "kit": [
+  [
+   "user-check",
+   "An adult in the room",
+   "The pot is hot. An adult holds it and pours.",
+   "Wait for your host. Do the plan and the drawing first."
+  ],
+  [
+   "glasses",
+   "Safety glasses",
+   "They protect your eyes the whole time.",
+   "Stop here. Do not start without them. Ask your host for a pair."
+  ],
+  [
+   "leaf",
+   "Agar powder and vegetable glycerin",
+   "They make the bioplastic. Food shops have agar.",
+   "Use gelatin, if your team is OK with an animal product. Or test the materials that you collected."
+  ],
+  [
+   "flame",
+   "Hot plate, old pot and scale",
+   "You cook the mix. Nobody eats from this pot again.",
+   "No hot plate? Collect and test 6 materials. Design your product with the best one."
+  ],
+  [
+   "square",
+   "Flat molds and baking paper",
+   "Your sheets dry here for 3 to 7 days.",
+   "Use flat plates or lids."
+  ],
+  [
+   "package",
+   "Things to compare",
+   "A plastic bag, paper, cotton, cork, felt, cardboard.",
+   "Use 4 things that you find at school."
+  ]
  ]
 };

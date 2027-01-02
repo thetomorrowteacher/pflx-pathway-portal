@@ -456,5 +456,49 @@ window.COURSE={
   "Put in the batteries. Turn on the switch.",
   "Hide the board and the battery at the back. No bare wires should touch.",
   "Turn off the iron. Wash your hands. Clean your place."
+ ],
+ "kit": [
+  [
+   "user-check",
+   "An adult in the room",
+   "Soldering is hot. An adult stays at the table.",
+   "Wait for your host. Do the plan and the drawing first."
+  ],
+  [
+   "glasses",
+   "Safety glasses",
+   "They protect your eyes the whole time.",
+   "Stop here. Do not start without them. Ask your host for a pair."
+  ],
+  [
+   "flame",
+   "Solder iron, stand and fan",
+   "The iron is about 350 °C. The fan pulls the smoke away.",
+   "Ask your host for the solder table. No table at school? Do “Snap Circuits” or “Clothes That Glow”."
+  ],
+  [
+   "lightbulb",
+   "LEDs and resistors",
+   "1 red LED and 1 resistor of 100 ohms for each light. Take 2 more of each.",
+   "Ask your host. Do not solder an LED with no resistor."
+  ],
+  [
+   "battery",
+   "2 AAA batteries in a holder with a switch",
+   "They give the power.",
+   "Use 2 AA batteries in a holder. Never use a wall plug."
+  ],
+  [
+   "circuit-board",
+   "Small solder board and wire",
+   "Your lights stand on it. Use solder with no lead.",
+   "Ask your host for a practice board."
+  ],
+  [
+   "box",
+   "Card or wood for the sign",
+   "People see this part first.",
+   "Use an old food box and paint it."
+  ]
  ]
 };

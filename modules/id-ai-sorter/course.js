@@ -450,5 +450,28 @@ window.COURSE={
  },
  "safe": [
   "Keep faces out of the camera."
+ ],
+ "kit": [
+  "camera",
+  "hand",
+  [
+   "recycle",
+   "Clean trash",
+   "About 10 things for each group: bottles, cans, paper. No glass, no sharp edges.",
+   "Ask at home or in the school kitchen. Wash your hands after."
+  ],
+  [
+   "box",
+   "2 to 5 boxes",
+   "1 for each group of trash.",
+   "Use paper bags."
+  ],
+  [
+   "bot",
+   "A robot for the lid",
+   "It can open the right box by itself.",
+   "A person opens the lid. Your station is still complete.",
+   1
+  ]
  ]
 };

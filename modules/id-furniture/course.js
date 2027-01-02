@@ -440,5 +440,38 @@ window.COURSE={
   "Nobody sits or stands on the furniture. We test it with books.",
   "Cut the short lines with scissors. An adult cuts the long lines.",
   "Weigh your books. Put them on 1 kg at a time. Keep your feet away."
+ ],
+ "kit": [
+  [
+   "user-check",
+   "An adult in the room",
+   "An adult makes the long cuts.",
+   "Wait for your host. Do the plan and the drawing first."
+  ],
+  [
+   "layers",
+   "2 or 3 big sheets of strong cardboard",
+   "With 2 layers, from boxes of fridges, bikes or TVs.",
+   "Glue smaller sheets together. Turn the tubes the other way in each layer."
+  ],
+  [
+   "ruler",
+   "Long ruler, marker, cutting mat",
+   "For straight cuts.",
+   "Use a straight piece of wood. Cut on old cardboard."
+  ],
+  [
+   "scale",
+   "Books and a scale",
+   "You test 5, 10 or 20 kg.",
+   "Use bottles of water. 1 liter is 1 kg."
+  ],
+  [
+   "zap",
+   "Laser cutter",
+   "It cuts all the slots just right. You make an SVG cut file. An adult runs the machine.",
+   "An adult cuts with a sharp knife and a metal ruler. Test 1 slot first.",
+   1
+  ]
  ]
 };

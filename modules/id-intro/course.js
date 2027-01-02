@@ -410,5 +410,14 @@ window.COURSE={
  "safe": [
   "Cut away from your fingers. Never shoot a rubber band.",
   "Pick an old pen or a broken toy. No plugs and no batteries."
+ ],
+ "kit": [
+  "hand",
+  [
+   "package",
+   "Maker kit",
+   "2 cards, 3 rubber bands, 3 paper straws, 6 paper clips and 1 marble.",
+   "Use things from home that are the same size. No marble? Use a small ball of foil."
+  ]
  ]
 };

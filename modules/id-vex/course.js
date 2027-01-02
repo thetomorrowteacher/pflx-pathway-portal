@@ -410,5 +410,32 @@ window.COURSE={
  },
  "safe": [
   "Put your hand in front. Does it stop?"
+ ],
+ "kit": [
+  [
+   "bot",
+   "VEX IQ robot kit",
+   "Brain, 2 to 4 Smart Motors, Distance Sensor and a full Battery.",
+   "Ask your host. Share a school kit with a team, and take turns. No kit at school? Do “Moving Machines” or “Snap Circuits”."
+  ],
+  [
+   "cable",
+   "USB data cable",
+   "It sends your code. Some cables only charge.",
+   "Try another cable. Ask your host for one that sends data."
+  ],
+  [
+   "square",
+   "Clear floor",
+   "About 2 meters by 2 meters, with tape for the lines.",
+   "Use a big table with a wall of books around it, or a hall."
+  ],
+  [
+   "package",
+   "A few boxes",
+   "They are walls and stops for your robot.",
+   "Use books or bottles.",
+   1
+  ]
  ]
 };

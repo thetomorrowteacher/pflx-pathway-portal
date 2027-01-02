@@ -407,5 +407,25 @@ window.COURSE={
    "You name 1 time its eyes were wrong, and how you fixed it."
   ],
   "not": "A person moved the robot or a barrel during the run."
- }
+ },
+ "kit": [
+  [
+   "bot",
+   "VEX AIM robot",
+   "It has the camera and the magnet.",
+   "Ask your host. Share a school kit with a team, and take turns. No robot? Do “AI Recycling Sorter”. It needs only a camera."
+  ],
+  [
+   "package",
+   "Barrels and AprilTags",
+   "They come with the robot. You need up to 4 barrels and 2 tags.",
+   "Borrow barrels from another team. Ask your host to print the tags."
+  ],
+  [
+   "square",
+   "Clear floor",
+   "About 2 meters by 2 meters, with tape for the lines.",
+   "Use a big table with a wall of books around it, or a hall."
+  ]
+ ]
 };

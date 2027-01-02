@@ -356,5 +356,35 @@ window.COURSE={
  },
  "safe": [
   "Cut one simple motif from foam or a potato. An adult helps with the knife."
+ ],
+ "kit": [
+  "scan",
+  [
+   "printer",
+   "Paper printer",
+   "You see your pattern in real size.",
+   "Draw 4 tiles by hand on paper and put them together."
+  ],
+  [
+   "shirt",
+   "A real thing to put it on",
+   "A bag, a shirt, shoes or a notebook.",
+   "Put it on a picture of the thing in Nexus Studio. Then make a paper sample."
+  ],
+  [
+   "palette",
+   "Iron-on paper or fabric paint",
+   "It puts your pattern on cloth. An adult uses the iron.",
+   "Glue a paper print on a notebook or a box.",
+   1
+  ],
+  [
+   "zap",
+   "Laser cutter",
+   "It can cut a stamp or a stencil of your pattern. You make an SVG cut file. An adult runs the machine.",
+   "Cut a stencil from thin card, or a stamp from a potato or foam.",
+   1,
+   "pro"
+  ]
  ]
 };
