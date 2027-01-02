@@ -187,3 +187,11 @@ h2+.task{margin-top:18px}
 .mem button{overflow-wrap:anywhere}
 .scn{position:relative;height:clamp(210px,42vh,480px);border:2px solid var(--line);border-radius:14px;overflow:hidden;background:#101a36}.scn img,.scn canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .scnc{margin:12px 0 14px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between}.scnc>div{flex:1 1 240px}.scnc p{margin:4px 0 0}.chip.now{border-color:var(--yel);box-shadow:0 0 0 2px var(--yel)}
+
+/* modules that wear their own slide deck */
+body.deck{background-image:linear-gradient(180deg,rgba(4,10,24,.12),rgba(4,10,24,.42)),var(--pagebg)}
+.deck main{background:rgba(5,8,24,.84)}
+.dkt{display:block;width:auto;height:auto;max-width:min(100%,600px);max-height:clamp(120px,26vh,230px);margin:6px auto 0;filter:drop-shadow(0 4px 10px rgba(0,0,0,.7))}
+.deck .dkr{display:flex;align-items:center;justify-content:center;gap:clamp(16px,4vw,36px);margin-bottom:10px}
+.dkd{width:clamp(110px,16vw,150px);height:auto}
+.dks .dkt{max-width:min(70%,300px);max-height:96px;margin-bottom:18px}

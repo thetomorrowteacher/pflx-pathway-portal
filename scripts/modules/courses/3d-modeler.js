@@ -152,3 +152,5 @@ module.exports={pw:'3D Modeler',m:[
  pro:['{n} or more zones that people can walk to.','One icon you can see from every zone.','3 attractions. One of them moves.','Shade, seats, signs and exits.'],
  vid:'model',apps:['blender','sketchup','tinkercad'],test:'Let them walk around for 2 minutes. Then ask: where do you want to go back?',crit:['My place has clear zones, paths and one big icon.','People can walk it, rest and stay safe.']}
 ]};
+/* title art, department logo and background from the original Google Slides decks */
+module.exports.m.forEach(c=>{c.deck={title:'dk-'+c.id,dept:'dk-3d-dept',deptName:'The Third Dimension',bg:'dk-3d-grid'}});

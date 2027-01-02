@@ -247,5 +247,11 @@ window.COURSE={
  "crit": [
   "My home shows how it gets power, water and food.",
   "My design fits a real place and its weather."
- ]
+ ],
+ "deck": {
+  "title": "dk-3d-earthship",
+  "dept": "dk-3d-dept",
+  "deptName": "The Third Dimension",
+  "bg": "dk-3d-grid"
+ }
 };

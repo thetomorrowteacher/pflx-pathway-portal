@@ -226,5 +226,11 @@ window.COURSE={
  "crit": [
   "My maze has a clear start, dead ends and a goal.",
   "Something in my maze moves or reacts."
- ]
+ ],
+ "deck": {
+  "title": "dk-3d-mazes",
+  "dept": "dk-3d-dept",
+  "deptName": "The Third Dimension",
+  "bg": "dk-3d-grid"
+ }
 };
