@@ -419,5 +419,35 @@ window.COURSE={
  "crit": [
   "My old clothes have a new and clear design.",
   "It is strong, and a person can wear it and move."
+ ],
+ "must": {
+  "build": "1 finished piece made from old clothes, with {n} clear changes.",
+  "files": [
+   [
+    "photo",
+    "Photo before and photo after"
+   ],
+   [
+    "photo",
+    "Close photo of a seam"
+   ],
+   [
+    "video",
+    "Video of the piece moving, on a person, a stand or a hanger"
+   ]
+  ],
+  "pass": [
+   "You can point to {n} changes.",
+   "The seams stay closed when you pull softly.",
+   "It tells the client’s story."
+  ],
+  "not": "It is only a drawing, or pins still hold it."
+ },
+ "safe": [
+  "Count your pins and needles. Write the number.",
+  "Carry scissors closed. Never put pins in your mouth.",
+  "Cut on the line. Keep every small piece. You may need it.",
+  "Take out each pin as you go.",
+  "Count your pins and needles again. Is the number the same?"
  ]
 };

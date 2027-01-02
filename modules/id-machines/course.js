@@ -404,5 +404,34 @@ window.COURSE={
  "crit": [
   "My machine moves well when I turn the handle.",
   "I can explain how each part moves the next part."
+ ],
+ "must": {
+  "build": "1 tiny world in a box. One handle moves {n} things.",
+  "files": [
+   [
+    "video",
+    "Video from the front and from the back, 10 turns each"
+   ],
+   [
+    "photo",
+    "Photo of the cams inside"
+   ],
+   [
+    "image",
+    "Plan with sizes"
+   ]
+  ],
+  "pass": [
+   "{n} things move when the handle turns.",
+   "It turns 10 times and nothing falls (Pro: 50).",
+   "You explain which part moves which part."
+  ],
+  "not": "Fingers move the scene, not the handle."
+ },
+ "safe": [
+  "Put your cutting mat on the table. Cut away from your fingers.",
+  "Hot glue and sharp knives are for an adult.",
+  "Cut off the top and the bottom. Keep the 4 sides.",
+  "Draw an egg shape on thick cardboard. Cut it out."
  ]
 };

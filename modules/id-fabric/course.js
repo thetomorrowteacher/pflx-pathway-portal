@@ -330,5 +330,31 @@ window.COURSE={
  "crit": [
   "My pattern repeats with no lines or holes.",
   "My pattern has a meaning, and I can explain it."
+ ],
+ "must": {
+  "build": "1 pattern that repeats, with {n} drawings, shown on a product.",
+  "files": [
+   [
+    "image",
+    "The pattern square (PNG)"
+   ],
+   [
+    "image",
+    "The pattern repeated 3 by 3"
+   ],
+   [
+    "image",
+    "Picture of it on a product"
+   ]
+  ],
+  "pass": [
+   "No lines or holes where the squares meet.",
+   "All {n} drawings are your own.",
+   "The size of the pattern fits the product."
+  ],
+  "not": "It is one picture that does not repeat."
+ },
+ "safe": [
+  "Cut one simple motif from foam or a potato. An adult helps with the knife."
  ]
 };

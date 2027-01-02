@@ -406,5 +406,38 @@ window.COURSE={
  "crit": [
   "My lights turn on and stay on when I move it.",
   "Plus and minus never touch, and I can show it on my map."
+ ],
+ "must": {
+  "build": "1 thing to wear with {n} sewn lights.",
+  "files": [
+   [
+    "video",
+    "Video: turn it on, then move for 10 seconds"
+   ],
+   [
+    "photo",
+    "Photo of the back, with the thread lines"
+   ],
+   [
+    "image",
+    "Circuit map with plus and minus"
+   ]
+  ],
+  "pass": [
+   "All {n} lights stay on when it moves.",
+   "Plus and minus threads never touch.",
+   "The battery comes out.",
+   "An adult signed the safety check."
+  ],
+  "not": "The circuit is not sewn on cloth."
+ },
+ "safe": [
+  "Get 1 battery from your host. You must give it back or show it in its holder.",
+  "Never put a battery in your mouth. Keep it away from small children.",
+  "Count your needles and pins. Write the number.",
+  "Look at the back. Does any thread touch the other line?",
+  "Put in the battery. The + side looks up.",
+  "Turn it on. No light? Take out the battery. Look for a loose stitch or a short circuit.",
+  "Count your needles. Show your host the battery."
  ]
 };

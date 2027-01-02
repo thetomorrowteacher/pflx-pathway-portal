@@ -404,5 +404,35 @@ window.COURSE={
  "crit": [
   "My AI knows each move, for me and for another person.",
   "My band is easy to wear and helps my client."
+ ],
+ "must": {
+  "build": "1 micro:bit in a soft band. It knows {n} moves.",
+  "files": [
+   [
+    "file",
+    "CreateAI file"
+   ],
+   [
+    "file",
+    "MakeCode file"
+   ],
+   [
+    "video",
+    "Video of all {n} moves and the help it gives"
+   ],
+   [
+    "sheet",
+    "Test table: each move 5 times"
+   ]
+  ],
+  "pass": [
+   "It knows each move in 4 of 5 tries.",
+   "It works for 1 other person (Pro: 3 people).",
+   "The help is easy to see or hear."
+  ],
+  "not": "It runs on the computer only, with no band."
+ },
+ "safe": [
+  "Add the battery pack."
  ]
 };

@@ -384,5 +384,31 @@ window.COURSE={
  "crit": [
   "My robot does its job and stops before it hits something.",
   "I can explain what my code tells the robot to do."
+ ],
+ "must": {
+  "build": "1 VEX IQ robot that drives a route with {n} stops.",
+  "files": [
+   [
+    "video",
+    "Video of 1 full run with no cuts"
+   ],
+   [
+    "file",
+    "VEXcode IQ project file"
+   ],
+   [
+    "sheet",
+    "Run table: 5 runs, worked or failed"
+   ]
+  ],
+  "pass": [
+   "It makes {n} stops with no hands.",
+   "It stops before an object in its way. You see this in the video.",
+   "It works in at least 3 of 5 runs (Pro: 4 of 5)."
+  ],
+  "not": "The code never ran on the real robot."
+ },
+ "safe": [
+  "Put your hand in front. Does it stop?"
  ]
 };

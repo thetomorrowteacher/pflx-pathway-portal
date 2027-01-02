@@ -384,5 +384,28 @@ window.COURSE={
  "crit": [
   "My robot finds the right thing and brings it home.",
   "I know when its eyes are wrong, and I planned for it."
- ]
+ ],
+ "must": {
+  "build": "1 VEX AIM program that saves {n} barrels.",
+  "files": [
+   [
+    "video",
+    "Video of 1 full rescue with no cuts"
+   ],
+   [
+    "file",
+    "VEXcode AIM project file"
+   ],
+   [
+    "sheet",
+    "Run table: 5 runs, with the light in the room"
+   ]
+  ],
+  "pass": [
+   "It finds, picks up and brings home {n} barrels with no hands.",
+   "A person can stop it.",
+   "You name 1 time its eyes were wrong, and how you fixed it."
+  ],
+  "not": "A person moved the robot or a barrel during the run."
+ }
 };

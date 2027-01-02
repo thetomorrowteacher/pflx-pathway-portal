@@ -411,5 +411,35 @@ window.COURSE={
  "crit": [
   "I tested my samples in a fair way and wrote the numbers.",
   "My product fits my material and has a good end of life."
+ ],
+ "must": {
+  "build": "{n} samples of a new material, and 1 product idea that uses it.",
+  "files": [
+   [
+    "photo",
+    "Photo of all samples with names"
+   ],
+   [
+    "sheet",
+    "Recipe and test table with numbers"
+   ],
+   [
+    "doc",
+    "Material card (PDF)"
+   ]
+  ],
+  "pass": [
+   "Only 1 thing changes between the samples.",
+   "Each sample has the same tests, with numbers.",
+   "The product fits what the tests say."
+  ],
+  "not": "There are no numbers, or only one sample."
+ },
+ "safe": [
+  "Put on your glasses and apron. Tie back long hair. Clean the table.",
+  "The pot is very hot. Only an adult holds it and pours.",
+  "Never eat or taste in the lab. Wait for “yes”.",
+  "An adult heats it slowly. Stir until it bubbles and gets clear.",
+  "An adult pours it in the mold. Make it thin. Write the name."
  ]
 };

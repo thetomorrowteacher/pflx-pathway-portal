@@ -375,5 +375,40 @@ window.COURSE={
  "crit": [
   "My invention does one clear job for my client.",
   "I tested it, and version 2 is better than version 1."
+ ],
+ "must": {
+  "build": "1 real invention made from the kit, and 1 sales page.",
+  "files": [
+   [
+    "photo",
+    "Photo of version 1"
+   ],
+   [
+    "photo",
+    "Photo of version 2"
+   ],
+   [
+    "video",
+    "Video of 1 full test, 15 to 60 seconds"
+   ],
+   [
+    "sheet",
+    "Score table with {n} tests for each version"
+   ],
+   [
+    "doc",
+    "Sales page (PDF or picture)"
+   ]
+  ],
+  "pass": [
+   "It does one job. You see the job in the video.",
+   "The same test is done {n} times and every score is written.",
+   "Version 2 beats version 1, or you explain why it did not."
+  ],
+  "not": "There is only a drawing, or only one version."
+ },
+ "safe": [
+  "Cut away from your fingers. Never shoot a rubber band.",
+  "Pick an old pen or a broken toy. No plugs and no batteries."
  ]
 };

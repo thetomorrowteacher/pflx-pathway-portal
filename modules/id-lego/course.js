@@ -401,5 +401,28 @@ window.COURSE={
  "crit": [
   "My robot does all the moves in the right order.",
   "I can name each move and show its code."
- ]
+ ],
+ "must": {
+  "build": "1 LEGO robot that does {n} factory moves in one run.",
+  "files": [
+   [
+    "video",
+    "Video of 1 full run. You say each move"
+   ],
+   [
+    "file",
+    "Project file"
+   ],
+   [
+    "sheet",
+    "Table: 3 runs, dropped or not"
+   ]
+  ],
+  "pass": [
+   "All {n} moves are in one run, in the right order.",
+   "A box goes from the truck to the right shelf.",
+   "You can show the code for each move."
+  ],
+  "not": "Each move is in a different video, or the box never moves."
+ }
 };

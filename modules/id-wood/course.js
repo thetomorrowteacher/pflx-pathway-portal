@@ -418,5 +418,42 @@ window.COURSE={
  "crit": [
   "My stand is strong, smooth and the right size.",
   "I worked safely and followed my plan."
+ ],
+ "must": {
+  "build": "1 real wood stand with {n} parts.",
+  "files": [
+   [
+    "photo",
+    "Photos: front, side and top, with a ruler"
+   ],
+   [
+    "doc",
+    "Plan with sizes in mm"
+   ],
+   [
+    "video",
+    "Video of the real thing on the stand for 10 seconds"
+   ]
+  ],
+  "pass": [
+   "Each part is within 3 mm of the plan (Pro: 2 mm).",
+   "It is glued, sanded and finished. No sharp edges.",
+   "It holds the real thing and does not fall.",
+   "An adult signed the safety check."
+  ],
+  "not": "It is cardboard, or the glue and finish are missing."
+ },
+ "safe": [
+  "Put on safety glasses. Wear closed shoes. Tie back long hair. Take off loose things.",
+  "One person at one saw. Nobody stands in front of it.",
+  "Ask an adult to check your place. Wait for “yes”.",
+  "Clamp the wood to the table. Keep your other hand far from the saw.",
+  "Saw next to the line, on the X side. Start with slow, light moves.",
+  "Near the end, go slower. Ask a friend to hold the loose piece.",
+  "Make every sharp edge a little round. Wipe off the dust.",
+  "Wipe a thin coat of oil, wax or paint. Let it dry.",
+  "Clean your place. Put every tool back. Wash your hands.",
+  "Saw both sides. An adult helps you take out the middle.",
+  "Give the file to your host. An adult runs the laser cutter."
  ]
 };

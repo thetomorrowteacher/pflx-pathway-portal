@@ -427,5 +427,33 @@ window.COURSE={
  "crit": [
   "My lamp turns on in the dark and off in the light.",
   "I tested it in real places and changed something."
+ ],
+ "must": {
+  "build": "1 night light, tested in {n} places.",
+  "files": [
+   [
+    "image",
+    "Screenshot of the circuit working in Tinkercad"
+   ],
+   [
+    "video",
+    "Video: the room goes dark and the lamp turns on"
+   ],
+   [
+    "sheet",
+    "Table of {n} places: on or off"
+   ]
+  ],
+  "pass": [
+   "It turns on in the dark and off in the light with no hands.",
+   "It has a shade that fits the client.",
+   "You changed 1 thing after a test."
+  ],
+  "not": "It only works on the screen."
+ },
+ "safe": [
+  "Ask an adult to check your place. Wait for “yes”.",
+  "Take out the batteries. Solder the small parts first and the wires last.",
+  "Test it. Then turn off the iron and wash your hands."
  ]
 };

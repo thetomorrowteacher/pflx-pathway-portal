@@ -23,16 +23,18 @@ Draft, 2 January 2027. Source: `scripts/modules/courses/industrial-designer.js`.
 
 Ennis, 2 January 2027: use the slide images for backgrounds, color and style; a course can have its own or share one with a series. A course picks one with `look:'wood'`. Looks are in `scripts/modules/looks.js`. A course with no `look` keeps the standard PFLX style.
 
-| Look | Courses | Picture from | Before going live |
-|---|---|---|---|
-| makers | Intro | Makerspace space background | Redraw, source unknown |
-| robots | VEX, Robot with Eyes, LEGO | AutoWorld robot decks | Redraw, looks like someone's art |
-| toys | Moving Machines | Design 4 Play toy shop | Redraw, shows branded toys |
-| metal | Light-Up Sign, Night Light | Metal Shop | Check, likely a stock texture |
-| steam | AI Recycling Sorter, AI Move Coach | STEAM Factory | Redraw, looks like a photo by someone else |
-| wood | Wood Shop | Wood Shop | Check, likely a stock texture |
-| earth | Invent a New Material | Earthship Biotechture | Redraw, photo of a real building |
-| fashion | Second Life, Own Fabric, Wearable Tech | Guardians of the Makerspace nebula | Redraw, source unknown. No fashion deck was found |
+| Look | Courses | Idea from the slides |
+|---|---|---|
+| makers | Intro | Makerspace space background |
+| robots | VEX, Robot with Eyes, LEGO | AutoWorld robot decks |
+| toys | Moving Machines | Design 4 Play |
+| metal | Light-Up Sign, Night Light | Metal Shop |
+| steam | AI Recycling Sorter, AI Move Coach | STEAM Factory |
+| wood | Wood Shop | Wood Shop |
+| earth | Invent a New Material | Earthship Biotechture |
+| fashion | Second Life, Own Fabric, Wearable Tech | Guardians of the Makerspace nebula, drawn as cloth. No fashion deck was found |
+
+The pictures are new drawings made in code (`scripts/modules/art/looks-art.js`), not the slide pictures, because those looked like stock or other people's work. Only the "Maker's Space" and "AutoWorld" logos come from the slides.
 
 Left out on purpose: student photos, a Netflix clip, LEGO logos, the old school name and logo, the Guardians characters (they wear the school name), and a galaxy with an artist's mark.
 

@@ -423,5 +423,32 @@ window.COURSE={
  "crit": [
   "My AI sorts new things well, and I can show the score.",
   "My station is clear, and a person checks when the AI is not sure."
+ ],
+ "must": {
+  "build": "1 trained AI that knows {n} groups, and 1 real sorting station.",
+  "files": [
+   [
+    "file",
+    "Teachable Machine file"
+   ],
+   [
+    "sheet",
+    "Test table: 10 new things, right or wrong, before and after a fix"
+   ],
+   [
+    "video",
+    "Video of a person using the station"
+   ]
+  ],
+  "pass": [
+   "It gets 7 of 10 new things right (Pro: 8 of 10).",
+   "The test uses things that were not in the training pictures.",
+   "There is a place for “not sure”, and a person checks it.",
+   "No faces are in the pictures."
+  ],
+  "not": "There is an AI but no station, or no test table."
+ },
+ "safe": [
+  "Keep faces out of the camera."
  ]
 };

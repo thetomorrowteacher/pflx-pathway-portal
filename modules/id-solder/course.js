@@ -420,5 +420,41 @@ window.COURSE={
  "crit": [
   "My sign lights up each time I turn it on.",
   "My joints are clean, and I worked safely."
+ ],
+ "must": {
+  "build": "1 sign with {n} soldered lights, a battery and a switch.",
+  "files": [
+   [
+    "video",
+    "Video: off, on, off, on"
+   ],
+   [
+    "photo",
+    "Close photo of the joints at the back"
+   ],
+   [
+    "image",
+    "Circuit drawing with a resistor for each light"
+   ]
+  ],
+  "pass": [
+   "All {n} lights turn on each time.",
+   "Each joint is small and shiny. No two joints touch by mistake.",
+   "An adult signed the safety check."
+  ],
+  "not": "The lights are only twisted or taped, not soldered."
+ },
+ "safe": [
+  "Put on your safety glasses. Tie back your hair. Turn on the fan.",
+  "The tip is about 350 °C. Hold only the handle. Put it in its stand.",
+  "Ask an adult to check your place. Wait for “yes”.",
+  "Touch the pad and the leg with the iron. Count to 2.",
+  "Add a little solder. Take the solder away. Then take the iron away.",
+  "Solder the battery wires last. Take the batteries out first.",
+  "An adult checks each joint.",
+  "Hold the long leg. Cut it near the joint. Keep your glasses on.",
+  "Put in the batteries. Turn on the switch.",
+  "Hide the board and the battery at the back. No bare wires should touch.",
+  "Turn off the iron. Wash your hands. Clean your place."
  ]
 };
