@@ -239,6 +239,8 @@ notes:['notes','Write a note','Put your thoughts in one place.',['Tap <b>Pre-Pro
 portfolio:['post','Put it in your portfolio','Show what you can do.',['Tap <b>Post-Production</b> at the top.','Pick your work under <b>Your creations</b>.','Tap <b>Add to my portfolio</b>.']],
 sheet:['sheets','Make a table','Numbers help you choose.',['Tap <b>Design</b>. Tap <b>Sheets</b>.','Write names in row 1.','Fill in 5 or more rows.']]};
 const SAVE={
+trail:['trail','Save your clue trail','Keep it safe. You need it at the end.',['Tap <b>Save playable trail</b>.','Open the file. Does it work?','Put the file in your Google Drive.']],
+cut:['cutf','Save your cut file','Keep it safe. The laser cutter needs it.',['Tap <b>Export</b>. Tap <b>Make a cut file…</b>','Tap <b>Save cut file (SVG)</b>.','Put the file in your Google Drive. Also save a <b>PNG</b> picture.']],
 world:['share','Save your world','Keep it safe. You need it at the end.',['Tap <b>Share</b>. Tap <b>Save file</b>.','Tap <b>Get a share code</b>. Write it down.','Give the code to your testers.']],
 design:['dexport','Save your design','Keep it safe. You need it at the end.',['Tap <b>Export</b>.','Pick <b>PNG</b>.','Put the file in your Google Drive.']],
 art:['artc','Save your art','Keep it safe. You need it at the end.',['Open <b>Send or save…</b>','Pick <b>Save PNG</b>.','Put the file in your Google Drive.']],
