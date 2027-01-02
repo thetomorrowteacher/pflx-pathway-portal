@@ -316,3 +316,4 @@ Game Designer|게임 디자이너|ゲームデザイナー|游戏设计师|น�
 Digital Artist|디지털 아티스트|デジタルアーティスト|数字艺术家|ศิลปินดิจิทัล|Msanii wa Kidijitali
 Professional Entrepreneur|프로 창업가|プロの起業家|专业创业者|ผู้ประกอบการมืออาชีพ|Mjasiriamali Mtaalamu
 Sound Designer|사운드 디자이너|サウンドデザイナー|声音设计师|นักออกแบบเสียง|Mbunifu wa Sauti
+Some parts of this course are still in English.|이 수업의 일부는 아직 영어예요.|このコースの一部は、まだ英語です。|这门课程有些部分还是英文。|บางส่วนของคอร์สนี้ยังเป็นภาษาอังกฤษ|Sehemu fulani za kozi hii bado ziko kwa Kiingereza.

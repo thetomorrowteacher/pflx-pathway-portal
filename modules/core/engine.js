@@ -31,6 +31,9 @@ starter:{n:'Starter',ic:'sprout',d:'I am new to this.',t:'About 3 hours',sp:1,lo
 novice:{n:'Novice',ic:'flame',d:'I know a little.',t:'About 3 hours',sp:2,logs:2,tests:2,k:1},
 pro:{n:'Pro',ic:'crown',d:'I have made this before.',t:'About 2 hours',sp:2,logs:1,tests:1,k:2}};
 const L=()=>LV[S.tier]||LV.novice;
+/* the look of Ennis’s own slide deck: title art, department logo and background (course.deck) */
+const DK=C.deck,deckTitle=deco=>`<img class="dkt" src="${A}${DK.title}.webp" alt="${deco?'':C.t}">`;
+if(DK)document.body.classList.add('deck');
 const isS=()=>S.tier==='starter';
 const num=()=>C.n?C.n[L().k]:'';
 const fill=t=>String(t).replace(/\{n\}/g,num());
@@ -137,10 +140,10 @@ const LK=C.look;if(LK){document.body.classList.add('look');for(const k in LK.v)d
 /* ---------- pages: on = levels that see it, opt = levels where it can be skipped ---------- */
 const ALL=[
 {id:'welcome',u:0,t:'Welcome',say:`Welcome, creator. This course is ${plain(C.t)}. ${plain(C.lead)} Write your name. Pick your level. Then tap Start.`,
- html(){const lock=S.locked;return `<div style="text-align:center;padding:10px 0 4px"><img src="${A}pflx-emblem.png" alt="Prototype FLX" style="width:clamp(84px,12vw,120px);height:auto;filter:drop-shadow(0 0 12px rgba(var(--fr),.5))">${LK?`<img class="logo2" src="${A}${LK.logo[0]}.webp" alt="${LK.logo[1]}">`:''}<div class="kick" style="justify-content:center;display:flex">${I(C.ic)}${C.pw}</div>
- <h1 class="wt">${C.t}</h1>
+ html(){const lock=S.locked;return `<div style="text-align:center;padding:10px 0 4px"><div class="dkr"><img src="${A}pflx-emblem.png" alt="Prototype FLX" style="width:clamp(84px,12vw,120px);height:auto;filter:drop-shadow(0 0 12px rgba(var(--fr),.5))">${DK?`<img class="dkd" src="${A}${DK.dept}.webp" alt="${DK.deptName}">`:''}</div>${LK?`<img class="logo2" src="${A}${LK.logo[0]}.webp" alt="${LK.logo[1]}">`:''}<div class="kick" style="justify-content:center;display:flex">${I(C.ic)}${C.pw}</div>
+ <h1 class="wt">${DK&&DK.title?deckTitle()+`<span class="dktx">${C.t}</span>`:C.t}</h1>
  <p class="lead" style="margin:18px auto 16px">${C.lead}</p>
- <div data-langs style="margin:0 auto 20px;max-width:560px">${HP.langs()}</div>
+ <div data-langs style="margin:0 auto 20px;max-width:560px">${HP.langs()}</div>${C.i18n?'':'<p class="mut fo">Some parts of this course are still in English.</p>'}
  <div class="mk"><span class="mut">To earn this microcredential, you must make this:</span><p class="big" style="margin:4px 0 0">${must().build}</p></div>
  <div class="mk"><span class="mut">You need:</span><p class="ndl">${kit().filter(x=>!x[4]).map(x=>`<span>${I(x[0])}<span>${x[1]}</span></span>`).join('')}</p></div>
  <div style="max-width:420px;margin:0 auto 20px;text-align:left"><label class="l" for="nm">Your name or brand name</label><input type="text" id="nm" maxlength="40" autocomplete="off"></div>
@@ -378,9 +381,9 @@ Object.values(VIDS).forEach(V=>V.segs.forEach(g=>g.qs.forEach(q=>{const r=q.o[q.
 
 /* ---------- phases ---------- */
 const UNITS=[{name:'Start'},{name:'Empathy, Define, Ideate',ic:'lightbulb',blurb:(self?'Know yourself':'Know your client')+'. Find your idea.'},{name:'Prototype and Test',ic:'pen-tool',blurb:'Build it in '+TOOL+'. Then test it.'},{name:'Exhibition',ic:'gallery-horizontal-end',blurb:'Share it. Submit it.'}];
-const BG=LK?Array(4).fill(LK.bg):['studio-greenscreen','studio-greenscreen',OWN?'studio-room':'bg-'+C.tab,'studio-room'];
+const BG=DK?Array(4).fill(DK.bg):LK?Array(4).fill(LK.bg):['studio-greenscreen','studio-greenscreen',OWN?'studio-room':'bg-'+C.tab,'studio-room'];
 const phasePage=n=>({id:'u'+n,u:n,auto:1,t:'Phase '+n,say:'Phase '+n+'. '+UNITS[n].name+'. '+UNITS[n].blurb,
- html(){const U=UNITS[n],pg=P.filter(p=>p.u===n&&p.id!=='u'+n);return `<div style="text-align:center;padding:16px 0"><div class="kick" style="justify-content:center;display:flex;font-size:18px">PHASE ${n} OF 3</div>
+ html(){const U=UNITS[n],pg=P.filter(p=>p.u===n&&p.id!=='u'+n);return `<div style="text-align:center;padding:16px 0">${DK&&DK.title?`<div class="dks">${deckTitle(1)}</div>`:''}<div class="kick" style="justify-content:center;display:flex;font-size:18px">PHASE ${n} OF 3</div>
  <div style="width:84px;height:84px;margin:6px auto 12px;border-radius:18px;display:grid;place-items:center;border:2px solid var(--frame);box-shadow:0 0 18px rgba(var(--fr),.45);color:var(--frame)">${I(U.ic)}</div>
  <h1 style="font-size:clamp(34px,6vw,60px)">${U.name}</h1><p class="lead" style="margin:14px auto 22px">${U.blurb}</p>
  <p class="mut" style="margin:0 0 20px">${pg.length} pages</p>${task('',true)}</div>`}});

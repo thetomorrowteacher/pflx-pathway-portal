@@ -245,5 +245,11 @@ window.COURSE={
  "crit": [
   "My place has clear zones, paths and one big icon.",
   "People can walk it, rest and stay safe."
- ]
+ ],
+ "deck": {
+  "title": "dk-3d-park",
+  "dept": "dk-3d-dept",
+  "deptName": "The Third Dimension",
+  "bg": "dk-3d-grid"
+ }
 };
