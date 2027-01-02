@@ -3725,15 +3725,46 @@ const PATHWAYS = {
     icon: 'public/icons/industrial-designer.png',
     accent: '#fb923c',
     nodes: [
-      { id: 'id-intro', title: 'Intro to Industrial Design', emoji: '🛠️', x: 50, y: 85, status: 'unlocked', desc: 'Begin your journey into industrial design — the intersection of form, function, and human experience.' },
+      { id: 'id-intro', title: 'Intro to Industrial Design', emoji: '🛠️', x: 50, y: 85, status: 'unlocked', nodeType: 'course', coursePackage: 'modules/id-intro', xcReward: 200, taggedBadges: ['Innovative Creator'], desc: 'Begin your journey into industrial design — the intersection of form, function, and human experience.' },
       { id: 'id-sketching', title: 'Product Sketching', emoji: '✏️', x: 28, y: 72, status: 'locked', requires: ['id-intro'], desc: 'Master ideation sketching, perspective drawing, and visual communication for product design.' },
-      { id: 'id-materials', title: 'Materials & Manufacturing', emoji: '🧱', x: 70, y: 72, status: 'locked', requires: ['id-intro'], desc: 'Understand materials, manufacturing processes, and design for production.' },
+      { id: 'id-materials', title: 'Materials & Manufacturing', emoji: '🧱', x: 70, y: 72, status: 'locked', requires: ['id-intro'], nodeType: 'course', coursePackage: 'modules/id-materials', xcReward: 200, taggedBadges: ['Critical Thinker'], desc: 'Understand materials, manufacturing processes, and design for production.' },
       { id: 'id-cad', title: 'CAD Modeling', emoji: '📐', x: 22, y: 56, status: 'locked', requires: ['id-sketching'], desc: 'Build precision 3D models using CAD tools like Fusion 360 and SolidWorks.' },
       { id: 'id-ergonomics', title: 'Ergonomics & Human Factors', emoji: '👤', x: 50, y: 58, status: 'locked', requires: ['id-sketching', 'id-materials'], desc: 'Design for the human body — posture, reach, comfort, and accessibility.' },
       { id: 'id-prototype', title: 'Prototyping', emoji: '🧰', x: 75, y: 56, status: 'locked', requires: ['id-materials'], desc: 'Rapid prototyping, 3D printing, and iterative testing.' },
       { id: 'id-product', title: 'Product Development', emoji: '📦', x: 38, y: 42, status: 'locked', requires: ['id-cad', 'id-ergonomics'], desc: 'Take a product from concept to market-ready — design sprints, user testing, and refinement.' },
       { id: 'id-render', title: 'Rendering & Presentation', emoji: '🖼️', x: 65, y: 42, status: 'locked', requires: ['id-prototype'], desc: 'Photorealistic product rendering, presentation decks, and client storytelling.' },
       { id: 'id-showcase', title: 'Portfolio Showcase', emoji: '🏆', x: 50, y: 26, status: 'locked', requires: ['id-product', 'id-render'], desc: 'Build a professional industrial design portfolio and present your capstone product.' },
+      { id: 'id-machines', title: 'Moving Machines', emoji: '⚙️', x: 31, y: 86, status: 'locked', requires: ['id-intro'], nodeType: 'course', coursePackage: 'modules/id-machines', xcReward: 200, taggedBadges: ['Innovative Creator'], desc: 'Turn a handle and make a tiny world move. Cams, cranks and gears.' },
+      { id: 'id-vex', title: 'VEX Helper Robot', emoji: '🤖', x: 12, y: 86, status: 'locked', requires: ['id-intro'], nodeType: 'course', coursePackage: 'modules/id-vex', xcReward: 200, taggedBadges: ['Problem Solver'], desc: 'Build and code a VEX IQ robot that does a job and never hits a thing.' },
+      { id: 'id-vex-ai', title: 'Robot with Eyes', emoji: '👁️', x: 7, y: 70, status: 'locked', requires: ['id-vex'], nodeType: 'course', coursePackage: 'modules/id-vex-ai', xcReward: 200, taggedBadges: ['Critical Thinker'], desc: 'Code a VEX AIM robot that finds things with AI vision.' },
+      { id: 'id-lego', title: 'LEGO Robot Trainer', emoji: '🧩', x: 7, y: 54, status: 'locked', requires: ['id-vex'], nodeType: 'course', coursePackage: 'modules/id-lego', xcReward: 200, taggedBadges: ['Digital Tool Master'], desc: 'Train a LEGO robot for factory work. Drive, stop, grab and sort.' },
+      { id: 'id-solder', title: 'Solder a Light-Up Sign', emoji: '💡', x: 8, y: 38, status: 'locked', requires: ['id-intro'], nodeType: 'course', coursePackage: 'modules/id-solder', xcReward: 200, taggedBadges: ['Digital Tool Master'], desc: 'Join metal with heat and make a sign that shines.' },
+      { id: 'id-nightlight', title: 'Smart Night Light', emoji: '🌙', x: 16, y: 24, status: 'locked', requires: ['id-solder'], nodeType: 'course', coursePackage: 'modules/id-nightlight', xcReward: 200, taggedBadges: ['Problem Solver'], desc: 'Make a lamp that knows when it is dark.' },
+      { id: 'id-fabric', title: 'Design Your Own Fabric', emoji: '🌺', x: 69, y: 86, status: 'locked', requires: ['id-intro'], nodeType: 'course', coursePackage: 'modules/id-fabric', xcReward: 200, taggedBadges: ['Digital Tool Master'], desc: 'Draw a pattern that never ends. Put it on clothes and bags.' },
+      { id: 'id-fashion', title: 'Fashion Design: Second Life', emoji: '👕', x: 88, y: 86, status: 'locked', requires: ['id-intro'], nodeType: 'course', coursePackage: 'modules/id-fashion', xcReward: 200, taggedBadges: ['Innovative Creator'], desc: 'Turn old clothes into a new piece that tells a story.' },
+      { id: 'id-wearable', title: 'Wearable Tech: Clothes That Glow', emoji: '✨', x: 93, y: 70, status: 'locked', requires: ['id-fashion'], nodeType: 'course', coursePackage: 'modules/id-wearable', xcReward: 200, taggedBadges: ['Problem Solver'], desc: 'Sew a circuit with metal thread. Make clothes that shine.' },
+      { id: 'id-wood', title: 'Wood Shop: Build a Stand', emoji: '🪵', x: 93, y: 54, status: 'locked', requires: ['id-materials'], nodeType: 'course', coursePackage: 'modules/id-wood', xcReward: 200, taggedBadges: ['Problem Solver'], desc: 'Measure, saw and sand. Make a stand that lasts for years.' },
+      { id: 'id-ai-sorter', title: 'AI Recycling Sorter', emoji: '♻️', x: 92, y: 38, status: 'locked', requires: ['id-materials'], nodeType: 'course', coursePackage: 'modules/id-ai-sorter', xcReward: 200, taggedBadges: ['Critical Thinker'], desc: 'Train an AI to sort trash. Build the station that uses it.' },
+      { id: 'id-ai-move', title: 'AI Move Coach', emoji: '⌚', x: 84, y: 24, status: 'locked', requires: ['id-ai-sorter'], nodeType: 'course', coursePackage: 'modules/id-ai-move', xcReward: 200, taggedBadges: ['Innovative Creator'], desc: 'Teach a tiny computer to know how you move. Then wear it.' },
+      { id: 'id-safety', title: 'Makerspace License', emoji: '🦺', x: 50, y: 97, status: 'locked', requires: ['id-intro'], nodeType: 'course', coursePackage: 'modules/id-safety', xcReward: 200, taggedBadges: ['Problem Solver'], desc: 'Learn the zones and the tools. Show that we can trust you.' },
+      { id: 'id-furniture', title: 'Flat-Pack Furniture', emoji: '🪑', x: 80, y: 40, status: 'locked', requires: ['id-materials'], nodeType: 'course', coursePackage: 'modules/id-furniture', xcReward: 200, taggedBadges: ['Problem Solver'], desc: 'No glue, no screws. Build small furniture from flat parts.' },
+      { id: 'id-toy', title: 'Design for Play', emoji: '🧸', x: 20, y: 97, status: 'locked', requires: ['id-intro'], nodeType: 'course', coursePackage: 'modules/id-toy', xcReward: 200, taggedBadges: ['Innovative Creator'], desc: 'Make a toy for a younger child and watch them play.' },
+      { id: 'id-steam', title: 'STEAM Factory: Touch and Tell', emoji: '🏭', x: 80, y: 97, status: 'locked', requires: ['id-intro'], nodeType: 'course', coursePackage: 'modules/id-steam', xcReward: 200, taggedBadges: ['Critical Thinker'], desc: 'Five letters, one product. Touch it and it answers.' },
+      { id: 'id-vexgo', title: 'VEX GO: Mars Rock Hunter', emoji: '🪨', x: 10, y: 112, status: 'locked', requires: ['id-intro'], nodeType: 'course', coursePackage: 'modules/id-vexgo', xcReward: 200, taggedBadges: ['Problem Solver'], desc: 'Build a small rover that picks up rocks and sorts them.' },
+      { id: 'id-vexexp', title: 'VEX EXP: Warehouse Robot', emoji: '📦', x: 10, y: 126, status: 'locked', requires: ['id-vex'], nodeType: 'course', coursePackage: 'modules/id-vexexp', xcReward: 200, taggedBadges: ['Digital Tool Master'], desc: 'A metal robot with a claw takes boxes to the right shelf.' },
+      { id: 'id-vexv5', title: 'VEX V5: Match Day', emoji: '🏆', x: 10, y: 140, status: 'locked', requires: ['id-vexexp'], nodeType: 'course', coursePackage: 'modules/id-vexv5', xcReward: 200, taggedBadges: ['Critical Thinker'], desc: 'First it drives alone. Then you drive. Play a real match.' },
+      { id: 'id-vexair', title: 'VEX AIR: First Mission', emoji: '🛸', x: 26, y: 133, status: 'locked', requires: ['id-intro'], nodeType: 'course', coursePackage: 'modules/id-vexair', xcReward: 200, taggedBadges: ['Critical Thinker'], desc: 'Fly on the screen, then by hand, then with code.' },
+      { id: 'id-vexcte', title: 'VEX CTE: Mini Factory', emoji: '🦾', x: 26, y: 119, status: 'locked', requires: ['id-vex'], nodeType: 'course', coursePackage: 'modules/id-vexcte', xcReward: 200, taggedBadges: ['Digital Tool Master'], desc: 'Teach a robot arm to pack cubes in the right place.' },
+      { id: 'id-snap', title: 'Snap Circuits: Alarm Inventor', emoji: '🚨', x: 42, y: 112, status: 'locked', requires: ['id-intro'], nodeType: 'course', coursePackage: 'modules/id-snap', xcReward: 200, taggedBadges: ['Problem Solver'], desc: 'Invent an alarm. No code. Just circuits.' },
+      { id: 'id-microbit', title: 'micro:bit: Call for Help', emoji: '📻', x: 42, y: 126, status: 'locked', requires: ['id-intro'], nodeType: 'course', coursePackage: 'modules/id-microbit', xcReward: 200, taggedBadges: ['Critical Thinker'], desc: 'Two small radios that call for help and answer.' },
+      { id: 'id-pico', title: 'Pico: Reaction Game', emoji: '⏱️', x: 58, y: 112, status: 'locked', requires: ['id-intro'], nodeType: 'course', coursePackage: 'modules/id-pico', xcReward: 200, taggedBadges: ['Digital Tool Master'], desc: 'Wire it, code it in Python, put it in a box.' },
+      { id: 'id-arduino', title: 'Arduino: Smart Gate', emoji: '🚧', x: 58, y: 126, status: 'locked', requires: ['id-intro'], nodeType: 'course', coursePackage: 'modules/id-arduino', xcReward: 200, taggedBadges: ['Problem Solver'], desc: 'A gate that sees a car and opens by itself.' },
+      { id: 'id-rpi', title: 'Raspberry Pi: Time-Lapse Camera', emoji: '📷', x: 50, y: 140, status: 'locked', requires: ['id-pico'], nodeType: 'course', coursePackage: 'modules/id-rpi', xcReward: 200, taggedBadges: ['Innovative Creator'], desc: 'Build a camera that shows slow things fast.' },
+      { id: 'id-hummingbird', title: 'Hummingbird: Robot Creature', emoji: '🦉', x: 74, y: 119, status: 'locked', requires: ['id-intro'], nodeType: 'course', coursePackage: 'modules/id-hummingbird', xcReward: 200, taggedBadges: ['Innovative Creator'], desc: 'A paper animal that wakes up when you come near.' },
+      { id: 'id-sphero', title: 'Sphero BOLT: Tiny Tour Guide', emoji: '🔵', x: 90, y: 112, status: 'locked', requires: ['id-intro'], nodeType: 'course', coursePackage: 'modules/id-sphero', xcReward: 200, taggedBadges: ['Innovative Creator'], desc: 'A robot ball gives a tour on your own map.' },
+      { id: 'id-mbot', title: 'mBot2: Delivery City', emoji: '🚚', x: 90, y: 126, status: 'locked', requires: ['id-intro'], nodeType: 'course', coursePackage: 'modules/id-mbot', xcReward: 200, taggedBadges: ['Problem Solver'], desc: 'A robot follows the road and brings packages.' },
+      { id: 'id-lego-ai', title: 'LEGO AI: Move It with Your Body', emoji: '🙆', x: 74, y: 133, status: 'locked', requires: ['id-lego'], nodeType: 'course', coursePackage: 'modules/id-lego-ai', xcReward: 200, taggedBadges: ['Critical Thinker'], desc: 'Train an AI to read your pose. A LEGO machine obeys.' },
+      { id: 'id-metal', title: 'Metal Shop: Bend a Hook', emoji: '🔩', x: 24, y: 38, status: 'locked', requires: ['id-safety'], nodeType: 'course', coursePackage: 'modules/id-metal', xcReward: 200, taggedBadges: ['Digital Tool Master'], desc: 'Saw, file and bend metal into a hook that holds real weight.' },
     ]
   }
 };
@@ -6799,12 +6830,15 @@ function updateProgress() {
 updateProgress();
 
 // ==================== MINIMAP ====================
+// A pathway can have courses below the 100% line. Then the minimap shows all of them.
+function minimapH() { return MAP_H * Math.max(100, ...pathway.nodes.filter(n => nodeElements[n.id]).map(n => n.y + 4)) / 100; }
 function updateMinimap() {
   const minimap = document.getElementById('minimap');
   const mmW = minimap.offsetWidth;
   const mmH = minimap.offsetHeight;
   const scaleX = mmW / (MAP_W * zoom);
-  const scaleY = mmH / (MAP_H * zoom);
+  const mapH = minimapH();
+  const scaleY = mmH / (mapH * zoom);
 
   // Draw dots
   minimap.querySelectorAll('.minimap-dot').forEach(d => d.remove());
@@ -6821,16 +6855,16 @@ function updateMinimap() {
     dot.style.background = dotColor;
     if (n.status !== 'locked') dot.style.boxShadow = `0 0 3px ${dotColor}`;
     dot.style.left = (nx / MAP_W * mmW) + 'px';
-    dot.style.top = (ny / MAP_H * mmH) + 'px';
+    dot.style.top = (ny / mapH * mmH) + 'px';
     minimap.appendChild(dot);
   });
 
   // Viewport rectangle
   const vp = document.getElementById('minimapViewport');
   const vpLeft = (-panX / zoom) / MAP_W * mmW;
-  const vpTop = (-panY / zoom) / MAP_H * mmH;
+  const vpTop = (-panY / zoom) / mapH * mmH;
   const vpW = (window.innerWidth / zoom) / MAP_W * mmW;
-  const vpH = (window.innerHeight / zoom) / MAP_H * mmH;
+  const vpH = (window.innerHeight / zoom) / mapH * mmH;
   vp.style.left = vpLeft + 'px';
   vp.style.top = vpTop + 'px';
   vp.style.width = vpW + 'px';
@@ -6851,7 +6885,7 @@ function updateMinimap() {
     const fracY = (e.clientY - rect.top) / mmH;
     // Convert to map coordinates
     const mapX = fracX * MAP_W;
-    const mapY = fracY * MAP_H;
+    const mapY = fracY * minimapH();
     // Center the viewport on that point
     panX = window.innerWidth / 2 - mapX * zoom;
     panY = window.innerHeight / 2 - mapY * zoom;

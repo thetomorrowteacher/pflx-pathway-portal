@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 3,
+  "moduleId": "id-lego-ai",
+  "moduleType": "course",
+  "name": "LEGO AI: Move It with Your Body",
+  "subtitle": "No buttons. Train an AI to read your pose, and a LEGO machine obeys.",
+  "version": "1.0.0",
+  "protocolVersion": 1,
+  "saveVersion": 1,
+  "framework": "FLX",
+  "description": "You build a LEGO machine. It knows 2/3/4 poses.",
+  "needs": [
+    {
+      "name": "A phone or a camera",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "LEGO Education Computer Science & AI kit",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "A “yes” for the camera",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "A computer or Chromebook",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "Coding Canvas",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "Google Drive",
+      "must": true,
+      "main": false
+    },
+    {
+      "name": "A way to record your screen and your voice",
+      "must": true,
+      "main": false
+    },
+    {
+      "name": "Someone to test your work",
+      "must": true,
+      "main": false
+    },
+    {
+      "name": "Paper and a pencil",
+      "must": false,
+      "main": true
+    }
+  ],
+  "estimatedMinutes": 180,
+  "capabilities": {
+    "progress": true,
+    "stats": true,
+    "checkpoints": true,
+    "coop": false,
+    "submission": true,
+    "hostDashboard": true
+  },
+  "mcLink": null,
+  "suggestedReward": {
+    "xc": 200,
+    "badgeIds": [
+      "Critical Thinker"
+    ]
+  },
+  "taskCriteria": [
+    {
+      "id": "tc1",
+      "label": "My AI knows each pose for more than 1 body.",
+      "scale": "1-5",
+      "required": true
+    },
+    {
+      "id": "tc2",
+      "label": "My machine helps a person who can’t use buttons.",
+      "scale": "1-5",
+      "required": true
+    },
+    {
+      "id": "tc3",
+      "label": "In my video, I explain my work with my voice.",
+      "scale": "1-5",
+      "required": true
+    },
+    {
+      "id": "tc4",
+      "label": "My work is clear and finished.",
+      "scale": "1-5",
+      "required": true
+    }
+  ],
+  "structure": {
+    "tiers": {
+      "starter": {
+        "name": "Starter",
+        "estimatedMinutes": 180,
+        "suggestedReward": {
+          "xc": 200,
+          "badgeIds": [
+            "Critical Thinker"
+          ]
+        }
+      },
+      "novice": {
+        "name": "Novice",
+        "estimatedMinutes": 180,
+        "suggestedReward": {
+          "xc": 200,
+          "badgeIds": [
+            "Critical Thinker"
+          ]
+        }
+      },
+      "pro": {
+        "name": "Pro",
+        "estimatedMinutes": 120,
+        "suggestedReward": {
+          "xc": 200,
+          "badgeIds": [
+            "Critical Thinker"
+          ]
+        }
+      }
+    },
+    "phases": [
+      {
+        "id": "phase-1",
+        "title": "Empathy, Define, Ideate",
+        "checkpoint": "alpha"
+      },
+      {
+        "id": "phase-2",
+        "title": "Prototype and Test",
+        "checkpoints": [
+          "beta",
+          "gamma"
+        ]
+      },
+      {
+        "id": "phase-3",
+        "title": "Exhibition",
+        "checkpoint": "delta"
+      }
+    ]
+  }
+}

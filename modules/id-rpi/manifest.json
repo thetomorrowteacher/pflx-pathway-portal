@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 3,
+  "moduleId": "id-rpi",
+  "moduleType": "course",
+  "name": "Raspberry Pi: Time-Lapse Camera",
+  "subtitle": "Build a camera that waits. See a flower open in 10 seconds.",
+  "version": "1.0.0",
+  "protocolVersion": 1,
+  "saveVersion": 1,
+  "framework": "FLX",
+  "description": "You build a camera with a stand. It takes 60/120/240 photos by itself.",
+  "needs": [
+    {
+      "name": "Cardboard, paper, tape and scissors",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "Raspberry Pi 4 or 5",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "Camera Module and its flat cable",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "Screen, keyboard and mouse",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "Something that changes",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "A computer or Chromebook",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "The Raspberry Pi",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "Google Drive",
+      "must": true,
+      "main": false
+    },
+    {
+      "name": "A way to record your screen and your voice",
+      "must": true,
+      "main": false
+    },
+    {
+      "name": "Someone to test your work",
+      "must": true,
+      "main": false
+    },
+    {
+      "name": "3D printer",
+      "must": false,
+      "main": true
+    },
+    {
+      "name": "Laser cutter",
+      "must": false,
+      "main": true
+    },
+    {
+      "name": "Paper and a pencil",
+      "must": false,
+      "main": true
+    }
+  ],
+  "estimatedMinutes": 180,
+  "capabilities": {
+    "progress": true,
+    "stats": true,
+    "checkpoints": true,
+    "coop": false,
+    "submission": true,
+    "hostDashboard": true
+  },
+  "mcLink": null,
+  "suggestedReward": {
+    "xc": 200,
+    "badgeIds": [
+      "Innovative Creator"
+    ]
+  },
+  "taskCriteria": [
+    {
+      "id": "tc1",
+      "label": "My camera takes all its photos with no help.",
+      "scale": "1-5",
+      "required": true
+    },
+    {
+      "id": "tc2",
+      "label": "My film shows a real change.",
+      "scale": "1-5",
+      "required": true
+    },
+    {
+      "id": "tc3",
+      "label": "In my video, I explain my work with my voice.",
+      "scale": "1-5",
+      "required": true
+    },
+    {
+      "id": "tc4",
+      "label": "My work is clear and finished.",
+      "scale": "1-5",
+      "required": true
+    }
+  ],
+  "structure": {
+    "tiers": {
+      "starter": {
+        "name": "Starter",
+        "estimatedMinutes": 180,
+        "suggestedReward": {
+          "xc": 200,
+          "badgeIds": [
+            "Innovative Creator"
+          ]
+        }
+      },
+      "novice": {
+        "name": "Novice",
+        "estimatedMinutes": 180,
+        "suggestedReward": {
+          "xc": 200,
+          "badgeIds": [
+            "Innovative Creator"
+          ]
+        }
+      },
+      "pro": {
+        "name": "Pro",
+        "estimatedMinutes": 120,
+        "suggestedReward": {
+          "xc": 200,
+          "badgeIds": [
+            "Innovative Creator"
+          ]
+        }
+      }
+    },
+    "phases": [
+      {
+        "id": "phase-1",
+        "title": "Empathy, Define, Ideate",
+        "checkpoint": "alpha"
+      },
+      {
+        "id": "phase-2",
+        "title": "Prototype and Test",
+        "checkpoints": [
+          "beta",
+          "gamma"
+        ]
+      },
+      {
+        "id": "phase-3",
+        "title": "Exhibition",
+        "checkpoint": "delta"
+      }
+    ]
+  }
+}

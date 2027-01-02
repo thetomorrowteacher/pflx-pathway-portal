@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 3,
+  "moduleId": "id-vexair",
+  "moduleType": "course",
+  "name": "VEX AIR: First Mission",
+  "subtitle": "Fly on the screen. Fly with your hands. Then let your code fly.",
+  "version": "1.0.0",
+  "protocolVersion": 1,
+  "saveVersion": 1,
+  "framework": "FLX",
+  "description": "You make a drone mission. Your code flies to 2/3/4 places.",
+  "needs": [
+    {
+      "name": "VEX AIR drone and controller",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "An adult in the room",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "Safety glasses",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "A free room",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "Paper marks",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "A computer or Chromebook",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "VEXcode AIR",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "Google Drive",
+      "must": true,
+      "main": false
+    },
+    {
+      "name": "A way to record your screen and your voice",
+      "must": true,
+      "main": false
+    },
+    {
+      "name": "Someone to test your work",
+      "must": true,
+      "main": false
+    },
+    {
+      "name": "Paper and a pencil",
+      "must": false,
+      "main": true
+    }
+  ],
+  "estimatedMinutes": 180,
+  "capabilities": {
+    "progress": true,
+    "stats": true,
+    "checkpoints": true,
+    "coop": false,
+    "submission": true,
+    "hostDashboard": true
+  },
+  "mcLink": null,
+  "suggestedReward": {
+    "xc": 200,
+    "badgeIds": [
+      "Critical Thinker"
+    ]
+  },
+  "taskCriteria": [
+    {
+      "id": "tc1",
+      "label": "My crew flies safely. Everybody knows how to stop.",
+      "scale": "1-5",
+      "required": true
+    },
+    {
+      "id": "tc2",
+      "label": "My code flies to each place and lands.",
+      "scale": "1-5",
+      "required": true
+    },
+    {
+      "id": "tc3",
+      "label": "In my video, I explain my work with my voice.",
+      "scale": "1-5",
+      "required": true
+    },
+    {
+      "id": "tc4",
+      "label": "My work is clear and finished.",
+      "scale": "1-5",
+      "required": true
+    }
+  ],
+  "structure": {
+    "tiers": {
+      "starter": {
+        "name": "Starter",
+        "estimatedMinutes": 180,
+        "suggestedReward": {
+          "xc": 200,
+          "badgeIds": [
+            "Critical Thinker"
+          ]
+        }
+      },
+      "novice": {
+        "name": "Novice",
+        "estimatedMinutes": 180,
+        "suggestedReward": {
+          "xc": 200,
+          "badgeIds": [
+            "Critical Thinker"
+          ]
+        }
+      },
+      "pro": {
+        "name": "Pro",
+        "estimatedMinutes": 120,
+        "suggestedReward": {
+          "xc": 200,
+          "badgeIds": [
+            "Critical Thinker"
+          ]
+        }
+      }
+    },
+    "phases": [
+      {
+        "id": "phase-1",
+        "title": "Empathy, Define, Ideate",
+        "checkpoint": "alpha"
+      },
+      {
+        "id": "phase-2",
+        "title": "Prototype and Test",
+        "checkpoints": [
+          "beta",
+          "gamma"
+        ]
+      },
+      {
+        "id": "phase-3",
+        "title": "Exhibition",
+        "checkpoint": "delta"
+      }
+    ]
+  }
+}

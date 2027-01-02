@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 3,
+  "moduleId": "id-steam",
+  "moduleType": "course",
+  "name": "STEAM Factory: Touch and Tell",
+  "subtitle": "Science, Technology, Engineering, Art and Math in one product. Touch it. It answers.",
+  "version": "1.0.0",
+  "protocolVersion": 1,
+  "saveVersion": 1,
+  "framework": "FLX",
+  "description": "You build a product that answers when you touch it in 2/4/6 places.",
+  "needs": [
+    {
+      "name": "Cardboard, paper, tape and scissors",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "Makey Makey with its wires",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "Foil and paper clips",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "3D printer",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "A computer or Chromebook",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "Nexus Studio",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "Scratch",
+      "must": true,
+      "main": true
+    },
+    {
+      "name": "Google Drive",
+      "must": true,
+      "main": false
+    },
+    {
+      "name": "A way to record your screen and your voice",
+      "must": true,
+      "main": false
+    },
+    {
+      "name": "Someone to test your work",
+      "must": true,
+      "main": false
+    },
+    {
+      "name": "Paper and a pencil",
+      "must": false,
+      "main": true
+    }
+  ],
+  "estimatedMinutes": 180,
+  "capabilities": {
+    "progress": true,
+    "stats": true,
+    "checkpoints": true,
+    "coop": false,
+    "submission": true,
+    "hostDashboard": true
+  },
+  "mcLink": null,
+  "suggestedReward": {
+    "xc": 200,
+    "badgeIds": [
+      "Critical Thinker"
+    ]
+  },
+  "taskCriteria": [
+    {
+      "id": "tc1",
+      "label": "My product answers each time I touch it.",
+      "scale": "1-5",
+      "required": true
+    },
+    {
+      "id": "tc2",
+      "label": "I can show the job of each letter: S, T, E, A and M.",
+      "scale": "1-5",
+      "required": true
+    },
+    {
+      "id": "tc3",
+      "label": "In my video, I explain my work with my voice.",
+      "scale": "1-5",
+      "required": true
+    },
+    {
+      "id": "tc4",
+      "label": "My work is clear and finished.",
+      "scale": "1-5",
+      "required": true
+    }
+  ],
+  "structure": {
+    "tiers": {
+      "starter": {
+        "name": "Starter",
+        "estimatedMinutes": 180,
+        "suggestedReward": {
+          "xc": 200,
+          "badgeIds": [
+            "Critical Thinker"
+          ]
+        }
+      },
+      "novice": {
+        "name": "Novice",
+        "estimatedMinutes": 180,
+        "suggestedReward": {
+          "xc": 200,
+          "badgeIds": [
+            "Critical Thinker"
+          ]
+        }
+      },
+      "pro": {
+        "name": "Pro",
+        "estimatedMinutes": 120,
+        "suggestedReward": {
+          "xc": 200,
+          "badgeIds": [
+            "Critical Thinker"
+          ]
+        }
+      }
+    },
+    "phases": [
+      {
+        "id": "phase-1",
+        "title": "Empathy, Define, Ideate",
+        "checkpoint": "alpha"
+      },
+      {
+        "id": "phase-2",
+        "title": "Prototype and Test",
+        "checkpoints": [
+          "beta",
+          "gamma"
+        ]
+      },
+      {
+        "id": "phase-3",
+        "title": "Exhibition",
+        "checkpoint": "delta"
+      }
+    ]
+  }
+}
