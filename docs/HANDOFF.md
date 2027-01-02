@@ -20087,3 +20087,11 @@ The Archive token set is now available locally alongside the Evo tokens: eight e
 - SIGN-IN: merged on top of v1.333. No sign-in or save file changed.
 - Verified: all nine modules played to the end as Starter, two as Pro at phone width; `player-saves` and `my-path` tests pass. NOT tested: a real student account.
 - UNDO: remove the `deck` fields and run `node scripts/modules/build.mjs`.
+
+## PATCH PLATFORM v1.336 — GAME SCENE IN 8 STEPS, a new Game Designer module (Jan 2 2027, Ennis)
+- WHAT PLAYERS SEE: a new node, Game Scene in 8 Steps, near Unreal Engine on the Game Designer map. Players build one game scene, adding one thing at a time. 200 XC and the Innovative Creator badge after approval.
+- HOW: `modules/gd-scene` (course in `scripts/modules/courses/game-designer.js`, scene drawing in `modules/core/scene8.js`).
+- SIGN-IN: merged on top of v1.335. No sign-in or save file changed.
+- DATA: one node added to app_data `pathway_game-designer`. Backup in `pflx_private.app_data_archive`, key `backup_v336_pathway_game-designer`.
+- Verified: played to the end at all three levels, and at phone width; `player-saves` and `my-path` tests pass. NOT tested: a real student account.
+- UNDO: remove the node from the map row; the module files can stay.
